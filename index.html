@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOS Emergency Solutions</title>
+<style>
+:root {
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --accent: #0d9488;
+  --accent-light: #ccfbf1;
+  --accent-dark: #0f766e;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --success: #059669;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+header {
+  background: white;
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 40;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; }
+.logo {
+  width: 36px; height: 36px; background: var(--accent); border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.1rem;
+}
+.brand h1 { font-size: 1.35rem; font-weight: 700; }
+.brand h1 span { color: var(--accent); }
+.tagline { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+.nav {
+  display: flex; gap: 0.4rem; margin-top: 0.75rem;
+  overflow-x: auto; padding-bottom: 0.4rem;
+}
+.nav button {
+  background: #f1f5f9; border: none; color: var(--muted);
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.85rem;
+  cursor: pointer; white-space: nowrap; font-weight: 500;
+}
+.nav button.active, .nav button:hover {
+  background: var(--accent); color: white;
+}
+main { max-width: 860px; margin: 0 auto; padding: 1.25rem; }
+.section { display: none; }
+.section.active { display: block; }
+.card {
+  background: var(--card); border-radius: 16px; padding: 1.25rem;
+  margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid var(--border);
+}
+.card h2 { font-size: 1.15rem; margin-bottom: 0.6rem; color: var(--text); }
+.category-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;
+}
+.cat-card {
+  background: white; border-radius: 16px; padding: 1.25rem;
+  border: 1px solid var(--border); cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.cat-card .icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.cat-card h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.cat-card p { font-size: 0.88rem; color: var(--muted); }
+.detail-header {
+  background: var(--accent); color: white; border-radius: 16px;
+  padding: 1.5rem; margin-bottom: 1rem;
+}
+.detail-header h2 { color: white; font-size: 1.4rem; margin-bottom: 0.4rem; }
+.detail-header p { opacity: 0.95; }
+.block { margin: 1rem 0; }
+.block h3 { color: var(--accent-dark); font-size: 1rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem; }
+.product-item {
+  background: #f8fafc; border-radius: 12px; padding: 0.9rem 1rem;
+  margin: 0.5rem 0; border: 1px solid var(--border);
+}
+.product-item strong { display: block; margin-bottom: 0.2rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.tip {
+  background: #ecfdf5; border-left: 4px solid var(--success);
+  padding: 0.75rem 1rem; border-radius: 0 10px 10px 0; margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+.warning {
+  background: #fff7ed; border-left: 4px solid #f59e0b;
+  padding: 0.75rem 1rem; border-radius: 0 10px 10px 0; margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+button.primary {
+  background: var(--accent); color: white; border: none;
+  padding: 0.75rem 1.25rem; border-radius: 10px; font-weight: 600;
+  cursor: pointer; width: 100%; font-size: 1rem;
+}
+button.secondary {
+  background: white; color: var(--accent); border: 1.5px solid var(--accent);
+  padding: 0.5rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 500;
+}
+input, select, textarea {
+  width: 100%; background: white; border: 1.5px solid var(--border);
+  color: var(--text); padding: 0.75rem 0.9rem; border-radius: 10px;
+  font-size: 1rem; margin-bottom: 0.5rem;
+}
+.checklist-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); }
+.checklist-item:last-child { border-bottom: none; }
+.checklist-item input { width: auto; margin-top: 0.2rem; accent-color: var(--accent); }
+footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SOS <span>Emergency Solutions</span></h1>
+      <div class="tagline">Be prepared, not scared.</div>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <button data-s="home" class="active">Home</button>
+    <button data-s="lighting">Lighting & Power</button>
+    <button data-s="warmth">Warmth</button>
+    <button data-s="food">Food & Water</button>
+    <button data-s="senior">Senior Safety</button>
+    <button data-s="budget">Budget Guide</button>
+    <button data-s="sanitation">Sanitation</button>
+    <button data-s="first5">First 5 Steps</button>
+    <button data-s="contacts">Contacts</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="section active">
+    <div class="card">
+      <h2>Welcome</h2>
+      <p>We start wherever you are. Practical guidance for apartment, condo, and dorm living — for singles, students, and independent seniors.</p>
+    </div>
+    <div class="category-grid">
+      <div class="cat-card" onclick="show('lighting')">
+        <div class="icon">💡</div>
+        <h3>Lighting & Power</h3>
+        <p>Safe lights, phone charging, and battery options for apartments.</p>
+      </div>
+      <div class="cat-card" onclick="show('warmth')">
+        <div class="icon">🧥</div>
+        <h3>Warmth & Microclimate</h3>
+        <p>Stay warm safely without generators or open flames.</p>
+      </div>
+      <div class="cat-card" onclick="show('food')">
+        <div class="icon">🥫</div>
+        <h3>Food & Water</h3>
+        <p>Simple shelf-stable meals and water storage for small spaces.</p>
+      </div>
+      <div class="cat-card" onclick="show('senior')">
+        <div class="icon">👵</div>
+        <h3>Senior Safety</h3>
+        <p>Medications, mobility, large text, and dignity-focused planning.</p>
+      </div>
+      <div class="cat-card" onclick="show('budget')">
+        <div class="icon">💰</div>
+        <h3>Budget Guide</h3>
+        <p>Start under $100. Build gradually at your pace.</p>
+      </div>
+      <div class="cat-card" onclick="show('sanitation')">
+        <div class="icon">🧻</div>
+        <h3>Sanitation & Hygiene</h3>
+        <p>Practical options when water or plumbing is limited.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTING & POWER -->
+  <section id="lighting" class="section">
+    <div class="detail-header">
+      <h2>Lighting & Power</h2>
+      <p>Safe, apartment-friendly ways to keep lights on and phones charged.</p>
+    </div>
+    <div class="card">
+      <div class="block">
+        <h3>What you need</h3>
+        <div class="product-item"><strong>LED Lantern or Flashlight</strong>Battery-powered. Look for ones with long runtime.</div>
+        <div class="product-item"><strong>Extra Batteries</strong>Match the type your lights use. Store in a cool, dry place.</div>
+        <div class="product-item"><strong>Portable Power Bank</strong>For charging phones. Aim for 10,000 mAh or larger.</div>
+        <div class="product-item"><strong>Headlamp</strong>Hands-free light. Very useful in small spaces.</div>
+      </div>
+      <div class="block">
+        <h3>Why it matters</h3>
+        <p>Power outages can last days. Reliable light helps you move safely, find supplies, and stay calm. A charged phone keeps you connected when service is available.</p>
+      </div>
+      <div class="block">
+        <h3>Where to get it</h3>
+        <p class="muted">Dollar stores, Walmart, Amazon, pharmacies. Many options under $15–$25.</p>
+      </div>
+      <div class="block">
+        <h3>How to use & store</h3>
+        <p>Test lights monthly. Keep batteries separate from the device until needed. Store power banks partially charged and recharge every few months.</p>
+      </div>
+      <div class="tip">Apartment tip: Avoid anything that plugs into wall outlets during an outage. Stick to battery and portable power bank options.</div>
+    </div>
+  </section>
+
+  <!-- WARMTH -->
+  <section id="warmth" class="section">
+    <div class="detail-header">
+      <h2>Warmth & Microclimate</h2>
+      <p>Stay warm safely in an apartment or condo during a power outage.</p>
+    </div>
+    <div class="card">
+      <div class="block">
+        <h3>What you need</h3>
+        <div class="product-item"><strong>Layers of clothing</strong>Hats, gloves, warm socks, and blankets.</div>
+        <div class="product-item"><strong>Emergency thermal blankets</strong>Reflective mylar blankets — lightweight and inexpensive.</div>
+        <div class="product-item"><strong>Hand and foot warmers</strong>Air-activated packets. Check expiration dates.</div>
+        <div class="product-item"><strong>Room thermometer</strong>Know when indoor temperatures become unsafe.</div>
+      </div>
+      <div class="block">
+        <h3>Why it matters</h3>
+        <p>Cold indoor temperatures can be dangerous, especially for older adults. Creating a smaller, warmer space helps conserve body heat.</p>
+      </div>
+      <div class="block">
+        <h3>How to create a microclimate</h3>
+        <p>Close off unused rooms. Cover windows with blankets or towels. Gather in one smaller room. Wear hats and layers. Use thermal blankets around your body.</p>
+      </div>
+      <div class="warning"><strong>Never</strong> use indoor generators, gas stoves, charcoal, or fuel-burning heaters inside. They produce carbon monoxide.</div>
+      <div class="tip">Know the location of the nearest warming center. Have a plan to leave if indoor temperatures drop too low.</div>
+    </div>
+  </section>
+
+  <!-- FOOD & WATER -->
+  <section id="food" class="section">
+    <div class="detail-header">
+      <h2>Food & Water</h2>
+      <p>Simple, shelf-stable options that fit in small spaces.</p>
+    </div>
+    <div class="card">
+      <div class="block">
+        <h3>What you need (starter)</h3>
+        <div class="product-item"><strong>Drinking water</strong>About 1 gallon per person per day. Start with 3 gallons.</div>
+        <div class="product-item"><strong>Ready-to-eat food</strong>Canned beans, tuna, peanut butter, crackers, granola bars.</div>
+        <div class="product-item"><strong>Manual can opener</strong>Essential. Don’t rely on electric ones.</div>
+      </div>
+      <div class="block">
+        <h3>Why it matters</h3>
+        <p>Stores may be closed or shelves empty. Having a few days of food and water reduces stress and keeps you nourished.</p>
+      </div>
+      <div class="block">
+        <h3>Storage tips for apartments</h3>
+        <p>Under the bed, in a closet, or in a dedicated bin. Rotate food every 6–12 months. Keep water in food-grade containers.</p>
+      </div>
+      <div class="tip">Start small. Three days of food and water is a strong first goal.</div>
+    </div>
+  </section>
+
+  <!-- SENIOR -->
+  <section id="senior" class="section">
+    <div class="detail-header">
+      <h2>Senior Safety Center</h2>
+      <p>Independence and dignity come first. Simple steps that make a real difference.</p>
+    </div>
+    <div class="card">
+      <div class="block">
+        <h3>Key priorities</h3>
+        <div class="product-item"><strong>Medications</strong>Keep at least 7 days of essential prescriptions. Note refill dates.</div>
+        <div class="product-item"><strong>Medical equipment power</strong>Ask your supplier about battery backup options.</div>
+        <div class="product-item"><strong>Mobility & exits</strong>Know your nearest stairwell and assembly point. Elevators may not work.</div>
+        <div class="product-item"><strong>Contacts</strong>Have a list of family, neighbors, and building management.</div>
+      </div>
+      <div class="tip">Large text mode is available. Use the toggle in the header on the full app.</div>
+      <div class="tip">Family members can help you prepare — with your permission. Share your plan.</div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget" class="section">
+    <div class="detail-header">
+      <h2>Budget Guide</h2>
+      <p>You don’t have to spend a lot at once. Start with what you have and build gradually.</p>
+    </div>
+    <div class="card">
+      <h3>Illustrative Starter Kit (~$95)</h3>
+      <div class="checklist-item"><input type="checkbox"> Water — 3 gallons (~$5)</div>
+      <div class="checklist-item"><input type="checkbox"> Ready-to-eat food — 3 days (~$20)</div>
+      <div class="checklist-item"><input type="checkbox"> Manual can opener (~$3)</div>
+      <div class="checklist-item"><input type="checkbox"> LED lantern (~$8)</div>
+      <div class="checklist-item"><input type="checkbox"> Flashlight + batteries (~$10)</div>
+      <div class="checklist-item"><input type="checkbox"> Power bank (~$15)</div>
+      <div class="checklist-item"><input type="checkbox"> First aid kit (~$8)</div>
+      <div class="checklist-item"><input type="checkbox"> Thermal blankets (~$4)</div>
+      <div class="checklist-item"><input type="checkbox"> Warm socks & warmers (~$9)</div>
+      <div class="checklist-item"><input type="checkbox"> Hygiene & trash bags (~$6)</div>
+      <div class="checklist-item"><input type="checkbox"> Whistle & thermometer (~$7)</div>
+      <p class="muted" style="margin-top:0.75rem;">Subtract items you already own. Prices are estimates only.</p>
+      <div class="tip">Monthly budgets of $10, $25, $50, or $100 let you build over time. Prioritize water, light, and medications first.</div>
+    </div>
+  </section>
+
+  <!-- SANITATION -->
+  <section id="sanitation" class="section">
+    <div class="detail-header">
+      <h2>Sanitation & Hygiene</h2>
+      <p>Practical options when water or plumbing is limited.</p>
+    </div>
+    <div class="card">
+      <div class="product-item"><strong>Hygiene wipes</strong>For hands and body when water is scarce.</div>
+      <div class="product-item"><strong>Heavy-duty trash bags</strong>For waste containment.</div>
+      <div class="product-item"><strong>Hand sanitizer</strong>Alcohol-based, at least 60%.</div>
+      <div class="product-item"><strong>Portable toilet options</strong>Bucket + liner + absorbent material (research safe methods).</div>
+      <div class="tip">Plan for several days. Store supplies in a labeled bin under the bed or in a closet.</div>
+    </div>
+  </section>
+
+  <!-- FIRST 5 -->
+  <section id="first5" class="section">
+    <div class="card">
+      <h2>My First Five Steps</h2>
+      <p class="muted">Free actions you can take today. No purchases required.</p>
+      <div class="checklist-item"><strong>1.</strong> Identify supplies you already own</div>
+      <div class="checklist-item"><strong>2.</strong> Choose a safe room and note exit routes</div>
+      <div class="checklist-item"><strong>3.</strong> Find flashlights and check batteries</div>
+      <div class="checklist-item"><strong>4.</strong> Locate 3 days of shelf-stable food and plan water</div>
+      <div class="checklist-item"><strong>5.</strong> Create an emergency contact list</div>
+      <button class="primary" style="margin-top:1rem;" onclick="show('contacts')">Set Up Contacts</button>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="section">
+    <div class="card">
+      <h2>Emergency Contacts</h2>
+      <p class="muted">Saved only on this device. Works offline.</p>
+      <input type="text" id="cname" placeholder="Name">
+      <input type="tel" id="cphone" placeholder="Phone">
+      <input type="text" id="cnote" placeholder="Note (neighbor, family, building manager)">
+      <button class="primary" onclick="addContact()">Add Contact</button>
+      <div id="clist" style="margin-top:1rem;"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  SOS Emergency Solutions • Be prepared, not scared.<br>
+  Clean light framework • Data stored locally • Safety content requires professional review.
+</footer>
+
+<script>
+let contacts = JSON.parse(localStorage.getItem('sos_c') || '[]');
+
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btn = document.querySelector(`[data-s="${id}"]`);
+  if (btn) btn.classList.add('active');
+  if (id === 'contacts') renderContacts();
+}
+
+document.getElementById('nav').onclick = e => {
+  if (e.target.dataset.s) show(e.target.dataset.s);
+};
+
+function addContact() {
+  const name = document.getElementById('cname').value.trim();
+  const phone = document.getElementById('cphone').value.trim();
+  if (!name || !phone) return alert('Name and phone needed');
+  contacts.push({ id: Date.now(), name, phone, note: document.getElementById('cnote').value.trim() });
+  document.getElementById('cname').value = '';
+  document.getElementById('cphone').value = '';
+  document.getElementById('cnote').value = '';
+  localStorage.setItem('sos_c', JSON.stringify(contacts));
+  renderContacts();
+}
+
+function renderContacts() {
+  const el = document.getElementById('clist');
+  if (!contacts.length) {
+    el.innerHTML = '<p class="muted">No contacts yet.</p>';
+    return;
+  }
+  el.innerHTML = contacts.map(c => `
+    <div class="checklist-item" style="justify-content:space-between;">
+      <div><strong>${c.name}</strong><br>${c.phone}${c.note ? ' · ' + c.note : ''}</div>
+      <button class="secondary" onclick="delContact(${c.id})">Remove</button>
+    </div>
+  `).join('');
+}
+
+function delContact(id) {
+  contacts = contacts.filter(c => c.id !== id);
+  localStorage.setItem('sos_c', JSON.stringify(contacts));
+  renderContacts();
+}
+</script>
+</body>
+</html>
