@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v4";
+const CACHE = "sos-content-v5";
 const FILES = [
   "./",
   "./index.html",
@@ -21,6 +21,7 @@ const FILES = [
   "./assets/fonts/fira-sans-latin-700-normal.woff2",
   "./assets/fonts/fira-sans-latin-800-normal.woff2",
   "./assets/fonts/fira-sans-latin-800-italic.woff2",
+  "./js/config.js",
   "./js/products.js",
   "./js/sections.js",
   "./js/app.js",

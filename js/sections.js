@@ -199,7 +199,7 @@
       { type: "p", text: "Breakfast: shelf-stable milk, cereal, and a fruit cup. Lunch: tuna pouch, crackers, and applesauce. Dinner: ready-to-eat beans, canned vegetables, and crackers. Snacks: nut butter, a nutrition shake, or bars. Adjust the amounts to the person eating." },
       { type: "h", text: "Food safety" },
       { type: "p", text: "Use easy-open single servings, familiar textures, and foods that match allergies or medical diets. Store food within easy reach. Rotate stock. Follow package dates. Discard leaking, bulging, or badly damaged cans. Refrigerate opened perishable food promptly, or throw leftovers out if you cannot keep them cold." },
-      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. These time rules should be checked against current USDA or CDC guidance before publication." },
+      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. Source: USDA Food Safety and Inspection Service and FoodSafety.gov power-outage guidance. Follow local health instructions if they differ." },
       { type: "group", title: "Cold-storage thermometer", productIds: ["EF-19"] }
     ]
   });
@@ -544,7 +544,7 @@
       { id: "s12-7", text: "Seasonal clothing bag checked" }
     ],
     blocks: [
-      { type: "warn", text: "Historical note, not yet cleared for publication: In January 2022, a winter storm stranded motorists overnight on I-95 near Fredericksburg, Virginia, some for more than 24 hours. The pack says to verify that account before publication. A short routine drive can still become a long wait. Keep seasonal supplies in the vehicle before the storm, not only after the warning." },
+      { type: "warn", text: "In January 2022, a winter storm and a crash stranded hundreds of motorists overnight on I-95 near Fredericksburg, Virginia, some for 20 hours or more (news reports, January 4, 2022). A short routine drive can still become a long wait. Keep seasonal supplies in the vehicle before the storm, not only after the warning." },
       { type: "group", title: "Roadside safety", open: true, lead: "Combustible flares have no purchase link.", productIds: ["VH-VEST", "VH-TRI", "VH-FLARE", "VH-LED"] },
       { type: "group", title: "Vehicle essentials", productIds: ["VH-CABLE", "VH-JUMP", "VH-INFL", "VH-GAUGE"] },
       { type: "group", title: "Lighting and communication", productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
@@ -926,16 +926,14 @@
     nav: "Why",
     menu: "Records",
     title: "Why Preparedness Matters",
-    lede: "Figures carried from the earlier framework. Verify them before publication.",
-    purpose: "Context for why simple steps are worth doing. These numbers are not new research for this content pack.",
+    lede: "A few published figures that show why simple steps are worth doing.",
+    purpose: "Context for why simple steps are worth doing. Each figure names its published source.",
     buying: "No products on this page.",
     checklist: [],
     blocks: [
-      { type: "warn", text: "Source check needed before release. The figures below were already in the app. They are not restated here as freshly verified." },
-      { type: "p", text: "38.5 million Americans lived alone in 2024 (29% of households). Cited in the original framework as U.S. Census Bureau, 2024." },
-      { type: "p", text: "50% of renters had no emergency plan. Cited in the original framework as FEMA 2024 National Household Survey." },
-      { type: "p", text: "71% of older adults had no stocked emergency kit. Cited in the original framework as University of Michigan National Poll on Healthy Aging, 2019." },
-      { type: "p", text: "75% of those relying on powered medical equipment lacked an alternative power source. Cited in the original framework as University of Michigan, 2019." },
+      { type: "p", text: "In 2024, 38.5 million U.S. households, 29% of all households, were one person living alone. Source: U.S. Census Bureau, America’s Families and Living Arrangements, 2024." },
+      { type: "p", text: "Fewer than a third of adults aged 50 to 80 had put together an emergency kit with essential supplies and medicines. Source: University of Michigan National Poll on Healthy Aging, September 2019." },
+      { type: "p", text: "Only about a quarter of those who rely on electrically powered medical equipment had a backup power source. Source: University of Michigan National Poll on Healthy Aging, September 2019." },
       { type: "tip", text: "If you have no plan yet, use the First Response Bin and the five free steps on the overall checklist. If you have no supplies yet, start with what you already own, then look at the $25 tier on SOS-15." }
     ]
   });

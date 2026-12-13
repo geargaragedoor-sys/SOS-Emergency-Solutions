@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /SOS-Emergency-Solutions/
+
+Sitemap: https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/sitemap.xml
