@@ -14,7 +14,16 @@
 
 **Before sending each draft:**
 1. Confirm that the person still holds the role. Check their official page on the day you send.
-2. Run the registry check in `CENTRAL-FLORIDA-CANDIDATES-2026-12-13.md`.
+2. Credentials were verified on 2026-12-13 (Florida DOH, NPI, IAEM; see `CENTRAL-FLORIDA-CANDIDATES-2026-12-13.md`). Re-check the DOH licence on the day you send.
+
+**Volunteer-review priority (verified credentials first):**
+| Order | Discipline | Person or office | Strongest verified credential |
+|---|---|---|---|
+| 1 | Emergency medicine and EMS | Christian Zuver, MD | Florida licence active, no discipline; ABEM Emergency Medicine (Florida DOH) |
+| 2 | Emergency management | Bill Litton, CEM, FPEM | Current CEM (IAEM list) |
+| 3 | Fire safety | Orlando Fire Department, Fire Life Safety Division | Office; the assigned reviewer's certification is recorded on the sign-off form |
+| 4 | Emergency management (academic) | Romeo Lavarias, CEM (UCF) | Current CEM (IAEM list) |
+| 5 | Emergency medicine (community wording) | Tracy MacIntosh, MD, MPH | Florida licence active, no discipline; board status to be confirmed with her |
 
 ---
 
@@ -102,12 +111,33 @@
 
 **Attachments:** `fire-safety.md` (as PDF), plus the live link.
 
+## 4b. Emergency management, academic: Romeo Lavarias, CEM (UCF School of Public Administration)
+**Channel:** the UCF School of Public Administration faculty directory.
+
+> **Subject:** Volunteer review request: a free household preparedness guide (about 2 hours)
+>
+> Dear Dr. Lavarias,
+>
+> I publish SOS Emergency Solutions, a free preparedness guide for renters, students, older adults and small households. It has no accounts or tracking, and personal plans stay on the user's device.
+>
+> Given your years as a city emergency manager and your teaching in UCF's emergency management programme, I would value your review of [N] statements on hurricane preparation, outages, evacuation and family communication plans. The package lists each statement with its source and a short sign-off form, about two hours of work. If it would suit a graduate class exercise instead, I would welcome that too, with your students' work credited only as you direct.
+>
+> This is a volunteer request, never to be described as an endorsement by you or by UCF.
+>
+> With thanks,
+>
+> Christopher Gear
+> SOS Emergency Solutions
+> [contact email] · [phone]
+
+**Attachments:** `emergency-management.md` and `university-preparedness.md` (as PDF), plus the live link.
+
 ## 5. Alternates (same structure; personalize the second paragraph)
 | If no reply in 10 business days from | Next | Change to the second paragraph |
 |---|---|---|
 | Dr. Zuver | Ayanna Walker, MD (UCF/HCA EMS Fellowship, Osceola) | "Because you lead the UCF/HCA EMS fellowship and EMS medical direction in Osceola County…" |
 | Dr. MacIntosh | Christopher Hunter, MD, PhD (Orlando Health) | Refer to his Orange County EMS and public health experience. Confirm his current title first. |
-| Director Litton | Orange County OEM (Director Carlos Durden), then Seminole County OEM | Ask the office to assign a certified emergency manager. |
+| Director Litton | Orange County OEM (Director Carlos Durden, CEM), then Seminole County OEM (Alan Harris, CEM), then Orlando Health (Eric Alberts, CEM) | For Orlando Health, refer to hospital preparedness for powered medical devices and outages. |
 | OFD | Orange County Fire Rescue CRR Services (407-836-8337), then Osceola County Fire Marshal | Refer to OCFRD's NFPA 1300-based community risk reduction programme. |
 
 ## Reply handling
