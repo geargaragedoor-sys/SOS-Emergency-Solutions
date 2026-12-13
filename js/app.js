@@ -224,25 +224,78 @@
     );
   }
 
+  const RESOURCES = [
+    { href: "checklist", img: "assets/card-checklists.svg", alt: "Clipboard with a checklist", title: "Emergency Checklists", text: "Step-by-step lists to get ready" },
+    { href: "apartments", img: "assets/card-apartments.svg", alt: "Apartment and condo buildings", title: "Apartment & Condo Prep", text: "Space-saving plans and supplies" },
+    { href: "students", img: "assets/card-dorm.svg", alt: "Dorm room with a bed and desk", title: "Dorm Preparedness", text: "Plans and compact supplies for college dorm life", badge: "NEW" },
+    { href: "seniors", img: "assets/card-seniors.svg", alt: "Two older adults together", title: "Senior Preparedness", text: "Simple, safe and manageable options" },
+    { href: "sos15", img: "assets/card-budget.svg", alt: "Piggy bank with coins", title: "Preparedness on a Budget", text: "Build your plan without overspending" },
+    { href: "guides", img: "assets/card-guides.svg", alt: "Storm clouds with lightning", title: "Emergency Guides", text: "Storms, outages and other common emergencies" }
+  ];
+
+  function svgIcon(name) {
+    const d = {
+      shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+      people: '<circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="9" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19c.8-3.5 3-5 5.5-5s4.7 1.5 5.5 5M13.5 18.5c.5-2.6 2-3.8 3.5-3.8s3 1.2 3.5 3.8" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+      dollar: '<path d="M12 3v18M16 7c-1-1.5-2.4-2-4-2-2.2 0-4 1.2-4 3s1.6 2.6 4 3.2 4 1.4 4 3.3-1.8 3.3-4 3.3c-1.8 0-3.3-.7-4.3-2.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+      lock: '<rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+      wifi: '<path d="M3 9.5a13 13 0 0 1 18 0M6 12.8a8.5 8.5 0 0 1 12 0M9 16a4 4 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/>',
+      plan: '<rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8l2 2 3.5-3.5M8 15h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      list: '<path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+    };
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (d[name] || "") + "</svg>";
+  }
+
   function renderHome() {
     const cards = (window.SOS_HOME_CARDS || []).map(function (card) {
       return (
         '<a class="cat-card" href="#' + escapeHtml(card.href) + '" style="border-left:4px solid ' + card.border + ';">' +
-        '<div class="icon" style="color:' + card.border + ';">' + card.icon + "</div>" +
+        '<div class="icon" style="color:' + card.border + ';" aria-hidden="true">' + card.icon + "</div>" +
         '<h3 style="color:' + card.color + ';">' + escapeHtml(card.title) + "</h3>" +
         "<p>" + escapeHtml(card.text) + "</p></a>"
       );
     }).join("");
+    const resources = RESOURCES.map(function (r) {
+      return (
+        '<a class="res-card" href="#' + r.href + '">' +
+        (r.badge ? '<span class="badge-new">' + r.badge + "</span>" : "") +
+        '<img src="' + r.img + '" alt="' + escapeHtml(r.alt) + '" width="320" height="160" loading="lazy">' +
+        '<div class="res-body"><div><h3>' + escapeHtml(r.title) + "</h3><p>" + escapeHtml(r.text) + "</p></div>" +
+        '<span class="go" aria-hidden="true">›</span></div></a>'
+      );
+    }).join("");
     const ownedCount = Object.keys(owned).filter(function (k) { return owned[k]; }).length;
     return (
-      '<div class="hero">' +
-      '<div class="hero-brand"><div class="logo lg">S</div><h2>SOS Emergency Solutions</h2></div>' +
-      '<div class="leaf-rule" aria-hidden="true"><span>🍃</span></div>' +
-      '<p class="hero-line">Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.</p>' +
-      '<p class="muted">Maintaining dignity. Preserving independence. Building confidence.</p></div>' +
+      '<section class="hero2" aria-labelledby="heroTitle"><div class="hero2-inner"><div class="hero2-text">' +
+      '<h2 id="heroTitle">Practical Emergency Preparedness for Real Life</h2><div class="rule" aria-hidden="true"></div>' +
+      '<p class="lead">Simple plans, realistic supplies and step-by-step guidance for apartments, condos, <em>dorms</em>, smaller homes, seniors and any budget.</p>' +
+      '<p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be prepared, not scared.<br>Maintaining dignity. Preserving independence. Building confidence.</p>' +
+      '<div class="cta-row"><a class="btn-red" href="#firstbin">' + svgIcon("plan") + "Start My Emergency Plan <span aria-hidden=\"true\">›</span></a>" +
+      '<a class="btn-ghost" href="#checklist">' + svgIcon("list") + "See the Five Free Steps</a></div>" +
+      '</div><div class="hero2-art"><img src="assets/hero.svg" alt="Illustration of a home emergency kit: first aid bag, drinking water, flashlight, batteries, weather radio, battery lantern and a warm blanket" width="640" height="420"></div></div></section>' +
+      '<div class="trust"><ul>' +
+      "<li>" + svgIcon("shield") + "<span><strong>Real-World Guidance</strong>Practical and affordable</span></li>" +
+      "<li>" + svgIcon("people") + '<span><strong>For Every Household</strong>Apartments, condos, <span class="hl">dorms</span>, homes, seniors and more</span></li>' +
+      "<li>" + svgIcon("dollar") + "<span><strong>Budget Friendly</strong>$25, $50, $100 and $200 starter kits</span></li>" +
+      "<li>" + svgIcon("lock") + "<span><strong>Your Information Stays Private</strong>Saved only on your device</span></li>" +
+      "<li>" + svgIcon("wifi") + "<span><strong>Works Offline</strong>After your first visit, on this device</span></li>" +
+      "</ul></div>" +
+      '<div class="page"><h2 class="section-title">Popular Resources</h2><div class="title-rule" aria-hidden="true"></div>' +
+      '<div class="res-grid">' + resources + "</div>" +
+      '<h2 class="more-title">More ways to start</h2>' +
       '<div class="category-grid">' + cards + "</div>" +
-      '<div class="card home-note"><div class="icon-inline">🛡️</div><div><strong>Prepared today. Calmer tomorrow.</strong><br>' +
-      '<span class="muted">You do not have to do it all at once. Owned items marked on this device: ' + ownedCount + ".</span></div></div>"
+      '<div class="card home-note"><div class="icon-inline" aria-hidden="true">🛡️</div><div><strong>Prepared today. Calmer tomorrow.</strong><br>' +
+      '<span class="muted">You do not have to do it all at once. Owned items marked on this device: ' + ownedCount + ".</span></div></div></div>"
+    );
+  }
+
+  function renderGuides() {
+    const mods = SECTIONS.filter(function (s) { return s.menu === "Modules"; });
+    return (
+      '<div class="detail-header"><h2>Emergency Guides</h2><p>Every preparedness module in one place. Start with Safety First before you buy any fuel-burning equipment.</p></div>' +
+      '<div class="card"><div class="guide-list">' + mods.map(function (s) {
+        return '<button type="button" data-s="' + escapeHtml(s.id) + '"><strong>' + escapeHtml(s.nav) + "</strong>" + escapeHtml(s.lede || s.purpose || "") + "</button>";
+      }).join("") + "</div></div>"
     );
   }
 
@@ -328,56 +381,223 @@
     return body;
   }
 
+  const MENUS = [
+    { id: "home", label: "Home", icon: '<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { label: "Get Prepared", icon: '<rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9l2 2 4-4M8 16h8" fill="none" stroke="currentColor" stroke-width="2"/>', groups: [
+      { label: "Start here", items: [["firstbin", "First Response Bin"], ["checklist", "Overall Checklist"], ["sos15", "Budget Kits ($25 to $200)"]] },
+      { label: "Who it's for", items: [["apartments", "Apartment & Condo Prep"], ["students", "Dorm Preparedness"], ["seniors", "Senior Preparedness"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] }
+    ] },
+    { label: "Planning Tools", icon: '<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>', groups: [
+      { label: "Your plan, saved on this device", items: [["checklist", "My checklists"], ["sos02", "Water calculator"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] }
+    ] },
+    { label: "Emergency Guides", icon: '<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2"/>', groups: [
+      { label: "Guides", items: [["guides", "All emergency guides"]] },
+      { label: "Modules", menu: "Modules" }
+    ] },
+    { label: "Products", icon: '<path d="M3 4h2l2.5 11h11L21 7H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="17" cy="19" r="1.6" fill="currentColor"/>', groups: [
+      { label: "Kits", items: [["sos15", "Budget starter kits"], ["sos16", "Specialty kits"], ["firstbin", "First Response Bin"], ["sos14", "Go bag"]] },
+      { label: "Supplies by topic", items: [["sos01", "Lighting and power"], ["sos02", "Water and storage"], ["sos03", "Emergency food"], ["sos05", "Warmth"], ["sos08", "Sanitation and hygiene"], ["sos10", "Medical and first aid"]] }
+    ] },
+    { label: "About SOS", icon: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>', groups: [
+      { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"]] }
+    ] }
+  ];
+
+  function menuItems(group) {
+    if (group.menu) {
+      return SECTIONS.filter(function (s) { return s.menu === group.menu && s.nav; }).map(function (s) { return [s.id, s.nav]; });
+    }
+    return group.items;
+  }
+
   function renderNav() {
     const nav = document.getElementById("nav");
-    const menus = [];
-    SECTIONS.forEach(function (section) {
-      if (!section.nav) return;
-      if (menus.indexOf(section.menu) === -1) menus.push(section.menu);
-    });
-    nav.innerHTML = menus.map(function (menu) {
-      const buttons = SECTIONS.filter(function (s) { return s.menu === menu && s.nav; }).map(function (s) {
-        const safety = s.id === "sos17" ? " nav-safety" : "";
-        return '<button type="button" data-s="' + escapeHtml(s.id) + '" class="' + safety + '">' + escapeHtml(s.nav) + "</button>";
+    const chev = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+    nav.innerHTML = MENUS.map(function (m, i) {
+      const icon = '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.icon + "</svg>";
+      if (m.id) {
+        return '<li><button type="button" class="top" data-s="' + m.id + '" data-top="' + m.id + '">' + icon + escapeHtml(m.label) + "</button></li>";
+      }
+      const body = m.groups.map(function (g) {
+        return '<div class="dd-label">' + escapeHtml(g.label) + "</div>" + menuItems(g).map(function (it) {
+          const safety = it[0] === "sos17" ? " nav-safety" : "";
+          return '<button type="button" class="' + safety.trim() + '" data-s="' + escapeHtml(it[0]) + '">' + escapeHtml(it[1]) + "</button>";
+        }).join("");
       }).join("");
-      return '<div class="nav-group"><div class="nav-label">' + escapeHtml(menu) + "</div>" + buttons + "</div>";
+      return '<li><button type="button" class="top" aria-expanded="false" aria-controls="dd' + i + '">' + icon + escapeHtml(m.label) + chev + "</button>" +
+        '<div class="dropdown" id="dd' + i + '">' + body + "</div></li>";
     }).join("");
   }
 
-  function show(id) {
-    const section = SECTIONS.filter(function (s) { return s.id === id; })[0] || SECTIONS[0];
-    const app = document.getElementById("app");
-    app.innerHTML = '<div id="panel" class="section active">' + renderSection(section) + "</div>";
-    document.querySelectorAll("#nav button").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-s") === section.id);
+  function closeMenus(except) {
+    document.querySelectorAll("#nav > li.open").forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove("open");
+      const b = li.querySelector(".top");
+      if (b) b.setAttribute("aria-expanded", "false");
     });
-    const nav = document.getElementById("nav");
-    nav.classList.remove("open");
+  }
+
+  function closeAll() {
+    closeMenus(null);
+    const bar = document.getElementById("navbar");
+    if (bar) bar.classList.remove("open");
     const menuBtn = document.getElementById("menuBtn");
     if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function setTextSize(level) {
+    level = Math.max(0, Math.min(2, Number(level) || 0));
+    document.documentElement.classList.toggle("large", level === 1);
+    document.documentElement.classList.toggle("largest", level === 2);
+    document.body.classList.toggle("large", level >= 1);
+    document.querySelectorAll(".size-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-size")) === level));
+    });
+    return level;
+  }
+
+  function setContrast(on) {
+    document.documentElement.classList.toggle("contrast", !!on);
+    const b = document.getElementById("contrastBtn");
+    if (b) b.setAttribute("aria-pressed", String(!!on));
+  }
+
+  let searchIndex = null;
+  function buildSearchIndex() {
+    const where = {};
+    SECTIONS.forEach(function (s) {
+      (s.checklist || []).forEach(function (c) { if (c.productId && !where[c.productId]) where[c.productId] = s.id; });
+      (s.blocks || []).forEach(function (b) { (b.productIds || []).forEach(function (id) { if (!where[id]) where[id] = s.id; }); });
+    });
+    const out = SECTIONS.filter(function (s) { return s.id !== "home"; }).map(function (s) {
+      const text = [s.title, s.nav, s.lede, s.purpose, s.buying].concat((s.checklist || []).map(function (c) { return c.text; }))
+        .concat((s.blocks || []).map(function (b) { return [b.text, b.title, b.lead].concat(b.items && typeof b.items[0] === "string" ? b.items : []).join(" "); })).join(" ");
+      return { kind: "section", id: s.id, title: s.title, sub: s.lede || s.purpose || "", text: text.toLowerCase() };
+    });
+    PRODUCTS.forEach(function (p) {
+      if (!where[p.id]) return;
+      out.push({ kind: "product", id: where[p.id], product: p.id, title: p.name, sub: "Supply card in " + (SECTIONS.filter(function (s) { return s.id === where[p.id]; })[0] || {}).title, text: (p.name + " " + p.what + " " + p.id).toLowerCase() });
+    });
+    out.push({ kind: "section", id: "guides", title: "Emergency Guides", sub: "Every preparedness module", text: "emergency guides modules storms outages weather" });
+    return out;
+  }
+
+  function runSearch(q) {
+    const list = document.getElementById("searchResults");
+    q = q.trim().toLowerCase();
+    if (!q) { list.innerHTML = ""; return; }
+    if (!searchIndex) searchIndex = buildSearchIndex();
+    const words = q.split(/\s+/);
+    const hits = searchIndex.filter(function (r) {
+      return words.every(function (w) { return r.text.indexOf(w) !== -1 || r.title.toLowerCase().indexOf(w) !== -1; });
+    }).sort(function (a, b) {
+      const at = a.title.toLowerCase().indexOf(q) !== -1 ? 0 : 1;
+      const bt = b.title.toLowerCase().indexOf(q) !== -1 ? 0 : 1;
+      return at - bt || (a.kind === "section" ? -1 : 1);
+    }).slice(0, 12);
+    list.innerHTML = hits.length ? hits.map(function (r) {
+      return '<li><button type="button" data-s="' + escapeHtml(r.id) + '"' + (r.product ? ' data-product-target="' + escapeHtml(r.product) + '"' : "") + "><strong>" + escapeHtml(r.title) + "</strong><small>" + escapeHtml(r.sub) + "</small></button></li>";
+    }).join("") : '<li class="muted">No matches. Try a simpler word, like water, light or medicine.</li>';
+  }
+
+  function show(id, productTarget) {
+    let section;
+    if (id === "guides") {
+      section = { id: "guides", title: "Emergency Guides" };
+    } else {
+      section = SECTIONS.filter(function (s) { return s.id === id; })[0] || SECTIONS[0];
+    }
+    const app = document.getElementById("app");
+    const html = section.id === "guides" ? renderGuides() : renderSection(section);
+    const cls = section.kind === "home" ? "section active home-wrap" : "section active";
+    app.innerHTML = '<div id="panel" class="' + cls + '">' + html + "</div>";
+    document.querySelectorAll("#nav button[data-s]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-s") === section.id && !btn.classList.contains("top"));
+    });
+    const homeTop = document.querySelector('#nav .top[data-top="home"]');
+    if (homeTop) homeTop.classList.toggle("active", section.id === "home");
+    closeAll();
+    const search = document.getElementById("searchPanel");
+    if (search && search.classList.contains("open")) {
+      search.classList.remove("open");
+      document.getElementById("searchBtn").setAttribute("aria-expanded", "false");
+    }
     const heading = app.querySelector("h2");
     if (heading) heading.setAttribute("tabindex", "-1");
+    document.title = section.id === "home"
+      ? "SOS Emergency Solutions · Practical Emergency Preparedness for Real Life"
+      : section.title + " · SOS Emergency Solutions";
     if (location.hash.replace("#", "") !== section.id) {
       history.replaceState(null, "", "#" + section.id);
     }
     window.scrollTo(0, 0);
+    if (productTarget) {
+      const card = document.getElementById("product-" + productTarget);
+      if (card) {
+        const det = card.closest("details");
+        if (det) det.open = true;
+        card.scrollIntoView({ block: "start" });
+      }
+    } else if (section.id !== "home" && heading && document.activeElement && document.activeElement !== document.body) {
+      heading.focus({ preventScroll: true });
+    }
   }
 
   function bind() {
     document.getElementById("nav").addEventListener("click", function (event) {
       const btn = event.target.closest("button[data-s]");
-      if (!btn) return;
-      show(btn.getAttribute("data-s"));
+      if (btn) { show(btn.getAttribute("data-s")); return; }
+      const top = event.target.closest("button.top");
+      if (!top) return;
+      const li = top.parentElement;
+      const open = !li.classList.contains("open");
+      closeMenus(li);
+      li.classList.toggle("open", open);
+      top.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest("#nav")) closeMenus(null);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        const openLi = document.querySelector("#nav > li.open");
+        closeMenus(null);
+        if (openLi) openLi.querySelector(".top").focus();
+        const sp = document.getElementById("searchPanel");
+        if (sp.classList.contains("open")) { sp.classList.remove("open"); document.getElementById("searchBtn").setAttribute("aria-expanded", "false"); document.getElementById("searchBtn").focus(); }
+      }
     });
     document.getElementById("menuBtn").addEventListener("click", function () {
-      const nav = document.getElementById("nav");
-      const open = nav.classList.toggle("open");
+      const bar = document.getElementById("navbar");
+      const open = bar.classList.toggle("open");
       this.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    document.getElementById("largeText").addEventListener("change", function () {
-      document.body.classList.toggle("large", this.checked);
-      document.documentElement.classList.toggle("large", this.checked);
-      safeSet("sos_large", this.checked);
+    document.querySelectorAll(".size-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const level = setTextSize(b.getAttribute("data-size"));
+        safeSet("sos_textsize", level);
+        safeSet("sos_large", level >= 1);
+      });
+    });
+    document.getElementById("contrastBtn").addEventListener("click", function () {
+      const on = this.getAttribute("aria-pressed") !== "true";
+      setContrast(on);
+      safeSet("sos_contrast", on);
+    });
+    document.getElementById("searchBtn").addEventListener("click", function () {
+      const sp = document.getElementById("searchPanel");
+      const open = sp.classList.toggle("open");
+      this.setAttribute("aria-expanded", String(open));
+      if (open) document.getElementById("searchInput").focus();
+    });
+    document.getElementById("searchInput").addEventListener("input", function () { runSearch(this.value); });
+    document.getElementById("searchResults").addEventListener("click", function (event) {
+      const btn = event.target.closest("button[data-s]");
+      if (!btn) return;
+      document.getElementById("searchInput").value = "";
+      runSearch("");
+      show(btn.getAttribute("data-s"), btn.getAttribute("data-product-target"));
     });
     document.getElementById("app").addEventListener("change", function (event) {
       const t = event.target;
@@ -426,6 +646,8 @@
         saveMedical();
       } else if (t.classList.contains("print-btn")) {
         window.print();
+      } else if (t.closest && t.closest(".guide-list button[data-s]")) {
+        show(t.closest("button[data-s]").getAttribute("data-s"));
       }
     });
     document.getElementById("app").addEventListener("input", function (event) {
@@ -445,7 +667,8 @@
     });
     window.addEventListener("hashchange", function () {
       const id = location.hash.replace("#", "");
-      if (id) show(id);
+      // Only real pages: the skip link (#app) must not send people to Home.
+      if (id && (id === "guides" || SECTIONS.some(function (s) { return s.id === id; }))) show(id);
     });
   }
 
@@ -482,10 +705,10 @@
     renderNav();
     bind();
     if (memoryMode) showStorageNotice();
+    // Text size: earlier versions saved only sos_large (true/false); it still counts.
     const large = safeGet("sos_large", false);
-    document.getElementById("largeText").checked = !!large;
-    document.body.classList.toggle("large", !!large);
-    document.documentElement.classList.toggle("large", !!large);
+    setTextSize(safeGet("sos_textsize", large ? 1 : 0));
+    setContrast(safeGet("sos_contrast", false));
     const start = location.hash.replace("#", "") || "home";
     show(start);
     if ("serviceWorker" in navigator) {

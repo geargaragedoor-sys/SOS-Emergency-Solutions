@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" role="img" aria-labelledby="t"><title id="t">SOS Emergency Solutions</title>
+<path d="M30 4l24 9v17c0 15-10 25-24 30C16 55 6 45 6 30V13z" fill="#c8102e"/>
+<path d="M30 9l19 7v14c0 12-8 20-19 24-11-4-19-12-19-24V16z" fill="#0b2a5b"/>
+<path d="M27 19h6v8h8v6h-8v8h-6v-8h-8v-6h8z" fill="#fff"/>
+<path d="M58 42c44-14 112-16 176-6-64-4-122 0-176 14z" fill="#c8102e"/>
+<text x="62" y="35" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="32" fill="#fff" letter-spacing="1">SOS</text>
+<text x="62" y="58" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="12" fill="#fff" letter-spacing="1">EMERGENCY SOLUTIONS</text>
+</svg>

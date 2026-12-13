@@ -3,209 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0d9488">
-<meta name="description" content="Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.">
+<meta name="theme-color" content="#0b2a5b">
+<title>SOS Emergency Solutions · Practical Emergency Preparedness for Real Life</title>
+<meta name="description" content="Free, practical emergency preparedness for apartments, condos, dorms, seniors and smaller homes: checklists, a water calculator, budget kits, printable contact and medical forms. Be prepared, not scared.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SOS Emergency Solutions · Be prepared, not scared">
+<meta property="og:description" content="Simple plans, realistic supplies and step-by-step guidance for apartments, condos, dorms, seniors and any budget.">
+<meta property="og:image" content="assets/hero.svg">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>SOS Emergency Solutions</title>
-<style>
-:root {
-  --bg: #f7faf9;
-  --card: #ffffff;
-  --accent: #0d9488;
-  --accent-light: #ccfbf1;
-  --accent-dark: #0f766e;
-  --text: #1e293b;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --success: #059669;
-  --scale: 1;
-}
-html.large { font-size: 118%; }
-body.large { --scale: 1.18; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { max-width: 100%; overflow-x: hidden; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  font-size: calc(1rem * var(--scale));
-  width: 100%;
-}
-.skip {
-  position: absolute; left: -999px; top: 0.5rem; background: white; padding: 0.4rem 0.7rem; z-index: 80;
-}
-.skip:focus { left: 0.5rem; }
-h2:focus { outline: none; }
-h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-header {
-  background: white;
-  padding: 1rem 1rem 0.75rem;
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 40;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
-  width: 100%;
-  max-width: 100vw;
-}
-.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
-.logo {
-  width: 40px; height: 40px; background: #2563eb; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.2rem;
-  flex: 0 0 auto;
-}
-.logo.lg { width: 48px; height: 48px; font-size: 1.4rem; }
-.brand h1 { font-size: 1.25rem; font-weight: 700; color: #1e3a8a; line-height: 1.2; }
-.tagline { color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; }
-.tools { margin-top: 0.6rem; font-size: 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-.tools label { display: flex; align-items: center; gap: 0.4rem; }
-.menu-btn {
-  background: var(--accent); color: white; border: none;
-  padding: 0.55rem 1.1rem; border-radius: 10px; font-weight: 600; cursor: pointer;
-  font-size: 0.9rem;
-}
-.nav {
-  display: none;
-  margin-top: 0.75rem;
-  background: white;
-  border-radius: 14px;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-  max-height: 70vh;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-.nav.open { display: block; }
-.nav-group { margin-bottom: 0.6rem; }
-.nav-label { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0.35rem 0.2rem; }
-.nav button {
-  display: block; width: 100%;
-  background: #f8fafc; border: none; color: var(--text);
-  padding: 0.8rem 1rem; border-radius: 10px; font-size: 1rem;
-  cursor: pointer; text-align: left; font-weight: 500; margin-bottom: 0.35rem;
-}
-.nav button.active, .nav button:hover { background: var(--accent); color: white; }
-.nav button.nav-safety { box-shadow: inset 3px 0 0 #f59e0b; }
-@media (min-width: 800px) {
-  .nav.open { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
-  .nav-group { margin: 0; min-width: 0; }
-}
-main { max-width: 860px; margin: 0 auto; padding: 1rem; width: 100%; }
-.card {
-  background: var(--card); border-radius: 18px; padding: 1.4rem;
-  margin-bottom: 1.1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-  border: 1px solid var(--border);
-}
-.card h2, .block-title { font-size: 1.15rem; margin: 0.9rem 0 0.45rem; }
-.card.inset { background: #f8fafc; }
-.hero { text-align: center; padding: 1rem 0 1.5rem; }
-.hero-brand { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem; }
-.hero h2 { font-size: 1.7rem; color: #1e3a8a; margin: 0; }
-.leaf-rule { height: 2px; background: #16a34a; width: 60%; margin: 0.5rem auto; position: relative; }
-.leaf-rule span { position: absolute; left: 50%; top: -10px; transform: translateX(-50%); background: var(--bg); padding: 0 0.4rem; }
-.hero-line { color: #2563eb; font-size: 1.05rem; margin-top: 0.85rem; }
-.category-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; width: 100%; }
-@media (min-width: 600px) {
-  .category-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-}
-.cat-card {
-  background: white; border-radius: 18px; padding: 1.2rem;
-  border: 1px solid var(--border); cursor: pointer; text-decoration: none; color: inherit;
-  transition: transform 0.15s, box-shadow 0.15s;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-  width: 100%; max-width: 100%; display: block;
-}
-.cat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.08); }
-.cat-card .icon { font-size: 2rem; margin-bottom: 0.6rem; }
-.cat-card h3 { font-size: 1.08rem; margin-bottom: 0.3rem; }
-.cat-card p { font-size: 0.9rem; color: var(--muted); }
-.home-note { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
-.icon-inline { font-size: 1.8rem; }
-.detail-header {
-  background: linear-gradient(135deg, var(--accent), #0f766e);
-  color: white; border-radius: 18px; padding: 1.6rem; margin-bottom: 1.1rem;
-}
-.detail-header h2 { color: white; font-size: 1.45rem; margin-bottom: 0.4rem; }
-.detail-header p { color: #ecfeff; }
-.product-card {
-  background: #f8fafc; border-radius: 14px; padding: 1.1rem; margin: 0.8rem 0;
-  border: 1px solid var(--border);
-}
-.product-card h3 { color: var(--accent-dark); margin-bottom: 0.35rem; font-size: 1.05rem; }
-.pid { color: var(--muted); font-size: 0.8rem; font-weight: 500; }
-.visual { width: 64px; height: 64px; display: block; margin-bottom: 0.55rem; }
-.field { margin: 0.35rem 0; }
-.meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem; }
-.tier, .prep {
-  background: var(--accent-light); color: var(--accent-dark);
-  border-radius: 999px; padding: 0.1rem 0.55rem; font-size: 0.8rem; font-weight: 600;
-}
-.prep { background: #e0f2fe; color: #075985; }
-.cost-note, .owned-note, .unfinished { display: block; color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
-.safety { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 0.7rem 0.9rem; border-radius: 0 12px 12px 0; margin: 0.7rem 0; font-size: 0.92rem; }
-.hold-label { font-weight: 700; color: #9a3412; }
-.own { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 0.7rem; font-weight: 600; }
-.own input { width: auto; margin-top: 0.3rem; accent-color: var(--accent); }
-.links { margin-top: 0.35rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.links a, .group-body a {
-  background: white; color: var(--accent); border: 1.5px solid var(--accent);
-  padding: 0.45rem 0.9rem; border-radius: 10px; text-decoration: none; font-size: 0.85rem; font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.links a:hover { background: var(--accent); color: white; }
-.muted { color: var(--muted); font-size: 0.9rem; }
-.tip { background: #ecfdf5; border-left: 4px solid var(--success); padding: 0.8rem 1.1rem; border-radius: 0 12px 12px 0; margin: 0.8rem 0; font-size: 0.93rem; }
-.warning { background: #fff7ed; border-left: 4px solid #f59e0b; padding: 0.8rem 1.1rem; border-radius: 0 12px 12px 0; margin: 0.8rem 0; font-size: 0.93rem; }
-#storageNotice { margin: 0.75rem 1rem 0; }
-button.primary { background: var(--accent); color: white; border: none; padding: 0.8rem 1.3rem; border-radius: 12px; font-weight: 600; cursor: pointer; width: 100%; font-size: 1rem; margin-top: 0.4rem; }
-button.secondary { background: white; color: var(--accent); border: 1.5px solid var(--accent); padding: 0.5rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 500; margin-top: 0.8rem; }
-input, select, textarea { width: 100%; background: white; border: 1.5px solid var(--border); color: var(--text); padding: 0.8rem 1rem; border-radius: 12px; font-size: 1rem; margin: 0.25rem 0 0.55rem; max-width: 100%; }
-.checklist-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
-.checklist-item:last-child { border-bottom: none; }
-.checklist-item input { width: auto; margin-top: 0.25rem; accent-color: var(--accent); }
-.checklist-item.spread { justify-content: space-between; align-items: center; }
-.group { border: 1px solid var(--border); border-radius: 12px; margin: 0.7rem 0; background: white; }
-.group summary { cursor: pointer; font-weight: 600; padding: 0.85rem 1rem; }
-.group-body { padding: 0 1rem 1rem; }
-ul.plain { margin: 0.4rem 0 0.8rem 1.1rem; }
-ul.plain li { margin: 0.25rem 0; }
-.storage {
-  background: #fff7ed; border: 1px solid #fdba74; border-radius: 12px; padding: 0.7rem 0.9rem; margin-bottom: 1rem;
-}
-footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.8rem; }
-@media print {
-  header, footer, .no-print, .print-btn, .menu-btn, .tools, .links, .own { display: none !important; }
-  body { background: white; }
-  .card, .detail-header, .product-card { box-shadow: none; }
-  .group { break-inside: avoid; }
-}
-</style>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
-<header>
-  <div class="brand">
-    <div class="logo" aria-hidden="true">S</div>
-    <div>
-      <h1>SOS Emergency Solutions</h1>
-      <div class="tagline">Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.</div>
+<header class="site">
+  <div class="topbar">
+    <a class="brand-link" href="#home" aria-label="SOS Emergency Solutions home">
+      <img class="brand-logo" src="assets/logo.svg" alt="SOS Emergency Solutions" width="190" height="49">
+      <span class="brand-motto">Be Prepared, Not Scared</span>
+    </a>
+    <div class="top-tools">
+      <span class="size-group" role="group" aria-label="Text size">
+        <button type="button" class="size-btn" data-size="0" aria-pressed="true" aria-label="Standard text">A</button>
+        <button type="button" class="size-btn" data-size="1" aria-pressed="false" aria-label="Larger text">A</button>
+        <button type="button" class="size-btn" data-size="2" aria-pressed="false" aria-label="Largest text">A</button>
+      </span>
+      <button type="button" class="icon-btn" id="contrastBtn" aria-pressed="false" aria-label="High contrast">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="searchBtn" aria-expanded="false" aria-controls="searchPanel" aria-label="Search the guide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <a class="plan-btn" href="#checklist" aria-label="My Preparedness Plan">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="plan-text">My Preparedness Plan</span>
+      </a>
+      <button type="button" class="icon-btn menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navbar" aria-label="Menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
-  <div class="tools">
-    <label><input type="checkbox" id="largeText"> Larger text</label>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <div class="search-panel" id="searchPanel" role="search">
+    <div class="search-inner">
+      <label for="searchInput" class="muted">Search checklists, guides and supplies</label>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Try: water, dorm, radio, medications">
+      <ul class="search-results" id="searchResults" aria-live="polite"></ul>
+    </div>
   </div>
-  <nav class="nav" id="nav" aria-label="Sections"></nav>
+  <div class="navbar" id="navbar">
+    <nav aria-label="Main"><ul class="mainnav" id="nav"></ul></nav>
+  </div>
 </header>
 <div id="storageNotice" class="storage no-print" hidden>
   This browser is not saving data on the device. Checklists and forms stay available until you close the page. Nothing is uploaded.
 </div>
 <main id="app"></main>
-<footer>
-  SOS Emergency Solutions · Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.<br>
-  Prices are planning estimates. Fuel-burning retailer links are held pending safety verification. Data stays on this device.<br>
-  Shopping links open search pages. They are not endorsements. Verify products, prices, and suitability before buying.
+<footer class="site">
+  <div class="foot">
+    <div>
+      <img src="assets/logo.svg" alt="SOS Emergency Solutions" width="186" height="48" loading="lazy">
+      <p class="motto">Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.</p>
+      <p>Maintaining dignity. Preserving independence. Building confidence.</p>
+    </div>
+    <div>
+      <p>Prices are planning estimates. Fuel-burning retailer links are held pending safety verification. Data stays on this device.</p>
+      <p>Shopping links open search pages. They are not endorsements. Verify products, prices, and suitability before buying.</p>
+      <p>SOS Emergency Solutions is an independent guide and is not affiliated with any government agency. For an immediate emergency in the United States, call 911.</p>
+    </div>
+  </div>
 </footer>
 <noscript>
   <p style="padding:1rem;">Turn on JavaScript to use checklists. Your entries stay on this device.</p>
