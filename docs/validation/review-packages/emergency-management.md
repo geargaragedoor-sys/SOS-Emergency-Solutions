@@ -8,9 +8,12 @@ An independent, qualified review of the items below before the guide is offered 
 ## Reviewer qualifications
 Certified Emergency Manager (CEM, IAEM) or a state/local emergency management professional with public preparedness education experience; Virginia experience preferred. The reviewer should disclose any conflict of interest (for example, ties to product makers or retailers).
 
+## Where to find a reviewer
+See `REVIEWER-SOURCING.md` for where to find qualified people, how to verify the credential, and a request template.
+
 ## Scope
 - Pages: SOS-01 to SOS-08, SOS-11, SOS-13, SOS-14, First Response Bin
-- Working preview: the reviewer receives a pinned preview link of branch `validation/program` (not the live site).
+- Version to review: commit `2ef23fe` (branch `security/hardening`, which contains all earlier work). The reviewer receives a pinned preview link of that commit, not the live site.
 
 ## Register items for this review (15)
 | Id | Topic | Status | Site text |
