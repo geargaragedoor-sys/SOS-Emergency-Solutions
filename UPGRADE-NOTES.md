@@ -12,7 +12,7 @@
 1. GitHub → Pull requests → Closed → open the merged pull request → "Revert" → merge the revert pull request
    (or locally: `git revert -m 1 <merge-commit>` and push `main`). This brings back exactly the `95cc5dd` files.
 2. GitHub Pages republishes in about a minute.
-3. Returning visitors' devices switch back automatically: the service worker's cache name changes on each release (`sos-content-v2` → bump to `v3` in `sw.js` if you revert by hand so phones fetch the restored files).
+3. Returning visitors' devices switch back automatically: the service worker's cache name changes on each release (bump the number in `sw.js`, currently `sos-content-v3`, if you revert by hand so phones fetch the restored files).
 
 Saved information is never at risk in either direction: both versions read and write the same browser storage keys
 (`sos_own`, `sos_check`, `sos_c`, `sos_inv`, `sos_med`, `sos_water`, `sos_large`). The new version only adds
