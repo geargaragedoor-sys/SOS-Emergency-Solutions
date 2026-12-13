@@ -5,9 +5,9 @@ Single consolidated list. Everything not listed here is done and recorded (see `
 ## A. Blocks the website release
 | # | Blocker | Who | Cost | Reversible |
 |---|---|---|---|---|
-| A1 | Approval to release PRs #4–#7 as one release, including PR #6's five content and privacy corrections (RELEASE-RUNBOOK.md) | Owner | $0 | Yes: one revert, rehearsed |
+| A1 | ~~Approval to release PRs #4–#7~~ **Done 2026-12-13**: released as `main` `7e4e944`, all live checks passed (RELEASE-RECORD-2026-12-13.md) | — | $0 | Yes: one revert, rehearsed |
 
-Nothing else blocks the website. It can go live on the current address today.
+The website is live on the current address.
 
 ## B. Blocks promotion (should be settled before telling anyone about the site)
 | # | Item | Who | Cost |
@@ -43,10 +43,8 @@ Nothing else blocks the website. It can go live on the current address today.
 | E4 | Decide on the optional app lock (STORAGE-PROTECTION.md) | Owner |
 | E5 | Independent security test before institutional contracts | Owner engages |
 
-## The one approval request
-**Release now:** release PRs #4–#7 to the live site (A1). It costs nothing and can be undone with one rehearsed revert.
-
-**Then, in your own time:**
+## Next owner decisions
+Released 2026-12-13. In your own time:
 - choose the permanent address (B1);
 - provide a contact email (B4);
 - name which reviewers to approach first, emergency medicine and fire safety recommended (C1).
