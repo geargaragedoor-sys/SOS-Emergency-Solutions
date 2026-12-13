@@ -974,6 +974,18 @@
     checklist: []
   });
 
+  add({
+    id: "backup",
+    kind: "backup",
+    nav: "Back up or move",
+    menu: "Records",
+    title: "Back Up or Move My Information",
+    lede: "An encrypted file you keep. Never uploaded.",
+    purpose: "Save your contacts, medical form, inventory and checklist ticks to one file locked with your passphrase, then restore it on a new phone, a new computer, or after clearing your browser.",
+    buying: "Free. The file is encrypted on this device with your passphrase. SOS never receives it and cannot recover a forgotten passphrase. Printing the Contacts and Medical Form pages is still a good paper backup.",
+    checklist: []
+  });
+
   window.SOS_HOME_CARDS = [
     { href: "firstbin", icon: "🧰", title: "First Response Bin", text: "The first five minutes. A small bin by the bed, not a go bag.", border: "#2563eb", color: "#1e3a8a" },
     { href: "checklist", icon: "📋", title: "Overall Checklist", text: "Short lists from every module, plus five free steps.", border: "#2563eb", color: "#1e3a8a" },

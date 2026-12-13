@@ -34,3 +34,5 @@ This checks that a visitor of the currently live version keeps their data after 
 
 ## Against the live site
 Set `BASE=https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/` for `launch-test.cjs`, `devices.cjs` and `site-test.cjs`.
+
+The upgrade and rollback tests compare against the version in `$UPGRADE_SWAP_DIR/old`. Point it at the current production commit (a `git worktree` of `main`), and set `OLD_CACHE` to production's cache name (now `sos-content-v7`).
