@@ -24,7 +24,10 @@ const env = { ...process.env, BASE };
 const steps = [
   ["build is up to date", ["tools/build.mjs", "--check"]],
   ["functional suite", ["tools/qa/site-test.cjs"]],
+  ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
+  ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
+  ["security regression (browser)", ["tools/qa/security-test.cjs"]],
   ["header overlap", ["tools/qa/overlap.cjs"]],
   ["devices", ["tools/qa/devices.cjs"]],
   ["home hero never flashes on other pages", ["tools/qa/noflash.cjs"]]

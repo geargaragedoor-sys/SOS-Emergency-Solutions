@@ -3,35 +3,39 @@
 Nothing here runs without Christopher's explicit approval. The approval to give is in "What to say" below.
 
 ## What is waiting
-| Order | Pull request | What it changes | Status |
-|---|---|---|---|
-| 1 | #4 `design/photo-match` → `main` | Photo redesign matching the approved mockup, final audit fixes | Draft, all checks passing; review files in `docs/visual-review/` |
-| 2 | #5 `launch/prep` → `design/photo-match` (retargeted to `main` after #4) | Sourced claims, security policy, guide pages, privacy page, sitemap, switched-off revenue hooks, app wrapper, store kit | Draft, all checks passing |
+| Pull request | Branch → base | What it changes |
+|---|---|---|
+| #4 | `design/photo-match` → `main` | Photo redesign matching the approved mockup |
+| #5 | `launch/prep` → `design/photo-match` | Sourced claims, security policy, guide and privacy pages, sitemap, switched-off revenue hooks, app wrapper, store kit |
+| #6 | `validation/program` → `launch/prep` | Validation register, content and privacy corrections, medical-form Erase button |
+| #7 | `security/hardening` → `validation/program` | Security tests, CI checks, Dependabot, Android HTTPS-only, rollback rehearsal |
 
-Live site today: `main` at `84e1085`.
+Live site today: `main` at `84e1085`, protected by ruleset 29416991.
+
+## Why the order matters
+`main` now requires the checks `static` and `browser`. Only #7 contains the workflow that produces them. PR #4 on its own would wait forever for checks that never arrive. Merging from the top of the chain down avoids that: by the time #4 is merged, it contains the workflow, so the checks run and pass. This was rehearsed in a scratch copy with no conflicts (`docs/security/REPOSITORY-AND-RELEASE.md`).
 
 ## What to say
-"I approve releasing PR #4 and the launch PR to the live website." Or approve #4 alone, and the launch PR waits.
+"I approve releasing the SOS update (pull requests #4 to #7) to the live website."
 
 ## Steps after approval (done by Claude)
-1. Mark PR #4 ready and merge it (merge commit, so one revert undoes it). Wait for the GitHub Pages build to succeed, which is checked through the API.
-2. Verify the live site:
-   - the functional suite against the live address (no upgrade step);
-   - the device checks on desktop, Android, iPhone and iPad;
-   - the live service worker reports `sos-content-v4`;
-   - a returning visitor keeps saved data.
-3. Retarget the launch PR to `main`, update it, then merge after the checks pass. Wait for the Pages build.
-4. Verify again:
-   - `tools/qa/launch-test.cjs` and the functional suite against the live site;
-   - `privacy.html`, `sitemap.xml` and every guide page return 200;
-   - `UPGRADE-NOTES.html` and `docs/` now return 404;
-   - the cache reports `sos-content-v6`.
+1. Record `84e1085` in PR #4 as the rollback point.
+2. Merge #7 into `validation/program`, then #6 into `launch/prep`, then #5 into `design/photo-match`, each as a merge commit. These are not `main`, so the ruleset does not apply.
+3. Wait for `static` and `browser` to pass on PR #4. Mark it ready and merge it as a merge commit, so one revert undoes the whole release. Wait for the GitHub Pages build to succeed (checked through the API).
+4. Verify the live site:
+   - the functional suite, launch checks and browser security tests against the live address;
+   - the device checks on desktop, Android, iPhone and iPad (emulated);
+   - the live service worker reports `sos-content-v7`;
+   - `privacy.html`, `sitemap.xml` and every guide page return 200; `UPGRADE-NOTES.html`, `SECURITY.html` and `docs/` return 404;
+   - response headers still show HTTPS and HSTS.
 5. Search engines:
    - add the site to Google Search Console (URL-prefix property `https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/`) and submit `sitemap.xml`;
    - do the same in Bing Webmaster Tools (it can import from Google).
-   - Verification needs **the owner's Google login**. Paste the HTML-tag code from Search Console; I add it through `tools/build.mjs` and redeploy.
+   - Verification needs **the owner's Google login**. Paste the HTML-tag code from Search Console; I add it through `tools/build.mjs` and release it through a pull request.
 
-## Rollback
-- Revert the merge commit on `main` through a revert pull request. The previous live version is `84e1085`.
+A staged release (only #4 first) is still possible, but #4 would need the admin bypass because it has no security checks yet. The single release is recommended: all four were tested together.
+
+## Rollback (rehearsed 2026-12-13)
+- Revert the merge commit on `main` through a revert pull request (`git revert -m 1 <merge-commit>`); in the rehearsal this restored the exact files of `84e1085`. The revert pull request also needs the `static` and `browser` checks. If they fail on the old version, which has no workflow, use the admin bypass: that is what it is for.
 - Returning visitors pick up the restored files on their next visit (cache-first with background refresh).
 - No user data is affected: it stays on each device and the storage keys are unchanged.

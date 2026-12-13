@@ -183,7 +183,7 @@ async function ctxOf(b, opts = {}) {
   await p.goto(OLD + "#contacts"); await p.fill("#cname", "TEST Old Contact"); await p.fill("#cphone", "555-0123"); await p.click("#addContact");
   fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(REPO, SWAP + "/site");
   await p.reload();
-  for (let i = 0; i < 30; i++) { const k = await p.evaluate(() => caches.keys()); if (k.includes("sos-content-v6") && !k.includes("sos-content-v1")) break; await p.waitForTimeout(500); }
+  for (let i = 0; i < 30; i++) { const k = await p.evaluate(() => caches.keys()); if (k.includes("sos-content-v7") && !k.includes("sos-content-v1")) break; await p.waitForTimeout(500); }
   await p.reload(); await p.waitForTimeout(300);
   const upgraded = await p.isVisible("header.site .brand-logo");
   await p.goto(OLD + "#firstbin");
