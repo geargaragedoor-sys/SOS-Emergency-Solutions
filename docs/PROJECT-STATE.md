@@ -46,6 +46,8 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
 6. Validation phase (`docs/validation/FINDINGS.md` section 5): approve the content corrections, decide whether to engage the seven professional reviewers, confirm the Android no-backup choice, and engage privacy counsel before stores or affiliate links.
 7. Security phase (`docs/security/SECURITY-REGISTER.md`, owner actions). GitHub security settings and the `main` ruleset were done 13 Dec 2026. Still open: optionally limit the ruleset bypass to pull requests (S-24); keep a monthly backup copy (S-26); confirm 2FA; choose the permanent domain and decide on Cloudflare; decide on the optional app lock.
 
+8. AI discovery (`docs/launch/AI-DISCOVERY-AUDIT-2026-12-13.md`): approve the `seo/ai-discovery` pull request; create the Search Console and Bing properties and send the codes; decide on the robots.txt location and training crawlers; decide whether planning documents stay in the public repository.
+
 ## Session log
 - **Dec 2026:**
   - Redesign PR #2 published, then the phone header fix PR #3 (live `84e1085`).
@@ -68,3 +70,9 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Backup verified: mirror clone, bundle and restore all matched GitHub (S-26).
   - Rollback rehearsed: release merges and revert in a scratch copy; new `tools/qa/rollback-test.cjs` 8/8 (S-25).
   - Release runbook updated: merge #7→#6→#5→#4 so the required checks run on PR #4.
+- **13 Dec 2026, AI discovery (branch `seo/ai-discovery`, draft, unpublished):**
+  - Crawler rules checked against official OpenAI, Anthropic, Google, Bing and Perplexity documentation; xAI publishes none.
+  - Found: robots.txt is ignored on the project URL (it is not at the host root), but all crawlers are allowed.
+  - Added: JSON-LD on every page; `guides/questions.html` (13 answers, only from Consistent register entries, enforced by the build).
+  - Added: verification-tag hooks (`tools/site-identity.json`); `tools/qa/seo-test.mjs` (20 checks) in `run-all`.
+  - Pixel comparison: design unchanged.
