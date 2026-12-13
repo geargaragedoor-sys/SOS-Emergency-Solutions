@@ -24,6 +24,12 @@ The site is a static, offline-capable web app: `index.html`, plain JavaScript (`
 - **App icons and splash screens.** Generated from the brand shield (`assets/icons/app-icon.svg`) by `tools/make-app-assets.cjs`. This covers Android adaptive and round icons, the iOS 1024 icon, splash screens and the Play feature graphic.
 - **Website change.** In `js/app.js`, the service worker is skipped inside the app, so an app update can never be shadowed by an old cached copy.
 
+## Added 2026-12-13 (branch `feature/encrypted-backup`; no owner credentials needed)
+- **Plugins:** `@capacitor/filesystem` 9.0.0 and `@capacitor/share` 9.0.2, synced into both projects. They add no Android permissions, and `npm audit` reports 0 vulnerabilities. In the apps, the encrypted backup is written to the app's private cache and handed to the system share sheet, where the user picks where to keep it. Tested in a browser with simulated plugins (`tools/qa/backup-test.cjs`), **not on a device**.
+- **iOS `Info.plist`:** `UIRequiredDeviceCapabilities` changed from the template's `armv7` to `arm64` (register S-16).
+- **iOS privacy manifest:** `app/ios/App/App/PrivacyInfo.xcprivacy` declares no tracking, no collected data, and the file-timestamp API with reason C617.1, as Capacitor's Filesystem documentation requires ([Capacitor docs](https://capacitorjs.com/docs/v8/apis/filesystem), [privacy manifest guide](https://capacitorjs.com/docs/ios/privacy-manifest)). **One step on a Mac:** in Xcode, add the file to the App target (File → Add Files, tick "App"). Editing the Xcode project file by hand without Xcode to verify it was judged too risky.
+- **Static check** added: the privacy manifest must declare no tracking and no collected data, and `armv7` must stay out (18 static checks).
+
 ## Build status
 - **Android:**
   - Project generated. A debug build needs the Android SDK.

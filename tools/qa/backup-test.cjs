@@ -131,6 +131,27 @@ async function restore(p, buf, pass, dialog) {
   await ctx.setOffline(false);
   await ctx.close();
 
+  // Inside the Android or iOS app (simulated plugins): the file goes to the app cache and the share sheet opens.
+  ctx = await newCtx(b, outside);
+  await ctx.addInitScript(() => {
+    window.Capacitor = { Plugins: {
+      Filesystem: { writeFile: async (o) => { window.__fs = o; return { uri: "file:///cache/" + o.path }; } },
+      Share: { share: async (o) => { window.__share = o; return {}; } }
+    } };
+  });
+  p = await ctx.newPage();
+  await p.goto(BASE + "index.html#contacts"); await p.fill("#cname", "App " + SENT); await p.fill("#cphone", "555-0102"); await p.click("#addContact");
+  await p.goto(BASE + "index.html#backup"); await p.fill("#bkPass", "app phrase works"); await p.fill("#bkPass2", "app phrase works"); await p.click("#bkSave");
+  const appMsg = await status(p, "bkSaveStatus");
+  const fsCall = await p.evaluate(() => window.__fs); const shareCall = await p.evaluate(() => window.__share);
+  check("app: the encrypted file is written to the app's private cache and the share sheet opens", fsCall && fsCall.directory === "CACHE" && /^sos-backup-/.test(fsCall.path) && !fsCall.data.includes(SENT) && shareCall && shareCall.url === "file:///cache/" + fsCall.path && /Choose where to keep/.test(appMsg), appMsg);
+  await ctx.close();
+  ctx = await newCtx(b, outside);
+  await ctx.addInitScript(() => { window.Capacitor = { Plugins: {} }; });
+  p = await ctx.newPage(); await p.goto(BASE + "index.html#backup"); await p.fill("#bkPass", "app phrase works"); await p.fill("#bkPass2", "app phrase works"); await p.click("#bkSave");
+  check("app without the file plugins: a clear message instead of a silent failure", /not available in this version of the app/.test(await status(p, "bkSaveStatus")));
+  await ctx.close();
+
   const ext = [...new Set(outside)];
   check("nothing is sent anywhere: no outside requests and no uploads during backup or restore", ext.length === 0, ext.slice(0, 5).join(" | "));
   const errs = [...new Set(errors)].filter(e => !/net::ERR_INTERNET_DISCONNECTED/.test(e));
