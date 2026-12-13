@@ -33,7 +33,7 @@
       { type: "p", text: "You don't have to prepare for everything today. Every small step makes you a little more prepared than you were yesterday." },
       { type: "p", text: "We believe preparedness should build confidence, not create anxiety." },
       { type: "tip", text: "Maintaining dignity. Preserving independence. Building confidence. Simple Prepping. Own Pace. Safer Home. Be prepared, not scared." },
-      { type: "p", text: "The Helene account is a family story in this draft. Weather history and local impact details should be checked against official sources before this page is published as fact." }
+      { type: "p", text: "The Helene account is our family’s experience. Public records show the scale of the water outage: the City of Asheville lifted its systemwide boil water notice on November 18, 2024, about seven weeks after the storm (U.S. Environmental Protection Agency news release)." }
     ]
   });
 
@@ -199,7 +199,7 @@
       { type: "p", text: "Breakfast: shelf-stable milk, cereal, and a fruit cup. Lunch: tuna pouch, crackers, and applesauce. Dinner: ready-to-eat beans, canned vegetables, and crackers. Snacks: nut butter, a nutrition shake, or bars. Adjust the amounts to the person eating." },
       { type: "h", text: "Food safety" },
       { type: "p", text: "Use easy-open single servings, familiar textures, and foods that match allergies or medical diets. Store food within easy reach. Rotate stock. Follow package dates. Discard leaking, bulging, or badly damaged cans. Refrigerate opened perishable food promptly, or throw leftovers out if you cannot keep them cold." },
-      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. These time rules should be checked against current USDA or CDC guidance before publication." },
+      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. Source: USDA Food Safety and Inspection Service and FoodSafety.gov power-outage guidance. Follow local health instructions if they differ." },
       { type: "group", title: "Cold-storage thermometer", productIds: ["EF-19"] }
     ]
   });
@@ -514,7 +514,7 @@
       { type: "group", title: "2. Phone and offline access", productIds: ["LP-07", "CM-SOLARP", "LP-08", "LP-14", "LP-16"] },
       { type: "p", text: "Texts may go through when calls are congested. Download maps and contacts. Test airplane mode. Low-power mode helps. Separate solar panels are on SOS-01. Vehicle charging is on SOS-12. A small solar panel on a power bank is slow." },
       { type: "h", text: "3. Contact information" },
-      { type: "p", text: "Large-print lists, a wallet card, and an offline phone copy. Include family, neighbors, pharmacy, doctors, building management, utilities, and local help. Use the free contact form (SOS-09) and the medical form (SOS-10). Put on the lock screen only what you are willing for a stranger to see." },
+      { type: "p", text: "Large-print lists, a wallet card, and an offline phone copy. Include family, neighbors, pharmacy, doctors, building management, utilities, and local help. Use the free Contacts and Medical Form pages in this app. Put on the lock screen only what you are willing for a stranger to see." },
       { type: "group", title: "4. Signaling", productIds: ["CM-WHISTLE", "LP-01", "LP-03", "CM-ALARM"] },
       { type: "p", text: "Medical alert devices may need cellular service, a charge, or a subscription. Verify that with the provider. A whistle does not guarantee rescue." },
       { type: "group", title: "5. Home security", productIds: ["CM-DOOR", "LP-11", "LP-03"] },
@@ -544,13 +544,13 @@
       { id: "s12-7", text: "Seasonal clothing bag checked" }
     ],
     blocks: [
-      { type: "warn", text: "Historical note, not yet cleared for publication: In January 2022, a winter storm stranded motorists overnight on I-95 near Fredericksburg, Virginia, some for more than 24 hours. The pack says to verify that account before publication. A short routine drive can still become a long wait. Keep seasonal supplies in the vehicle before the storm, not only after the warning." },
+      { type: "warn", text: "In January 2022, a winter storm and a crash stranded hundreds of motorists overnight on I-95 near Fredericksburg, Virginia, some for 20 hours or more (news reports, January 4, 2022). A short routine drive can still become a long wait. Keep seasonal supplies in the vehicle before the storm, not only after the warning." },
       { type: "group", title: "Roadside safety", open: true, lead: "Combustible flares have no purchase link.", productIds: ["VH-VEST", "VH-TRI", "VH-FLARE", "VH-LED"] },
       { type: "group", title: "Vehicle essentials", productIds: ["VH-CABLE", "VH-JUMP", "VH-INFL", "VH-GAUGE"] },
       { type: "group", title: "Lighting and communication", productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
       { type: "p", text: "Keep offline maps and printed contacts in the vehicle." },
       { type: "group", title: "Winter warmth in the vehicle", lead: "Silver mylar blankets and bivy sacks are separate. Never use candles or fuel-burning heaters in a vehicle.", productIds: ["WM-BLANKET", "WM-BAG", "OW-SCRAPE", "WM-HAND", "WM-MYLAR", "VH-BIVY", "VH-12BL"] },
-      { type: "p", text: "Keep your face uncovered. Keep ventilation. Insulate under you and over you. If snow blocks the exhaust, do not run the engine until it is clear. Do not sleep with the engine running. Never run an engine in a garage or other enclosed space." },
+      { type: "p", text: "Keep your face uncovered. Keep ventilation. Insulate under you and over you. If snow blocks the exhaust, do not run the engine until it is clear. If you run the engine for heat, the National Weather Service advises about 10 minutes each hour, with the exhaust clear and a window slightly open. Do not sleep with the engine running. Never run an engine in a garage or other enclosed space." },
       { type: "group", title: "Before-the-storm vehicle cover", productIds: ["OW-COVER", "OW-TARP", "OW-DEICE", "OW-LOCK", "OW-SCRAPE", "OW-CLEAT", "OW-GLOVE"] },
       { type: "group", title: "Summer", productIds: ["VH-SHADE", "VH-CTOWEL", "WS-01"] },
       { type: "p", text: "Never stay in a dangerously hot parked vehicle. Seek a cooled place. Never leave a person or a pet in one." },
@@ -565,7 +565,7 @@
       { type: "list", title: "Summer clothing", items: ["Breathable shirt", "Lightweight trousers or shorts", "Underwear", "Socks", "Walking shoes", "Sun hat", "Rain jacket or poncho", "Cooling towel", "Sunglasses"] },
       { type: "h", text: "Before you drive, and if you are stranded" },
       { type: "p", text: "Check the forecast and the roads. Postpone a trip that is unsafe. Keep the fuel tank at least half full when you can. Charge devices. Check tires. Tell someone the route and when you should arrive." },
-      { type: "p", text: "If you are stranded: pull off the road if that is safe, turn on hazard lights, call for help, and share your location. Stay with the vehicle when you are safely out of traffic and other hazards. Follow responders. If snow blocks the exhaust, do not run the engine until it is clear. Do not sleep with the engine running. Never run an engine in an enclosed space." },
+      { type: "p", text: "If you are stranded: pull off the road if that is safe, turn on hazard lights, call for help, and share your location. Stay with the vehicle when you are safely out of traffic and other hazards. Follow responders. If snow blocks the exhaust, do not run the engine until it is clear. If you run the engine for heat, the National Weather Service advises about 10 minutes each hour, with the exhaust clear and a window slightly open. Do not sleep with the engine running. Never run an engine in an enclosed space." },
       { type: "p", text: "A 12-volt kettle is optional and not a finished shopping card. Warm the person, not the whole vehicle. See SOS-17." },
       { type: "group", title: "Optional 12-volt kettle", productIds: ["VH-12KET"] },
       { type: "links", items: [
@@ -814,7 +814,7 @@
       { id: "s17-7", text: "If an alarm sounds: everyone out, call 911, stay out" }
     ],
     blocks: [
-      { type: "warn", text: "This is a working draft. Appliance manuals, approved fuels, listings, and local fire rules have to be verified before any fuel link is turned on or this page is treated as final guidance. A carbon monoxide alarm does not make unsafe equipment safe." },
+      { type: "warn", text: "Follow each appliance’s manual, its approved fuel, its safety listing, and local fire rules. Retailer links for fuel-burning equipment stay off until those are verified for the exact model. A carbon monoxide alarm does not make unsafe equipment safe." },
       { type: "h", text: "1. Carbon monoxide alarms and monitors" },
       { type: "p", text: "Install listed residential carbon monoxide alarms with battery backup, following the manufacturer, on each level and outside sleeping areas. Test them. Replace them at end of life. A digital alarm may not show low readings. A supplemental continuous meter can show changes. Look for documented accuracy, 1 ppm resolution, and continuous operation. It never replaces an alarm, and it never proves that burning fuel indoors is safe." },
       { type: "group", title: "Alarms and meters", open: true, productIds: ["LP-19", "LP-21", "EC-MON"] },
@@ -926,16 +926,14 @@
     nav: "Why",
     menu: "Records",
     title: "Why Preparedness Matters",
-    lede: "Figures carried from the earlier framework. Verify them before publication.",
-    purpose: "Context for why simple steps are worth doing. These numbers are not new research for this content pack.",
+    lede: "A few published figures that show why simple steps are worth doing.",
+    purpose: "Context for why simple steps are worth doing. Each figure names its published source.",
     buying: "No products on this page.",
     checklist: [],
     blocks: [
-      { type: "warn", text: "Source check needed before release. The figures below were already in the app. They are not restated here as freshly verified." },
-      { type: "p", text: "38.5 million Americans lived alone in 2024 (29% of households). Cited in the original framework as U.S. Census Bureau, 2024." },
-      { type: "p", text: "50% of renters had no emergency plan. Cited in the original framework as FEMA 2024 National Household Survey." },
-      { type: "p", text: "71% of older adults had no stocked emergency kit. Cited in the original framework as University of Michigan National Poll on Healthy Aging, 2019." },
-      { type: "p", text: "75% of those relying on powered medical equipment lacked an alternative power source. Cited in the original framework as University of Michigan, 2019." },
+      { type: "p", text: "In 2024, 38.5 million U.S. households, 29% of all households, were one person living alone. Source: U.S. Census Bureau, America’s Families and Living Arrangements, 2024." },
+      { type: "p", text: "Fewer than a third of adults aged 50 to 80 had put together an emergency kit with essential supplies and medicines. Source: University of Michigan National Poll on Healthy Aging, September 2019." },
+      { type: "p", text: "Only about a quarter of those who rely on electrically powered medical equipment had a backup power source. Source: University of Michigan National Poll on Healthy Aging, September 2019." },
       { type: "tip", text: "If you have no plan yet, use the First Response Bin and the five free steps on the overall checklist. If you have no supplies yet, start with what you already own, then look at the $25 tier on SOS-15." }
     ]
   });

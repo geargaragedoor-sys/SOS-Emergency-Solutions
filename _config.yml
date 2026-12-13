@@ -1,0 +1,15 @@
+# GitHub Pages (Jekyll) build settings.
+# Keep internal files in GitHub but off the public website:
+#   docs/ (visual review, launch plans, audits), tools/ (build and test scripts),
+#   app/ (Android and iOS wrapper), store/ (app store listing materials), notes.
+exclude:
+  - docs
+  - tools
+  - app
+  - store
+  - README.md
+  - UPGRADE-NOTES.md
+  - SECURITY.md
+  - package.json
+  - package-lock.json
+  - node_modules

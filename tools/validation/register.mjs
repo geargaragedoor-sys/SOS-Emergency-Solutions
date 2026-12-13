@@ -1,0 +1,184 @@
+#!/usr/bin/env node
+// Builds the permanent validation register from the entries below and the content inventory.
+//   node tools/validation/inventory.mjs   (refresh docs/validation/content-inventory.csv first)
+//   node tools/validation/register.mjs
+// Each entry names a phrase that must appear in the current site text. The exact statement and its
+// inventory ids are taken from the inventory, so the register always quotes the live wording.
+// If the wording changes, this script stops and names the entry to re-check.
+// Sources: only pages returned by a web search on the verification date. "Method" says how each was read.
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
+const INV = path.join(ROOT, "docs/validation/content-inventory.csv");
+const OUT_CSV = path.join(ROOT, "docs/validation/VALIDATION-REGISTER.csv");
+const OUT_MD = path.join(ROOT, "docs/validation/VALIDATION-REGISTER.md");
+const DATE = "2026-12-13";
+const SEARCH = "Web search result summary of the cited page; full page not opened";
+
+// Reviewer codes match docs/validation/review-packages/.
+const R = { EM: "Emergency management", MED: "Emergency medicine", EMS: "EMS", FIRE: "Fire safety", CYB: "Cybersecurity", LAW: "Privacy law", UNI: "University preparedness" };
+
+const S = {
+  cdcGen: ["CDC, Use a Generator Safely", "https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html"],
+  cdcCoInfo: ["CDC, Carbon Monoxide Danger infographic", "https://www.cdc.gov/nceh/multimedia/infographics/carbon_monoxide_danger.html"],
+  cpscGen: ["CPSC, What to Know: Generators (2022)", "https://cpsc.gov/s3fs-public/468-WhattoKnowGenerators_2022.pdf"],
+  cdcCoPsa: ["CDC, Avoiding Carbon Monoxide Poisoning", "https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html"],
+  cdcOutage: ["CDC, What to Do to Protect Yourself During a Power Outage", "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html"],
+  epaOutage: ["EPA, Power Outages and Indoor Air Quality", "https://epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq"],
+  cpscCoQa: ["CPSC, Carbon Monoxide Questions and Answers", "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers"],
+  orCo: ["Oregon State Fire Marshal, Carbon monoxide", "https://www.oregon.gov/osfm/education/Pages/carbon-monoxide.aspx"],
+  rcAlarm: ["American Red Cross, Fire safety equipment", "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html"],
+  mnAlarm: ["Minnesota State Fire Marshal, Smoke and CO alarm tips", "https://dps.mn.gov/divisions/sfm/fire-safety/fire-safety-tips/smoke-and-carbon-monoxide-alarm-tips"],
+  usfaAlarm: ["USFA, Smoke alarms", "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"],
+  readyHeat: ["Ready.gov, Portable heater fire safety flyer", "https://ready.gov/sites/default/files/2023-12/ready-gov_winterready_portable-heater-fire-safety_flyer.pdf"],
+  cpscHeat: ["CPSC, Tips to prevent home fires from space heaters", "https://www.cpsc.gov/Newsroom/News-Releases/2004/CPSC-Offers-Tips-to-Prevent-Home-Fires-From-Space-Heaters"],
+  usfaCampus: ["USFA, Campus fire safety flyers", "https://www.usfa.fema.gov/downloads/pdf/publications/campus_fire_safety_flyers.pdf"],
+  usfaCollege: ["USFA, College students", "https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/college-students/"],
+  readyKit: ["Ready.gov, Build a kit", "https://www.ready.gov/build-a-kit"],
+  readyWater: ["Ready.gov, Water", "https://ready.gov/water"],
+  cdcWater: ["CDC, How to create and store an emergency water supply", "https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html"],
+  fsis: ["USDA FSIS, Keep your food safe during emergencies", "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies"],
+  cdcSan: ["CDC, Hand sanitizer use", "https://cdc.gov/clean-hands/about/hand-sanitizer.html"],
+  fdaSan: ["FDA, Safely using hand sanitizer", "https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer"],
+  fdaMeth: ["FDA, Hand sanitizers and methanol", "https://www.fda.gov/drugs/drug-safety-and-availability/fda-updates-hand-sanitizers-methanol"],
+  waToilet: ["Washington State DOH, If my toilet doesn't work", "https://doh.wa.gov/node/5926"],
+  wayneSan: ["Wayne County (MI) Emergency Management, Sanitation in an emergency", "https://www.waynecountymi.gov/Government/Departments/Homeland-Security-Emergency-Management/Homeland-Security/Sanitation-in-an-Emergency"],
+  nwsLight: ["NWS, Lightning safety tips", "https://www.weather.gov/safety/lightning-tips"],
+  nwsLightIn: ["NWS, Indoor lightning safety", "https://www.weather.gov/safety/lightning-indoors"],
+  nwsTadd: ["NWS, Turn Around Don't Drown", "https://www.weather.gov/ffc/flood_awareness_tadd"],
+  nwsFlood: ["NWS, Flood safety during", "https://www.weather.gov/safety/flood-during"],
+  vdemZone: ["VDEM, Know Your Zone", "https://www.vdem.virginia.gov/know-your-zone/"],
+  vaZone: ["Virginia, Hurricane evacuation zone lookup", "https://vaemergency.gov/hurricane-evacuation-zone-lookup/"],
+  cdcHeat: ["CDC, Heat and low income", "https://cdc.gov/heat-health/risk-factors/heat-and-low-income.html"],
+  epaHeat: ["EPA, Extreme heat and indoor air quality", "https://epa.gov/emergencies-iaq/extreme-heat-and-indoor-air-quality"],
+  cdcHypo: ["CDC, Preventing hypothermia", "https://cdc.gov/winter-weather/prevention/index.html"],
+  cdcHypoPsa: ["CDC, Recognizing hypothermia", "https://cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html"],
+  nwsCar: ["NWS, Winter safety one-pager", "https://www.weather.gov/media/twc/WinterSafety-OnePager-2-27-19.pdf"],
+  nwsSurv: ["NWS, Winter survivor", "https://weather.gov/safety/winter-survivor"],
+  maineCar: ["Maine Emergency Management Agency, Stranded with car", "https://www.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/stranded-with-car"],
+  cdcInsulin: ["CDC, Managing insulin in an emergency", "https://www.cdc.gov/diabetes/articles/managing-insulin-in-emergency.html"],
+  fdaInsulin: ["FDA, Insulin storage in an emergency", "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency"],
+  fdaDrug: ["FDA, Safe drug use after a natural disaster", "https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster"],
+  adaPower: ["ADA National Network, Emergency power planning", "https://adata.org/factsheet/emergency-power"],
+  larimer: ["Larimer County (CO), Power outage preparedness for energy-dependent medical needs", "https://www.larimer.gov/sites/default/files/power-outage-preparedness-individuals-energy-dependent-medical-needs.pdf"],
+  houstonPower: ["City of Houston, Power-operated medical equipment", "https://www.readyhoustontx.gov/wp-content/uploads/POWER-OPERATED-MEDICAL-EQUIPMENT.pdf"],
+  ccWound: ["Cleveland Clinic newsroom, Why hydrogen peroxide is not recommended (2026)", "https://newsroom.clevelandclinic.org/2026/08/27/treating-wounds-why-hydrogen-peroxide-is-not-recommended"],
+  uuWound: ["University of Utah Health, Should you use hydrogen peroxide", "https://healthcare.utah.edu/the-scope/health-library/all/2023/04/should-you-use-hydrogen-peroxide-clean-wound"],
+  cdcLens: ["CDC, Water and contact lenses", "https://www.cdc.gov/contactlenses/water-and-contact-lenses.html"],
+  readyPets: ["Ready.gov, Pets", "https://ready.gov/pets"],
+  femaPets: ["FEMA blog, Pet preparedness items", "https://fema.gov/blog/pet-preparedness-10-items-youll-need-your-pets-hurricane-emergency-kit"],
+  ilPets: ["University of Illinois College of Veterinary Medicine, Never give medications for people to pets", "https://vetmed.illinois.edu/?p=42141"],
+  merckPets: ["Merck Veterinary Manual, Poisoning from human over-the-counter drugs", "https://www.merckvetmanual.com/special-pet-topics/poisoning/poisoning-from-human-over-the-counter-drugs"],
+  accc: ["Australian ACCC Product Safety, Power banks guide (non-US)", "https://www.productsafety.gov.au/consumers/be-safe-around-the-home/safely-use-batteries-and-technology/power-banks-guide"],
+  cpscCasely: ["CPSC recall, Casely power banks (2026)", "https://cpsc.gov/Recalls/2026/Casely-Reannounces-Recall-of-Wireless-Portable-Power-Banks-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards-One-Fatality-Reported-After-2025-Recall"],
+  buSterno: ["Boston University EHS, Sterno safety guidelines", "https://www.bu.edu/ehs/ehs-topics/fire-safety/sterno-safety-guidelines"],
+  berkSterno: ["UC Berkeley EHS, Sterno chafing fuel guidelines", "https://ehs.berkeley.edu/sterno-chafing-fuel-guidelines"],
+  sternoMfr: ["Sterno, safety materials (manufacturer)", "https://www.sterno.com/media/PDFs/safety_multipg.pdf"],
+  readyFire: ["Ready.gov, Home fires (Words to Know page as indexed)", "https://ready.gov/ru/node/11961"],
+  ncEscape: ["North Carolina OSFM, Home escape plan", "https://www.ncosfm.gov/community-risk-reduction/fire-prevention-education/home-escape-plan"],
+  epaHelene: ["EPA news release, Asheville lifts boil water notice", "https://epa.gov/newsreleases/city-asheville-lifts-systemwide-boil-water-notice-issued-after-hurricane-helene"],
+  femaKit: ["FEMA, supply list (print)", "https://www.fema.gov/print/pdf/node/503732"],
+  rcKit: ["American Red Cross, Anatomy of a first aid kit", "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/anatomy-of-a-first-aid-kit"],
+};
+
+// match: phrase in current site text. status: Consistent | Consistent (corrected on branch) | Partially verified | Not verified | Requires professional review
+const ENTRIES = [
+  { topic: "Generators / carbon monoxide", risk: "Critical", match: "Generators belong outdoors, at least 20 feet from buildings", src: ["cdcGen", "cdcCoInfo", "cpscGen"], status: "Consistent", note: "CDC and CPSC: outdoors only, at least 20 feet from windows, doors and vents; never in a home, garage or carport.", review: ["FIRE", "EM"] },
+  { topic: "Fuel-burning devices indoors", risk: "Critical", match: "Never use outdoor heaters, grills, ovens", src: ["cdcCoPsa", "cdcOutage", "epaOutage"], status: "Consistent", note: "CDC: never use a gas range or oven to heat a home; never use a charcoal grill, camp stove or generator indoors. EPA notes vented appliances whose vent needs no power can be used to cook; the site is stricter, which is acceptable.", review: ["FIRE"] },
+  { topic: "Combustion in tents", risk: "Critical", match: "Never use a flame or heater inside any tent.", src: ["cdcCoPsa"], status: "Consistent", note: "CDC: never use a charcoal grill, hibachi, lantern or portable camping stove inside a home, tent or camper.", review: ["FIRE"] },
+  { topic: "Combustion in vehicles", risk: "Critical", match: "Never use candles or fuel-burning heaters in a vehicle.", src: ["cdcCoPsa"], status: "Partially verified", note: "The CDC text retrieved names homes, tents and campers, not cars. The vehicle rule is a reasonable extension; confirm wording with a fire-safety reviewer.", review: ["FIRE", "EMS"] },
+  { topic: "Carbon monoxide alarms", risk: "Critical", match: "Install listed residential carbon monoxide alarms with battery backup", src: ["rcAlarm", "mnAlarm"], status: "Consistent", note: "Red Cross and Minnesota SFM: CO alarms outside sleeping areas and on every level. Battery backup is consistent with the site's outage focus; no source text on battery backup was retrieved.", review: ["FIRE"] },
+  { topic: "Carbon monoxide alarm sounds", risk: "Critical", match: "If an alarm sounds: everyone out, call 911, stay out", src: ["cpscCoQa", "orCo"], status: "Consistent", note: "CPSC: get to fresh air, then call 911 or the fire department; Oregon OSFM: call from outside and stay out until responders say it is safe.", review: ["FIRE", "EMS"] },
+  { topic: "Alarms do not make equipment safe", risk: "Critical", match: "A carbon monoxide alarm does not make unsafe equipment safe.", src: ["cpscCoQa"], status: "Requires professional review", note: "Safety position, not a quoted rule. CPSC says opening doors and windows or running fans is inadequate ventilation, which supports it. Fire-safety reviewer to confirm. The 'working draft' note that preceded this text was removed on validation/program.", review: ["FIRE"] },
+  { topic: "Smoke alarms", risk: "Critical", match: "Maintain listed smoke alarms in bedrooms, outside sleeping areas, and on each level. Test monthly.", src: ["usfaAlarm", "rcAlarm"], status: "Consistent", note: "USFA and Red Cross: inside bedrooms, outside sleeping areas, every level; test monthly. Omission: the site does not say to replace alarms every 10 years (Red Cross).", review: ["FIRE"] },
+  { topic: "Fire extinguishers", risk: "Critical", match: "Fight a small fire only if you are trained and the way out is clear.", src: [], status: "Not verified", note: "No USFA or NFPA source was retrieved in this pass. Product note: Kidde plastic-handle extinguishers were recalled (CPSC 2017/2018); any extinguisher link needs a model-level recall check (see PRODUCT-AUDIT.md).", review: ["FIRE"] },
+  { topic: "Elevators in a fire", risk: "Critical", match: "Do not rely on elevators in a fire.", src: ["readyFire", "ncEscape"], status: "Consistent", note: "Ready.gov: do not use the elevator unless the fire department says it is safe. Sources were indexed copies; a current USFA page was not retrieved.", review: ["FIRE", "EM"] },
+  { topic: "Electric space heaters", risk: "Critical", match: "Keep at least 3 feet from anything that can burn. Turn it off before sleep", src: ["readyHeat", "cpscHeat"], status: "Consistent", note: "Ready.gov and CPSC: 3 feet clearance, plug directly into a wall outlet, turn off when leaving or sleeping. Recall exposure: DREO DR-HSH015 (Oct 2026) and Vornado SRTH (Jun 2026) heaters were recalled; links need model-level checks.", review: ["FIRE"] },
+  { topic: "Candles and outage lighting", risk: "Critical", match: "Avoid candles and oil lanterns as routine outage lighting", src: ["usfaCampus"], status: "Partially verified", note: "USFA campus material: candles banned at most colleges. A general household source text on candles during outages was not retrieved in this pass.", review: ["FIRE"] },
+  { topic: "Dorm fuel and flame rules", risk: "Critical", match: "No open-flame stoves and no Sterno in dorm rooms.", src: ["usfaCampus", "usfaCollege"], status: "Consistent", note: "USFA: candles banned at most colleges; cook only where permitted. University policies (e.g., BU, Berkeley) restrict chafing fuel to approved, attended use.", review: ["UNI", "FIRE"] },
+  { topic: "Canned heat links held", risk: "Critical", match: "Sterno is a brand of canned heat. Gel and wick fuels are separate. These links stay off.", src: ["buSterno", "berkSterno", "sternoMfr"], status: "Consistent", note: "Manufacturer: use in well-ventilated areas, never blow out the flame; universities restrict use. Holding the links is the conservative choice. No federal source on canned-heat CO was retrieved.", review: ["FIRE"] },
+  { topic: "Lithium batteries and power banks", risk: "Critical", match: "Stop using swollen, damaged, or overheating batteries. Keep charging away from bedding and exits.", src: ["accc", "cpscCasely"], status: "Partially verified", note: "The 'away from bedding' wording is supported by Australia's ACCC (non-US). Many CPSC power bank recalls and warnings exist (Casely 2026 with a fatality; Yiisonger, NEWDERY sold on Amazon). Model-level recall checks are required before any link.", review: ["FIRE"] },
+  { topic: "Water quantity", risk: "High", match: "Plan for at least one gallon per person per day", src: ["readyWater", "cdcWater"], status: "Consistent", note: "Ready.gov and CDC: at least 1 gallon per person per day; at least 3 days; 2 weeks if possible.", review: ["EM"] },
+  { topic: "Water storage", risk: "Critical", match: "Replace home-filled stored water every six months.", src: ["readyWater", "cdcWater"], status: "Consistent", note: "Food-grade containers; never containers that held toxic substances; replace every 6 months; follow commercial dates; store cool and dark.", review: ["EM"] },
+  { topic: "Refrigerated and frozen food", risk: "Critical", match: "an unopened refrigerator generally keeps food cold for about four hours", src: ["fsis"], status: "Consistent", note: "FSIS: 4 hours refrigerator; 48 hours full freezer, 24 hours half full. The 2-hour above 40°F rule was not visible in the retrieved summary; confirm on the FSIS page.", review: ["MED", "EM"] },
+  { topic: "Damaged cans", risk: "Critical", match: "Discard leaking, bulging, or badly damaged cans.", src: [], status: "Partially verified", note: "Consistent with USDA-derived guidance seen in results, but no FSIS consumer page was retrieved directly.", review: ["EM"] },
+  { topic: "Hand sanitizer", risk: "High", match: "If you cannot wash, sanitizer with at least 60% alcohol is interim", src: ["cdcSan", "fdaSan"], status: "Consistent", note: "CDC/FDA: soap and water preferred; at least 60% alcohol when unavailable; not effective on visibly dirty hands. Product risk: FDA methanol and subpotent sanitizer list (see PRODUCT-AUDIT.md).", review: ["MED"] },
+  { topic: "Emergency toilets", risk: "High", match: "Two bathrooms, two purposes", src: ["waToilet", "wayneSan"], status: "Partially verified", note: "State/local health sources support bag-lined toilets, absorbent and bagged disposal. Separating urine and solid waste was not found in retrieved sources; the site already says 'if local guidance allows it'. Public-health review recommended.", review: ["EM", "MED"] },
+  { topic: "Lightning", risk: "High", match: "Stay away from windows, plumbing, and corded electrical equipment during lightning", src: ["nwsLight", "nwsLightIn"], status: "Consistent", note: "NWS: wait 30 minutes after the last thunder; avoid plumbing, corded phones and electrical equipment.", review: ["EM"] },
+  { topic: "Floodwater", risk: "Critical", match: "Never walk or drive through floodwater.", src: ["nwsTadd", "nwsFlood"], status: "Consistent", note: "NWS Turn Around Don't Drown: 6 inches of moving water can knock a person down; vehicles can be swept away in 12 to 24 inches (thresholds vary by office).", review: ["EM"] },
+  { topic: "Hurricane evacuation zones", risk: "Critical", match: "know your evacuation zone, route, and destination", src: ["vdemZone", "vaZone"], status: "Consistent", note: "Virginia's Know Your Zone tool gives zones A to D for coastal Virginia; local officials announce which zones evacuate. Suggest linking it in Virginia-specific material.", review: ["EM"] },
+  { topic: "Extreme heat", risk: "High", match: "Fans alone are not", src: ["cdcHeat", "epaHeat"], status: "Consistent", note: "CDC/EPA: fans may not prevent heat illness in high heat; use air conditioning or cooling centers. 'Drink water unless a clinician has restricted fluids' needs medical review.", review: ["MED", "EM"] },
+  { topic: "Hypothermia", risk: "High", match: "Confusion, slurred speech, or unusual drowsiness can be hypothermia: call 911.", src: ["cdcHypo", "cdcHypoPsa"], status: "Consistent", note: "CDC signs include shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, drowsiness; below 95°F needs immediate medical attention.", review: ["MED", "EMS"] },
+  { topic: "Hot-water bottles", risk: "High", match: "a safe hot-water bottle", src: ["cdcHypoPsa"], status: "Partially verified", note: "Retrieved guidance: wrap a hot water bottle or chemical pack in a towel before applying. The site does not give burn precautions for hot-water bottles; consider adding them (older adults, reduced sensation).", review: ["MED"] },
+  { topic: "Stranded vehicle", risk: "Critical", match: "the National Weather Service advises about 10 minutes each hour", src: ["nwsCar", "nwsSurv", "maineCar"], status: "Consistent (corrected on branch)", note: "Omission found: NWS advises running the engine about 10 minutes each hour for heat with the exhaust clear and a window cracked. Added on validation/program (SOS-12, two places). Not published.", review: ["EM", "EMS"] },
+  { topic: "Medication supply", risk: "Critical", match: "Ask the pharmacist about an emergency supply, refill timing, and insurance limits.", src: ["fdaDrug"], status: "Requires professional review", note: "Consistent in direction with FDA emergency drug guidance; specific supply amounts are not stated on the site. Pharmacist and emergency-medicine review.", review: ["MED"] },
+  { topic: "Refrigerated medicines", risk: "Critical", match: "Refrigerated medicines have a cold plan", src: ["cdcInsulin", "fdaInsulin"], status: "Consistent", note: "CDC/FDA: keep insulin cool, not frozen; after an outage check storage instructions or ask a pharmacist.", review: ["MED"] },
+  { topic: "Powered medical equipment", risk: "Critical", match: "Plan backup power for CPAP, powered mobility devices", src: ["adaPower", "larimer", "houstonPower"], status: "Partially verified", note: "Consistent with disability and local guidance (contact the supplier, backup batteries or tanks). Omission: utility medical-baseline or life-support registries are not mentioned. Ready.gov text was not retrieved directly.", review: ["MED", "EMS", "EM"] },
+  { topic: "Wound cleaning", risk: "Critical", match: "Alcohol and peroxide are not for routine open-wound cleaning in this guide.", src: ["ccWound", "uuWound"], status: "Requires professional review", note: "Supported by academic medical centers. No American Red Cross or CDC text was retrieved. Emergency-medicine sign-off required.", review: ["MED", "EMS"] },
+  { topic: "Contact lenses", risk: "High", match: "Prefer glasses when hygiene is limited.", src: ["cdcLens"], status: "Partially verified", note: "CDC: never rinse or store lenses in tap water (Acanthamoeba). 'Prefer glasses' is a reasonable assumption, not a quoted rule.", review: ["MED"] },
+  { topic: "Pets in evacuation", risk: "Critical", match: "Do not leave animals behind if you c", src: ["readyPets", "femaPets"], status: "Consistent", note: "Ready.gov: take pets with you if practical; know pet-friendly lodging in advance; many shelters do not accept pets.", review: ["EM"] },
+  { topic: "Human medicine for pets", risk: "Critical", match: "Never give human", src: ["ilPets", "merckPets"], status: "Consistent", note: "Veterinary schools and the Merck Veterinary Manual: acetaminophen and ibuprofen are dangerous to pets. No FDA page was retrieved; sources are non-government.", review: ["MED"] },
+  { topic: "Radio", risk: "High", match: "A basic radio is not necessarily a NOAA alert radio.", src: ["readyKit", "femaKit"], status: "Consistent", note: "FEMA/Ready.gov kit lists a battery-powered or hand-crank radio; a NOAA weather radio is a separate device.", review: ["EM"] },
+  { topic: "Helene account", risk: "Medium", match: "the City of Asheville lifted its systemwide boil water notice on November 18, 2024", src: ["epaHelene"], status: "Consistent (corrected on branch)", note: "The public editorial note ('family story in this draft... should be checked') was replaced with a sourced public record. The family experience itself is owner-attested and cannot be independently verified.", review: [] },
+  { topic: "Cross-reference", risk: "Low", match: "Use the free Contacts and Medical Form pages in this app.", src: [], status: "Consistent (corrected on branch)", note: "SOS-11 pointed to 'the free contact form (SOS-09)', but SOS-09 is the Seniors page. Corrected to name the Contacts and Medical Form pages.", review: [] },
+];
+
+function parseCsv(text) {
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; } else if (c === '"') q = false; else cur += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(cur); cur = ""; }
+    else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if (c !== "\r") cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+const [head, ...inv] = parseCsv(fs.readFileSync(INV, "utf8"));
+const col = Object.fromEntries(head.map((h, i) => [h, i]));
+
+const out = []; const problems = [];
+ENTRIES.forEach((e, i) => {
+  const hits = inv.filter((r) => r[col.text] && r[col.text].includes(e.match));
+  if (!hits.length) { problems.push(`VR-${String(i + 1).padStart(3, "0")} "${e.match}" not found in current site text`); return; }
+  out.push({
+    id: "VR-" + String(i + 1).padStart(3, "0"),
+    inventory_ids: hits.map((h) => h[col.id]).join(" "),
+    locations: [...new Set(hits.map((h) => h[col.location]))].join(" "),
+    recommendation: hits[0][col.text],
+    topic: e.topic,
+    risk: e.risk,
+    sources: e.src.map((k) => S[k][0]).join(" | "),
+    source_urls: e.src.map((k) => S[k][1]).join(" "),
+    verified: DATE,
+    method: e.src.length ? SEARCH : "Internal check of site text",
+    status: e.status,
+    discrepancy_notes: e.note,
+    correction_status: /corrected/i.test(e.status) ? "Corrected on validation/program; not published" : (/Not verified|Partially|Requires/.test(e.status) ? "Open" : "None needed"),
+    professional_review: e.review.map((r) => R[r]).join("; ") || "None",
+  });
+});
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+
+const keys = Object.keys(out[0]);
+const csv = [keys.join(",")].concat(out.map((r) => keys.map((k) => '"' + String(r[k]).replace(/"/g, '""') + '"').join(","))).join("\n") + "\n";
+fs.writeFileSync(OUT_CSV, csv);
+
+const counts = out.reduce((m, r) => ((m[r.status] = (m[r.status] || 0) + 1), m), {});
+let md = `# Validation register\n\nGenerated by \`node tools/validation/register.mjs\` from the current site text. Do not edit by hand; edit the entries in the script and rerun.\n\n` +
+  `Verification date: ${DATE}. Method: ${SEARCH.toLowerCase()} unless stated. A "Consistent" status means the site's wording agrees with what the cited source said in that search result. It is not a professional approval.\n\n` +
+  `Status counts: ${Object.entries(counts).map(([k, v]) => `${k} ${v}`).join(", ")}. Total ${out.length}.\n\n`;
+for (const r of out) {
+  md += `## ${r.id} · ${r.topic} · ${r.risk}\n\n` +
+    `> ${r.recommendation}\n\n` +
+    `- Where: ${r.locations} (inventory ${r.inventory_ids})\n` +
+    `- Status: **${r.status}**. Correction: ${r.correction_status}.\n` +
+    `- Notes: ${r.discrepancy_notes}\n` +
+    `- Sources: ${r.sources ? r.sources.split(" | ").map((s, j) => `[${s}](${r.source_urls.split(" ")[j]})`).join("; ") : "none retrieved"}\n` +
+    `- Professional review: ${r.professional_review}\n\n`;
+}
+fs.writeFileSync(OUT_MD, md);
+console.log(`register: ${out.length} entries`, counts);

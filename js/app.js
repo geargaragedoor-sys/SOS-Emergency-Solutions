@@ -3,6 +3,25 @@
   const PRODUCTS = window.SOS_PRODUCTS || [];
   const MAP = window.SOS_PRODUCT_MAP || {};
   const SECTIONS = window.SOS_SECTIONS || [];
+  const CONFIG = window.SOS_CONFIG || {};
+  const AFF = CONFIG.affiliate || {};
+  const AFF_ON = !!AFF.enabled && !!(AFF.amazonTag || AFF.walmartTemplate);
+
+  // Affiliate codes are added only when switched on in js/config.js. Held products never have links.
+  function retailerUrl(url) {
+    if (!AFF_ON) return url;
+    try {
+      const u = new URL(url);
+      if (AFF.amazonTag && /(^|\.)amazon\.com$/.test(u.hostname)) { u.searchParams.set("tag", AFF.amazonTag); return u.toString(); }
+      if (AFF.walmartTemplate && /(^|\.)walmart\.com$/.test(u.hostname)) return AFF.walmartTemplate.replace("{url}", encodeURIComponent(url));
+    } catch (e) {}
+    return url;
+  }
+  function retailerRel(url) {
+    return AFF_ON && retailerUrl(url) !== url ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  }
+  // Future paid extras ask this. Nothing in the free core calls it.
+  window.SOS_FEATURE = function (name) { return !!(CONFIG.features && CONFIG.features[name]); };
 
   let memoryMode = false;
   const memory = {};
@@ -51,7 +70,17 @@
   let medical = safeGet("sos_med", {});
   let waterPrefs = safeGet("sos_water", { people: 1, days: 3, extra: 0 });
 
+  // Ask the browser to keep saved plans even when storage runs low or the site is not visited for a while
+  // (Safari otherwise may clear website storage after seven days without a visit). Browsers may decline.
+  let persistAsked = false;
+  function askPersistentStorage() {
+    if (persistAsked) return;
+    persistAsked = true;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+  }
+
   function persist() {
+    askPersistentStorage();
     safeSet("sos_own", owned);
     safeSet("sos_check", checks);
     safeSet("sos_c", contacts);
@@ -116,8 +145,8 @@
       whereHtml = escapeHtml(p.whereText || "Pending verification.");
     } else {
       whereHtml = '<span class="links">' + p.where.map(function (link) {
-        return '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
-      }).join("") + "</span>";
+        return '<a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(link.label) + "</a>";
+      }).join("") + "</span>" + (AFF_ON ? '<span class="aff-note">' + escapeHtml(AFF.disclosure) + "</span>" : "");
     }
     const prep = p.prep ? '<span class="prep">' + escapeHtml(p.prep) + "</span>" : "";
     const tier = p.tier ? '<span class="tier">' + escapeHtml(p.tier) + "</span>" : "";
@@ -224,13 +253,14 @@
     );
   }
 
+  const SWASH = '<svg class="swash" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 9 C60 2 140 1 198 6 C140 5 70 7 4 11 Z" fill="#d7192e"/></svg>';
   const RESOURCES = [
-    { href: "checklist", img: "assets/card-checklists.svg", alt: "Clipboard with a checklist", title: "Emergency Checklists", text: "Step-by-step lists to get ready" },
-    { href: "apartments", img: "assets/card-apartments.svg", alt: "Apartment and condo buildings", title: "Apartment & Condo Prep", text: "Space-saving plans and supplies" },
-    { href: "students", img: "assets/card-dorm.svg", alt: "Dorm room with a bed and desk", title: "Dorm Preparedness", text: "Plans and compact supplies for college dorm life", badge: "NEW" },
-    { href: "seniors", img: "assets/card-seniors.svg", alt: "Two older adults together", title: "Senior Preparedness", text: "Simple, safe and manageable options" },
-    { href: "sos15", img: "assets/card-budget.svg", alt: "Piggy bank with coins", title: "Preparedness on a Budget", text: "Build your plan without overspending" },
-    { href: "guides", img: "assets/card-guides.svg", alt: "Storm clouds with lightning", title: "Emergency Guides", text: "Storms, outages and other common emergencies" }
+    { href: "checklist", img: "assets/photos/checklists.webp", alt: "Preparedness checklist on a clipboard with a pen, surrounded by emergency supplies", title: "Emergency Checklists", text: "Step-by-step lists to get ready" },
+    { href: "apartments", img: "assets/photos/apartments.webp", alt: "Modern apartment building with balconies and landscaping", title: "Apartment & Condo Prep", text: "Space-saving plans and supplies" },
+    { href: "students", img: "assets/photos/dorm.webp", alt: "Tidy college dorm room with a bed, desk, first aid kit, bottled water and a battery lantern", title: "Dorm Preparedness", text: "Essential plans and compact supplies for dorm life", badge: "NEW" },
+    { href: "seniors", img: "assets/photos/seniors.webp", alt: "Older couple at home reviewing their emergency plan beside their supplies", title: "Senior Preparedness", text: "Simple, safe and manageable options" },
+    { href: "sos15", img: "assets/photos/budget.webp", alt: "Pink piggy bank and stacks of coins beside basic emergency supplies", title: "Preparedness on a Budget", text: "Build your plan without overspending" },
+    { href: "guides", img: "assets/photos/storms.webp", alt: "Lightning striking from dark storm clouds at night", title: "Emergency Guides", text: "Be ready for storms, outages and other common emergencies" }
   ];
 
   function svgIcon(name) {
@@ -259,29 +289,31 @@
       return (
         '<a class="res-card" href="#' + r.href + '">' +
         (r.badge ? '<span class="badge-new">' + r.badge + "</span>" : "") +
-        '<img src="' + r.img + '" alt="' + escapeHtml(r.alt) + '" width="320" height="160" loading="lazy">' +
+        '<img src="' + r.img + '" alt="' + escapeHtml(r.alt) + '" width="480" height="300" loading="lazy" decoding="async">' +
         '<div class="res-body"><div><h3>' + escapeHtml(r.title) + "</h3><p>" + escapeHtml(r.text) + "</p></div>" +
         '<span class="go" aria-hidden="true">›</span></div></a>'
       );
     }).join("");
     const ownedCount = Object.keys(owned).filter(function (k) { return owned[k]; }).length;
     return (
-      '<section class="hero2" aria-labelledby="heroTitle"><div class="hero2-inner"><div class="hero2-text">' +
-      '<h2 id="heroTitle">Practical Emergency Preparedness for Real Life</h2><div class="rule" aria-hidden="true"></div>' +
-      '<p class="lead">Simple plans, realistic supplies and step-by-step guidance for apartments, condos, <em>dorms</em>, smaller homes, seniors and any budget.</p>' +
-      '<p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be prepared, not scared.<br>Maintaining dignity. Preserving independence. Building confidence.</p>' +
+      '<section class="hero2" aria-labelledby="heroTitle">' +
+      '<img class="hero-photo" src="assets/photos/hero.webp" srcset="assets/photos/hero-960.webp 960w, assets/photos/hero.webp 1774w" sizes="100vw" alt="Home emergency kit on a wooden table: red first aid bag, bottled water, battery lantern, emergency radio, canned food, emergency blankets, flashlight, batteries, a multi-tool and a wool blanket" width="1774" height="887" fetchpriority="high" decoding="async">' +
+      '<div class="hero2-inner"><div class="hero2-text">' +
+      '<h2 id="heroTitle">Practical Emergency Preparedness for <span class="swash-word">Real Life' + SWASH + '</span></h2>' +
+      '<p class="lead">Simple plans, realistic supplies and step-by-step guidance for apartments, condos, <em>dorms,' + SWASH + '</em> smaller homes, seniors and any budget.</p>' +
       '<div class="cta-row"><a class="btn-red" href="#firstbin">' + svgIcon("plan") + "Start My Emergency Plan <span aria-hidden=\"true\">›</span></a>" +
       '<a class="btn-ghost" href="#checklist">' + svgIcon("list") + "See the Five Free Steps</a></div>" +
-      '</div><div class="hero2-art"><img src="assets/hero.svg" alt="Illustration of a home emergency kit: first aid bag, drinking water, flashlight, batteries, weather radio, battery lantern and a warm blanket" width="640" height="420"></div></div></section>' +
+      '</div></div></section>' +
       '<div class="trust"><ul>' +
-      "<li>" + svgIcon("shield") + "<span><strong>Real-World Guidance</strong>Practical and affordable</span></li>" +
-      "<li>" + svgIcon("people") + '<span><strong>For Every Household</strong>Apartments, condos, <span class="hl">dorms</span>, homes, seniors and more</span></li>' +
-      "<li>" + svgIcon("dollar") + "<span><strong>Budget Friendly</strong>$25, $50, $100 and $200 starter kits</span></li>" +
-      "<li>" + svgIcon("lock") + "<span><strong>Your Information Stays Private</strong>Saved only on your device</span></li>" +
-      "<li>" + svgIcon("wifi") + "<span><strong>Works Offline</strong>After your first visit, on this device</span></li>" +
+      "<li>" + svgIcon("shield") + "<span><strong>Real-World Guidance</strong>Practical and Affordable</span></li>" +
+      "<li>" + svgIcon("people") + '<span><strong>For Every Household</strong>Apartments, Condos, <span class="hl">Dorms</span>, Homes, Seniors &amp; More</span></li>' +
+      "<li>" + svgIcon("dollar") + "<span><strong>Budget Friendly</strong>Plans for Any Budget</span></li>" +
+      "<li>" + svgIcon("lock") + "<span><strong>Your Information Stays Private</strong>Saved on Your Device</span></li>" +
+      "<li>" + svgIcon("wifi") + "<span><strong>Works Offline</strong>After Your First Visit</span></li>" +
       "</ul></div>" +
-      '<div class="page"><h2 class="section-title">Popular Resources</h2><div class="title-rule" aria-hidden="true"></div>' +
+      '<div class="page"><h2 class="section-title lined"><span>Popular Resources</span></h2>' +
       '<div class="res-grid">' + resources + "</div>" +
+      '<section class="brand-band" aria-label="Our promise"><p><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be prepared, not scared.</p><p>Maintaining dignity. Preserving independence. Building confidence.</p></section>' +
       '<h2 class="more-title">More ways to start</h2>' +
       '<div class="category-grid">' + cards + "</div>" +
       '<div class="card home-note"><div class="icon-inline" aria-hidden="true">🛡️</div><div><strong>Prepared today. Calmer tomorrow.</strong><br>' +
@@ -352,7 +384,8 @@
       '<div class="card"><div class="warning">This form stays in this browser. It is not sent to SOS, a clinic, or an insurer. Anyone who can open this device can read it. Do not use a shared computer if that concerns you.</div>' +
       inputs +
       '<button type="button" class="primary" id="saveMed">Save on this device</button> ' +
-      '<button type="button" class="secondary print-btn">Print form</button></div>'
+      '<button type="button" class="secondary print-btn">Print form</button> ' +
+      '<button type="button" class="secondary" id="clearMed">Erase this form</button></div>'
     );
   }
 
@@ -511,7 +544,20 @@
     const app = document.getElementById("app");
     const html = section.id === "guides" ? renderGuides() : renderSection(section);
     const cls = section.kind === "home" ? "section active home-wrap" : "section active";
-    app.innerHTML = '<div id="panel" class="' + cls + '">' + html + "</div>";
+    // On the first home visit, keep the hero that index.html drew before the scripts ran (same markup)
+    // and add the rest of the page after it, so the photo is not painted a second time.
+    const preHero = section.kind === "home" ? app.querySelector("#panel > .hero2.prerender") : null;
+    if (preHero) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      const freshHero = tmp.querySelector(".hero2");
+      if (freshHero) freshHero.remove();
+      while (preHero.nextSibling) preHero.parentNode.removeChild(preHero.nextSibling);
+      preHero.after.apply(preHero, Array.prototype.slice.call(tmp.childNodes));
+      preHero.classList.remove("prerender");
+    } else {
+      app.innerHTML = '<div id="panel" class="' + cls + '">' + html + "</div>";
+    }
     document.querySelectorAll("#nav button[data-s]").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-s") === section.id && !btn.classList.contains("top"));
     });
@@ -644,6 +690,13 @@
         show("inventory");
       } else if (t.id === "saveMed") {
         saveMedical();
+      } else if (t.id === "clearMed") {
+        if (!window.confirm("Erase the medical form from this device? This cannot be undone.")) return;
+        medical = {};
+        persist();
+        show("medical");
+        const done = document.getElementById("clearMed");
+        if (done) done.textContent = "Erased from this device";
       } else if (t.classList.contains("print-btn")) {
         window.print();
       } else if (t.closest && t.closest(".guide-list button[data-s]")) {
@@ -701,6 +754,32 @@
     dups: window.SOS_PRODUCT_DUPS || []
   };
 
+  // Cookieless visitor counts, only when switched on in js/config.js and never for visitors who opt out.
+  function loadAnalytics() {
+    const a = CONFIG.analytics || {};
+    const optOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+    // Never in the Android or iOS app: the app stores medical records and promises no third parties.
+    if (optOut || window.Capacitor || !/^https?:$/.test(location.protocol)) return;
+    if (a.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(a.cloudflareToken || "")) {
+      const s = document.createElement("script");
+      s.defer = true;
+      s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: a.cloudflareToken }));
+      document.head.appendChild(s);
+    }
+  }
+
+  // Institutional licence: a small "Provided by" line. The guide itself is unchanged.
+  function applyInstitution() {
+    const inst = CONFIG.institution;
+    const foot = document.querySelector("footer.site .foot");
+    if (!inst || !inst.name || !foot) return;
+    const div = document.createElement("div");
+    div.className = "institution";
+    div.innerHTML = "<p><strong>Provided by " + escapeHtml(inst.name) + "</strong>" + (inst.contact ? "<br>" + escapeHtml(inst.contact) : "") + "</p>";
+    foot.appendChild(div);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderNav();
     bind();
@@ -711,7 +790,10 @@
     setContrast(safeGet("sos_contrast", false));
     const start = location.hash.replace("#", "") || "home";
     show(start);
-    if ("serviceWorker" in navigator) {
+    applyInstitution();
+    loadAnalytics();
+    // The Android and iOS apps ship every file inside the app, so they need no offline cache of their own.
+    if ("serviceWorker" in navigator && !window.Capacitor) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("sw.js").catch(function () {});
       });

@@ -1,0 +1,207 @@
+// Full functional suite (57 checks). See tools/qa/README.md.
+const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const S = process.env.QA_WORK || path.join(os.tmpdir(), "sos-qa");
+fs.mkdirSync(S + "/sos", { recursive: true });
+const BASE = process.env.BASE || "http://127.0.0.1:8077/";
+const AXE = process.env.AXE_PATH || require.resolve("axe-core/axe.min.js", { paths: [process.cwd(), __dirname] });
+const SWAP = process.env.UPGRADE_SWAP_DIR; // optional, see README: upgrade test from the live version
+const REPO = path.resolve(__dirname, "../..");
+const results = []; const errors = []; const bad = [];
+function check(name, ok, detail) { results.push({ name, ok: !!ok, detail: detail || "" }); }
+async function ctxOf(b, opts = {}) {
+  const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, ...opts });
+  ctx.on("page", p => { p.on("pageerror", e => errors.push(String(e))); p.on("console", m => { if (m.type() === "error") errors.push(m.text()); }); p.on("response", r => { if (r.status() >= 400) bad.push(r.status() + " " + r.url()); }); });
+  return ctx;
+}
+(async () => {
+  const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+
+  // 1. Data saved by the earlier version is read unchanged.
+  let ctx = await ctxOf(b); let p = await ctx.newPage();
+  await p.goto(BASE + "#home");
+  await p.evaluate(() => {
+    localStorage.setItem("sos_own", JSON.stringify({ "LP-01": true }));
+    localStorage.setItem("sos_check", JSON.stringify({ "fr-1": true }));
+    localStorage.setItem("sos_c", JSON.stringify([{ id: 1, name: "TEST Neighbor", phone: "555-0100", note: "TEST note" }]));
+    localStorage.setItem("sos_inv", JSON.stringify([{ id: 2, name: "TEST spare glasses" }]));
+    localStorage.setItem("sos_med", JSON.stringify({ meds: "TEST medicine 10mg" }));
+    localStorage.setItem("sos_water", JSON.stringify({ people: 4, days: 5, extra: 2 }));
+    localStorage.setItem("sos_large", "true");
+  });
+  await p.reload();
+  check("old 'larger text' setting still applies", await p.evaluate(() => document.documentElement.classList.contains("large")) && (await p.getAttribute('.size-btn[data-size="1"]', "aria-pressed")) === "true");
+  check("home shows owned count from old data", (await p.textContent("#app")).includes("Owned items marked on this device: 1"));
+  await p.goto(BASE + "#firstbin");
+  check("old checklist tick kept", await p.isChecked('[data-check="fr-1"]'));
+  check("old 'already own' kept", await p.isChecked('[data-own="LP-01"]'));
+  await p.goto(BASE + "#contacts"); check("old contact kept", (await p.textContent("#app")).includes("TEST Neighbor"));
+  await p.goto(BASE + "#inventory"); check("old inventory kept", (await p.textContent("#app")).includes("TEST spare glasses"));
+  await p.goto(BASE + "#medical"); check("old medical info kept", (await p.inputValue("#meds")) === "TEST medicine 10mg");
+  await p.goto(BASE + "#sos02"); check("old water inputs kept; 4 people x 5 days = 20", (await p.textContent("#wDrink")) === "20" && (await p.textContent("#wExtraOut")) === "2");
+
+  // 2. New entries save and survive a refresh.
+  await p.fill("#wPeople", "3"); await p.fill("#wDays", "7"); check("water calc 3 x 7 = 21", (await p.textContent("#wDrink")) === "21");
+  await p.fill("#wPeople", "0"); check("water calc never below 1 person", Number(await p.textContent("#wDrink")) >= 1);
+  await p.fill("#wPeople", "3");
+  await p.goto(BASE + "#firstbin"); await p.check('[data-check="fr-2"]'); await p.check('[data-own="LP-03"]');
+  await p.goto(BASE + "#contacts"); await p.fill("#cname", "TEST Pharmacy"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
+  await p.goto(BASE + "#medical"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
+  check("medical save confirms", (await p.textContent("#saveMed")).includes("Saved on this device"));
+  await p.reload();
+  await p.goto(BASE + "#firstbin"); check("new tick survives refresh", await p.isChecked('[data-check="fr-2"]') && await p.isChecked('[data-own="LP-03"]'));
+  await p.goto(BASE + "#contacts"); check("new contact survives refresh", (await p.textContent("#app")).includes("TEST Pharmacy"));
+  await p.goto(BASE + "#medical"); check("medical survives refresh", (await p.inputValue("#allergies")) === "TEST penicillin" && (await p.inputValue("#meds")) === "TEST medicine 10mg");
+  await p.goto(BASE + "#sos02"); check("water inputs survive refresh", (await p.textContent("#wDrink")) === "21");
+  // Text size + contrast persist
+  await p.click('.size-btn[data-size="2"]'); await p.click("#contrastBtn"); await p.reload();
+  check("largest text + contrast persist", await p.evaluate(() => document.documentElement.classList.contains("largest") && document.documentElement.classList.contains("contrast")));
+  check("legacy sos_large still written", (await p.evaluate(() => localStorage.getItem("sos_large"))) === "true");
+  await p.click('.size-btn[data-size="0"]'); await p.click("#contrastBtn");
+
+  // 3. Every section is reachable from the desktop menu.
+  const ids = await p.evaluate(() => window.SOS_SECTIONS.map(s => s.id));
+  const navIds = await p.evaluate(() => [...document.querySelectorAll("#nav button[data-s]")].map(b => b.dataset.s));
+  const missingFromNav = ids.filter(i => !navIds.includes(i));
+  check("all " + ids.length + " sections are in the menu", missingFromNav.length === 0, missingFromNav.join(","));
+  let navFail = [];
+  const tops = await p.$$("#nav > li");
+  for (let i = 0; i < tops.length; i++) {
+    const btns = await p.$$eval(`#nav > li:nth-child(${i + 1}) button[data-s]`, bs => bs.map(b => b.dataset.s));
+    for (const id of btns) {
+      const top = await p.$(`#nav > li:nth-child(${i + 1}) > .top`);
+      if (!(await top.getAttribute("data-s"))) await top.click();
+      await p.click(`#nav > li:nth-child(${i + 1}) button[data-s="${id}"]`);
+      const ok = (await p.evaluate(() => location.hash)) === "#" + id && (await p.$("#app h2"));
+      if (!ok) navFail.push(id);
+    }
+  }
+  check("desktop menu: every item opens its page", navFail.length === 0, navFail.join(","));
+  // Keyboard
+  await p.goto(BASE + "#home"); await p.focus("#nav > li:nth-child(2) > .top"); await p.keyboard.press("Enter");
+  const opened = await p.$eval("#nav > li:nth-child(2)", li => li.classList.contains("open"));
+  await p.keyboard.press("Escape");
+  const closed = await p.$eval("#nav > li:nth-child(2)", li => !li.classList.contains("open"));
+  check("keyboard: Enter opens a menu, Escape closes it", opened && closed);
+  // Resource cards
+  const cards = await p.$$eval(".res-card", as => as.map(a => [a.getAttribute("href"), a.querySelector("h3").textContent]));
+  check("six featured categories", cards.length === 6 && cards.map(c => c[1]).join("|") === "Emergency Checklists|Apartment & Condo Prep|Dorm Preparedness|Senior Preparedness|Preparedness on a Budget|Emergency Guides", cards.map(c => c[1]).join("|"));
+  let cardFail = [];
+  for (const [href] of cards) { await p.goto(BASE + "#home"); await p.click(`.res-card[href="${href}"]`); await p.waitForTimeout(100); if ((await p.evaluate(() => location.hash)) !== href || !(await p.$("#app h2"))) cardFail.push(href); }
+  check("each featured category opens its content", cardFail.length === 0, cardFail.join(","));
+  await p.goto(BASE + "#students"); check("Dorm Preparedness opens the Students and Dorms module", (await p.textContent("#app h2")).includes("Dorm"));
+  // All in-page hash links point to real pages
+  const allIds = ids.concat(["guides", "app", "home"]);
+  let badLinks = [];
+  for (const id of allIds.filter(x => x !== "app")) { await p.goto(BASE + "#" + id); const hrefs = await p.$$eval('a[href^="#"]', as => as.map(a => a.getAttribute("href").slice(1))); badLinks.push(...hrefs.filter(h => !allIds.includes(h))); }
+  check("no broken in-page links", badLinks.length === 0, [...new Set(badLinks)].join(","));
+  // Fuel-burning holds: no retailer links on held product cards anywhere
+  let heldLinks = 0, heldCards = new Set();
+  for (const id of ids) { await p.goto(BASE + "#" + id); const r = await p.$$eval('.product-card[data-hold="true"]', cs => cs.map(c => [c.dataset.product, c.querySelectorAll("a").length])); r.forEach(([pid, n]) => { heldCards.add(pid); heldLinks += n; }); }
+  check("held fuel products show no retailer links", heldLinks === 0 && heldCards.size > 0, heldCards.size + " held cards seen");
+  // Search
+  await p.goto(BASE + "#home"); await p.click("#searchBtn"); await p.fill("#searchInput", "dorm");
+  check("search 'dorm' finds the dorm module", (await p.textContent("#searchResults")).includes("Students and Dorm Rooms"));
+  await p.fill("#searchInput", "radio"); const prodBtn = await p.$("#searchResults button[data-product-target]");
+  check("search 'radio' finds a supply card", !!prodBtn);
+  if (prodBtn) { const target = await prodBtn.getAttribute("data-product-target"); await prodBtn.click(); await p.waitForTimeout(200); check("search result opens the card", await p.isVisible("#product-" + target)); }
+  // Skip link stays put
+  await p.goto(BASE + "#sos03"); await p.evaluate(() => { location.hash = "#app"; }); await p.waitForTimeout(150);
+  check("skip link does not jump to Home", (await p.textContent("#app h2")).includes("Food"));
+  // Print
+  await p.goto(BASE + "#checklist"); await p.evaluate(() => { window.__printed = 0; window.print = () => window.__printed++; });
+  await p.click(".print-btn >> nth=0"); check("Print button prints", (await p.evaluate(() => window.__printed)) === 1);
+  await p.emulateMedia({ media: "print" }); check("print hides header, menus and footer", !(await p.isVisible("header.site")) && !(await p.isVisible("footer.site")) && await p.isVisible("#app"));
+  await p.pdf({ path: S + "/sos/print-checklist.pdf" }).catch(() => {}); await p.emulateMedia({ media: "screen" });
+  const pdfSize = fs.existsSync(S + "/sos/print-checklist.pdf") ? fs.statSync(S + "/sos/print-checklist.pdf").size : 0; check("checklist prints to a PDF", pdfSize > 10000, pdfSize + " bytes");
+  // Accessibility (axe) on main pages
+  const axe = fs.readFileSync(AXE, "utf8");
+  const axeOut = {};
+  for (const id of ["home", "firstbin", "students", "contacts", "medical", "sos02", "guides"]) {
+    await p.goto(BASE + "#" + id); await p.evaluate(axe);
+    const r = await p.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] })).violations.map(v => v.id + ":" + v.impact + ":" + v.nodes.length));
+    axeOut[id] = r;
+  }
+  fs.writeFileSync(S + "/sos/axe.json", JSON.stringify(axeOut, null, 1));
+  const serious = Object.values(axeOut).flat().filter(v => /critical|serious/.test(v));
+  check("accessibility (axe WCAG 2 A/AA): no critical or serious issues", serious.length === 0, serious.join(" "));
+  await ctx.close();
+
+  // 4. Phones and tablets: no sideways scrolling, every menu item works on a phone.
+  const sizes = [["Galaxy S9+", devices["Galaxy S9+"]], ["Pixel 7", devices["Pixel 7"]], ["iPhone SE", devices["iPhone SE"]], ["iPhone 13", devices["iPhone 13"]], ["iPad", devices["iPad (gen 7)"]], ["small 320", { viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true }]];
+  for (const [name, d] of sizes) {
+    ctx = await ctxOf(b, d); p = await ctx.newPage();
+    let worst = 0, smallText = 99, smallTap = [];
+    for (const lvl of [0, 2]) {
+      await p.goto(BASE + "#home"); await p.evaluate(l => localStorage.setItem("sos_textsize", String(l)), lvl);
+      for (const id of ["home", "firstbin", "checklist", "students", "sos02", "contacts", "medical", "sos15", "guides", "sos17"]) {
+        await p.goto(BASE + "#" + id); await p.reload(); await p.waitForTimeout(80);
+        const m = await p.evaluate(() => { let s = 99; for (const el of document.querySelectorAll("#app *, header *")) { if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue; s = Math.min(s, parseFloat(getComputedStyle(el).fontSize)); } return { o: document.documentElement.scrollWidth - innerWidth, s }; });
+        worst = Math.max(worst, m.o); if (lvl === 0) smallText = Math.min(smallText, m.s);
+      }
+    }
+    await p.goto(BASE + "#home");
+    const taps = await p.$$eval("header button, header a, .res-card, .btn-red, .btn-ghost", els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 40 || r.width < 24); }).map(e => (e.getAttribute("aria-label") || e.textContent.trim()).slice(0, 20) + ":" + Math.round(e.getBoundingClientRect().height)));
+    check(`${name}: no sideways scrolling at standard and largest text`, worst <= 0, "overflow " + worst);
+    check(`${name}: smallest text ${smallText}px (>= 12)`, smallText >= 12);
+    check(`${name}: header and main buttons are at least 40px tall`, taps.length === 0, taps.join(", "));
+    if (name === "Pixel 7") {
+      let fail = [];
+      const n = await p.$$eval("#nav > li", l => l.length);
+      for (let i = 1; i <= n; i++) {
+        const items = await p.$$eval(`#nav > li:nth-child(${i}) button[data-s]`, bs => bs.map(b => b.dataset.s));
+        for (const id of items) {
+          await p.click("#menuBtn"); const top = await p.$(`#nav > li:nth-child(${i}) > .top`);
+          if (!(await top.getAttribute("data-s"))) await top.click();
+          await p.click(`#nav > li:nth-child(${i}) button[data-s="${id}"]`);
+          if ((await p.evaluate(() => location.hash)) !== "#" + id || await p.isVisible("#navbar.open")) fail.push(id);
+        }
+      }
+      check("phone menu: every item opens its page and the menu closes", fail.length === 0, fail.join(","));
+    }
+    await ctx.close();
+  }
+
+  // 5. Offline after the first visit.
+  ctx = await ctxOf(b); p = await ctx.newPage();
+  await p.goto(BASE + "#home"); await p.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.controller);
+  await ctx.setOffline(true);
+  await p.reload(); const offOk = await p.isVisible(".hero2") && await p.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
+  await p.goto(BASE + "#sos02"); const offCalc = await p.isVisible("#wDrink");
+  check("offline: home, artwork and the water calculator load with no connection", offOk && offCalc);
+  await ctx.setOffline(false); await ctx.close();
+
+  // 6. Upgrade from the live version: same address, old service worker first.
+  if (!SWAP) { console.log("SKIP upgrade test (set UPGRADE_SWAP_DIR, see README)"); } else {
+  ctx = await ctxOf(b); p = await ctx.newPage();
+  const OLD = process.env.OLD_BASE || "http://127.0.0.1:8078/site/";
+  await p.goto(OLD + "#firstbin"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
+  await p.check('[data-check="fr-3"]'); await p.check('[data-own="LP-04"]');
+  await p.goto(OLD + "#contacts"); await p.fill("#cname", "TEST Old Contact"); await p.fill("#cphone", "555-0123"); await p.click("#addContact");
+  fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(REPO, SWAP + "/site");
+  await p.reload();
+  for (let i = 0; i < 30; i++) { const k = await p.evaluate(() => caches.keys()); if (k.includes("sos-content-v7") && !k.includes("sos-content-v1")) break; await p.waitForTimeout(500); }
+  await p.reload(); await p.waitForTimeout(300);
+  const upgraded = await p.isVisible("header.site .brand-logo");
+  await p.goto(OLD + "#firstbin");
+  const kept = await p.isChecked('[data-check="fr-3"]') && await p.isChecked('[data-own="LP-04"]');
+  await p.goto(OLD + "#contacts"); const keptC = (await p.textContent("#app")).includes("TEST Old Contact");
+  check("upgrade: returning visitors get the new design by the second visit", upgraded);
+  check("upgrade: ticks, owned items and contacts from the live version survive", kept && keptC);
+  fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(SWAP + "/old", SWAP + "/site");
+  await ctx.close();
+  }
+
+  await b.close();
+  const uniqErr = [...new Set(errors)].filter(e => !/ERR_INTERNET_DISCONNECTED|net::ERR/.test(e));
+  check("no browser errors", uniqErr.length === 0, uniqErr.slice(0, 5).join(" | "));
+  const uniqBad = [...new Set(bad)];
+  check("no missing files (404s)", uniqBad.length === 0, uniqBad.slice(0, 5).join(" | "));
+  for (const r of results) console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.detail ? "  [" + r.detail + "]" : ""));
+  console.log(`\n${results.filter(r => r.ok).length} passed, ${results.filter(r => !r.ok).length} failed`);
+  fs.writeFileSync(S + "/sos/test-results.json", JSON.stringify(results, null, 1));
+  process.exit(results.some(r => !r.ok) ? 1 : 0);
+})().catch(e => { console.error("CRASH", e); process.exit(1); });
