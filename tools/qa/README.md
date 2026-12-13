@@ -17,6 +17,8 @@ It serves the repository on a free local port and runs these, in order:
 - `node tools/build.mjs --check`: generated pages match the content and config.
 - `site-test.cjs`: the functional suite (saved data, menus, search, print, calculator, offline, devices, links, console errors, axe WCAG 2 A/AA).
 - `launch-test.cjs`: security policy, no outside requests, affiliate, analytics and institution switches in both positions, guide pages, sitemap, privacy.
+- `tools/security/static-checks.mjs`: secret scan of files and full git history, security policy on every page, link safety, Android and iOS app settings, safe defaults.
+- `security-test.cjs`: script injection in every input, security policy enforcement, no personal or medical text in any request or link (also with analytics and affiliate switched on), no analytics in the apps, no cookies, offline cache contents, medical autofill off.
 - `overlap.cjs`: header layout at 24 widths × 3 text sizes.
 - `devices.cjs`: desktop, Pixel 7, iPhone 13, iPad portrait and landscape.
 - `noflash.cjs`: the home hero never flashes on other pages.

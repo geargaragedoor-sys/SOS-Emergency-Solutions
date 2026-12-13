@@ -1,0 +1,48 @@
+# Security and quality checks for every pull request and every change to main, plus a weekly run
+# so new dependency advisories are caught even when nothing changes. Read-only: it cannot push,
+# publish or change settings.
+name: security-checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Secret scan, security policy, links, native app settings
+        run: node tools/security/static-checks.mjs
+      - name: Generated pages are up to date
+        run: node tools/build.mjs --check
+      - name: Dependency advisories (app wrapper)
+        working-directory: app
+        run: npm audit --audit-level=moderate
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install test browser
+        run: |
+          npm install --no-save --no-package-lock playwright axe-core
+          npx playwright install --with-deps chromium
+      - name: Full automated suite (functional, launch, security, layout, devices)
+        run: node tools/qa/run-all.mjs

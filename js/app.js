@@ -758,7 +758,8 @@
   function loadAnalytics() {
     const a = CONFIG.analytics || {};
     const optOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
-    if (optOut || !/^https?:$/.test(location.protocol)) return;
+    // Never in the Android or iOS app: the app stores medical records and promises no third parties.
+    if (optOut || window.Capacitor || !/^https?:$/.test(location.protocol)) return;
     if (a.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(a.cloudflareToken || "")) {
       const s = document.createElement("script");
       s.defer = true;

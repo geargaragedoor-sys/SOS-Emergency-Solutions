@@ -25,6 +25,7 @@ Full text, sources and notes: `docs/validation/VALIDATION-REGISTER.md`. Every ot
 5. Run your own tests; do not rely on our automated results.
 
 ## Materials
+- `docs/security/SECURITY-REGISTER.md` and the other files in `docs/security/` (security hardening phase)
 - `docs/validation/VALIDATION-REGISTER.md`, `FINDINGS.md`, `content-inventory.csv`
 - The relevant audit file (`PRODUCT-AUDIT.md`, `PRIVACY-AUDIT.md` or `LEGAL-AND-STORE.md`)
 - Preview link and printed copies of the pages in scope
