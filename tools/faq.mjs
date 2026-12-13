@@ -104,11 +104,16 @@ export const FAQ = [
   }
 ];
 
-// Questions about SOS Emergency Solutions itself. Answers repeat the privacy page and site footer.
+// Questions about SOS Emergency Solutions itself. Answers repeat the privacy page, site footer and About Us page
+// (founder story confirmed by the owner on 2026-12-13; do not add personal details beyond the About Us page).
 export const ABOUT = [
   {
     q: "What is SOS Emergency Solutions?",
-    a: "A free, independent emergency preparedness guide for apartments, condos, dorms, seniors and smaller homes, with checklists, a water calculator, budget starter kits and printable contact and medical forms."
+    a: "A free, independent emergency preparedness guide for apartments, condos, dorms, seniors and smaller homes, with checklists, a water calculator, budget starter kits and printable contact and medical forms. Its founding commitment is People Before Profit: preparedness should not be a luxury; it should be accessible to everyone."
+  },
+  {
+    q: "Why was SOS Emergency Solutions started?",
+    a: "In 2004, our founder experienced firsthand the devastation of Hurricanes Charley, Frances and Jeanne, lost everything and faced starting over. Separately, in 2024, we assisted family members affected by Hurricane Helene in Western North Carolina. These experiences shaped its purpose: to give individuals, families and communities somewhere to turn before, during and after a disaster."
   },
   {
     q: "Does SOS Emergency Solutions collect my personal information?",

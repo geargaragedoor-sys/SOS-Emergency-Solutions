@@ -18,22 +18,32 @@
     menu: "Start",
     title: "About Us · Our Story",
     lede: "Simple Prepping. Own Pace. Safer Home. Be prepared, not scared.",
-    purpose: "A standalone story of why this guide exists: practical preparedness for apartments, condos, dorms, seniors, students, and smaller homes.",
+    purpose: "Why this guide exists: our founder's 2004 hurricane losses, our family's Hurricane Helene experience, and a People Before Profit commitment.",
     buying: "Nothing on this page is for sale. Safety guidance and printable forms in the rest of the guide stay free.",
     checklist: [],
     blocks: [
       { type: "p", text: "SOS Emergency Solutions was born out of personal experience, concern for family and friends, and the realization that emergency preparedness doesn't have to be complicated, expensive, or intimidating." },
+      { type: "h", text: "Our founder's story: Hurricanes Charley, Frances and Jeanne (2004)" },
+      { type: "p", text: "In 2004, I experienced firsthand the devastation of Hurricanes Charley, Frances and Jeanne. I lost everything I owned and faced the overwhelming challenge of starting over." },
+      { type: "p", text: "I understand what it feels like to experience devastation, not knowing where to go, where to turn or what to do next." },
+      { type: "p", text: "These personal experiences helped shape the purpose behind SOS Emergency Solutions: to give individuals, families and communities somewhere to turn before, during and after a disaster." },
+      { type: "h", text: "Our family's experience: Virginia storms and Hurricane Helene (2024)" },
       { type: "p", text: "Living in Virginia, we have experienced winter storms, ice storms, and unexpected weather events that reinforced the importance of being prepared." },
       { type: "p", text: "In 2024, Hurricane Helene devastated Western North Carolina. While assisting family members affected by the storm, we gained a greater understanding of the challenges of living without electricity, running water, and internet access for two weeks or longer. Food shortages and limited gasoline supplies made everyday living even more difficult, including keeping generators running." },
       { type: "p", text: "Even after water service was restored, water still had to be boiled for days." },
       { type: "p", text: "Imagine having to boil water, wait for it to cool, and then use a bucket to wash your hair or bathe. Imagine not being able to flush your toilet, take a hot shower, prepare a normal meal, or simply connect to the internet to find out what was happening around you." },
       { type: "p", text: "Everyday conveniences we take for granted suddenly became daily challenges. These were not hypothetical situations. They were real-life experiences that affected people we love." },
+      { type: "h", text: "Why this guide is different" },
       { type: "p", text: "Much emergency preparedness information is geared toward homeowners with garages, generators, outdoor cooking equipment, and ample storage. But what about apartments, condominiums, college dormitories, and smaller homes? Seniors living independently, students away from home, single adults, and families working within limited budgets?" },
       { type: "p", text: "We wanted to create something different. SOS Emergency Solutions brings together practical, affordable, and resourceful ideas designed for everyday people living in everyday spaces. Our goal is to help you use what you already own, make informed decisions, and gradually build your emergency supplies at a pace that works for you." },
       { type: "p", text: "You don't have to prepare for everything today. Every small step makes you a little more prepared than you were yesterday." },
       { type: "p", text: "We believe preparedness should build confidence, not create anxiety." },
+      { type: "h", text: "Our mission" },
+      { type: "p", text: "Our founding commitment is People Before Profit. Preparedness should not be a luxury. It should be accessible to everyone." },
+      { type: "p", text: "Our mission is to provide accessible, practical and reliable emergency preparedness resources that empower people to protect themselves, their loved ones and their future." },
+      { type: "tip", text: "Prepare Today. Protect Tomorrow." },
       { type: "tip", text: "Maintaining dignity. Preserving independence. Building confidence. Simple Prepping. Own Pace. Safer Home. Be prepared, not scared." },
-      { type: "p", text: "The Helene account is our family’s experience. Public records show the scale of the water outage: the City of Asheville lifted its systemwide boil water notice on November 18, 2024, about seven weeks after the storm (U.S. Environmental Protection Agency news release)." }
+      { type: "p", text: "The 2004 account is our founder’s own experience. The Helene account is our family’s experience. Public records show the scale of the water outage: the City of Asheville lifted its systemwide boil water notice on November 18, 2024, about seven weeks after the storm (U.S. Environmental Protection Agency news release)." }
     ]
   });
 
