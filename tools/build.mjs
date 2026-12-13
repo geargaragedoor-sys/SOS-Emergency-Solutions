@@ -189,7 +189,8 @@ const privacyBody = `<h1>Privacy</h1>
 <h2>Information you enter</h2>
 <p>Checklist ticks, emergency contacts, the medical information form, your inventory, the water calculator and your display settings are saved only in your browser's storage on your own device (or inside the app on your phone or tablet). They are not sent to SOS Emergency Solutions or anyone else, and we cannot see them.</p>
 <ul><li>Anyone who can open your device and browser can read them. Avoid shared computers for medical details.</li>
-<li>Clearing your browser data, or uninstalling the app, deletes them. Print a copy if you need one.</li>
+<li>Clearing your browser data, or uninstalling the app, deletes them. Print a copy if you need one. The medical form also has an Erase button.</li>
+<li>The Android app turns off Google backup and device-to-device transfer for this information. On iPhone and iPad, your own iCloud or computer backup may include it if you have backups turned on.</li>
 <li>Printing or sharing a page is your choice and goes where you send it.</li></ul>
 <h2>Visitor statistics</h2>
 ${analyticsOn

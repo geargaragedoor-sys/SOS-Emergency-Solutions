@@ -49,3 +49,8 @@ Saved information is never at risk in either direction: both versions read and w
 - The app asks the browser for persistent storage on the first save.
 - Inside the native apps, the service worker is not registered.
 - Rollback is unchanged: revert the merge. Saved data keys are unchanged.
+
+## Validation phase (December 13, 2026)
+- Offline cache `sos-content-v6`: corrected SOS-11, SOS-12, SOS-17 and About text.
+- The medical form has an "Erase this form" button with confirmation. Saved data keys are unchanged.
+- Android app: Google backup and device transfer are off for saved data.

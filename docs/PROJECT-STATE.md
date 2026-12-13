@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 13 Dec 2026 (launch and commercialization phase)._
+_Last updated: 13 Dec 2026 (independent validation phase)._
 
 ## Where things are
 | What | Where |
@@ -10,6 +10,7 @@ _Last updated: 13 Dec 2026 (launch and commercialization phase)._
 | Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `84e1085` |
 | Photo redesign | Branch `design/photo-match`, draft PR #4 (head `98cc132`). Approved-mockup comparison in `docs/visual-review/`. |
 | Launch prep | Branch `launch/prep`, draft PR #5 (base `design/photo-match`; retarget to `main` after #4) |
+| Validation program | Branch `validation/program` (base `launch/prep`). Register, audits, review packages and commercialization plan in `docs/validation/` (start with its README). |
 | Public preview of a commit | `https://rawcdn.githack.com/geargaragedoor-sys/SOS-Emergency-Solutions/<full-commit-sha>/index.html` (GitHack shows a notice first; choose "Open the page") |
 
 ## Hard rules from Christopher
@@ -25,12 +26,12 @@ _Last updated: 13 Dec 2026 (launch and commercialization phase)._
 - `index.html` contains the app shell. `js/sections.js` holds the 29 guide sections, `js/products.js` the product records (held products have no links), and `js/app.js` the interface and saved data. The localStorage keys are `sos_own`, `sos_check`, `sos_c`, `sos_inv`, `sos_med`, `sos_water`, `sos_large`, `sos_textsize` and `sos_contrast`. **Never rename them.**
 - `js/config.js` holds the site address, contact email, analytics, affiliate, premium and institution settings, all off.
 - `tools/build.mjs` generates the security-policy head block, `guides/*.html`, `privacy.html`, `sitemap.xml` and `robots.txt`. **Run it after changing content or config.**
-- `sw.js` is the offline cache. Bump `CACHE` (now `sos-content-v5`) when cached files change.
+- `sw.js` is the offline cache. Bump `CACHE` (now `sos-content-v6`) when cached files change.
 - `_config.yml` keeps `docs/`, `tools/`, `app/`, `store/` and the notes off the public site.
 - `app/` is the Capacitor 9 wrapper for Android and iOS (Node 24+). `store/` holds the listing, screenshots and privacy answers.
 
 ## How to test (see `tools/qa/README.md`)
-`node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (26), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
+`node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (27), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
 
 ## Waiting on Christopher (the consolidated list)
 1. Approve releasing PR #4 and the launch PR to the live site (`docs/launch/RELEASE-RUNBOOK.md`).
@@ -41,6 +42,7 @@ _Last updated: 13 Dec 2026 (launch and commercialization phase)._
    - D-U-N-S number if publishing as a company;
    - Search Console verification with his Google login.
 5. Optional: approve the editorial cleanup wording, choose reviewers for the 11 flagged guides, and Cloudflare and affiliate sign-ups.
+6. Validation phase (`docs/validation/FINDINGS.md` section 5): approve the content corrections, decide whether to engage the seven professional reviewers, confirm the Android no-backup choice, and engage privacy counsel before stores or affiliate links.
 
 ## Session log
 - **Dec 2026:**
@@ -50,3 +52,7 @@ _Last updated: 13 Dec 2026 (launch and commercialization phase)._
   - Prelaunch audit (`docs/launch/PRELAUNCH-AUDIT.md`).
   - Sourced claims, security policy, crawlable guides, privacy page, sitemap.
   - Revenue hooks, all off; Capacitor apps; store kit; roadmap; in-repo QA suite.
+- **13 Dec 2026, validation phase (branch `validation/program`):**
+  - 2,207-statement inventory; 38-item validation register (23 consistent, 3 corrected, 12 open or needing review).
+  - Product, privacy and legal/store audits; seven review packages; commercialization plan.
+  - Fixes: NWS engine guidance in SOS-12, public draft notes removed, SOS-11 cross-reference, medical form Erase button, Android backup off. Cache `sos-content-v6`.

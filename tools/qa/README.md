@@ -7,7 +7,7 @@ All checks are automated browser tests (Playwright and Chromium, with device emu
 npm install --no-save playwright axe-core
 npx playwright install chromium
 ```
-If Playwright, Chromium or axe are installed elsewhere, set `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` or `AXE_PATH`.
+If Playwright, Chromium or axe are installed elsewhere, set `PLAYWRIGHT_MODULE`, `CHROMIUM_PATH` or `AXE_PATH`. If every browser step fails at launch, `CHROMIUM_PATH` is usually the missing setting.
 
 ## Run everything
 ```bash

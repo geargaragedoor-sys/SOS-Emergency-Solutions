@@ -33,7 +33,7 @@
       { type: "p", text: "You don't have to prepare for everything today. Every small step makes you a little more prepared than you were yesterday." },
       { type: "p", text: "We believe preparedness should build confidence, not create anxiety." },
       { type: "tip", text: "Maintaining dignity. Preserving independence. Building confidence. Simple Prepping. Own Pace. Safer Home. Be prepared, not scared." },
-      { type: "p", text: "The Helene account is a family story in this draft. Weather history and local impact details should be checked against official sources before this page is published as fact." }
+      { type: "p", text: "The Helene account is our family’s experience. Public records show the scale of the water outage: the City of Asheville lifted its systemwide boil water notice on November 18, 2024, about seven weeks after the storm (U.S. Environmental Protection Agency news release)." }
     ]
   });
 
@@ -514,7 +514,7 @@
       { type: "group", title: "2. Phone and offline access", productIds: ["LP-07", "CM-SOLARP", "LP-08", "LP-14", "LP-16"] },
       { type: "p", text: "Texts may go through when calls are congested. Download maps and contacts. Test airplane mode. Low-power mode helps. Separate solar panels are on SOS-01. Vehicle charging is on SOS-12. A small solar panel on a power bank is slow." },
       { type: "h", text: "3. Contact information" },
-      { type: "p", text: "Large-print lists, a wallet card, and an offline phone copy. Include family, neighbors, pharmacy, doctors, building management, utilities, and local help. Use the free contact form (SOS-09) and the medical form (SOS-10). Put on the lock screen only what you are willing for a stranger to see." },
+      { type: "p", text: "Large-print lists, a wallet card, and an offline phone copy. Include family, neighbors, pharmacy, doctors, building management, utilities, and local help. Use the free Contacts and Medical Form pages in this app. Put on the lock screen only what you are willing for a stranger to see." },
       { type: "group", title: "4. Signaling", productIds: ["CM-WHISTLE", "LP-01", "LP-03", "CM-ALARM"] },
       { type: "p", text: "Medical alert devices may need cellular service, a charge, or a subscription. Verify that with the provider. A whistle does not guarantee rescue." },
       { type: "group", title: "5. Home security", productIds: ["CM-DOOR", "LP-11", "LP-03"] },
@@ -550,7 +550,7 @@
       { type: "group", title: "Lighting and communication", productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
       { type: "p", text: "Keep offline maps and printed contacts in the vehicle." },
       { type: "group", title: "Winter warmth in the vehicle", lead: "Silver mylar blankets and bivy sacks are separate. Never use candles or fuel-burning heaters in a vehicle.", productIds: ["WM-BLANKET", "WM-BAG", "OW-SCRAPE", "WM-HAND", "WM-MYLAR", "VH-BIVY", "VH-12BL"] },
-      { type: "p", text: "Keep your face uncovered. Keep ventilation. Insulate under you and over you. If snow blocks the exhaust, do not run the engine until it is clear. Do not sleep with the engine running. Never run an engine in a garage or other enclosed space." },
+      { type: "p", text: "Keep your face uncovered. Keep ventilation. Insulate under you and over you. If snow blocks the exhaust, do not run the engine until it is clear. If you run the engine for heat, the National Weather Service advises about 10 minutes each hour, with the exhaust clear and a window slightly open. Do not sleep with the engine running. Never run an engine in a garage or other enclosed space." },
       { type: "group", title: "Before-the-storm vehicle cover", productIds: ["OW-COVER", "OW-TARP", "OW-DEICE", "OW-LOCK", "OW-SCRAPE", "OW-CLEAT", "OW-GLOVE"] },
       { type: "group", title: "Summer", productIds: ["VH-SHADE", "VH-CTOWEL", "WS-01"] },
       { type: "p", text: "Never stay in a dangerously hot parked vehicle. Seek a cooled place. Never leave a person or a pet in one." },
@@ -565,7 +565,7 @@
       { type: "list", title: "Summer clothing", items: ["Breathable shirt", "Lightweight trousers or shorts", "Underwear", "Socks", "Walking shoes", "Sun hat", "Rain jacket or poncho", "Cooling towel", "Sunglasses"] },
       { type: "h", text: "Before you drive, and if you are stranded" },
       { type: "p", text: "Check the forecast and the roads. Postpone a trip that is unsafe. Keep the fuel tank at least half full when you can. Charge devices. Check tires. Tell someone the route and when you should arrive." },
-      { type: "p", text: "If you are stranded: pull off the road if that is safe, turn on hazard lights, call for help, and share your location. Stay with the vehicle when you are safely out of traffic and other hazards. Follow responders. If snow blocks the exhaust, do not run the engine until it is clear. Do not sleep with the engine running. Never run an engine in an enclosed space." },
+      { type: "p", text: "If you are stranded: pull off the road if that is safe, turn on hazard lights, call for help, and share your location. Stay with the vehicle when you are safely out of traffic and other hazards. Follow responders. If snow blocks the exhaust, do not run the engine until it is clear. If you run the engine for heat, the National Weather Service advises about 10 minutes each hour, with the exhaust clear and a window slightly open. Do not sleep with the engine running. Never run an engine in an enclosed space." },
       { type: "p", text: "A 12-volt kettle is optional and not a finished shopping card. Warm the person, not the whole vehicle. See SOS-17." },
       { type: "group", title: "Optional 12-volt kettle", productIds: ["VH-12KET"] },
       { type: "links", items: [
@@ -814,7 +814,7 @@
       { id: "s17-7", text: "If an alarm sounds: everyone out, call 911, stay out" }
     ],
     blocks: [
-      { type: "warn", text: "This is a working draft. Appliance manuals, approved fuels, listings, and local fire rules have to be verified before any fuel link is turned on or this page is treated as final guidance. A carbon monoxide alarm does not make unsafe equipment safe." },
+      { type: "warn", text: "Follow each appliance’s manual, its approved fuel, its safety listing, and local fire rules. Retailer links for fuel-burning equipment stay off until those are verified for the exact model. A carbon monoxide alarm does not make unsafe equipment safe." },
       { type: "h", text: "1. Carbon monoxide alarms and monitors" },
       { type: "p", text: "Install listed residential carbon monoxide alarms with battery backup, following the manufacturer, on each level and outside sleeping areas. Test them. Replace them at end of life. A digital alarm may not show low readings. A supplemental continuous meter can show changes. Look for documented accuracy, 1 ppm resolution, and continuous operation. It never replaces an alarm, and it never proves that burning fuel indoors is safe." },
       { type: "group", title: "Alarms and meters", open: true, productIds: ["LP-19", "LP-21", "EC-MON"] },

@@ -384,7 +384,8 @@
       '<div class="card"><div class="warning">This form stays in this browser. It is not sent to SOS, a clinic, or an insurer. Anyone who can open this device can read it. Do not use a shared computer if that concerns you.</div>' +
       inputs +
       '<button type="button" class="primary" id="saveMed">Save on this device</button> ' +
-      '<button type="button" class="secondary print-btn">Print form</button></div>'
+      '<button type="button" class="secondary print-btn">Print form</button> ' +
+      '<button type="button" class="secondary" id="clearMed">Erase this form</button></div>'
     );
   }
 
@@ -689,6 +690,13 @@
         show("inventory");
       } else if (t.id === "saveMed") {
         saveMedical();
+      } else if (t.id === "clearMed") {
+        if (!window.confirm("Erase the medical form from this device? This cannot be undone.")) return;
+        medical = {};
+        persist();
+        show("medical");
+        const done = document.getElementById("clearMed");
+        if (done) done.textContent = "Erased from this device";
       } else if (t.classList.contains("print-btn")) {
         window.print();
       } else if (t.closest && t.closest(".guide-list button[data-s]")) {

@@ -25,7 +25,7 @@ Live site today: `main` at `84e1085`.
    - `tools/qa/launch-test.cjs` and the functional suite against the live site;
    - `privacy.html`, `sitemap.xml` and every guide page return 200;
    - `UPGRADE-NOTES.html` and `docs/` now return 404;
-   - the cache reports `sos-content-v5`.
+   - the cache reports `sos-content-v6`.
 5. Search engines:
    - add the site to Google Search Console (URL-prefix property `https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/`) and submit `sitemap.xml`;
    - do the same in Bing Webmaster Tools (it can import from Google).
