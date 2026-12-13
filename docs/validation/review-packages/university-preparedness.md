@@ -8,9 +8,12 @@ An independent, qualified review of the items below before the guide is offered 
 ## Reviewer qualifications
 Campus emergency manager or campus fire marshal (e.g., member of IAEM Universities and Colleges caucus or the Center for Campus Fire Safety). The reviewer should disclose any conflict of interest (for example, ties to product makers or retailers).
 
+## Where to find a reviewer
+See `REVIEWER-SOURCING.md` for where to find qualified people, how to verify the credential, and a request template.
+
 ## Scope
 - Pages: Students, SOS-16, SOS-14, First Response Bin, institution option in js/config.js
-- Working preview: the reviewer receives a pinned preview link of branch `validation/program` (not the live site).
+- Version to review: commit `2ef23fe` (branch `security/hardening`, which contains all earlier work). The reviewer receives a pinned preview link of that commit, not the live site.
 
 ## Register items for this review (1)
 | Id | Topic | Status | Site text |

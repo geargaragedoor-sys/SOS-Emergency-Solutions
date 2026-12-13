@@ -8,9 +8,12 @@ An independent, qualified review of the items below before the guide is offered 
 ## Reviewer qualifications
 Licensed attorney practising U.S. privacy and consumer protection law (CIPP/US helpful). The reviewer should disclose any conflict of interest (for example, ties to product makers or retailers).
 
+## Where to find a reviewer
+See `REVIEWER-SOURCING.md` for where to find qualified people, how to verify the credential, and a request template.
+
 ## Scope
 - Pages: privacy.html, store/privacy-disclosures.md, store/listing.md, js/config.js, PRIVACY-AUDIT.md, LEGAL-AND-STORE.md
-- Working preview: the reviewer receives a pinned preview link of branch `validation/program` (not the live site).
+- Version to review: commit `2ef23fe` (branch `security/hardening`, which contains all earlier work). The reviewer receives a pinned preview link of that commit, not the live site.
 
 ## Register items for this review (0)
 None in the register; see the questions and materials below.
@@ -22,6 +25,8 @@ Full text, sources and notes: `docs/validation/VALIDATION-REGISTER.md`. Every ot
 2. Is the privacy page accurate and sufficient for web, Google Play and the App Store?
 3. Which entity should publish, and are terms of use needed?
 4. What must change before affiliate links, analytics, a premium tier or institutional pilots are turned on?
+5. Trademark: is "SOS Emergency Solutions" clear to use for apps, retail affiliate links and educational content, given the marks in `docs/launch/DOMAIN-AND-TRADEMARK.md` section 4? Is a federal filing worthwhile?
+6. Domain move: does the plan in `docs/launch/DOMAIN-MIGRATION-PLAN.md` (Cloudflare as a processor, the save-to-file feature) need privacy-page or terms changes?
 
 ## Materials
 - `docs/validation/VALIDATION-REGISTER.md`, `FINDINGS.md`, `content-inventory.csv`

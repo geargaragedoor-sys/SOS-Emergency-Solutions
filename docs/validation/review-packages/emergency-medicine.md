@@ -8,9 +8,12 @@ An independent, qualified review of the items below before the guide is offered 
 ## Reviewer qualifications
 Board-certified emergency physician (ABEM or AOBEM), or a pharmacist (PharmD) for the medication items. The reviewer should disclose any conflict of interest (for example, ties to product makers or retailers).
 
+## Where to find a reviewer
+See `REVIEWER-SOURCING.md` for where to find qualified people, how to verify the credential, and a request template.
+
 ## Scope
 - Pages: SOS-10, Medical Form, SOS-05 cold section, SOS-07 heat section, SOS-13 pet medicines, Seniors (SOS-09)
-- Working preview: the reviewer receives a pinned preview link of branch `validation/program` (not the live site).
+- Version to review: commit `2ef23fe` (branch `security/hardening`, which contains all earlier work). The reviewer receives a pinned preview link of that commit, not the live site.
 
 ## Register items for this review (12)
 | Id | Topic | Status | Site text |

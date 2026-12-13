@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
+_Last updated: 13 Dec 2026 (final launch preparation)._
 
 ## Where things are
 | What | Where |
@@ -35,6 +35,8 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
 `node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (27), static security checks (17), browser security tests (11), rollback rehearsal (8, with `UPGRADE_SWAP_DIR`), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
 
 ## Waiting on Christopher (the consolidated list)
+The current single list of blockers and the one approval request: `docs/launch/LAUNCH-BLOCKERS.md`. The items below are kept for history.
+
 1. Approve releasing PRs #4 to #7 together, top of the chain first (`docs/launch/RELEASE-RUNBOOK.md`).
 2. Provide a public contact or support email, and decide which legal entity publishes the apps.
 3. Accept the Android SDK License Agreement, so the Android test build can be produced.
@@ -68,3 +70,7 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Backup verified: mirror clone, bundle and restore all matched GitHub (S-26).
   - Rollback rehearsed: release merges and revert in a scratch copy; new `tools/qa/rollback-test.cjs` 8/8 (S-25).
   - Release runbook updated: merge #7→#6→#5→#4 so the required checks run on PR #4.
+- **13 Dec 2026, final launch preparation (branch `launch/final-prep`, base `security/hardening`):**
+  - GitHub checks `static` and `browser` passed on `2ef23fe`.
+  - New: `docs/launch/DOMAIN-AND-TRADEMARK.md`, `DOMAIN-MIGRATION-PLAN.md`, `LAUNCH-STRATEGY.md`, `LAUNCH-BLOCKERS.md`; `docs/validation/review-packages/REVIEWER-SOURCING.md`; all seven review packages point at `2ef23fe`.
+  - No site code changed; nothing bought, registered or sent.

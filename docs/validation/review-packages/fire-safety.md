@@ -8,9 +8,12 @@ An independent, qualified review of the items below before the guide is offered 
 ## Reviewer qualifications
 Fire marshal, fire inspector or public fire and life safety educator (NFPA 1035 / Fire and Life Safety Educator certification), or a fire protection engineer. The reviewer should disclose any conflict of interest (for example, ties to product makers or retailers).
 
+## Where to find a reviewer
+See `REVIEWER-SOURCING.md` for where to find qualified people, how to verify the credential, and a request template.
+
 ## Scope
 - Pages: SOS-01, SOS-04, SOS-05, SOS-12, SOS-17, Students, Apartments
-- Working preview: the reviewer receives a pinned preview link of branch `validation/program` (not the live site).
+- Version to review: commit `2ef23fe` (branch `security/hardening`, which contains all earlier work). The reviewer receives a pinned preview link of that commit, not the live site.
 
 ## Register items for this review (15)
 | Id | Topic | Status | Site text |

@@ -1,5 +1,7 @@
 # Launch roadmap — SOS Emergency Solutions
 
+Updated 2026-12-13: the current blockers and approval request are in `LAUNCH-BLOCKERS.md`; strategy in `LAUNCH-STRATEGY.md`; domain in `DOMAIN-AND-TRADEMARK.md` and `DOMAIN-MIGRATION-PLAN.md`. Rows 1–2 are now one release of PRs #4–#7 (`RELEASE-RUNBOOK.md`).
+
 Ordered by priority. Costs are out-of-pocket only. "OWNER" marks the approvals, accounts or decisions that only Christopher can give; everything else is done by Claude.
 
 | # | Milestone | Depends on | Est. cost | OWNER needed | Done when (measurable) | Status |
