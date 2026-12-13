@@ -6,7 +6,7 @@ Nothing here runs without Christopher's explicit approval. The approval to give 
 | Order | Pull request | What it changes | Status |
 |---|---|---|---|
 | 1 | #4 `design/photo-match` → `main` | Photo redesign matching the approved mockup, final audit fixes | Draft, all checks passing; review files in `docs/visual-review/` |
-| 2 | Launch PR `launch/prep` → `design/photo-match` (retargeted to `main` after #4) | Sourced claims, security policy, guide pages, privacy page, sitemap, switched-off revenue hooks, app wrapper, store kit | Draft, all checks passing |
+| 2 | #5 `launch/prep` → `design/photo-match` (retargeted to `main` after #4) | Sourced claims, security policy, guide pages, privacy page, sitemap, switched-off revenue hooks, app wrapper, store kit | Draft, all checks passing |
 
 Live site today: `main` at `84e1085`.
 

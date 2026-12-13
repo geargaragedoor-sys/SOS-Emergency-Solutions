@@ -9,7 +9,7 @@ _Last updated: 13 Dec 2026 (launch and commercialization phase)._
 |---|---|
 | Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `84e1085` |
 | Photo redesign | Branch `design/photo-match`, draft PR #4 (head `98cc132`). Approved-mockup comparison in `docs/visual-review/`. |
-| Launch prep | Branch `launch/prep`, draft PR stacked on #4 |
+| Launch prep | Branch `launch/prep`, draft PR #5 (base `design/photo-match`; retarget to `main` after #4) |
 | Public preview of a commit | `https://rawcdn.githack.com/geargaragedoor-sys/SOS-Emergency-Solutions/<full-commit-sha>/index.html` (GitHack shows a notice first; choose "Open the page") |
 
 ## Hard rules from Christopher
