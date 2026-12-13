@@ -2,10 +2,15 @@
 
 ## Rollback checkpoint
 - Last verified live version: `main` at commit `95cc5dd` (served by GitHub Pages from `main`).
-- Tag `pre-redesign-2026-12-13` marks that commit.
+- There is **no rollback tag on GitHub**. A tag `pre-redesign-2026-12-13` was planned for that commit, but
+  Claude's connection cannot push tags, so it was never created. Use commit `95cc5dd` directly.
+- To add the tag yourself (optional): GitHub → Releases → Draft a new release → "Choose a tag", type
+  `pre-redesign-2026-12-13` → Target: `main` (commit `95cc5dd`, before this branch is merged) → Publish.
+  After the merge, set the target to that commit by its id instead of `main`.
 
 ### Undo after release
-1. GitHub → repository → Code → `main` → History → open the merge of this branch → "Revert" (or locally: `git revert -m 1 <merge-commit>` and push `main`).
+1. GitHub → Pull requests → Closed → open the merged pull request → "Revert" → merge the revert pull request
+   (or locally: `git revert -m 1 <merge-commit>` and push `main`). This brings back exactly the `95cc5dd` files.
 2. GitHub Pages republishes in about a minute.
 3. Returning visitors' devices switch back automatically: the service worker's cache name changes on each release (`sos-content-v2` → bump to `v3` in `sw.js` if you revert by hand so phones fetch the restored files).
 
