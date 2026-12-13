@@ -384,3 +384,108 @@ button.secondary { font-size: 1rem; min-height: 44px; }
 footer.site { font-size: 0.9375rem; }
 /* Reserve room for the page content so the footer does not jump down while it loads. */
 main#app { min-height: 100vh; }
+
+/* ===== Approved mockup match (photos, Fira Sans, full-width hero) ===== */
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/fira-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/fira-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/fira-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/fira-sans-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/fira-sans-latin-800-normal.woff2) format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 800; font-display: swap; src: url(../assets/fonts/fira-sans-latin-800-italic.woff2) format("woff2"); }
+body, button, input, select, textarea { font-family: "Fira Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+
+.topbar, .mainnav, .trust ul, .page { max-width: 1320px; }
+.topbar { padding: 0.45rem 1.25rem; }
+.brand-logo { width: 218px; }
+.brand-motto { font-size: 1.35rem; font-weight: 800; padding-left: 1.4rem; margin-left: 0.4rem; border-left-color: rgba(255,255,255,0.35); }
+.brand-motto::after { display: none; }
+.brand-motto .swash { display: block; width: 92%; height: 9px; margin-top: 0.1rem; }
+.size-group { align-items: baseline; gap: 0.1rem; }
+.size-btn { min-width: 26px; }
+.size-btn[data-size="0"] { font-size: 0.85rem; }
+.size-btn[data-size="1"] { font-size: 1.05rem; }
+.size-btn[data-size="2"] { font-size: 1.3rem; }
+.plan-btn { border-color: #3d73d6; background: rgba(61,115,214,0.12); border-radius: 8px; font-weight: 600; }
+.navbar { background: #0c2d63; }
+.mainnav { justify-content: space-between; padding: 0 1.25rem; }
+.mainnav .top { font-weight: 600; font-size: 1.02rem; padding: 0.9rem 1.15rem; }
+.mainnav .top.active { border-radius: 4px 4px 0 0; }
+
+/* Hero: one realistic photo across the full width, navy fade behind the text */
+.hero2 { position: relative; overflow: hidden; background: #0a2350; isolation: isolate; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 75% 55%; z-index: -2; }
+.hero2::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(8,30,70,0.97) 0%, rgba(8,30,70,0.92) 30%, rgba(8,30,70,0.55) 47%, rgba(8,30,70,0) 62%);
+}
+.hero2-inner { max-width: 1320px; display: block; min-height: 420px; padding: 0 1.25rem; }
+.hero2-text { max-width: 600px; padding: 2.2rem 0 2.4rem; }
+.hero2 h2 { font-family: "Fira Sans", sans-serif; font-weight: 700; font-size: clamp(2.1rem, 3.9vw, 3.25rem); line-height: 1.1; letter-spacing: -0.005em; margin-bottom: 0.9rem; }
+.swash-word { position: relative; display: inline-block; white-space: nowrap; }
+.swash-word .swash { position: absolute; left: -2%; bottom: -0.22em; width: 108%; height: 0.24em; }
+.hero2 p.lead { font-size: 1.2rem; line-height: 1.45; color: #fff; max-width: 33rem; }
+.hero2 p.lead em { position: relative; font-style: normal; font-weight: 600; color: #ffd33d; border: 0; white-space: nowrap; }
+.hero2 p.lead em .swash { position: absolute; left: 0; bottom: -0.32em; width: 100%; height: 0.32em; }
+.cta-row { margin-top: 1.5rem; gap: 1rem; }
+.btn-red, .btn-ghost { border-radius: 8px; font-weight: 600; font-size: 1.05rem; padding: 0.8rem 1.3rem; }
+.btn-ghost { border-color: rgba(255,255,255,0.9); background: rgba(8,30,70,0.35); }
+
+/* Trust strip: one row, as in the mockup */
+.trust { background: #f2f5fa; }
+.trust ul { padding: 0.85rem 1.25rem; gap: 1rem; }
+.trust li { align-items: center; font-size: 0.88rem; }
+.trust li strong { font-size: 0.95rem; font-weight: 600; }
+.trust .hl { background: #ffe14d; }
+
+/* Popular Resources: title between two thin lines, six photo cards */
+.section-title.lined { display: flex; align-items: center; gap: 1.25rem; margin: 0.6rem 0 1rem; font-size: 1.75rem; font-weight: 700; }
+.section-title.lined::before, .section-title.lined::after { content: ""; flex: 1; height: 1px; background: #d6deea; }
+.section-title.lined + .title-rule { display: none; }
+.res-grid { gap: 1rem; }
+.res-card { border-radius: 8px; border-color: #e3e8f0; box-shadow: 0 3px 10px rgba(11,42,91,0.10); }
+.res-card img { aspect-ratio: 16 / 10; }
+.res-card .res-body { padding: 0.8rem 0.85rem 0.95rem; align-items: center; }
+.res-card h3 { font-size: 1.02rem; font-weight: 600; }
+.res-card p { font-size: 0.9rem; }
+.res-card .go { font-size: 1.5rem; padding: 0; }
+.badge-new { top: 0; left: 0; border-radius: 6px 0 6px 0; font-size: 0.85rem; padding: 0.2rem 0.6rem; }
+
+/* Brand promise band below the cards */
+.brand-band { margin: 1.8rem 0 0.4rem; padding: 1.1rem 1.25rem; background: var(--navy); color: #dbe5f6; border-radius: 10px; text-align: center; font-size: 1.05rem; }
+.brand-band strong { color: #fff; }
+
+@media (max-width: 1100px) {
+  .mainnav .top { padding: 0.9rem 0.7rem; }
+}
+@media (max-width: 900px) {
+  .mainnav { justify-content: flex-start; }
+  .hero2-inner { min-height: 0; }
+  /* Phones and tablets: photo on top, text on solid navy below so it stays readable */
+  .hero-photo { position: relative; inset: auto; height: auto; aspect-ratio: 16 / 9; object-position: 70% 50%; z-index: 0; display: block; }
+  .hero2::before { display: none; }
+  .hero2-text { max-width: none; padding: 1.4rem 0 1.6rem; }
+}
+@media (max-width: 560px) {
+  .brand-logo { width: 158px; }
+  .topbar { padding: 0.4rem 1rem; }
+  .size-btn { min-width: 40px; }
+  .section-title.lined { font-size: 1.45rem; gap: 0.75rem; }
+}
+/* Desktop hero: photo fills the right three quarters so the whole kit shows, as in the mockup */
+@media (min-width: 901px) {
+  .hero-photo { left: auto; right: 0; width: 76%; object-position: 70% 60%; }
+  .hero2::before { background: linear-gradient(90deg, rgba(8,30,70,1) 0%, rgba(8,30,70,0.97) 24%, rgba(8,30,70,0.6) 38%, rgba(8,30,70,0.15) 52%, rgba(8,30,70,0) 60%); }
+  .hero2-inner { min-height: 400px; }
+  .brand-logo { width: 248px; }
+}
+.hero2 p.lead { font-weight: 500; }
+.res-card img { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.res-card img[src*="checklists"] { object-position: 45% 60%; }
+.res-card img[src*="dorm"] { object-position: 70% 60%; }
+.res-card img[src*="seniors"] { object-position: 40% 20%; }
+.res-card img[src*="budget"] { object-position: 55% 55%; }
+.res-card img[src*="storms"] { object-position: 50% 45%; }
+@media (max-width: 900px) { .hero-photo { max-height: 380px; } }
+/* The pre-drawn hero shows only on the home page, so other pages never flash it */
+.hero2.prerender { display: none; }
+html[data-route="home"] .hero2.prerender { display: block; }

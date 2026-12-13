@@ -12,7 +12,7 @@
 1. GitHub → Pull requests → Closed → open the merged pull request → "Revert" → merge the revert pull request
    (or locally: `git revert -m 1 <merge-commit>` and push `main`). This brings back exactly the `95cc5dd` files.
 2. GitHub Pages republishes in about a minute.
-3. Returning visitors' devices switch back automatically: the service worker's cache name changes on each release (bump the number in `sw.js`, currently `sos-content-v3`, if you revert by hand so phones fetch the restored files).
+3. Returning visitors' devices switch back automatically: the service worker's cache name changes on each release (bump the number in `sw.js`, currently `sos-content-v4`, if you revert by hand so phones fetch the restored files).
 
 Saved information is never at risk in either direction: both versions read and write the same browser storage keys
 (`sos_own`, `sos_check`, `sos_c`, `sos_inv`, `sos_med`, `sos_water`, `sos_large`). The new version only adds
@@ -24,3 +24,10 @@ Saved information is never at risk in either direction: both versions read and w
 - Search across every section and product; three text sizes; high-contrast mode; mobile menu.
 - Service worker caches the new files and fetches fresh copies on install.
 - Nothing removed: all 29 sections, 260 products, holds on fuel-burning products, forms, printing and saved data are unchanged.
+
+## Photo update (branch `design/photo-match`)
+- Replaced the drawn illustrations with the owner-supplied photographs in `assets/photos/` (see `CREDITS.md`).
+- Header, hero, trust strip and resource cards adjusted to the approved mockup; Fira Sans (OFL, in `assets/fonts/`) for type.
+- Logo redrawn from the mockup without the registered-trademark symbol.
+- Offline cache renamed to `sos-content-v4`; photos and fonts are cached for offline use.
+- Rollback: revert the merge of this branch on `main`; the previous published version is `84e1085`.
