@@ -74,8 +74,8 @@ const csp = (scripts) => [
 const appCsp = csp("'self' 'sha256-" + hash + "'" + (analyticsOn ? " https://static.cloudflareinsights.com" : ""));
 const shareImg = SITE + "assets/photos/hero-share.jpg";
 const ORG = Object.assign(
-  { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: "Be prepared, not scared.",
-    description: "An independent, free emergency preparedness guide. Not affiliated with any government agency." },
+  { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: ["Be prepared, not scared.", "Prepare Today. Protect Tomorrow."],
+    description: "An independent, free emergency preparedness guide founded on a People Before Profit commitment: preparedness should not be a luxury; it should be accessible to everyone. Not affiliated with any government agency." },
   (IDENTITY.sameAs || []).length ? { sameAs: IDENTITY.sameAs } : {}
 );
 const ld = {

@@ -76,3 +76,7 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Added: JSON-LD on every page; `guides/questions.html` (13 answers, only from Consistent register entries, enforced by the build).
   - Added: verification-tag hooks (`tools/site-identity.json`); `tools/qa/seo-test.mjs` (20 checks) in `run-all`.
   - Pixel comparison: design unchanged.
+- **13 Dec 2026, founder story and brand (branch `content/founder-story`, on top of `seo/ai-discovery`, draft, unpublished):**
+  - Owner confirmed two separate accounts: the founder's own losses in Hurricanes Charley, Frances and Jeanne (2004), and the family's Helene experience (2024). Both are on About Us under separate headings, in the owner's words.
+  - Mission and "People Before Profit" added to About Us, the structured data and the questions page. "Prepare Today. Protect Tomorrow." is a complementary message; the header keeps "Be Prepared, Not Scared".
+  - Register VR-039 (founder account). Docs: `docs/launch/BRAND-IDENTITY.md`, `docs/launch/DISASTER-RECOVERY-INITIATIVE.md` (proposal).

@@ -77,6 +77,7 @@ const S = {
   sternoMfr: ["Sterno, safety materials (manufacturer)", "https://www.sterno.com/media/PDFs/safety_multipg.pdf"],
   readyFire: ["Ready.gov, Home fires (Words to Know page as indexed)", "https://ready.gov/ru/node/11961"],
   ncEscape: ["North Carolina OSFM, Home escape plan", "https://www.ncosfm.gov/community-risk-reduction/fire-prevention-education/home-escape-plan"],
+  ncei2004: ["NOAA NCEI, Hurricanes and Tropical Storms, Annual 2004", "https://www.ncei.noaa.gov/sotc/tropical-cyclones/200413"],
   epaHelene: ["EPA news release, Asheville lifts boil water notice", "https://epa.gov/newsreleases/city-asheville-lifts-systemwide-boil-water-notice-issued-after-hurricane-helene"],
   femaKit: ["FEMA, supply list (print)", "https://www.fema.gov/print/pdf/node/503732"],
   rcKit: ["American Red Cross, Anatomy of a first aid kit", "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/anatomy-of-a-first-aid-kit"],
@@ -122,6 +123,7 @@ const ENTRIES = [
   { topic: "Radio", risk: "High", match: "A basic radio is not necessarily a NOAA alert radio.", src: ["readyKit", "femaKit"], status: "Consistent", note: "FEMA/Ready.gov kit lists a battery-powered or hand-crank radio; a NOAA weather radio is a separate device.", review: ["EM"] },
   { topic: "Helene account", risk: "Medium", match: "the City of Asheville lifted its systemwide boil water notice on November 18, 2024", src: ["epaHelene"], status: "Consistent (corrected on branch)", note: "The public editorial note ('family story in this draft... should be checked') was replaced with a sourced public record. The family experience itself is owner-attested and cannot be independently verified.", review: [] },
   { topic: "Cross-reference", risk: "Low", match: "Use the free Contacts and Medical Form pages in this app.", src: [], status: "Consistent (corrected on branch)", note: "SOS-11 pointed to 'the free contact form (SOS-09)', but SOS-09 is the Seniors page. Corrected to name the Contacts and Medical Form pages.", review: [] },
+  { topic: "Founder account (2004)", risk: "Medium", match: "In 2004, I experienced firsthand the devastation of Hurricanes Charley, Frances and Jeanne", src: ["ncei2004"], status: "Consistent", note: "Public record: NOAA NCEI lists Charley, Frances, Ivan and Jeanne as the 2004 hurricanes that affected Florida. The founder's personal loss is owner-attested (confirmed by the owner on 2026-12-13 as separate from the Helene account) and cannot be independently verified. Do not add details beyond the owner's own words.", review: [] }
 ];
 
 function parseCsv(text) {
