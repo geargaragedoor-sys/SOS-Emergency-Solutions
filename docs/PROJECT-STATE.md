@@ -27,7 +27,7 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
 - `index.html` contains the app shell. `js/sections.js` holds the 29 guide sections, `js/products.js` the product records (held products have no links), and `js/app.js` the interface and saved data. The localStorage keys are `sos_own`, `sos_check`, `sos_c`, `sos_inv`, `sos_med`, `sos_water`, `sos_large`, `sos_textsize` and `sos_contrast`. **Never rename them.**
 - `js/config.js` holds the site address, contact email, analytics, affiliate, premium and institution settings, all off.
 - `tools/build.mjs` generates the security-policy head block, `guides/*.html`, `privacy.html`, `sitemap.xml` and `robots.txt`. **Run it after changing content or config.**
-- `sw.js` is the offline cache. Bump `CACHE` (now `sos-content-v7`) when cached files change.
+- `sw.js` is the offline cache. Bump `CACHE` (now `sos-content-v8` on `feature/encrypted-backup`; production `sos-content-v7`) when cached files change.
 - `_config.yml` keeps `docs/`, `tools/`, `app/`, `store/` and the notes off the public site.
 - `app/` is the Capacitor 9 wrapper for Android and iOS (Node 24+). `store/` holds the listing, screenshots and privacy answers.
 
@@ -68,3 +68,4 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Backup verified: mirror clone, bundle and restore all matched GitHub (S-26).
   - Rollback rehearsed: release merges and revert in a scratch copy; new `tools/qa/rollback-test.cjs` 8/8 (S-25).
   - Release runbook updated: merge #7→#6→#5→#4 so the required checks run on PR #4.
+- **13 Dec 2026, encrypted backup (branch `feature/encrypted-backup`, not released):** new "Back up or move my information" page (`js/backup.js`; AES-256-GCM, PBKDF2-SHA-256 600k). `tools/qa/backup-test.cjs` 26/26 added to `run-all`. Cache `sos-content-v8`. Upgrade and rollback tests now run against production `7e4e944` (`OLD_CACHE=sos-content-v7`).

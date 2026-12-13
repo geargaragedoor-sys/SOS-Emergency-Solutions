@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v7";
+const CACHE = "sos-content-v8";
 const FILES = [
   "./",
   "./index.html",
@@ -26,6 +26,7 @@ const FILES = [
   "./js/config.js",
   "./js/products.js",
   "./js/sections.js",
+  "./js/backup.js",
   "./js/app.js",
   "./sw.js"
 ];

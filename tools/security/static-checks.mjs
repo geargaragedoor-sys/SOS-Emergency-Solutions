@@ -83,6 +83,8 @@ check("Capacitor: no mixed content, no remote server URL, no cleartext, no extra
 const plist = read("app/ios/App/App/Info.plist");
 check("iOS: App Transport Security not weakened", !/NSAllowsArbitraryLoads|NSExceptionAllowsInsecureHTTPLoads|NSAllowsLocalNetworking/.test(plist));
 check("iOS: no privacy-sensitive permission requests (camera, location, contacts, photos, health)", !/NS(Camera|Location\w*|Contacts|PhotoLibrary\w*|Health\w*|Microphone)UsageDescription/.test(plist));
+const pm = read("app/ios/App/App/PrivacyInfo.xcprivacy");
+check("iOS: privacy manifest declares no tracking and no collected data", /<key>NSPrivacyTracking<\/key>\s*<false\/>/.test(pm) && /<key>NSPrivacyCollectedDataTypes<\/key>\s*<array\/>/.test(pm) && !/armv7/.test(plist));
 const ign = read("app/.gitignore");
 check("app/.gitignore keeps keystores and local build settings out of git", ["*.keystore", "*.jks", "local.properties"].every((x) => ign.includes(x)));
 
