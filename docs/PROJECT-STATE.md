@@ -80,3 +80,8 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Owner confirmed two separate accounts: the founder's own losses in Hurricanes Charley, Frances and Jeanne (2004), and the family's Helene experience (2024). Both are on About Us under separate headings, in the owner's words.
   - Mission and "People Before Profit" added to About Us, the structured data and the questions page. "Prepare Today. Protect Tomorrow." is a complementary message; the header keeps "Be Prepared, Not Scared".
   - Register VR-039 (founder account). Docs: `docs/launch/BRAND-IDENTITY.md`, `docs/launch/DISASTER-RECOVERY-INITIATIVE.md` (proposal).
+- **13 Dec 2026, recovery guide Phase 1 research (branch `content/after-disaster`, on top of `content/founder-story`, draft, unpublished):**
+  - Researched 27 free official pages from FEMA/Ready.gov, DisasterAssistance.gov, the Red Cross, CDC, SAMHSA, 988, SBA, IRS, FTC, CFPB and Florida (Statutes § 252.358, DFS, FDEM). Each quote was re-verified the same day.
+  - Draft "After a Disaster: First Steps": 9 sections, 49 items, ordered from the first hours to the weeks and months after. Text lives in `tools/drafts/after-disaster.mjs`; the noindex preview is `docs/drafts/after-a-disaster-preview.html`, which is not on the website.
+  - 6 items await professional review (fire safety, pharmacy, mental health). 9 topics are held back until verified, including Virginia, D-SNAP, 211 and the Florida legal aid number.
+  - New `tools/qa/draft-guide-test.mjs` (25 checks) is in `run-all`. Records: `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `AFTER-DISASTER-TEST-PLAN.md`.

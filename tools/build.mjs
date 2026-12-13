@@ -11,6 +11,7 @@ import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
 import { FAQ, ABOUT, FAQ_UPDATED } from "./faq.mjs";
+import * as DRAFT from "./drafts/after-disaster.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
@@ -106,8 +107,8 @@ write(indexPath, index);
 
 // ---------- static pages ----------
 const staticCsp = csp("'none'");
-function page({ rel, title, description, canonical, body, depth, ld }) {
-  const up = depth ? "../" : "";
+function page({ rel, title, description, canonical, body, depth, ld, noindex }) {
+  const up = "../".repeat(depth || 0);
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,15 +117,13 @@ function page({ rel, title, description, canonical, body, depth, ld }) {
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b2a5b">
-<title>${esc(title)}</title>
+${noindex ? `<meta name="robots" content="noindex, nofollow">\n` : ""}<title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}">
-<meta property="og:type" content="article">
+${canonical ? `<link rel="canonical" href="${canonical}">\n` : ""}<meta property="og:type" content="article">
 <meta property="og:site_name" content="SOS Emergency Solutions">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${shareImg}">
+${canonical ? `<meta property="og:url" content="${canonical}">\n` : ""}<meta property="og:image" content="${shareImg}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${up}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}css/site.css">
@@ -245,6 +244,22 @@ ${FAQ.map((f) => `<section><h2>${esc(f.q)}</h2>
 ${ABOUT.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
 <p>More: <a href="../privacy.html">Privacy</a> · <a href="./">All guides</a> · <a href="../index.html">Interactive guide</a></p>`
   }));
+}
+
+// ---------- draft preview (not published: docs/ is excluded from GitHub Pages) ----------
+{
+  const G = DRAFT.GUIDE, SRC = DRAFT.SOURCES;
+  const used = (sec) => [...new Set(sec.items.flatMap((i) => i.src))];
+  const body = `<div class="warning"><strong>DRAFT for review. Not published.</strong> Built from official sources checked ${esc(DRAFT.CHECKED)}. Items marked "Needs review" must be cleared by a professional reviewer before publication. Research record: docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md</div>
+<h1>${esc(G.title)}</h1>
+<p class="lede">${esc(G.lede)}</p>
+<div class="warning">${esc(G.urgent)}</div>
+${G.sections.map((sec) => `<h2>${esc(sec.heading)}</h2>
+<p><em>${esc(sec.when)}</em></p>
+<ul>${sec.items.map((i) => `<li>${esc(i.text)}${i.see ? ` <a href="../../guides/${i.see}.html">More in our guide</a>.` : ""}${i.region ? ` <em>(${esc(i.region)})</em>` : ""}${i.review ? ` <strong class="hold">Needs review: ${esc(i.review)}.</strong>` : ""}</li>`).join("")}</ul>
+<p class="sources">Sources: ${used(sec).map((k) => `<a href="${esc(SRC[k].url)}" rel="noopener noreferrer">${esc(SRC[k].label)}</a>`).join("; ")}${sec.items.some((i) => i.ref) ? `; SOS validation register ${[...new Set(sec.items.flatMap((i) => i.ref || []))].join(", ")}` : ""}.</p>`).join("\n")}
+<p>This is general information, not legal, medical, financial or professional advice. Programs and phone numbers can change; check the official source. SOS Emergency Solutions is not affiliated with any government agency or the American Red Cross.</p>`;
+  write("docs/drafts/after-a-disaster-preview.html", page({ rel: "docs/drafts/after-a-disaster-preview.html", title: `DRAFT: ${G.title} | SOS Emergency Solutions`, description: G.lede.slice(0, 155), canonical: "", body, depth: 2, noindex: true }));
 }
 
 // ---------- privacy ----------
