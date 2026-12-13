@@ -13,6 +13,10 @@ on:
         description: "Also check outside links"
         type: boolean
         default: true
+      test_alert:
+        description: "Test the alert: check a page that does not exist, open a test issue, then close it"
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "tools/monitor/**"
@@ -33,15 +37,16 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: Check the live site
         id: monitor
         env:
+          SITE_URL: ${{ (github.event_name == 'workflow_dispatch' && inputs.test_alert) && 'https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/monitor-alert-test-does-not-exist/' || '' }}
           LINKS: ${{ (github.event_name == 'schedule' && github.event.schedule == '41 6 * * 1') || github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.links) }}
         run: |
           if [ "$LINKS" = "true" ]; then node tools/monitor/live-check.mjs --links; else node tools/monitor/live-check.mjs; fi
@@ -55,12 +60,20 @@ jobs:
             monitor-report.md
           retention-days: 30
       - name: Open or update the alert issue
-        if: failure() && github.event_name == 'schedule'
+        if: failure() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.test_alert))
         env:
           GH_TOKEN: ${{ github.token }}
+          TEST_ALERT: ${{ github.event_name == 'workflow_dispatch' && inputs.test_alert }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           TITLE="Live site monitor alert"
+          if [ "$TEST_ALERT" = "true" ]; then
+            # A test: a separate issue that is opened (so watchers get the email) and closed at once.
+            { echo "TEST ONLY. Someone ran the monitor with test_alert, pointed at a page that does not exist. The live site was not affected. Run: $RUN_URL"; echo; cat monitor-report.md; } > body.md
+            URL=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE (test)" --body-file body.md)
+            gh issue close "$URL" --repo "$GITHUB_REPOSITORY" --comment "Test alert delivered; closed automatically."
+            exit 0
+          fi
           NUM=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
           { echo "The live-site monitor found a problem. Run: $RUN_URL"; echo; cat monitor-report.md; } > body.md
           if [ -n "$NUM" ]; then

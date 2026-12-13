@@ -7,4 +7,11 @@
 
 **Tests:** both PRs ran the full required checks on GitHub, including the complete browser suite, and passed. Each was tested alone; they change different lines, so merging both is not expected to interact. GitHub re-runs the checks on the second PR after the first is merged.
 
-**Recommendation:** merge #9, then #10. Merging into `main` rebuilds the website with identical content, because `.github/` is not published. The new monitoring workflow (`ops/monitoring`) still pins v4. Dependabot will raise the same update for it after it is merged.
+**Recommendation:** merge #9, then #10. Merging into `main` rebuilds the website with identical content, because `.github/` is not published. 
+## Merged 2026-12-13 (owner-authorized)
+| PR | Merge commit on `main` | Checks on the merged head | Production after merge |
+|---|---|---|---|
+| #9 | `efec089` | `static` ✅ `browser` ✅; `security-checks` on `main` ✅; Pages deploy ✅ | Live check 17 ok, 0 failed |
+| #10 | `3dd829e` (Dependabot rebased it onto #9 first) | `static` ✅ `browser` ✅; `security-checks` on `main` ✅; Pages deploy ✅ | Live check 17 ok, 0 failed |
+
+The monitoring workflow was moved to v7 of both actions before it was merged, so it matches.
