@@ -392,7 +392,9 @@ main#app { min-height: 100vh; }
 @font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/fira-sans-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/fira-sans-latin-800-normal.woff2) format("woff2"); }
 @font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 800; font-display: swap; src: url(../assets/fonts/fira-sans-latin-800-italic.woff2) format("woff2"); }
-body, button, input, select, textarea { font-family: "Fira Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
+@font-face { font-family: "Fira Fallback"; font-weight: 300 600; src: local("Arial"), local("Liberation Sans"), local("Helvetica"), local("Roboto"); size-adjust: 102%; ascent-override: 91.7%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "Fira Fallback"; font-weight: 700 900; src: local("Arial Bold"), local("Arial"), local("Liberation Sans Bold"), local("Liberation Sans"), local("Helvetica Bold"), local("Roboto Bold"); size-adjust: 94.9%; ascent-override: 98.5%; descent-override: 27.9%; line-gap-override: 0%; }
+body, button, input, select, textarea { font-family: "Fira Sans", "Fira Fallback", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; }
 
 .topbar, .mainnav, .trust ul, .page { max-width: 1320px; }
 .topbar { padding: 0.45rem 1.25rem; }
@@ -420,7 +422,7 @@ body, button, input, select, textarea { font-family: "Fira Sans", "Segoe UI", -a
 }
 .hero2-inner { max-width: 1320px; display: block; min-height: 420px; padding: 0 1.25rem; }
 .hero2-text { max-width: 600px; padding: 2.2rem 0 2.4rem; }
-.hero2 h2 { font-family: "Fira Sans", sans-serif; font-weight: 700; font-size: clamp(2.1rem, 3.9vw, 3.25rem); line-height: 1.1; letter-spacing: -0.005em; margin-bottom: 0.9rem; }
+.hero2 h2 { font-family: "Fira Sans", "Fira Fallback", sans-serif; font-weight: 700; font-size: clamp(2.1rem, 3.9vw, 3.25rem); line-height: 1.1; letter-spacing: -0.005em; margin-bottom: 0.9rem; }
 .swash-word { position: relative; display: inline-block; white-space: nowrap; }
 .swash-word .swash { position: absolute; left: -2%; bottom: -0.22em; width: 108%; height: 0.24em; }
 .hero2 p.lead { font-size: 1.2rem; line-height: 1.45; color: #fff; max-width: 33rem; }
@@ -489,3 +491,23 @@ body, button, input, select, textarea { font-family: "Fira Sans", "Segoe UI", -a
 /* The pre-drawn hero shows only on the home page, so other pages never flash it */
 .hero2.prerender { display: none; }
 html[data-route="home"] .hero2.prerender { display: block; }
+/* Final audit against the approved mockup (desktop proportions) */
+.home-wrap { background: #fff; }
+@media (min-width: 1101px) {
+  .topbar { padding: 0.3rem 1.25rem; }
+  .brand-logo { width: 268px; }
+  .mainnav { max-width: 1240px; }
+  .hero2-inner { min-height: 380px; }
+  .hero2-text { max-width: 560px; padding: 1.5rem 0 1.7rem; }
+  .hero2 h2 { font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1.04; margin-bottom: 0.7rem; }
+  .hero2 p.lead { font-size: 1.12rem; line-height: 1.38; max-width: 30rem; }
+  .cta-row { margin-top: 1.1rem; }
+  .res-card h3 { font-size: 0.95rem; }
+  .res-card p { font-size: 0.85rem; }
+  .btn-red, .btn-ghost { padding: 0.7rem 1.25rem; }
+  .trust ul { grid-template-columns: repeat(5, auto); justify-content: space-between; padding: 0.6rem 1.25rem; }
+  .res-card img { aspect-ratio: 2 / 1; }
+}
+/* Touch screens (tablets): text-size buttons at least 40px wide */
+@media (pointer: coarse), (max-width: 1100px) { .size-btn { min-width: 40px; } }
+@media (min-width: 561px) and (max-width: 700px) { .brand-logo { width: 190px; } }

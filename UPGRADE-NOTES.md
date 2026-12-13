@@ -31,3 +31,14 @@ Saved information is never at risk in either direction: both versions read and w
 - Logo redrawn from the mockup without the registered-trademark symbol.
 - Offline cache renamed to `sos-content-v4`; photos and fonts are cached for offline use.
 - Rollback: revert the merge of this branch on `main`; the previous published version is `84e1085`.
+
+## Final visual audit (design/photo-match)
+- Desktop proportions now follow the approved mockup:
+  - header about 105 px, with the logo redrawn to the mockup's wider shape;
+  - navigation centred at 1240 px;
+  - hero 380 px;
+  - trust strip in one 60 px row;
+  - 2:1 card photos on a white background.
+- Text-size buttons are at least 40 px wide on touch screens.
+- A fallback font matched to Fira Sans's measurements, plus corrected logo image sizes, stop the page from jumping while fonts load (CLS 0).
+- `_config.yml` excludes `docs/visual-review/` from the GitHub Pages build. The review screenshots stay in GitHub but are not published, and the offline cache never listed them.
