@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import crypto from "node:crypto";
+import { FAQ, ABOUT, FAQ_UPDATED } from "./faq.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
@@ -23,8 +24,14 @@ const CONFIG = sandbox.window.SOS_CONFIG;
 const SECTIONS = sandbox.window.SOS_SECTIONS;
 const PMAP = sandbox.window.SOS_PRODUCT_MAP;
 const SITE = CONFIG.siteUrl.replace(/\/?$/, "/");
+const IDENTITY = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/site-identity.json"), "utf8"));
+const TOKEN = /^[A-Za-z0-9_-]{10,100}$/;
+for (const k of ["googleSiteVerification", "bingSiteVerification"]) if (IDENTITY[k] && !TOKEN.test(IDENTITY[k])) throw new Error("tools/site-identity.json: " + k + " is not a verification code");
+for (const u of IDENTITY.sameAs || []) if (!/^https:\/\/[^\s"<>]+$/.test(u)) throw new Error("tools/site-identity.json: sameAs must be https URLs");
 const analyticsOn = CONFIG.analytics && CONFIG.analytics.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(CONFIG.analytics.cloudflareToken || "");
 
+// JSON-LD inside <script>: escape "<" so text can never close the element.
+const jsonLd = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const guides = SECTIONS.filter((s) => !NOT_GUIDES.has(s.id));
 const plainTitle = (s) => s.title.replace(/\s*·\s*/g, ": ");
@@ -66,11 +73,16 @@ const csp = (scripts) => [
 ].join("; ");
 const appCsp = csp("'self' 'sha256-" + hash + "'" + (analyticsOn ? " https://static.cloudflareinsights.com" : ""));
 const shareImg = SITE + "assets/photos/hero-share.jpg";
+const ORG = Object.assign(
+  { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: "Be prepared, not scared.",
+    description: "An independent, free emergency preparedness guide. Not affiliated with any government agency." },
+  (IDENTITY.sameAs || []).length ? { sameAs: IDENTITY.sameAs } : {}
+);
 const ld = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "SOS Emergency Solutions", description: "Free, practical emergency preparedness for apartments, condos, dorms, seniors and smaller homes.", inLanguage: "en-US", publisher: { "@id": SITE + "#org" } },
-    { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: "Be prepared, not scared." }
+    ORG
   ]
 };
 const head = [
@@ -84,7 +96,9 @@ const head = [
   `<meta property="og:image:alt" content="Home emergency kit with first aid bag, water, lantern and radio">`,
   `<meta name="twitter:card" content="summary_large_image">`,
   `<meta name="twitter:image" content="${shareImg}">`,
-  `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
+  ...(IDENTITY.googleSiteVerification ? [`<meta name="google-site-verification" content="${IDENTITY.googleSiteVerification}">`] : []),
+  ...(IDENTITY.bingSiteVerification ? [`<meta name="msvalidate.01" content="${IDENTITY.bingSiteVerification}">`] : []),
+  `<script type="application/ld+json">${jsonLd(ld)}</script>`
 ].join("\n");
 index = index.replace(/(<!-- build:head[^>]*-->\n)[\s\S]*?(<!-- \/build:head -->)/, `$1${head}\n$2`);
 index = index.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${shareImg}">`);
@@ -92,7 +106,7 @@ write(indexPath, index);
 
 // ---------- static pages ----------
 const staticCsp = csp("'none'");
-function page({ rel, title, description, canonical, body, depth }) {
+function page({ rel, title, description, canonical, body, depth, ld }) {
   const up = depth ? "../" : "";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -115,7 +129,7 @@ function page({ rel, title, description, canonical, body, depth }) {
 <link rel="icon" href="${up}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}css/site.css">
 <link rel="stylesheet" href="${up}css/static.css">
-</head>
+${ld ? `<script type="application/ld+json">${jsonLd({ "@context": "https://schema.org", "@graph": ld })}</script>\n` : ""}</head>
 <body class="static-page">
 <a class="skip" href="#content">Skip to content</a>
 <header class="static-head"><div class="static-bar">
@@ -155,6 +169,11 @@ function blocksHtml(blocks) {
   }).join("\n");
 }
 
+// Structured data for the static pages. It only describes what each page visibly shows.
+const pageRefs = { isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": SITE + "#org" }, inLanguage: "en-US" };
+const articleLd = (url, headline, description) => ({ "@type": "Article", "@id": url + "#article", url, mainEntityOfPage: url, headline, description, image: shareImg, author: { "@id": SITE + "#org" }, ...pageRefs });
+const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
   const checklist = (s.checklist || []).length ? `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>` : "";
@@ -166,7 +185,9 @@ ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 <p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>
 ${checklist}
 ${blocksHtml(s.blocks)}`;
-  write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description: describe(s) || "Practical emergency preparedness guide.", canonical, body, depth: 1 }));
+  const description = describe(s) || "Practical emergency preparedness guide.";
+  write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
+    ld: [articleLd(canonical, plainTitle(s), description), crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`], [plainTitle(s), canonical]])] }));
 }
 const groups = {};
 for (const s of guides) (groups[s.menu || "Guides"] = groups[s.menu || "Guides"] || []).push(s);
@@ -176,9 +197,55 @@ write("guides/index.html", page({
   description: "Every SOS Emergency Solutions guide: water, food, power, warmth, sanitation, medical, seniors, students, apartments, budget kits and safety.",
   canonical: `${SITE}guides/`,
   depth: 1,
+  ld: [{ "@type": "CollectionPage", "@id": `${SITE}guides/#page`, url: `${SITE}guides/`, name: "All emergency preparedness guides", ...pageRefs }, crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`]])],
   body: `<h1>All guides</h1><p class="lede">Free, practical preparedness for apartments, condos, dorms, seniors and smaller homes.</p>
+<p><a href="questions.html">Common emergency preparedness questions</a> — short answers with the public sources behind them.</p>
 ${Object.entries(groups).map(([g, list]) => `<h2>${esc(g)}</h2><ul class="guide-list">${list.map((s) => `<li><a href="${s.id}.html">${esc(plainTitle(s))}</a>${s.purpose ? ` — ${esc(s.purpose)}` : ""}</li>`).join("")}</ul>`).join("\n")}`
 }));
+
+// ---------- common questions ----------
+{
+  const csv = fs.readFileSync(path.join(ROOT, "docs/validation/VALIDATION-REGISTER.csv"), "utf8");
+  const rows = new Map();
+  for (const line of csv.split("\n").slice(1)) {
+    const cells = [...line.matchAll(/"((?:[^"]|"")*)"|([^,]*)/g)].filter((m, i, a) => m.index === 0 || line[m.index - 1] === ",").map((m) => (m[1] != null ? m[1].replace(/""/g, '"') : m[2]));
+    if (cells[0]) rows.set(cells[0], { sources: cells[7] || "", status: cells[10] || "" });
+  }
+  const siteText = ["js/sections.js", "js/products.js"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n").replace(/\\u2019|’/g, "'");
+  const ids = new Set(guides.map((s) => s.id));
+  for (const f of FAQ) {
+    const r = rows.get(f.vr);
+    if (!r || r.status !== "Consistent") throw new Error(`faq: ${f.vr} must be "Consistent" in the validation register (is ${r ? r.status : "missing"})`);
+    for (const [, url] of f.sources) if (!r.sources.split(/\s+/).includes(url)) throw new Error(`faq: ${url} is not a source listed for ${f.vr}`);
+    for (const phrase of f.site) if (!siteText.includes(phrase)) throw new Error(`faq: the guides do not say "${phrase}" (${f.vr})`);
+    if (!ids.has(f.guide)) throw new Error(`faq: unknown guide ${f.guide}`);
+  }
+  const url = `${SITE}guides/questions.html`;
+  const title = (id) => plainTitle(guides.find((s) => s.id === id));
+  const all = FAQ.map((f) => ({ q: f.q, a: f.a })).concat(ABOUT);
+  write("guides/questions.html", page({
+    rel: "guides/questions.html",
+    title: "Common emergency preparedness questions | SOS Emergency Solutions",
+    description: "Short answers on emergency water, food in a power outage, generators, carbon monoxide, smoke alarms, space heaters, floods, lightning and pets, with public sources.",
+    canonical: url,
+    depth: 1,
+    ld: [
+      { "@type": "FAQPage", "@id": url + "#faq", url, name: "Common emergency preparedness questions", ...pageRefs,
+        mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`], ["Common questions", url]])
+    ],
+    body: `<p class="crumb"><a href="./">All guides</a></p>
+<h1>Common emergency preparedness questions</h1>
+<p class="lede">Short answers taken from our guides. Each one links the public sources it was checked against and the full guide. Last checked ${FAQ_UPDATED}.</p>
+<p>This is general preparedness information, not medical or professional advice. Follow instructions from local officials and emergency services. For an immediate emergency in the United States, call 911.</p>
+${FAQ.map((f) => `<section><h2>${esc(f.q)}</h2>
+<p>${esc(f.a)}</p>
+<p class="sources">Sources: ${f.sources.map(([label, href]) => `<a href="${esc(href)}" rel="noopener noreferrer">${esc(label)}</a>`).join("; ")}. Full guide: <a href="${f.guide}.html">${esc(title(f.guide))}</a>.</p></section>`).join("\n")}
+<h2>About SOS Emergency Solutions</h2>
+${ABOUT.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
+<p>More: <a href="../privacy.html">Privacy</a> · <a href="./">All guides</a> · <a href="../index.html">Interactive guide</a></p>`
+  }));
+}
 
 // ---------- privacy ----------
 const aff = CONFIG.affiliate || {};
@@ -205,10 +272,11 @@ ${analyticsOn
 <h2>Changes</h2>
 <p>If this policy changes, the date above changes with it.</p>
 ${CONFIG.contactEmail ? `<h2>Contact</h2><p>Questions about privacy: <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a></p>` : ""}`;
-write("privacy.html", page({ rel: "privacy.html", title: "Privacy | SOS Emergency Solutions", description: "SOS Emergency Solutions does not collect personal information. What you enter stays on your device.", canonical: `${SITE}privacy.html`, body: privacyBody, depth: 0 }));
+write("privacy.html", page({ rel: "privacy.html", title: "Privacy | SOS Emergency Solutions", description: "SOS Emergency Solutions does not collect personal information. What you enter stays on your device.", canonical: `${SITE}privacy.html`, body: privacyBody, depth: 0,
+  ld: [{ "@type": "WebPage", "@id": `${SITE}privacy.html#page`, url: `${SITE}privacy.html`, name: "Privacy", ...pageRefs }] }));
 
 // ---------- sitemap and robots ----------
-const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id}.html`), `${SITE}privacy.html`];
+const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id}.html`), `${SITE}guides/questions.html`, `${SITE}privacy.html`];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 // Crawlers read robots.txt only at the root of a domain. On the github.io project address this file is
 // ignored, so the sitemap must be submitted in Google Search Console; with a custom domain it takes effect.

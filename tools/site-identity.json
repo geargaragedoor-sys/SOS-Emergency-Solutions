@@ -1,0 +1,6 @@
+{
+  "_readme": "Search engine and brand identity for tools/build.mjs. Fill in only real values: see docs/launch/SEARCH-CONSOLE-SETUP.md. Verification codes are public by design (they appear in the page), but add them only after the owner creates the Search Console or Bing Webmaster Tools property. sameAs lists only official profiles that exist and that the owner controls.",
+  "googleSiteVerification": "",
+  "bingSiteVerification": "",
+  "sameAs": []
+}

@@ -26,3 +26,13 @@ Owner email and entity (3) → accounts and D-U-N-S (8, which can take up to abo
 
 ## Website launch (fastest value)
 Items 1–2 need one approval and cost nothing. Item 4 needs one Google login. These three put the brand, the free guide and the search pages live within a day.
+
+## AI discovery and search (added 13 Dec 2026, branch `seo/ai-discovery`)
+Full audit: `docs/launch/AI-DISCOVERY-AUDIT-2026-12-13.md`. All free. Each step is gated on owner approval.
+| Step | Owner action | Result |
+|---|---|---|
+| A1 | Approve publishing the `seo/ai-discovery` pull request | Structured data on every page, sourced common-questions page, shorter home description |
+| A2 | Create Google Search Console and Bing Webmaster Tools properties (`docs/launch/SEARCH-CONSOLE-SETUP.md`) and send the two verification codes | Sitemap submitted; index and query data start |
+| A3 | Decide on the robots.txt location (audit section 4) and on training crawlers (section 2) | Root robots.txt takes effect (custom domain or user-site repo) |
+| A4 | None (Claude runs it) | AI visibility rounds at day 30, 60 and 90 (`docs/launch/AI-VISIBILITY-TESTING.md`) |
+| A5 | Decide whether internal planning documents stay in the public repository (audit section 9) | Privacy of outreach and plans |

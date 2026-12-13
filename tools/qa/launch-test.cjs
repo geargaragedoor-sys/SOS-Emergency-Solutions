@@ -103,13 +103,13 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     const site = urls[0];
-    check("sitemap lists the home page, guide index, every guide and privacy", urls.length >= 28 && urls.every((u) => u.startsWith(site)), urls.length + " URLs");
+    check("sitemap lists the home page, guide index, every guide and privacy", urls.length >= 29 && urls.every((u) => u.startsWith(site)), urls.length + " URLs");
     const { ctx, p, st } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     let bad = [];
     for (const u of urls) {
       const local = BASE + u.slice(site.length);
       const res = await p.goto(local);
-      const info = await p.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || document.title, scripts: document.scripts.length, ow: document.documentElement.scrollWidth - innerWidth, canon: (document.querySelector('link[rel=canonical]') || {}).href, csp: (window.__csp || []).length }));
+      const info = await p.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || document.title, scripts: [...document.scripts].filter((x) => x.type !== "application/ld+json").length, ow: document.documentElement.scrollWidth - innerWidth, canon: (document.querySelector('link[rel=canonical]') || {}).href, csp: (window.__csp || []).length }));
       if (!res.ok() || !info.h1 || info.ow > 0 || info.csp || info.canon !== u || (u !== site && info.scripts)) bad.push(u + " " + JSON.stringify(info));
     }
     check("every sitemap page loads with a heading, its own canonical address, no scripts, no sideways scroll on a phone", bad.length === 0, bad.slice(0, 2).join(" | "));
