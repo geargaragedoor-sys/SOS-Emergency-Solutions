@@ -9,6 +9,7 @@ exclude:
   - store
   - README.md
   - UPGRADE-NOTES.md
+  - SECURITY.md
   - package.json
   - package-lock.json
   - node_modules

@@ -39,7 +39,7 @@ Your plan stays with you
 • Works offline, so it is there when the internet is not
 
 Safety first
-Fuel-burning products are listed for awareness only, without shopping links, until their safety is verified for the home. Prices are planning estimates. SOS Emergency Solutions is an independent guide, not a government service and not medical advice. In an emergency in the United States, call 911.
+Fuel-burning products are listed for awareness only, without shopping links, until their safety is verified for the home. Prices are planning estimates. SOS Emergency Solutions is an independent guide, not a government service and not medical advice. It is not a medical device and does not diagnose or treat any condition; ask a healthcare professional for medical advice. In an emergency in the United States, call 911.
 
 ## Apple App Store
 - **Subtitle** (23/30): Be prepared, not scared

@@ -124,6 +124,23 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     check("guide pages: header links at least 40px tall", smallTargets === 0);
     await ctx.close();
   }
+
+  // 7. Medical form can be erased from the device, only after confirmation
+  {
+    const { ctx, p, st } = await open();
+    await p.goto(BASE + "index.html#medical"); await p.waitForSelector("#meds");
+    await p.fill("#meds", "TEST medication 5 mg"); await p.click("#saveMed");
+    const saved = await p.evaluate(() => (JSON.parse(localStorage.getItem("sos_med") || "{}").meds || ""));
+    p.once("dialog", (d) => d.dismiss()); await p.click("#clearMed");
+    const keptOnCancel = await p.evaluate(() => (JSON.parse(localStorage.getItem("sos_med") || "{}").meds || ""));
+    p.once("dialog", (d) => d.accept()); await p.click("#clearMed");
+    const after = await p.evaluate(() => localStorage.getItem("sos_med"));
+    const field = await p.inputValue("#meds");
+    await p.reload(); await p.waitForSelector("#meds");
+    const afterReload = await p.inputValue("#meds");
+    check("medical form: cancel keeps it, confirm erases it from the device", saved === "TEST medication 5 mg" && keptOnCancel === saved && after === "{}" && field === "" && afterReload === "" && !st.errors.length, JSON.stringify({ saved, keptOnCancel, after, field, afterReload, e: st.errors }));
+    await ctx.close();
+  }
   check("robots.txt points to the sitemap", /Sitemap: .*sitemap\.xml/.test(fs.readFileSync(path.join(ROOT, "robots.txt"), "utf8")));
   check("_config.yml keeps internal folders off the website", ["docs", "tools", "app", "store"].every((d) => new RegExp("- " + d + "\\b").test(fs.readFileSync(path.join(ROOT, "_config.yml"), "utf8"))));
 

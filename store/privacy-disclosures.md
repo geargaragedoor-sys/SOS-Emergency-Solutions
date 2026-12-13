@@ -5,7 +5,7 @@ These answers describe the app exactly as built, with default settings: no analy
 ## Google Play — Data safety form
 - Does your app collect or share any of the required user data types? **No**
 - Is all user data encrypted in transit? **Not applicable** (no data is transmitted)
-- Do you provide a way for users to request that their data be deleted? **Not applicable**. All data stays on the device and is removed when the app is uninstalled or the app's storage is cleared.
+- Do you provide a way for users to request that their data be deleted? **Not applicable**. All data stays on the device and is removed when the app is uninstalled or the app's storage is cleared. The medical form has an Erase button. The Android app excludes its data from Google backup and device-to-device transfer (`android:allowBackup="false"` and `data_extraction_rules.xml`). Confirm this answer with privacy counsel before submission (see docs/validation/LEGAL-AND-STORE.md).
 - Data shared with third parties: **None**
 - Ads: **No, the app contains no ads**
 - Target audience: **18 and over** (general audience; not designed for children)
