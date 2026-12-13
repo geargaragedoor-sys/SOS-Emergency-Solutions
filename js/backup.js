@@ -39,8 +39,9 @@
 
   function typeOf(v) { return Array.isArray(v) ? "array" : v === null ? "null" : typeof v; }
 
-  const MAX_TEXT = 2000; // characters kept per text field
+  const MAX_TEXT = 20000; // characters kept per text field (well above anything typed in practice)
   const MAX_ITEMS = 2000; // contacts or inventory notes kept
+  const MED_FIELDS = ["medName", "meds", "allergies", "conditions", "devices", "doctors", "pharmacy", "insurance", "medContacts"];
   function str(v) { return typeof v === "string" ? v.slice(0, MAX_TEXT) : ""; }
   function id(v, i) { return Number.isSafeInteger(v) && v >= 0 ? v : i + 1; }
 
@@ -64,12 +65,13 @@
     sos_own: flags, sos_check: flags,
     sos_med: function (v) {
       const out = {};
-      Object.keys(v).forEach(function (k) { if (/^[A-Za-z]{1,40}$/.test(k) && typeof v[k] === "string") out[k] = str(v[k]); });
+      MED_FIELDS.forEach(function (k) { if (Object.prototype.hasOwnProperty.call(v, k) && typeof v[k] === "string") out[k] = str(v[k]); });
       return out;
     },
     sos_water: function (v) {
       const num = function (x, d, lo, hi) { x = Number(x); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
-      return { people: num(v.people, 1, 1, 20), days: num(v.days, 3, 1, 30), extra: num(v.extra, 0, 0, 200) };
+      // Wide limits: only nonsense is corrected, never a value a person could have entered.
+      return { people: num(v.people, 1, 1, 10000), days: num(v.days, 3, 1, 3650), extra: num(v.extra, 0, 0, 1000000) };
     },
     sos_textsize: function (v) { return Number.isFinite(v) ? Math.min(2, Math.max(0, Math.round(v))) : 0; }
   };
@@ -118,7 +120,10 @@
     let h;
     try { h = JSON.parse(text); } catch (e) { throw err("bad-file", "This is not an SOS backup file."); }
     if (!h || h.format !== FORMAT || !h.kdf || !h.cipher) throw err("bad-file", "This is not an SOS backup file.");
-    if (h.version !== VERSION) throw err("bad-version", "This backup was made by a newer version of SOS. Update the app or open the website, then try again.");
+    if (h.version !== VERSION) {
+      if (Number.isInteger(h.version) && h.version > VERSION) throw err("bad-version", "This backup was made by a newer version of SOS. Update the app or open the website, then try again.");
+      throw err("bad-file", "This backup file uses settings SOS does not accept.");
+    }
     const it = h.kdf.iterations;
     if (h.kdf.name !== "PBKDF2" || h.kdf.hash !== "SHA-256" || h.cipher.name !== "AES-GCM" || !Number.isInteger(it) || it < MIN_ITER || it > MAX_ITER) {
       throw err("bad-file", "This backup file uses settings SOS does not accept.");

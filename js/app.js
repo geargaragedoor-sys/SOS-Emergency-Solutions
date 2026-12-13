@@ -450,6 +450,18 @@
     return out;
   }
 
+  // Removes encrypted backup copies the app left in its private cache after earlier shares.
+  function clearCachedBackups() {
+    const fsys = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+    if (!fsys || typeof fsys.readdir !== "function" || typeof fsys.deleteFile !== "function") return Promise.resolve();
+    return Promise.resolve().then(function () { return fsys.readdir({ path: "", directory: "CACHE" }); })
+      .then(function (res) {
+        const names = ((res && res.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; })
+          .filter(function (n) { return typeof n === "string" && /^sos-backup-[\d-]+\.json$/.test(n); });
+        return Promise.all(names.map(function (n) { return Promise.resolve(fsys.deleteFile({ path: n, directory: "CACHE" })).catch(function () {}); }));
+      }).catch(function () {});
+  }
+
   function deliverBackup(text, name) {
     const cap = window.Capacitor;
     const plugins = cap && cap.Plugins;
@@ -459,9 +471,12 @@
         if (typeof plugins.Filesystem.deleteFile !== "function") return Promise.resolve();
         return Promise.resolve().then(function () { return plugins.Filesystem.deleteFile({ path: name, directory: "CACHE" }); }).catch(function () {});
       };
-      return plugins.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" })
+      // After a share, the receiving app may still be reading the file, so it is kept until the next save
+      // or the next start of the app (clearCachedBackups). A cancelled share deletes it at once.
+      return clearCachedBackups()
+        .then(function () { return plugins.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }); })
         .then(function (res) { return plugins.Share.share({ title: name, url: res.uri, dialogTitle: "Save your SOS backup" }); })
-        .then(function () { return removeCopy().then(function () { return "Choose where to keep the file in the window that opened. Then delete any copy you do not need."; }); },
+        .then(function () { return "Choose where to keep the file in the window that opened. Then delete any copy you do not need."; },
           function (e) {
             return removeCopy().then(function () {
               const cancelled = /cancel/i.test(String(e && (e.message || e.code || e)));
@@ -491,20 +506,29 @@
       .then(function () { btn.disabled = false; });
   }
 
-  // Writes every key or none: if one write fails, the earlier values are put back.
+  // Writes every key or none. Returns { ok } on success, or { ok: false, intact } where intact says
+  // whether every earlier value was verified to be back in place.
   function writeAll(values) {
     const keys = Object.keys(values);
-    if (memoryMode) { keys.forEach(function (k) { memory[k] = JSON.stringify(values[k]); }); showStorageNotice(); return true; }
+    if (memoryMode) { keys.forEach(function (k) { memory[k] = JSON.stringify(values[k]); }); showStorageNotice(); return { ok: true }; }
     const before = {};
     try {
       keys.forEach(function (k) { before[k] = localStorage.getItem(k); });
-      keys.forEach(function (k) { localStorage.setItem(k, JSON.stringify(values[k])); });
-      return true;
     } catch (x) {
-      keys.forEach(function (k) {
-        try { if (before[k] === null || before[k] === undefined) localStorage.removeItem(k); else localStorage.setItem(k, before[k]); } catch (y) {}
-      });
-      return false;
+      return { ok: false, intact: true }; // nothing was written yet
+    }
+    const written = [];
+    try {
+      keys.forEach(function (k) { localStorage.setItem(k, JSON.stringify(values[k])); written.push(k); });
+      return { ok: true };
+    } catch (x) {
+      // Undo only what was written: first remove those keys (newest first) to free space,
+      // then put the earlier values back. They fitted before, so they fit again.
+      written.slice().reverse().forEach(function (k) { try { localStorage.removeItem(k); } catch (y) {} });
+      written.forEach(function (k) { try { if (before[k] !== null) localStorage.setItem(k, before[k]); } catch (y) {} });
+      let intact = true;
+      try { keys.forEach(function (k) { if (localStorage.getItem(k) !== before[k]) intact = false; }); } catch (y) { intact = false; }
+      return { ok: false, intact: intact };
     }
   }
 
@@ -521,6 +545,7 @@
         const when = res.created ? " made on " + res.created.slice(0, 10) : "";
         const summary = c.length + " contact(s), " + inv.length + " inventory note(s), medical form " + (Object.keys(med).some(function (k) { return med[k]; }) ? "filled in" : "empty");
         if (!window.confirm("Replace the information on this device with the backup" + when + " (" + summary + ")? What is on this device now will be overwritten. This cannot be undone.")) {
+          pass.value = "";
           backupStatus("bkRestoreStatus", "Restore cancelled. Nothing on this device was changed.");
           return;
         }
@@ -532,9 +557,12 @@
         const size = e.sos_textsize ? Math.max(0, Math.min(2, Number(get("sos_textsize", 0)) || 0)) : (e.sos_large ? (get("sos_large", false) ? 1 : 0) : null);
         if (size !== null) { next.sos_textsize = size; next.sos_large = size >= 1; }
         if (e.sos_contrast) next.sos_contrast = !!get("sos_contrast", false);
-        if (!writeAll(next)) {
+        const result = writeAll(next);
+        if (!result.ok) {
           pass.value = "";
-          backupStatus("bkRestoreStatus", "This device could not save the backup (storage is full or blocked). Nothing on this device was changed.", false);
+          backupStatus("bkRestoreStatus", result.intact
+            ? "This device could not save the backup (storage is full or blocked). Nothing on this device was changed."
+            : "This device could not save the backup, and some earlier information may not have been put back. Your information as it was is still on this page: before closing it, use \u201cSave an encrypted backup file\u201d above, then free up storage and try again.", false);
           return;
         }
         owned = next.sos_own; checks = next.sos_check; contacts = c; inventory = inv; medical = med; waterPrefs = next.sos_water;
@@ -933,7 +961,28 @@
     foot.appendChild(div);
   }
 
+  // Another tab changed saved information (for example a restore): reload it here, so this tab
+  // does not later save its older copy over the newer one.
+  function reloadState() {
+    owned = safeGet("sos_own", {}); checks = safeGet("sos_check", {}); contacts = safeGet("sos_c", []);
+    inventory = safeGet("sos_inv", []); medical = safeGet("sos_med", {});
+    waterPrefs = safeGet("sos_water", { people: 1, days: 3, extra: 0 });
+    const large = safeGet("sos_large", false);
+    setTextSize(safeGet("sos_textsize", large ? 1 : 0));
+    setContrast(safeGet("sos_contrast", false));
+  }
+  window.addEventListener("storage", function (e) {
+    if (memoryMode || (e.key !== null && !/^sos_/.test(e.key))) return;
+    reloadState();
+    const a = document.activeElement;
+    if (a && (a.tagName === "TEXTAREA" || a.tagName === "SELECT" || (a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "radio"))) return;
+    const y = window.scrollY;
+    show(location.hash.replace("#", "") || "home");
+    window.scrollTo(0, y);
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
+    clearCachedBackups();
     renderNav();
     bind();
     if (memoryMode) showStorageNotice();

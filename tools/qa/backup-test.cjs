@@ -17,7 +17,8 @@ async function newCtx(b, outside) {
   });
   return ctx;
 }
-const storage = (p) => p.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; });
+// Snapshot with keys sorted, so comparisons check keys and values, not the order the browser lists them in.
+const storage = (p) => p.evaluate(() => { const o = {}; const ks = []; for (let i = 0; i < localStorage.length; i++) ks.push(localStorage.key(i)); ks.sort().forEach(k => { o[k] = localStorage.getItem(k); }); return o; });
 async function status(p, id) { await p.waitForFunction((i) => { const t = document.getElementById(i).textContent; return t && !/Encrypting|Unlocking/.test(t); }, id, { timeout: 30000 }); return p.textContent("#" + id); }
 async function restore(p, buf, pass, dialog) {
   await p.goto(BASE + "index.html#backup"); await p.waitForSelector("#bkFile");
@@ -99,7 +100,7 @@ async function restore(p, buf, pass, dialog) {
   r = await restore(p, JSON.stringify(newer), "correct horse battery", "accept");
   check("restore: a backup from a newer version gives a clear message", /newer version/.test(r.s), r.s);
   r = await restore(p, file, "correct horse battery", "dismiss");
-  check("restore: confirmation shows what the file holds; cancelling changes nothing", /1 contact\(s\), 1 inventory note\(s\), medical form filled in/.test(r.asked || "") && /cancelled/.test(r.s) && JSON.stringify(await storage(p)) === JSON.stringify(before), r.asked);
+  check("restore: confirmation shows what the file holds; cancelling changes nothing and clears the passphrase", /1 contact\(s\), 1 inventory note\(s\), medical form filled in/.test(r.asked || "") && /cancelled/.test(r.s) && JSON.stringify(await storage(p)) === JSON.stringify(before) && (await p.inputValue("#bkOpenPass")) === "", r.asked);
   r = await restore(p, file, "correct horse battery", "accept");
   const after = await storage(p);
   const same = ["sos_c", "sos_med", "sos_inv", "sos_check", "sos_own"].every(k => after[k] === original[k]);
@@ -172,6 +173,79 @@ async function restore(p, buf, pass, dialog) {
   await ctx.setOffline(false);
   await ctx.close();
 
+  // Restore integrity under storage failures (second independent review, N1 and N2).
+  ctx = await newCtx(b, outside); p = await ctx.newPage();
+  await p.goto(BASE + "index.html#backup"); await p.waitForSelector("#bkFile");
+  const big = (n, pre) => JSON.stringify(Object.fromEntries(Array.from({ length: n }, (_, i) => [pre + String(i).padStart(14, "0"), true])));
+  // Device: large owned list, small ticks. Backup: small owned list, large ticks, large contacts.
+  await p.evaluate(({ own }) => { localStorage.clear(); localStorage.setItem("sos_own", own); localStorage.setItem("sos_check", "{}"); localStorage.setItem("sos_c", JSON.stringify([{ id: 1, name: "Keep Me", phone: "555-0199", note: "" }])); }, { own: big(2000, "own") });
+  await p.reload(); await p.waitForSelector("#bkFile");
+  const quotaFile = await p.evaluate(async ({ chk }) => window.SOS_BACKUP.encrypt({ sos_own: "{}", sos_check: chk, sos_c: JSON.stringify([{ id: 1, name: "New", phone: "1", note: "x".repeat(15000) }, { id: 2, name: "New2", phone: "2", note: "y".repeat(15000) }]) }, "quota phrase ok"), { chk: big(1600, "chk") });
+  const snap0 = await storage(p);
+  // Simulated quota: any write that would take storage past its current size plus a small margin fails.
+  await p.evaluate(() => {
+    const size = () => { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + localStorage.getItem(k).length; } return n; };
+    const limit = size() + 20; const orig = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) { const old = this.getItem(k); if (size() - (old === null ? 0 : k.length + old.length) + k.length + String(v).length > limit) throw new DOMException("full", "QuotaExceededError"); return orig.call(this, k, v); };
+  });
+  r = await restore(p, quotaFile, "quota phrase ok", "accept");
+  check("restore under a full quota: a shrinking key followed by a growing key is undone completely; storage identical and the page says nothing changed",
+    /Nothing on this device was changed/.test(r.s) && JSON.stringify(await storage(p)) === JSON.stringify(snap0), r.s);
+  await p.reload(); await p.waitForSelector("#bkFile");
+  // A read error while the current values are being recorded: nothing is written and nothing deleted.
+  await p.evaluate(() => { const orig = Storage.prototype.getItem; Storage.prototype.getItem = function (k) { if (window.__failRead && k === "sos_c") throw new DOMException("blocked", "SecurityError"); return orig.call(this, k); }; });
+  await p.setInputFiles("#bkFile", { name: "sos-backup.json", mimeType: "application/json", buffer: Buffer.from(file) });
+  await p.fill("#bkOpenPass", "correct horse battery");
+  await p.evaluate(() => { window.__failRead = true; });
+  p.once("dialog", d => d.accept()); await p.click("#bkRestore");
+  const readMsg = await status(p, "bkRestoreStatus");
+  await p.evaluate(() => { window.__failRead = false; });
+  check("restore: a read error before writing deletes nothing; storage identical and the page says nothing changed",
+    /Nothing on this device was changed/.test(readMsg) && JSON.stringify(await storage(p)) === JSON.stringify(snap0), readMsg);
+  await p.reload(); await p.waitForSelector("#bkFile");
+  // Double failure: the write fails and so does every attempt to undo it. The page must not claim nothing changed.
+  await p.evaluate(() => {
+    const set = Storage.prototype.setItem, rem = Storage.prototype.removeItem; let n = 0;
+    Storage.prototype.setItem = function (k, v) { if (window.__dbl) { n++; if (n > 1) throw new DOMException("full", "QuotaExceededError"); } return set.call(this, k, v); };
+    Storage.prototype.removeItem = function (k) { if (window.__dbl) throw new DOMException("blocked", "SecurityError"); return rem.call(this, k); };
+  });
+  await p.setInputFiles("#bkFile", { name: "sos-backup.json", mimeType: "application/json", buffer: Buffer.from(file) });
+  await p.fill("#bkOpenPass", "correct horse battery");
+  await p.evaluate(() => { window.__dbl = true; });
+  p.once("dialog", d => d.accept()); await p.click("#bkRestore");
+  const dblMsg = await status(p, "bkRestoreStatus");
+  await p.evaluate(() => { window.__dbl = false; });
+  check("restore: if the undo also fails, the page says so honestly and tells the person to save a backup of what is shown",
+    /may not have been put back/.test(dblMsg) && /Save an encrypted backup file/.test(dblMsg) && !/Nothing on this device was changed/.test(dblMsg), dblMsg);
+  await ctx.close();
+
+  // Two tabs: after a restore in one tab, the other tab picks up the restored data and does not overwrite it (N3).
+  ctx = await newCtx(b, outside);
+  const tabA = await ctx.newPage(); const tabB = await ctx.newPage();
+  await tabB.goto(BASE + "index.html#contacts"); await tabB.fill("#cname", "Stale Tab"); await tabB.fill("#cphone", "555-0000"); await tabB.click("#addContact");
+  await tabB.goto(BASE + "index.html#firstbin");
+  r = await restore(tabA, file, "correct horse battery", "accept");
+  await tabB.waitForTimeout(500);
+  await tabB.check('[data-check="fr-1"]');
+  const both = JSON.parse(await tabB.evaluate(() => localStorage.getItem("sos_c")));
+  check("two open tabs: the other tab reloads restored data and its next change does not bring back its older copy",
+    /Restored/.test(r.s) && both.length === 1 && both[0].name === "Ann " + SENT && JSON.parse(await tabB.evaluate(() => localStorage.getItem("sos_check")))["fr-1"] === true, JSON.stringify(both));
+  await ctx.close();
+
+  // Long text that production allows is kept, and only the 9 medical form fields are accepted (N4, N6).
+  ctx = await newCtx(b, outside); p = await ctx.newPage();
+  await p.goto(BASE + "index.html#backup"); await p.waitForSelector("#bkFile");
+  const longFile = await p.evaluate(async () => window.SOS_BACKUP.encrypt({
+    sos_c: JSON.stringify([{ id: 9, name: "Long", phone: "1", note: "n".repeat(2500) }]),
+    sos_med: JSON.stringify({ allergies: "a".repeat(3000), bkPass: "x", constructor: "y", toString: "z" }),
+    sos_water: JSON.stringify({ people: 50, days: 3, extra: 0 })
+  }, "long phrase ok"));
+  r = await restore(p, longFile, "long phrase ok", "accept");
+  const ls = await storage(p);
+  check("restore keeps long notes (2,500 and 3,000 characters) and water figures as entered; unknown medical keys are dropped",
+    /Restored/.test(r.s) && JSON.parse(ls.sos_c)[0].note.length === 2500 && JSON.parse(ls.sos_med).allergies.length === 3000 && Object.keys(JSON.parse(ls.sos_med)).join() === "allergies" && JSON.parse(ls.sos_water).people === 50, ls.sos_med && ls.sos_med.slice(0, 80));
+  await ctx.close();
+
   // A backup from a device that saved only the older sos_large setting still restores large text (finding 4).
   ctx = await newCtx(b, outside); p = await ctx.newPage();
   await p.goto(BASE + "index.html#backup"); await p.waitForSelector("#bkFile");
@@ -185,7 +259,11 @@ async function restore(p, buf, pass, dialog) {
   ctx = await newCtx(b, outside);
   await ctx.addInitScript(() => {
     window.Capacitor = { Plugins: {
-      Filesystem: { writeFile: async (o) => { window.__fs = o; return { uri: "file:///cache/" + o.path }; }, deleteFile: async (o) => { (window.__del = window.__del || []).push(o); } },
+      Filesystem: {
+        writeFile: async (o) => { window.__fs = o; const c = JSON.parse(localStorage.getItem("__cache") || "{}"); c[o.path] = 1; localStorage.setItem("__cache", JSON.stringify(c)); return { uri: "file:///cache/" + o.path }; },
+        deleteFile: async (o) => { (window.__del = window.__del || []).push(o); const c = JSON.parse(localStorage.getItem("__cache") || "{}"); delete c[o.path]; localStorage.setItem("__cache", JSON.stringify(c)); },
+        readdir: async () => ({ files: Object.keys(JSON.parse(localStorage.getItem("__cache") || "{}")).map(name => ({ name })) })
+      },
       Share: { share: async (o) => { window.__share = o; if (window.__cancel) throw new Error("Share canceled"); return {}; } }
     } };
   });
@@ -195,13 +273,16 @@ async function restore(p, buf, pass, dialog) {
   const appMsg = await status(p, "bkSaveStatus");
   const fsCall = await p.evaluate(() => window.__fs); const shareCall = await p.evaluate(() => window.__share);
   check("app: the encrypted file is written to the app's private cache and the share sheet opens", fsCall && fsCall.directory === "CACHE" && /^sos-backup-/.test(fsCall.path) && !fsCall.data.includes(SENT) && shareCall && shareCall.url === "file:///cache/" + fsCall.path && /Choose where to keep/.test(appMsg), appMsg);
-  const del1 = await p.evaluate(() => window.__del || []);
-  check("app: the temporary copy in the app cache is deleted after sharing", del1.length === 1 && del1[0].path === fsCall.path && del1[0].directory === "CACHE", JSON.stringify(del1));
+  const cached = () => p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("__cache") || "{}")));
+  check("app: after a share the copy is kept for the receiving app to read", (await cached()).includes(fsCall.path));
+  await p.reload(); await p.waitForSelector("#bkSave"); await p.waitForTimeout(300);
+  check("app: the next start of the app removes the earlier temporary copy", (await cached()).length === 0, JSON.stringify(await cached()));
+  await p.fill("#bkPass", "app phrase works"); await p.fill("#bkPass2", "app phrase works"); await p.click("#bkSave"); await status(p, "bkSaveStatus");
   await p.evaluate(() => { window.__cancel = true; window.__del = []; });
   await p.fill("#bkPass", "app phrase works"); await p.fill("#bkPass2", "app phrase works"); await p.click("#bkSave");
   const cancelMsg = await status(p, "bkSaveStatus");
   const del2 = await p.evaluate(() => window.__del || []);
-  check("app: cancelling the share sheet gives a plain message, deletes the copy and clears the passphrase", /cancelled/.test(cancelMsg) && del2.length === 1 && (await p.inputValue("#bkPass")) === "", cancelMsg);
+  check("app: cancelling the share sheet gives a plain message, deletes the copies and clears the passphrase", /cancelled/.test(cancelMsg) && del2.length >= 1 && (await cached()).length === 0 && (await p.inputValue("#bkPass")) === "", cancelMsg);
   await ctx.close();
   ctx = await newCtx(b, outside);
   await ctx.addInitScript(() => { window.Capacitor = { Plugins: {} }; });
