@@ -7,6 +7,8 @@ const FILES = [
   "./css/site.css",
   "./assets/logo.svg",
   "./assets/mark.svg",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/apple-touch-icon.png",
   "./assets/photos/hero.webp",
   "./assets/photos/hero-960.webp",
   "./assets/photos/checklists.webp",

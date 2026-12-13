@@ -1,0 +1,52 @@
+# SOS Emergency Solutions — project checkpoint
+
+**Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
+
+_Last updated: 13 Dec 2026 (launch and commercialization phase)._
+
+## Where things are
+| What | Where |
+|---|---|
+| Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `84e1085` |
+| Photo redesign | Branch `design/photo-match`, draft PR #4 (head `98cc132`). Approved-mockup comparison in `docs/visual-review/`. |
+| Launch prep | Branch `launch/prep`, draft PR stacked on #4 |
+| Public preview of a commit | `https://rawcdn.githack.com/geargaragedoor-sys/SOS-Emergency-Solutions/<full-commit-sha>/index.html` (GitHack shows a notice first; choose "Open the page") |
+
+## Hard rules from Christopher
+- No merge, publish or production change without his explicit approval. A merge needs his words for that merge.
+- No purchases, subscriptions, app publication or paid services without approval.
+- The free core stays free. Keep retailer links for fuel-burning products disabled until safety verification is done.
+- No ® unless registration is verified. No implied government affiliation. No unverified safety claims.
+- Do not claim offline or device testing beyond what was tested. Say plainly when testing was automated, not on physical devices.
+- No unnecessary third-party tracking. Personal and medical data stay on the device.
+- Use the approved mockup (`docs/visual-review/approved-mockup.png`) as the visual reference. Owner-supplied photos are in `assets/photos/`.
+
+## How the code works
+- `index.html` contains the app shell. `js/sections.js` holds the 29 guide sections, `js/products.js` the product records (held products have no links), and `js/app.js` the interface and saved data. The localStorage keys are `sos_own`, `sos_check`, `sos_c`, `sos_inv`, `sos_med`, `sos_water`, `sos_large`, `sos_textsize` and `sos_contrast`. **Never rename them.**
+- `js/config.js` holds the site address, contact email, analytics, affiliate, premium and institution settings, all off.
+- `tools/build.mjs` generates the security-policy head block, `guides/*.html`, `privacy.html`, `sitemap.xml` and `robots.txt`. **Run it after changing content or config.**
+- `sw.js` is the offline cache. Bump `CACHE` (now `sos-content-v5`) when cached files change.
+- `_config.yml` keeps `docs/`, `tools/`, `app/`, `store/` and the notes off the public site.
+- `app/` is the Capacitor 9 wrapper for Android and iOS (Node 24+). `store/` holds the listing, screenshots and privacy answers.
+
+## How to test (see `tools/qa/README.md`)
+`node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (26), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
+
+## Waiting on Christopher (the consolidated list)
+1. Approve releasing PR #4 and the launch PR to the live site (`docs/launch/RELEASE-RUNBOOK.md`).
+2. Provide a public contact or support email, and decide which legal entity publishes the apps.
+3. Accept the Android SDK License Agreement, so the Android test build can be produced.
+4. Later, when ready to pay:
+   - Google Play account ($25 once) and Apple Developer account ($99 per year);
+   - D-U-N-S number if publishing as a company;
+   - Search Console verification with his Google login.
+5. Optional: approve the editorial cleanup wording, choose reviewers for the 11 flagged guides, and Cloudflare and affiliate sign-ups.
+
+## Session log
+- **Dec 2026:**
+  - Redesign PR #2 published, then the phone header fix PR #3 (live `84e1085`).
+  - The owner rejected the cartoon art. The photo redesign was built (PR #4) and the final visual audit was done (`98cc132`).
+- **13 Dec 2026, launch phase (branch `launch/prep`):**
+  - Prelaunch audit (`docs/launch/PRELAUNCH-AUDIT.md`).
+  - Sourced claims, security policy, crawlable guides, privacy page, sitemap.
+  - Revenue hooks, all off; Capacitor apps; store kit; roadmap; in-repo QA suite.

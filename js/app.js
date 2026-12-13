@@ -70,7 +70,17 @@
   let medical = safeGet("sos_med", {});
   let waterPrefs = safeGet("sos_water", { people: 1, days: 3, extra: 0 });
 
+  // Ask the browser to keep saved plans even when storage runs low or the site is not visited for a while
+  // (Safari otherwise may clear website storage after seven days without a visit). Browsers may decline.
+  let persistAsked = false;
+  function askPersistentStorage() {
+    if (persistAsked) return;
+    persistAsked = true;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+  }
+
   function persist() {
+    askPersistentStorage();
     safeSet("sos_own", owned);
     safeSet("sos_check", checks);
     safeSet("sos_c", contacts);
@@ -773,7 +783,8 @@
     show(start);
     applyInstitution();
     loadAnalytics();
-    if ("serviceWorker" in navigator) {
+    // The Android and iOS apps ship every file inside the app, so they need no offline cache of their own.
+    if ("serviceWorker" in navigator && !window.Capacitor) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("sw.js").catch(function () {});
       });
