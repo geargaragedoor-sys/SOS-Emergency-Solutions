@@ -1,0 +1,119 @@
+{
+  "generated": "2026-12-13",
+  "summary": {
+    "products": 260,
+    "held": 12,
+    "pending": 27,
+    "live": 221,
+    "recallCategoryLive": 32,
+    "withClaimWords": 29,
+    "withBrands": 4,
+    "recallCategoryNoSafetyNote": 0
+  },
+  "categories": {
+    "fuel-burning equipment": {
+      "total": 14,
+      "live": 5,
+      "ids": [
+        "LP-02",
+        "LP-10",
+        "LP-17",
+        "LP-18",
+        "EC-STERNO",
+        "EC-WICK",
+        "EC-STAND",
+        "EC-CHAF",
+        "EC-RECHAF",
+        "EC-BUTANE",
+        "EC-BUTFUEL",
+        "EC-ALC",
+        "EC-ALCFUEL",
+        "WM-HBLANK"
+      ]
+    },
+    "power bank / lithium battery": {
+      "total": 7,
+      "live": 7,
+      "ids": [
+        "LP-07",
+        "LP-13",
+        "LP-14",
+        "LP-15",
+        "LP-16",
+        "EC-KETTLE",
+        "CM-SOLARP"
+      ]
+    },
+    "smoke / CO alarm": {
+      "total": 4,
+      "live": 4,
+      "ids": [
+        "LP-19",
+        "LP-20",
+        "LP-21",
+        "EC-MON"
+      ]
+    },
+    "medication / medical supply": {
+      "total": 11,
+      "live": 9,
+      "ids": [
+        "EF-19",
+        "WM-THERM",
+        "SN-ALERT",
+        "MD-KIT",
+        "MD-PILL",
+        "MD-CARRIER",
+        "MD-THERM",
+        "MD-OX",
+        "MD-ABOINT",
+        "PT-FAID",
+        "PT-PBAG"
+      ]
+    },
+    "fire extinguisher": {
+      "total": 1,
+      "live": 1,
+      "ids": [
+        "EC-EXT"
+      ]
+    },
+    "heated blanket / heating pad": {
+      "total": 5,
+      "live": 5,
+      "ids": [
+        "WM-HAND",
+        "WM-TOE",
+        "WM-BOTTLE",
+        "WM-HBLANK",
+        "VH-12BL"
+      ]
+    },
+    "space heater": {
+      "total": 1,
+      "live": 1,
+      "ids": [
+        "WM-EHEAT"
+      ]
+    },
+    "hand sanitizer": {
+      "total": 1,
+      "live": 1,
+      "ids": [
+        "SH-SANI"
+      ]
+    }
+  },
+  "categoryNotes": {
+    "power bank / lithium battery": "CPSC: many power bank recalls and warnings, several sold on Amazon (Casely 2026, one death; Yiisonger; NEWDERY).",
+    "space heater": "CPSC 2026: DREO DR-HSH015 and Vornado SRTH heater recalls.",
+    "generator": "CPSC 2026: Generac portable generator recall 26-407 (fuel leak).",
+    "fire extinguisher": "CPSC 2017/2018: Kidde plastic-handle extinguishers, 37.8 million units, one death.",
+    "hand sanitizer": "FDA: methanol and subpotent hand sanitizer warnings; FDA points to its recalls database.",
+    "smoke / CO alarm": "Alarms are life-safety devices; check the CPSC recall database for the exact model.",
+    "fuel-burning equipment": "Links held by design until residential suitability and approved fuel are verified (SOS-17).",
+    "heated blanket / heating pad": "Burn risk for older adults and people with reduced sensation; check recalls per model.",
+    "infant / child product": "Children's products have their own CPSC rules; check recalls per model.",
+    "medication / medical supply": "Medical claims need care (FDA, Apple 1.4.1, Google Play health policy)."
+  }
+}

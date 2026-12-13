@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v4";
+const CACHE = "sos-content-v7";
 const FILES = [
   "./",
   "./index.html",
@@ -7,6 +7,8 @@ const FILES = [
   "./css/site.css",
   "./assets/logo.svg",
   "./assets/mark.svg",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/apple-touch-icon.png",
   "./assets/photos/hero.webp",
   "./assets/photos/hero-960.webp",
   "./assets/photos/checklists.webp",
@@ -21,6 +23,7 @@ const FILES = [
   "./assets/fonts/fira-sans-latin-700-normal.woff2",
   "./assets/fonts/fira-sans-latin-800-normal.woff2",
   "./assets/fonts/fira-sans-latin-800-italic.woff2",
+  "./js/config.js",
   "./js/products.js",
   "./js/sections.js",
   "./js/app.js",

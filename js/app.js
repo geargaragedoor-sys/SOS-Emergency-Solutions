@@ -3,6 +3,25 @@
   const PRODUCTS = window.SOS_PRODUCTS || [];
   const MAP = window.SOS_PRODUCT_MAP || {};
   const SECTIONS = window.SOS_SECTIONS || [];
+  const CONFIG = window.SOS_CONFIG || {};
+  const AFF = CONFIG.affiliate || {};
+  const AFF_ON = !!AFF.enabled && !!(AFF.amazonTag || AFF.walmartTemplate);
+
+  // Affiliate codes are added only when switched on in js/config.js. Held products never have links.
+  function retailerUrl(url) {
+    if (!AFF_ON) return url;
+    try {
+      const u = new URL(url);
+      if (AFF.amazonTag && /(^|\.)amazon\.com$/.test(u.hostname)) { u.searchParams.set("tag", AFF.amazonTag); return u.toString(); }
+      if (AFF.walmartTemplate && /(^|\.)walmart\.com$/.test(u.hostname)) return AFF.walmartTemplate.replace("{url}", encodeURIComponent(url));
+    } catch (e) {}
+    return url;
+  }
+  function retailerRel(url) {
+    return AFF_ON && retailerUrl(url) !== url ? "sponsored noopener noreferrer" : "noopener noreferrer";
+  }
+  // Future paid extras ask this. Nothing in the free core calls it.
+  window.SOS_FEATURE = function (name) { return !!(CONFIG.features && CONFIG.features[name]); };
 
   let memoryMode = false;
   const memory = {};
@@ -51,7 +70,17 @@
   let medical = safeGet("sos_med", {});
   let waterPrefs = safeGet("sos_water", { people: 1, days: 3, extra: 0 });
 
+  // Ask the browser to keep saved plans even when storage runs low or the site is not visited for a while
+  // (Safari otherwise may clear website storage after seven days without a visit). Browsers may decline.
+  let persistAsked = false;
+  function askPersistentStorage() {
+    if (persistAsked) return;
+    persistAsked = true;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
+  }
+
   function persist() {
+    askPersistentStorage();
     safeSet("sos_own", owned);
     safeSet("sos_check", checks);
     safeSet("sos_c", contacts);
@@ -116,8 +145,8 @@
       whereHtml = escapeHtml(p.whereText || "Pending verification.");
     } else {
       whereHtml = '<span class="links">' + p.where.map(function (link) {
-        return '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
-      }).join("") + "</span>";
+        return '<a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(link.label) + "</a>";
+      }).join("") + "</span>" + (AFF_ON ? '<span class="aff-note">' + escapeHtml(AFF.disclosure) + "</span>" : "");
     }
     const prep = p.prep ? '<span class="prep">' + escapeHtml(p.prep) + "</span>" : "";
     const tier = p.tier ? '<span class="tier">' + escapeHtml(p.tier) + "</span>" : "";
@@ -355,7 +384,8 @@
       '<div class="card"><div class="warning">This form stays in this browser. It is not sent to SOS, a clinic, or an insurer. Anyone who can open this device can read it. Do not use a shared computer if that concerns you.</div>' +
       inputs +
       '<button type="button" class="primary" id="saveMed">Save on this device</button> ' +
-      '<button type="button" class="secondary print-btn">Print form</button></div>'
+      '<button type="button" class="secondary print-btn">Print form</button> ' +
+      '<button type="button" class="secondary" id="clearMed">Erase this form</button></div>'
     );
   }
 
@@ -660,6 +690,13 @@
         show("inventory");
       } else if (t.id === "saveMed") {
         saveMedical();
+      } else if (t.id === "clearMed") {
+        if (!window.confirm("Erase the medical form from this device? This cannot be undone.")) return;
+        medical = {};
+        persist();
+        show("medical");
+        const done = document.getElementById("clearMed");
+        if (done) done.textContent = "Erased from this device";
       } else if (t.classList.contains("print-btn")) {
         window.print();
       } else if (t.closest && t.closest(".guide-list button[data-s]")) {
@@ -717,6 +754,32 @@
     dups: window.SOS_PRODUCT_DUPS || []
   };
 
+  // Cookieless visitor counts, only when switched on in js/config.js and never for visitors who opt out.
+  function loadAnalytics() {
+    const a = CONFIG.analytics || {};
+    const optOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+    // Never in the Android or iOS app: the app stores medical records and promises no third parties.
+    if (optOut || window.Capacitor || !/^https?:$/.test(location.protocol)) return;
+    if (a.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(a.cloudflareToken || "")) {
+      const s = document.createElement("script");
+      s.defer = true;
+      s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", JSON.stringify({ token: a.cloudflareToken }));
+      document.head.appendChild(s);
+    }
+  }
+
+  // Institutional licence: a small "Provided by" line. The guide itself is unchanged.
+  function applyInstitution() {
+    const inst = CONFIG.institution;
+    const foot = document.querySelector("footer.site .foot");
+    if (!inst || !inst.name || !foot) return;
+    const div = document.createElement("div");
+    div.className = "institution";
+    div.innerHTML = "<p><strong>Provided by " + escapeHtml(inst.name) + "</strong>" + (inst.contact ? "<br>" + escapeHtml(inst.contact) : "") + "</p>";
+    foot.appendChild(div);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderNav();
     bind();
@@ -727,7 +790,10 @@
     setContrast(safeGet("sos_contrast", false));
     const start = location.hash.replace("#", "") || "home";
     show(start);
-    if ("serviceWorker" in navigator) {
+    applyInstitution();
+    loadAnalytics();
+    // The Android and iOS apps ship every file inside the app, so they need no offline cache of their own.
+    if ("serviceWorker" in navigator && !window.Capacitor) {
       window.addEventListener("load", function () {
         navigator.serviceWorker.register("sw.js").catch(function () {});
       });

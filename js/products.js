@@ -351,7 +351,7 @@
       what: "Appliance thermometer — a thermometer for the refrigerator or freezer, not a medical thermometer.",
       cost: "$5–12 (estimate)",
       why: "Shows whether cold food is still in a safe range during an outage.",
-      safety: "An unopened refrigerator generally stays cold about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Perishable food held above 40°F for more than 2 hours should be discarded. Never taste food to test it. Confirm these time rules with current USDA or CDC guidance before you rely on them." }),
+      safety: "An unopened refrigerator generally stays cold about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Perishable food held above 40°F for more than 2 hours should be discarded. Never taste food to test it. Source: USDA Food Safety and Inspection Service. Follow local health instructions if they differ." }),
 
     /* ---------- SOS-04 Cooking (non-fuel and fuel-held) ---------- */
     P({ id: "EC-MON", name: "Continuous digital carbon monoxide monitor", tier: "Optional supplement", visual: "safety", links: "packed", query: "continuous low level carbon monoxide monitor", tags: ["safety", "cook"],
