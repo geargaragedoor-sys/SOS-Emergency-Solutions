@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 13 Dec 2026 (security hardening phase)._
+_Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
 
 ## Where things are
 | What | Where |
@@ -32,10 +32,10 @@ _Last updated: 13 Dec 2026 (security hardening phase)._
 - `app/` is the Capacitor 9 wrapper for Android and iOS (Node 24+). `store/` holds the listing, screenshots and privacy answers.
 
 ## How to test (see `tools/qa/README.md`)
-`node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (27), static security checks (17), browser security tests (11), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
+`node tools/qa/run-all.mjs` runs the build check, the functional suite (55 checks, 57 with the upgrade test), the launch checks (27), static security checks (17), browser security tests (11), rollback rehearsal (8, with `UPGRADE_SWAP_DIR`), header overlap (24 widths × 3 text sizes), devices, and the no-flash check. Last run: **all passed** (13 Dec 2026).
 
 ## Waiting on Christopher (the consolidated list)
-1. Approve releasing PR #4 and the launch PR to the live site (`docs/launch/RELEASE-RUNBOOK.md`).
+1. Approve releasing PRs #4 to #7 together, top of the chain first (`docs/launch/RELEASE-RUNBOOK.md`).
 2. Provide a public contact or support email, and decide which legal entity publishes the apps.
 3. Accept the Android SDK License Agreement, so the Android test build can be produced.
 4. Later, when ready to pay:
@@ -44,7 +44,7 @@ _Last updated: 13 Dec 2026 (security hardening phase)._
    - Search Console verification with his Google login.
 5. Optional: approve the editorial cleanup wording, choose reviewers for the 11 flagged guides, and Cloudflare and affiliate sign-ups.
 6. Validation phase (`docs/validation/FINDINGS.md` section 5): approve the content corrections, decide whether to engage the seven professional reviewers, confirm the Android no-backup choice, and engage privacy counsel before stores or affiliate links.
-7. Security phase (`docs/security/SECURITY-REGISTER.md`, owner actions): turn on GitHub secret scanning, push protection, Dependabot and private vulnerability reporting; add a `main` ruleset; confirm 2FA; choose the permanent domain and decide on Cloudflare; decide on the optional app lock.
+7. Security phase (`docs/security/SECURITY-REGISTER.md`, owner actions). GitHub security settings and the `main` ruleset were done 13 Dec 2026. Still open: optionally limit the ruleset bypass to pull requests (S-24); keep a monthly backup copy (S-26); confirm 2FA; choose the permanent domain and decide on Cloudflare; decide on the optional app lock.
 
 ## Session log
 - **Dec 2026:**
@@ -63,3 +63,8 @@ _Last updated: 13 Dec 2026 (security hardening phase)._
   - Fixes: no analytics inside the apps; Android HTTPS-only network config.
   - Added static security checks (17) and browser security tests (11) to `run-all`, a read-only CI workflow and Dependabot. Cache `sos-content-v7`.
   - Evaluations: storage encryption/PIN/biometrics, Cloudflare and custom domain, repository settings and recovery.
+- **13 Dec 2026, security settings and release preparation (branch `security/hardening`):**
+  - Christopher turned on the five GitHub security features and ruleset 29416991; all read back through the API (register S-07, S-08, S-18, S-20).
+  - Backup verified: mirror clone, bundle and restore all matched GitHub (S-26).
+  - Rollback rehearsed: release merges and revert in a scratch copy; new `tools/qa/rollback-test.cjs` 8/8 (S-25).
+  - Release runbook updated: merge #7→#6→#5→#4 so the required checks run on PR #4.

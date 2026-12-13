@@ -30,6 +30,7 @@ This checks that a visitor of the currently live version keeps their data after 
 3. Symlink `/tmp/swap/site` to `/tmp/swap/old`.
 4. Serve `/tmp/swap` on port 8078: `python3 -m http.server 8078`.
 5. Run with `UPGRADE_SWAP_DIR=/tmp/swap BASE=http://127.0.0.1:8077/ node tools/qa/site-test.cjs`, with the branch served on 8077.
+6. The same setup runs the rollback rehearsal: `UPGRADE_SWAP_DIR=/tmp/swap node tools/qa/rollback-test.cjs` (8 checks: save on the new release, roll back to the live version, roll forward; data must be unchanged). `run-all.mjs` runs it when `UPGRADE_SWAP_DIR` is set and skips it otherwise.
 
 ## Against the live site
 Set `BASE=https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/` for `launch-test.cjs`, `devices.cjs` and `site-test.cjs`.
