@@ -348,7 +348,7 @@
       return (
         '<div class="checklist-item spread"><div><strong>' + escapeHtml(c.name) + "</strong><br>" +
         escapeHtml(c.phone) + (c.note ? " · " + escapeHtml(c.note) : "") +
-        "</div><button type=\"button\" class=\"secondary\" data-del-contact=\"" + c.id + "\">Remove</button></div>"
+        "</div><button type=\"button\" class=\"secondary\" data-del-contact=\"" + escapeHtml(String(c.id)) + "\">Remove</button></div>"
       );
     }).join("") : '<p class="muted">No contacts yet.</p>';
     return (
@@ -394,7 +394,7 @@
   function renderInventory() {
     const rows = inventory.length ? inventory.map(function (item) {
       return '<div class="checklist-item spread"><span>' + escapeHtml(item.name) +
-        '</span><button type="button" class="secondary" data-del-inv="' + item.id + '">Remove</button></div>';
+        '</span><button type="button" class="secondary" data-del-inv="' + escapeHtml(String(item.id)) + '">Remove</button></div>';
     }).join("") : '<p class="muted">No extra notes yet.</p>';
     return (
       '<div class="card"><p class="muted">Use product cards for catalog items. Use this list for anything else you want to remember.</p>' +
@@ -455,9 +455,19 @@
     const plugins = cap && cap.Plugins;
     if (cap && plugins && plugins.Filesystem && plugins.Share) {
       // In the Android and iOS apps: write to the app's private cache, then open the system share sheet.
+      const removeCopy = function () {
+        if (typeof plugins.Filesystem.deleteFile !== "function") return Promise.resolve();
+        return Promise.resolve().then(function () { return plugins.Filesystem.deleteFile({ path: name, directory: "CACHE" }); }).catch(function () {});
+      };
       return plugins.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" })
         .then(function (res) { return plugins.Share.share({ title: name, url: res.uri, dialogTitle: "Save your SOS backup" }); })
-        .then(function () { return "Choose where to keep the file in the window that opened. Then delete any copy you do not need."; });
+        .then(function () { return removeCopy().then(function () { return "Choose where to keep the file in the window that opened. Then delete any copy you do not need."; }); },
+          function (e) {
+            return removeCopy().then(function () {
+              const cancelled = /cancel/i.test(String(e && (e.message || e.code || e)));
+              throw new Error(cancelled ? "Saving was cancelled. No backup file was kept." : "The backup file could not be shared. Nothing was changed.");
+            });
+          });
     }
     if (cap) return Promise.reject(new Error("Saving files is not available in this version of the app yet. Use Print instead."));
     const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
@@ -477,8 +487,25 @@
     window.SOS_BACKUP.encrypt(backupEntries(), p1.value)
       .then(function (text) { return deliverBackup(text, name); })
       .then(function (msg) { p1.value = ""; p2.value = ""; backupStatus("bkSaveStatus", msg, true); })
-      .catch(function (e) { backupStatus("bkSaveStatus", (e && e.message) || "The backup could not be made. Nothing was changed.", false); })
+      .catch(function (e) { p1.value = ""; p2.value = ""; backupStatus("bkSaveStatus", (e && e.message) || "The backup could not be made. Nothing was changed.", false); })
       .then(function () { btn.disabled = false; });
+  }
+
+  // Writes every key or none: if one write fails, the earlier values are put back.
+  function writeAll(values) {
+    const keys = Object.keys(values);
+    if (memoryMode) { keys.forEach(function (k) { memory[k] = JSON.stringify(values[k]); }); showStorageNotice(); return true; }
+    const before = {};
+    try {
+      keys.forEach(function (k) { before[k] = localStorage.getItem(k); });
+      keys.forEach(function (k) { localStorage.setItem(k, JSON.stringify(values[k])); });
+      return true;
+    } catch (x) {
+      keys.forEach(function (k) {
+        try { if (before[k] === null || before[k] === undefined) localStorage.removeItem(k); else localStorage.setItem(k, before[k]); } catch (y) {}
+      });
+      return false;
+    }
   }
 
   function restoreBackup() {
@@ -497,16 +524,28 @@
           backupStatus("bkRestoreStatus", "Restore cancelled. Nothing on this device was changed.");
           return;
         }
-        owned = get("sos_own", {}); checks = get("sos_check", {}); contacts = c; inventory = inv; medical = med;
-        waterPrefs = get("sos_water", { people: 1, days: 3, extra: 0 });
-        persist();
-        if (e.sos_textsize) { const lvl = setTextSize(get("sos_textsize", 0)); safeSet("sos_textsize", lvl); safeSet("sos_large", lvl >= 1); }
-        if (e.sos_contrast) { const on = !!get("sos_contrast", false); setContrast(on); safeSet("sos_contrast", on); }
+        const next = {
+          sos_own: get("sos_own", {}), sos_check: get("sos_check", {}), sos_c: c, sos_inv: inv, sos_med: med,
+          sos_water: get("sos_water", { people: 1, days: 3, extra: 0 })
+        };
+        // Older versions saved only sos_large; it still sets the text size.
+        const size = e.sos_textsize ? Math.max(0, Math.min(2, Number(get("sos_textsize", 0)) || 0)) : (e.sos_large ? (get("sos_large", false) ? 1 : 0) : null);
+        if (size !== null) { next.sos_textsize = size; next.sos_large = size >= 1; }
+        if (e.sos_contrast) next.sos_contrast = !!get("sos_contrast", false);
+        if (!writeAll(next)) {
+          pass.value = "";
+          backupStatus("bkRestoreStatus", "This device could not save the backup (storage is full or blocked). Nothing on this device was changed.", false);
+          return;
+        }
+        owned = next.sos_own; checks = next.sos_check; contacts = c; inventory = inv; medical = med; waterPrefs = next.sos_water;
+        askPersistentStorage();
+        if (size !== null) setTextSize(size);
+        if (e.sos_contrast) setContrast(next.sos_contrast);
         pass.value = "";
         show("backup");
         backupStatus("bkRestoreStatus", "Restored" + when + ": " + summary + ". It is now saved on this device" + (memoryMode ? " for this visit only, because this browser is not keeping saved data" : "") + ".", true);
       })
-      .catch(function (e) { backupStatus("bkRestoreStatus", (e && e.message) || "The file could not be opened. Nothing on this device was changed.", false); })
+      .catch(function (e) { pass.value = ""; backupStatus("bkRestoreStatus", (e && e.message) || "The file could not be opened. Nothing on this device was changed.", false); })
       .then(function () { const b = document.getElementById("bkRestore"); if (b) b.disabled = false; });
   }
 

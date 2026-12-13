@@ -22,7 +22,9 @@
   }
   function fromB64(text) {
     if (typeof text !== "string" || !/^[A-Za-z0-9+/]*={0,2}$/.test(text)) throw err("bad-file", "This is not an SOS backup file.");
-    const s = atob(text); const out = new Uint8Array(s.length);
+    let s;
+    try { s = atob(text); } catch (e) { throw err("bad-file", "This backup file is damaged."); }
+    const out = new Uint8Array(s.length);
     for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
     return out;
   }
@@ -31,20 +33,64 @@
     return new TextEncoder().encode([h.format, h.version, h.kdf.name, h.kdf.hash, h.kdf.iterations, h.kdf.salt, h.cipher.name, h.cipher.iv].join("|"));
   }
   async function deriveKey(pass, salt, iterations, usage) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(pass).normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: iterations }, base, { name: "AES-GCM", length: 256 }, false, [usage]);
   }
 
   function typeOf(v) { return Array.isArray(v) ? "array" : v === null ? "null" : typeof v; }
 
-  // Only the known keys, each a JSON string of the expected type. Anything else is dropped.
+  const MAX_TEXT = 2000; // characters kept per text field
+  const MAX_ITEMS = 2000; // contacts or inventory notes kept
+  function str(v) { return typeof v === "string" ? v.slice(0, MAX_TEXT) : ""; }
+  function id(v, i) { return Number.isSafeInteger(v) && v >= 0 ? v : i + 1; }
+
+  // Rebuilds each value from its expected shape, so a crafted file cannot add markup-bearing ids,
+  // null items or unexpected fields. Returns a JSON string, or undefined to drop the key.
+  const SHAPE = {
+    sos_c: function (v) {
+      const seen = {};
+      return v.filter(function (c) { return c && typeOf(c) === "object"; }).slice(0, MAX_ITEMS).map(function (c, i) {
+        let n = id(c.id, i); while (seen[n]) n++; seen[n] = true;
+        return { id: n, name: str(c.name), phone: str(c.phone), note: str(c.note) };
+      }).filter(function (c) { return c.name || c.phone; });
+    },
+    sos_inv: function (v) {
+      const seen = {};
+      return v.filter(function (x) { return x && typeOf(x) === "object"; }).slice(0, MAX_ITEMS).map(function (x, i) {
+        let n = id(x.id, i); while (seen[n]) n++; seen[n] = true;
+        return { id: n, name: str(x.name) };
+      }).filter(function (x) { return x.name; });
+    },
+    sos_own: flags, sos_check: flags,
+    sos_med: function (v) {
+      const out = {};
+      Object.keys(v).forEach(function (k) { if (/^[A-Za-z]{1,40}$/.test(k) && typeof v[k] === "string") out[k] = str(v[k]); });
+      return out;
+    },
+    sos_water: function (v) {
+      const num = function (x, d, lo, hi) { x = Number(x); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : d; };
+      return { people: num(v.people, 1, 1, 20), days: num(v.days, 3, 1, 30), extra: num(v.extra, 0, 0, 200) };
+    },
+    sos_textsize: function (v) { return Number.isFinite(v) ? Math.min(2, Math.max(0, Math.round(v))) : 0; }
+  };
+  function flags(v) {
+    const out = {};
+    Object.keys(v).slice(0, 5000).forEach(function (k) { if (k.length <= 100 && typeof v[k] === "boolean") out[k] = v[k]; });
+    return out;
+  }
+
+  // Only the known keys, each a JSON string of the expected type and shape. Anything else is dropped.
   function clean(entries) {
     const out = {};
     if (!entries || typeOf(entries) !== "object") return out;
     KEYS.forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(entries, k)) return;
       const raw = entries[k];
       if (typeof raw !== "string" || raw.length > 2 * 1024 * 1024) return;
-      try { if (typeOf(JSON.parse(raw)) === TYPES[k]) out[k] = raw; } catch (e) {}
+      let v;
+      try { v = JSON.parse(raw); } catch (e) { return; }
+      if (typeOf(v) !== TYPES[k]) return;
+      out[k] = JSON.stringify(SHAPE[k] ? SHAPE[k](v) : v);
     });
     return out;
   }
