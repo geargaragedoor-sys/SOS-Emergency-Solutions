@@ -85,3 +85,9 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Draft "After a Disaster: First Steps": 9 sections, 49 items, ordered from the first hours to the weeks and months after. Text lives in `tools/drafts/after-disaster.mjs`; the noindex preview is `docs/drafts/after-a-disaster-preview.html`, which is not on the website.
   - 6 items await professional review (fire safety, pharmacy, mental health). 9 topics are held back until verified, including Virginia, D-SNAP, 211 and the Florida legal aid number.
   - New `tools/qa/draft-guide-test.mjs` (24 checks) is in `run-all`. Records: `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `AFTER-DISASTER-TEST-PLAN.md`.
+- **14 Dec 2026, recovery guide second pass (branch `content/after-disaster`, PR #18, draft, unpublished):**
+  - Held-back topics: Florida legal aid helpline, Florida license lookup, 211, DUA, wound care and powered equipment added; D-SNAP added in general terms; Virginia partly added. FEMA deadline left open on purpose.
+  - Corrected: FEMA eligibility (Individual Assistance for your area; citizenship), insurance rules (claim first, 30-day delay, advance repaid, no deductibles), warm and floodwater medicines (FDA), and nationwide refill advice.
+  - New "I don't know where to start" path: 6 questions, plain links, no script. 5 review packages for 11 items in `docs/recovery/review-packages/` (generated; nobody contacted).
+  - 35 of 43 sources confirmed live; 7 Red Cross pages and SAMHSA block automated access and need a person.
+  - Release blockers and handoff: `docs/recovery/RELEASE-READINESS.md`.

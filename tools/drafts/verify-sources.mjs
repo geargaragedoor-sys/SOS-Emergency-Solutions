@@ -5,6 +5,10 @@
 // Not part of run-all: it needs the network, and official pages change. Run it before any review or release.
 // A 403 means the site refuses automated access: check that page by hand in a normal browser.
 import { createRequire } from "node:module";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { SOURCES } from "./after-disaster.mjs";
 
 const norm = (s) => s.replace(/&nbsp;| /g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;|’/g, "'").replace(/\s+/g, " ").toLowerCase();
@@ -17,7 +21,13 @@ if (process.env.PLAYWRIGHT_MODULE) {
 for (const [key, s] of Object.entries(SOURCES)) {
   let status = 0, text = "", error = "";
   try {
-    if (browser) {
+    if (/\.pdf$/i.test(s.url)) {
+      // PDFs: download and extract text with pdftotext (poppler-utils), if installed.
+      const res = await fetch(s.url); status = res.status;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const tmp = path.join(os.tmpdir(), `verify-${key}.pdf`); fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+      text = execFileSync("pdftotext", [tmp, "-"], { encoding: "utf8" }); fs.unlinkSync(tmp);
+    } else if (browser) {
       const page = await browser.newPage();
       const res = await page.goto(s.url, { waitUntil: "domcontentloaded", timeout: 45000 });
       await page.waitForTimeout(2500);

@@ -16,11 +16,14 @@ The guide is a DRAFT. Passing these tests does not approve it for publication; C
 | Region | Items whose only sources are Florida sources start with "Florida:". |
 | Unverified | Nothing in `PENDING` appears in the guide. |
 | Readability | Average sentence 20 words or fewer; Flesch-Kincaid grade 8 or lower; no sentence over 40 words. Currently 13.1 words and grade 7.0. |
+| Region (2026-12-14) | Items citing a Virginia source start with "Virginia:". Every Florida and Virginia item has a region note. |
+| Start path (2026-12-14) | "I don't know where to start" has 4 to 7 questions. Every link reaches a real section, the first is safety and 911, and its numbers are verified. The preview has the in-page links and no script of its own. |
+| Review packages (2026-12-14) | Every review label maps to a package with questions. The packages in `docs/recovery/review-packages/` match the draft and say that no reviewer was engaged. |
 | Privacy of the draft | The preview is marked DRAFT and noindex, with no canonical link. It lives under `docs/`, which `_config.yml` excludes from the website. It is not in the sitemap or the app. Every review item shows "Needs review". |
 
 The build check (`tools/build.mjs --check`) also fails if the preview is out of date with the draft file.
 
-**The test was itself tested.** Each of these deliberate breakages made it fail, and restoring the file made it pass:
+**The test was itself tested.** On 2026-12-14 these breakages were also caught: a start-path link to a missing section, a Virginia item without its label, a wrong Virginia hotline digit, and "A lawyer is guaranteed". On 2026-12-13: Each of these deliberate breakages made it fail, and restoring the file made it pass:
 - an invented phone number;
 - a Florida item without its label;
 - a promise wording ("guaranteed payment").
@@ -37,10 +40,17 @@ The script confirms that each page loads and still contains its quote. A 403 mea
 - the 7 Red Cross pages, SAMHSA and FTC returned 403 to the automated browser;
 - flsenate.gov timed out.
 
+2026-12-14 result: 35 of 43 confirmed:
+- 32 by the script;
+- 2 by the web-fetch tool (FTC and the Florida statute);
+- 1 by direct download (the CDC wound PDF).
+
+8 remain blocked: 7 Red Cross pages and SAMHSA. The SAMHSA number is corroborated by two pages that loaded the same day. The Florida legal aid number is in an image on the FDEM page and was read visually.
+
 ## C. Manual checks before publication (not done; each needs a person)
 
 1. Open the 10 pages listed in B in a normal browser and confirm each quote.
-2. Get professional review of the 6 "Needs review" items (see the research record), plus a read-through by someone with emergency management experience. Record the reviewer, credential and date. Do not record an approval that was not given.
+2. Get professional review of the 11 "Needs review" items (packages in `docs/recovery/review-packages/`), plus a read-through by someone with emergency management experience. Record the reviewer, credential and date. Do not record an approval that was not given.
 3. Research Virginia resources, or show a clear "Florida resources only" note.
 4. Have two or three people who were not involved read it on a phone. Ask whether they could find the shelter, FEMA and helpline steps in under a minute.
 5. Test on physical devices: at least one iPhone and one Android phone, both on a slow connection. Until this is done, report only the automated browser emulation results.

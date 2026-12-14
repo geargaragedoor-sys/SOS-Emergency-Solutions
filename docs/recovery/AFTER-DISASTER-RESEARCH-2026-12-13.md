@@ -5,6 +5,8 @@
 **Authorized by:** Christopher Gear, "Phase 1 research authorized". This covers research and development preparation only. It does not cover publication, spending, outreach, fundraising or monetization.
 **Founding principle:** People Before Profit. Every resource listed is free to use. Nothing is sold, and no paid service is suggested.
 
+> **Second pass, 2026-12-14:** held-back topics researched, Virginia partly added, corrections to FEMA eligibility, insurance and medicine guidance, the "I don't know where to start" path, and review packages for 11 items. See `docs/recovery/RELEASE-READINESS.md`, which supersedes the counts below (now 65 items, 43 sources and 11 review items), and the "Not included yet" list (now `PENDING` in the draft file).
+
 ## Where things are
 
 | What | File |

@@ -250,11 +250,20 @@ ${ABOUT.map((f) => `<h3>${esc(f.q)}</h3>\n<p>${esc(f.a)}</p>`).join("\n")}
 {
   const G = DRAFT.GUIDE, SRC = DRAFT.SOURCES;
   const used = (sec) => [...new Set(sec.items.flatMap((i) => i.src))];
-  const body = `<div class="warning"><strong>DRAFT for review. Not published.</strong> Built from official sources checked ${esc(DRAFT.CHECKED)}. Items marked "Needs review" must be cleared by a professional reviewer before publication. Research record: docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md</div>
+  // "I don't know where to start": questions in order, each with a plain link to its section (no script, no stored data).
+  const plain = (id) => G.sections.find((x) => x.id === id).heading.replace(/^\d+\.\s*/, "");
+  const start = (g) => `<section class="start" aria-labelledby="start-h">
+<h2 id="start-h">${esc(g.start.heading)}</h2>
+<p>${esc(g.start.intro)}</p>
+<ol>${g.start.steps.map((st) => `<li><strong>${esc(st.q)}</strong><br>If no: ${esc(st.no)} <a href="#${esc(st.to)}">Go to ${esc(plain(st.to))}</a>${st.also ? ` · <a href="#${esc(st.also)}">Go to ${esc(plain(st.also))}</a>` : ""}</li>`).join("")}</ol>
+<p>${esc(g.start.after)} <a href="#${esc(g.start.afterTo)}">Go to ${esc(plain(g.start.afterTo))}</a></p>
+</section>`;
+  const body = `<div class="warning"><strong>DRAFT for review. Not published.</strong> Built from official sources checked ${esc(DRAFT.CHECKED)}. Items marked "Needs review" must be cleared by a professional reviewer before publication. Research record: docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md (second pass: docs/recovery/RELEASE-READINESS.md)</div>
 <h1>${esc(G.title)}</h1>
 <p class="lede">${esc(G.lede)}</p>
 <div class="warning">${esc(G.urgent)}</div>
-${G.sections.map((sec) => `<h2>${esc(sec.heading)}</h2>
+${start(G)}
+${G.sections.map((sec) => `<h2 id="${esc(sec.id)}">${esc(sec.heading)}</h2>
 <p><em>${esc(sec.when)}</em></p>
 <ul>${sec.items.map((i) => `<li>${esc(i.text)}${i.see ? ` <a href="../../guides/${i.see}.html">More in our guide</a>.` : ""}${i.region ? ` <em>(${esc(i.region)})</em>` : ""}${i.review ? ` <strong class="hold">Needs review: ${esc(i.review)}.</strong>` : ""}</li>`).join("")}</ul>
 <p class="sources">Sources: ${used(sec).map((k) => `<a href="${esc(SRC[k].url)}" rel="noopener noreferrer">${esc(SRC[k].label)}</a>`).join("; ")}${sec.items.some((i) => i.ref) ? `; SOS validation register ${[...new Set(sec.items.flatMap((i) => i.ref || []))].join(", ")}` : ""}.</p>`).join("\n")}
