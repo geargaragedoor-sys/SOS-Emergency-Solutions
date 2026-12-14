@@ -80,3 +80,19 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Owner confirmed two separate accounts: the founder's own losses in Hurricanes Charley, Frances and Jeanne (2004), and the family's Helene experience (2024). Both are on About Us under separate headings, in the owner's words.
   - Mission and "People Before Profit" added to About Us, the structured data and the questions page. "Prepare Today. Protect Tomorrow." is a complementary message; the header keeps "Be Prepared, Not Scared".
   - Register VR-039 (founder account). Docs: `docs/launch/BRAND-IDENTITY.md`, `docs/launch/DISASTER-RECOVERY-INITIATIVE.md` (proposal).
+- **13 Dec 2026, recovery guide Phase 1 research (branch `content/after-disaster`, on top of `content/founder-story`, draft, unpublished):**
+  - Researched 27 free official pages from FEMA/Ready.gov, DisasterAssistance.gov, the Red Cross, CDC, SAMHSA, 988, SBA, IRS, FTC, CFPB and Florida (Statutes § 252.358, DFS, FDEM). Each quote was re-verified the same day.
+  - Draft "After a Disaster: First Steps": 9 sections, 49 items, ordered from the first hours to the weeks and months after. Text lives in `tools/drafts/after-disaster.mjs`; the noindex preview is `docs/drafts/after-a-disaster-preview.html`, which is not on the website.
+  - 6 items await professional review (fire safety, pharmacy, mental health). 9 topics are held back until verified, including Virginia, D-SNAP, 211 and the Florida legal aid number.
+  - New `tools/qa/draft-guide-test.mjs` (24 checks) is in `run-all`. Records: `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `AFTER-DISASTER-TEST-PLAN.md`.
+- **14 Dec 2026, recovery guide second pass (branch `content/after-disaster`, PR #18, draft, unpublished):**
+  - Held-back topics: Florida legal aid helpline, Florida license lookup, 211, DUA, wound care and powered equipment added; D-SNAP added in general terms; Virginia partly added. FEMA deadline left open on purpose.
+  - Corrected: FEMA eligibility (Individual Assistance for your area; citizenship), insurance rules (claim first, 30-day delay, advance repaid, no deductibles), warm and floodwater medicines (FDA), and nationwide refill advice.
+  - New "I don't know where to start" path: 6 questions, plain links, no script. 5 review packages for 11 items in `docs/recovery/review-packages/` (generated; nobody contacted).
+  - 35 of 43 sources confirmed live; 7 Red Cross pages and SAMHSA block automated access and need a person.
+  - Release blockers and handoff: `docs/recovery/RELEASE-READINESS.md`.
+- **14 Dec 2026, professional-review outreach organized (authorized; PR #18, draft):**
+  - 6 review packages (42 items: 11 flagged plus 31 other safety-critical items), with PDF copies; a new Emergency management package covers shelters, re-entry and FEMA declarations.
+  - Primary and alternate reviewers chosen in Central Florida, with licenses and standing checked on official registries (`docs/recovery/outreach/REVIEWERS-2026-12-14.md`).
+  - Six messages ready for Christopher to send from his own email (no email tool here); outreach log at `docs/recovery/outreach/OUTREACH-LOG.csv`. **Nothing sent yet.**
+  - Primary development attention now moves to BaseHawk; SOS reviews continue as a follow-up workstream.

@@ -27,6 +27,7 @@ const steps = [
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
   ["search and AI discovery (no browser)", ["tools/qa/seo-test.mjs"]],
+  ["draft recovery guide: sources, safety, readability (no browser)", ["tools/qa/draft-guide-test.mjs"]],
   ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
   ["security regression (browser)", ["tools/qa/security-test.cjs"]],
   ["header overlap", ["tools/qa/overlap.cjs"]],
