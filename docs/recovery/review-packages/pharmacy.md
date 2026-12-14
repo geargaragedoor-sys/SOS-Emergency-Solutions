@@ -2,18 +2,18 @@
 
 Generated from `tools/drafts/after-disaster.mjs` by `tools/drafts/review-packages.mjs`. Do not edit by hand.
 
-**No reviewer has been contacted or engaged, and no review has taken place. Nothing here is an approval.** Contacting a reviewer is outreach and needs Christopher's approval first.
+**No reviewer has been contacted or engaged yet, and no review has taken place. Nothing here is an approval or endorsement.** Christopher authorized voluntary-review outreach on 2026-12-14; contacts and replies are recorded in `docs/recovery/outreach/OUTREACH-LOG.csv`.
 
 ## Purpose
-An independent, qualified check of the 3 guide items below before the draft can be published. Findings will be recorded as written, including disagreements. An item stays marked "Needs review" until a reviewer's decision is recorded.
+A voluntary, independent technical check of the guide items below before the draft can be published: 3 flagged "Needs review" items, then 2 related safety-critical items we would also value your view on. Please check the wording against the sources listed. Findings will be recorded as written, including disagreements. An item stays marked "Needs review" until a reviewer's decision is recorded. There is no fee, and SOS will not name you or claim your approval unless you say so in writing.
 
 ## Reviewer qualifications
 Licensed pharmacist (Florida license preferred, because one item summarizes Florida law). The reviewer should disclose any conflict of interest and agree to be named (or not) in the record.
 
 ## What the reviewer receives
-- The draft preview `docs/drafts/after-a-disaster-preview.html` (branch `content/after-disaster`, not the live site).
-- The research record `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `docs/recovery/RELEASE-READINESS.md`.
-- This package.
+- The full draft guide, attached as `draft-guide-after-a-disaster.pdf`. It is not on the live website.
+- This package, which lists every source used for each item.
+- On request: the research record and release-readiness report (repository files `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `docs/recovery/RELEASE-READINESS.md`).
 
 ## Items
 
@@ -64,6 +64,38 @@ Sources:
 Questions:
 1. Is the FDA exception for life-saving medicines stated safely?
 2. Should inhalers, eye drops or injectables be called out separately?
+
+Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
+
+Changes or comments:
+
+
+## Also please check (safety-critical, not flagged)
+
+### Item 4 (section: Medicines and health)
+
+> If your prescriptions or records were lost, contact your doctor, clinic or pharmacy. Prescription records are kept electronically.
+
+Sources:
+- [FEMA: Replacing vital documents](https://www.fema.gov/disaster/recover/replacing-vital-documents), FEMA (federal), page dated 2026-06-25. Key phrase: "Medical and prescription records: Contact your doctor, clinic or pharmacy".
+
+Questions:
+1. Is this accurate, complete and safe for someone reading it in distress? What would you change?
+
+Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
+
+Changes or comments:
+
+
+### Item 5 (section: Medicines and health)
+
+> If you may not be able to reach a pharmacy, ask your pharmacist about early refills and your state's emergency refill rules.
+
+Sources:
+- [FDA: Safe drug use after a natural disaster](https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster), FDA (federal), page dated 2026-09-01. Key phrase: "it may be used until you can get a new supply".
+
+Questions:
+1. Is this accurate, complete and safe for someone reading it in distress? What would you change?
 
 Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
 

@@ -91,3 +91,8 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - New "I don't know where to start" path: 6 questions, plain links, no script. 5 review packages for 11 items in `docs/recovery/review-packages/` (generated; nobody contacted).
   - 35 of 43 sources confirmed live; 7 Red Cross pages and SAMHSA block automated access and need a person.
   - Release blockers and handoff: `docs/recovery/RELEASE-READINESS.md`.
+- **14 Dec 2026, professional-review outreach organized (authorized; PR #18, draft):**
+  - 6 review packages (42 items: 11 flagged plus 31 other safety-critical items), with PDF copies; a new Emergency management package covers shelters, re-entry and FEMA declarations.
+  - Primary and alternate reviewers chosen in Central Florida, with licenses and standing checked on official registries (`docs/recovery/outreach/REVIEWERS-2026-12-14.md`).
+  - Six messages ready for Christopher to send from his own email (no email tool here); outreach log at `docs/recovery/outreach/OUTREACH-LOG.csv`. **Nothing sent yet.**
+  - Primary development attention now moves to BaseHawk; SOS reviews continue as a follow-up workstream.

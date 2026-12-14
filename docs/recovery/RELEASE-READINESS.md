@@ -3,13 +3,13 @@
 **Status:** DRAFT, not published. Stable checkpoint for handing primary development to BaseHawk.
 **Branch:** `content/after-disaster` (draft PR #18, stacked on PR #16 `content/founder-story`, which is stacked on PR #15 `seo/ai-discovery`).
 **Research passes:** 2026-12-13 (first) and 2026-12-14 (second). This report covers both.
-**Authorized:** research and development preparation only. Not authorized: publication, spending, outreach (including contacting reviewers or calling helplines), fundraising or monetization.
+**Authorized:** research and development preparation; on 2026-12-14 Christopher also authorized voluntary professional-review outreach (official channels, no fees, no endorsement claims). Still not authorized: publication, merging, production changes, spending, contracts, fundraising or monetization.
 
 ## 1. Bottom line
 
 The guide is **not release-ready**. Content research and automated testing are complete for this stage. Three things block release, and each needs a person:
 
-1. **Professional review** of 11 flagged items across 5 disciplines. The packages are ready; contacting reviewers needs Christopher's approval.
+1. **Professional review** of 11 flagged items plus 31 further safety-critical items, in 6 packages. Reviewers are chosen and their credentials checked, and the messages are written. **Nothing has been sent yet.** This session has no email tool, and Christopher's address is not shared with outside services, so Christopher sends the messages from his own email (`docs/recovery/outreach/`).
 2. **A manual check in a normal browser** of 8 source pages that refuse automated access: 7 American Red Cross pages and the SAMHSA helpline page.
 3. **Testing on physical devices.** Only automated browser emulation has been done.
 
@@ -24,7 +24,7 @@ Christopher also has to decide where the guide goes in the app (section 6).
 | Every phone number cited to a source that states it | Pass | same test |
 | Reading level | Pass: grade 7.3, 12.9 words per sentence (automated estimate) | same test |
 | Sources re-checked live | 35 of 43 confirmed on 2026-12-14; 8 blocked (section 4) | `tools/drafts/verify-sources.mjs` and the web-fetch tool |
-| Professional review | **Not started**: 11 items, 5 packages ready | `docs/recovery/review-packages/` |
+| Professional review | **Outreach prepared, not sent**: 6 packages (42 items, 11 flagged), reviewers credential-checked, messages ready for Christopher to send | `docs/recovery/review-packages/`, `docs/recovery/outreach/` |
 | Physical devices | **Not done** | Automated emulation only (desktop, Pixel 7, iPhone 13, iPad) |
 | Production site unchanged | Pass | Pixel comparison against PR #16; generated site files unchanged (section 7) |
 | Full test suite | Pass | `tools/qa/run-all.mjs` (section 7) |
@@ -102,26 +102,40 @@ The blocked sites refused automated access (403). Their restrictions were respec
   - children may react weeks later;
   - ask creditors for more time.
 
-## 5. Professional review (packages ready, nobody contacted)
+## 5. Professional review (outreach prepared 2026-12-14, nothing sent yet)
 
-There are 11 items in 5 packages under `docs/recovery/review-packages/`. The packages are generated from the draft, and a test fails if they fall out of date. Each package has the exact item text, its sources and key phrases, specific questions, a decision box, and a record of reviewer, credential, license number, date and conflicts.
+There are 6 packages under `docs/recovery/review-packages/`, generated from the draft; a test fails if they fall out of date. Each package lists:
+- the flagged items first;
+- then "Also please check": safety-critical items that are not flagged;
+- for each item, its exact text, sources, key phrases and questions;
+- a decision box and a record form (reviewer, credential, license number, date, conflicts).
 
-| Package | Items | Reviewer |
-|---|---|---|
-| `fire-safety.md` | 1: main breaker with sparks or broken wires | Fire marshal, fire or life safety educator, or licensed electrician |
-| `pharmacy.md` | 3: Florida early refill; warm medicines; floodwater medicines | Licensed pharmacist (Florida preferred) |
-| `emergency-medicine.md` | 2: wound care; powered equipment and oxygen | Emergency physician, emergency nurse or paramedic |
-| `mental-health.md` | 3: children's reactions; Disaster Distress Helpline and 988; signs counseling may help | Licensed mental health professional |
-| `legal.md` | 2: FEMA citizenship rules; Florida legal aid helpline | Florida-licensed attorney or legal aid organization |
+PDF copies for attaching are in `docs/recovery/outreach/pdf/`. Every page is marked "DRAFT — not published — not approved".
 
-The six items flagged on 2026-12-13 are in fire safety, pharmacy (2) and mental health (3). Five were added in this pass.
+| Package | Items | Primary reviewer (credential checked) | Alternate |
+|---|---|---|---|
+| Fire safety | 5 | Orlando Fire Department Fire Life Safety Division | Orange County Fire Rescue Community Risk Reduction |
+| Emergency medicine | 8 | Christian Zuver, MD (DOH ME97144, Clear/Active) | Tracy MacIntosh, MD (ME119255) |
+| Pharmacy | 5 | Lisa S. Miller, PharmD (PS30352, Clear/Active) | Lisa Vandervoort, PharmD (PS30599) |
+| Mental health | 6 | Anuja Mehta, MD (ME114148, Clear/Active) | Martin Klapheke, MD (**not verified yet**) |
+| Legal | 10 | Jason Susalla, Esq. (Florida Bar #72902, good standing) | John Lawless, Esq. (#76544) |
+| Emergency management | 8 | Bill Litton, CEM (IAEM list) | Carlos Durden, CEM |
+
+The packages cover the safety-critical areas Christopher named: medication exceptions (Pharmacy), electrical hazards (Fire safety), FEMA eligibility (Legal and Emergency management) and shelter guidance (Emergency management).
+
+The outreach files are in `docs/recovery/outreach/`:
+- `REVIEWERS-2026-12-14.md`: who, why, the credential checks and the official channels;
+- `OUTREACH-MESSAGES-2026-12-14.md`: six ready-to-send messages, the BALS phone script, and follow-up, acceptance and decline templates;
+- `OUTREACH-LOG.csv`: one row per candidate. Record sends, replies, corrections and open questions here.
+
+No one is named publicly, and no approval is claimed, without the reviewer's written consent to the exact wording.
 
 ## 6. Remaining work before any release (in order)
 
 | # | Task | Who | Needs approval? |
 |---|---|---|---|
 | 1 | Open the 8 blocked pages in a normal browser and confirm each quote (list in section 4) | Christopher or a delegate (about 15 minutes) | No |
-| 2 | Send the 5 review packages to qualified reviewers; record each decision | Christopher | **Yes: outreach** |
+| 2 | Send the 6 prepared messages from Christopher's email (fill in contact details, attach the 2 PDFs), log each send; follow up once after 10 business days, then try the alternate | Christopher | Authorized 2026-12-14 |
 | 3 | Apply reviewers' changes, rerun `run-all`, regenerate the packages | Development | No |
 | 4 | Decide placement: a new guide in the app, a static guide page, or both. Then the full design review against the approved mockup. | Christopher | **Yes: design** |
 | 5 | If it goes in the app: add it to `js/sections.js`, bump the service-worker cache version, and test offline in the app. **Offline use must not be claimed until tested.** | Development | No (part of 4) |

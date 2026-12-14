@@ -2,18 +2,18 @@
 
 Generated from `tools/drafts/after-disaster.mjs` by `tools/drafts/review-packages.mjs`. Do not edit by hand.
 
-**No reviewer has been contacted or engaged, and no review has taken place. Nothing here is an approval.** Contacting a reviewer is outreach and needs Christopher's approval first.
+**No reviewer has been contacted or engaged yet, and no review has taken place. Nothing here is an approval or endorsement.** Christopher authorized voluntary-review outreach on 2026-12-14; contacts and replies are recorded in `docs/recovery/outreach/OUTREACH-LOG.csv`.
 
 ## Purpose
-An independent, qualified check of the 3 guide items below before the draft can be published. Findings will be recorded as written, including disagreements. An item stays marked "Needs review" until a reviewer's decision is recorded.
+A voluntary, independent technical check of the guide items below before the draft can be published: 3 flagged "Needs review" items, then 3 related safety-critical items we would also value your view on. Please check the wording against the sources listed. Findings will be recorded as written, including disagreements. An item stays marked "Needs review" until a reviewer's decision is recorded. There is no fee, and SOS will not name you or claim your approval unless you say so in writing.
 
 ## Reviewer qualifications
-Licensed mental health professional (psychologist, LCSW, LMHC or LPC) with disaster or crisis-counseling experience. The reviewer should disclose any conflict of interest and agree to be named (or not) in the record.
+Licensed mental health professional or psychiatrist (psychologist, LCSW, LMHC, LPC or MD) with disaster, crisis-counseling or child and adolescent experience. The reviewer should disclose any conflict of interest and agree to be named (or not) in the record.
 
 ## What the reviewer receives
-- The draft preview `docs/drafts/after-a-disaster-preview.html` (branch `content/after-disaster`, not the live site).
-- The research record `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `docs/recovery/RELEASE-READINESS.md`.
-- This package.
+- The full draft guide, attached as `draft-guide-after-a-disaster.pdf`. It is not on the live website.
+- This package, which lists every source used for each item.
+- On request: the research record and release-readiness report (repository files `docs/recovery/AFTER-DISASTER-RESEARCH-2026-12-13.md` and `docs/recovery/RELEASE-READINESS.md`).
 
 ## Items
 
@@ -64,6 +64,53 @@ Sources:
 Questions:
 1. Are these signs accurate and worded without alarming or stigmatizing?
 2. Should the item name the Crisis Counseling Program or Florida's Project COPE?
+
+Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
+
+Changes or comments:
+
+
+## Also please check (safety-critical, not flagged)
+
+### Item 4 (section: The weeks ahead: take care of yourself)
+
+> Recovery is usually gradual. Make sure your family is safe, then take things one step at a time.
+
+Sources:
+- [Ready.gov: Recovering from disaster](https://www.ready.gov/recovering-disaster), FEMA (federal), page dated 2026-05-11. Key phrase: "do not return home before local officials say it is safe to return".
+
+Questions:
+1. Is this accurate, complete and safe for someone reading it in distress? What would you change?
+
+Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
+
+Changes or comments:
+
+
+### Item 5 (section: The weeks ahead: take care of yourself)
+
+> Sadness, grief and anger are normal reactions to an abnormal event. Accepting help is healthy.
+
+Sources:
+- [Ready.gov: Coping with disaster](https://www.ready.gov/coping-disaster), FEMA (federal), page dated 2026-03-10. Key phrase: "Profound sadness, grief and anger are normal reactions to an abnormal event".
+
+Questions:
+1. Is this accurate, complete and safe for someone reading it in distress? What would you change?
+
+Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
+
+Changes or comments:
+
+
+### Item 6 (section: The weeks ahead: take care of yourself)
+
+> When you can, restock your supplies and update your plan. Our guides can help you start small.
+
+Sources:
+- [Ready.gov: Coping with disaster](https://www.ready.gov/coping-disaster), FEMA (federal), page dated 2026-03-10. Key phrase: "Profound sadness, grief and anger are normal reactions to an abnormal event".
+
+Questions:
+1. Is this accurate, complete and safe for someone reading it in distress? What would you change?
 
 Decision: ☐ Approve as written ☐ Approve with the changes below ☐ Do not publish
 
