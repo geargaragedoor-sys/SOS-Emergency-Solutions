@@ -1,7 +1,7 @@
 # SOS Emergency Solutions: Android and iOS app requirements
 
-Status: not started. This lists what the apps must do so they stay compatible with the website
-redesign on `design/professional-homepage` (commit `bc5b03f`). No app code exists yet.
+Status (16 Dec 2026): a Capacitor 9 wrapper exists in `app/` (see `docs/launch/NATIVE-APPS.md`); no store
+build has been made or submitted. This lists what the apps must do to stay compatible with the website.
 
 ## 1. Keep the website as the single source of content
 - Sections live in `js/sections.js` (29 sections, `window.SOS_SECTIONS`), products in `js/products.js`

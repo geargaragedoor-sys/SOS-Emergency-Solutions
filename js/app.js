@@ -387,7 +387,7 @@
     return (
       '<div class="detail-header"><h2>Emergency Guides</h2><p>Every preparedness module in one place. Start with Safety First before you buy any fuel-burning equipment.</p></div>' +
       '<div class="card"><div class="guide-list">' + mods.map(function (s) {
-        return '<button type="button" data-s="' + escapeHtml(s.id) + '"><strong>' + escapeHtml(s.nav) + "</strong>" + escapeHtml(s.lede || s.purpose || "") + "</button>";
+        return '<button type="button" data-s="' + escapeHtml(s.id) + '"><strong>' + escapeHtml(s.nav) + "</strong>" + escapeHtml((/^Simple Prepping\./.test(s.lede || "") ? s.purpose : s.lede) || s.purpose || "") + "</button>";
       }).join("") + "</div></div>"
     );
   }

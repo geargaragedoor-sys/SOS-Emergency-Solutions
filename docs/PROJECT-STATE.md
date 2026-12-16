@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 16 Dec 2026 (final development phase checkpoint)._
+_Last updated: 16 Dec 2026 (final design refinement and QA, branch final-qa)._
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 
@@ -134,3 +134,7 @@ Branch `final-phase` only; not published or merged. Full record: `docs/visual-re
 ## Published, 16 Dec 2026
 
 Christopher approved publication after reviewing the private preview. PR #19 merged `final-phase` (3071588) into `main` as b4d988e; GitHub Pages serves it at https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/. CI (static and browser) passed before the merge. Live check after deploy (automated Chromium, desktop and 390 px phone): sw.js cache `sos-content-v10`, new apartment photo byte-identical, five top links, four category photos load, no topic codes, pantry outage rule present, no console errors. Contact link still unpublished.
+
+## Final design refinement and QA, 16 Dec 2026 (branch final-qa, not published)
+
+Homepage alignment fixes (labels, resource icons), phone price-text overflow fix, guide-card descriptions, Ready.gov disability link, heading order on two guides, and a service-worker update fix (cache v11, old caches removed; new `tools/qa/upgrade-test.cjs` 7/7). QA 115/115, 216-page sweep with no overflow or errors, Lighthouse 100 on 61 of 62 runs (homepage mobile 90–95 on the local server, same as production there). Full report: `docs/FINAL-READINESS-2026-12-16.md`. Production remains b4d988e until Christopher authorizes publication.

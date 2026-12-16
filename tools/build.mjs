@@ -162,6 +162,15 @@ function blocksHtml(blocks) {
   }).join("\n");
 }
 
+// Headings must not skip a level: with no h2 before them, block titles become h2.
+function fixHeadings(html, hasH2) {
+  let seen = hasH2;
+  return html.replace(/<(\/?)h([23])>/g, (m, close, n) => {
+    if (n === "2") { seen = true; return m; }
+    return seen ? m : `<${close}h2>`;
+  });
+}
+
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
   const checklist = (s.checklist || []).length ? `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>` : "";
@@ -172,7 +181,7 @@ ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 <p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>
 ${checklist}
-${blocksHtml(s.blocks)}`;
+${fixHeadings(blocksHtml(s.blocks), !!checklist)}`;
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description: describe(s) || "Practical emergency preparedness guide.", canonical, body, depth: 1 }));
 }
 const groups = {};
