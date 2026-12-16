@@ -286,7 +286,7 @@
   const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
   // Revision 9: four households, each a supplied photograph with a live text label.
   const HOUSEHOLDS = [
-    { href: "apartments", img: "cat-apartments", w: 480, h: 320, alt: "Snow-covered entrance of a townhouse-style apartment building with lamp posts and a wreath on the door", label: "Apartments & Condos" },
+    { href: "apartments", img: "cat-apartments", w: 480, h: 270, alt: "Snow-covered entrance of a gray apartment building with two lit lamp posts and a wreath on the door", label: "Apartments & Condos" },
     { href: "students", img: "cat-dorms", w: 480, h: 320, alt: "Cozy two-bed dorm room with navy blankets, a desk and a snowy window", label: "Dorms" },
     { href: "seniors", img: "cat-55plus", w: 480, h: 320, alt: "Woman relaxing in an armchair with a mug, looking out at falling snow", label: "Living Independently 55+" },
     { href: "athomecare", img: "cat-athome", w: 480, h: 252, alt: "Older man in an armchair reading a newspaper beside a cane, a blood pressure monitor and medications while rain falls outside", label: "At-Home Care" }

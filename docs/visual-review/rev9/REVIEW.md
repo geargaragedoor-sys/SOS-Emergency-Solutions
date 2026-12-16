@@ -3,7 +3,7 @@
 Branch `final-phase`. Not published. The live site (main) is unchanged.
 
 Sources: `SOS-Claude-Rev8.md` (Revision 8), `SOS_Final_Builder_Instructions.docx` (Revision 9),
-`desktop_reference.png` and `mobile_reference.png` (layout only), `originals/` (supplied photographs).
+the desktop and mobile layout references (removed from the repository on 16 Dec 2026 because they reproduced the withdrawn apartment photo; they remain in the owner's Revision 9 design package), `originals/` (supplied photographs).
 
 ## Decisions approved by the owner (16 Dec)
 - Revision 9 wins on design: category names, four photos in a row on desktop, rows on phones.

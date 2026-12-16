@@ -131,3 +131,9 @@ Not verified from this environment: CPSC recall searches (butane stoves and cani
 1. Confirm who generated the dorm, 55+ and At-Home Care photos (and that the dorm image came from his or the business's account).
 2. Choose a replacement for the apartment photo (one of the candidates above, or a newly generated image).
 3. Decide the Contact link destination (unchanged and unpublished meanwhile).
+
+## Update: apartment photograph replaced (16 Dec 2026)
+
+The owner supplied a replacement Apartments & Condos photograph with written authorization from the photographer (recorded in `docs/ASSET-REGISTER.md`, without personal details). The replacement is installed at 480 and 960 pixels wide (28.7 KB and 87.8 KB, the smallest of the four category images); the listing-derived original and the layout references that reproduced it are removed; the offline cache is `sos-content-v10`. The photo is shown whole and cropped only by the card frame, as with the At-Home Care image.
+
+Automated browser check (Chromium, not a physical device) at 1440 px (1× and 2×), 820 px tablet, 390 px phone (3×) and 360 px: all four category images load, the browser picks the 480 or 960 file by screen density, and the new image fills its card at the same size as the other three. Open item 2 in section 6 is closed.

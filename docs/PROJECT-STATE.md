@@ -127,6 +127,6 @@ Branch `final-phase` only; not published or merged. Full record: `docs/visual-re
 - At-Home Care revised against Ready.gov and CDC (doctor plus supplier power plans, CDC refrigerated-medicine rule, backup oxygen, device serial numbers, medical ID, registries, backup treatment facility, CO alarms, gas range/camp stove warning).
 - 43 of the 50 unpriced products now show researched price ranges (retail listings, 16 Dec 2026). 7 stay pending on purpose. No links added or changed.
 - Fire-safety review: all 12 fuel products stay held. CPSC, NFPA, USFA and manufacturer pages could not be read from this environment.
-- Photos: dorm image has OpenAI provenance; apartment image must be replaced (listing-derived); 55+ and At-Home Care origins need Christopher's confirmation. Unsplash candidates listed; nothing swapped.
-- Contact link stays unpublished. Service worker cache `sos-content-v9`.
+- Photos: dorm image has OpenAI provenance; apartment image replaced with an authorized photograph (docs/ASSET-REGISTER.md); 55+ and At-Home Care origins need Christopher's confirmation. Unsplash candidates listed; nothing swapped.
+- Contact link stays unpublished. Service worker cache `sos-content-v10`.
 - Automated QA: functional 60/60, launch 27/27, static security 17/17, browser security 11/11. No physical-device testing.
