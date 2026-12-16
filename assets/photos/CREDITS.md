@@ -19,7 +19,7 @@ settings, not specific products that SOS sells or endorses.
 Supplied by the site owner in the Revision 9 design package and used unchanged apart from resizing to WebP
 (480 and 960 pixels wide). Originals and SHA-256 checksums: `docs/visual-review/rev9/originals/`.
 The apartment photograph was replaced on 16 Dec 2026 (see below). The dorm photograph carries C2PA data saying
-it is AI-generated. Origin of the 55+ and At-Home Care photographs is recorded in docs/ASSET-REGISTER.md.
+it is AI-generated. The dorm, 55+ and At-Home Care photographs were created by the owner; see docs/ASSET-REGISTER.md.
 
 | File | Original | Subject |
 |---|---|---|
