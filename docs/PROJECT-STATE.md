@@ -4,6 +4,13 @@
 
 _Last updated: 16 Dec 2026 (final development phase checkpoint)._
 
+## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
+
+The owner approved the plan with the recommended answers. The homepage, navigation, five new pages, code removal
+and Warmth reorder are built on `final-phase`. The live site is unchanged. Details, decisions and open items:
+`docs/visual-review/rev9/REVIEW.md`. Next: the owner reviews the previews; then the remaining Revision 8 items
+(compact product rows, full section comparison). Publishing needs his separate approval.
+
 ## Checkpoint, 16 Dec 2026: start of the final development phase
 
 Christopher moved development priority from the CRM (StrideHawk/BaseHawk, a separate repository) to SOS for the final phase. The CRM was left clean: its PR #16 is in production and nothing is uncommitted there.

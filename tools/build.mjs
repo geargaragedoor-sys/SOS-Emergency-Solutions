@@ -14,7 +14,8 @@ import crypto from "node:crypto";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
 const PRIVACY_UPDATED = "December 13, 2026";
-const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory"]);
+const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
+const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepared", "resources"]);
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -145,6 +146,12 @@ function blocksHtml(blocks) {
     if (b.type === "tip") return `<div class="tip">${esc(b.text)}</div>`;
     if (b.type === "list") return (b.title ? `<h3>${esc(b.title)}</h3>` : "") + `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     if (b.type === "links") return `<ul>${b.items.map((l) => `<li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("")}</ul>`;
+    if (b.type === "fold") return `<h3>${esc(b.title)}</h3><ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+    if (b.type === "table") return `<table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (b.type === "xref") return `<ul>${b.items.map((x) => `<li><a href="${NOT_GUIDES.has(x[0]) ? "../index.html#" + x[0] : x[0] + ".html"}">${esc(x[1])}</a></li>`).join("")}</ul>`;
+    if (b.type === "print") return "";
+    if (b.type === "dial") return `<ul class="dial">${DIAL.map((d) => `<li><a href="tel:${d[0]}"><strong>${d[0]}</strong></a> — ${esc(d[1])}</li>`).join("")}</ul>`;
+    if (b.type === "directory") return (b.title ? `<h2>${esc(b.title)}</h2>` : "") + `<table><thead><tr><th scope="col">I need help with…</th><th scope="col">Where to go</th></tr></thead><tbody>${b.rows.map((r) => `<tr><th scope="row">${esc(r.need)}</th><td>${r.where.map((w) => typeof w === "string" ? esc(w) : `<a href="${esc(w.url)}" rel="noopener noreferrer">${esc(w.label)}</a>`).join(" • ")}</td></tr>`).join("")}</tbody></table>`;
     if (b.type === "calc") return `<p class="tip">The interactive version of this guide includes a drinking-water calculator.</p>`;
     if (b.type === "group") {
       const items = (b.items || []).map((i) => `<li>${esc(i.text)}</li>`).join("");

@@ -33,7 +33,7 @@ async function ctxOf(b, opts = {}) {
   });
   await p.reload();
   check("old 'larger text' setting still applies", await p.evaluate(() => document.documentElement.classList.contains("large")) && (await p.getAttribute('.size-btn[data-size="1"]', "aria-pressed")) === "true");
-  check("home shows owned count from old data", (await p.textContent("#app")).includes("Owned items marked on this device: 1"));
+  check("old owned data kept on the device (no longer counted on the home page)", JSON.stringify(Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("sos_own") || "{}")))).length > 2 && !(await p.textContent("#app")).includes("Owned items marked"));
   await p.goto(BASE + "#firstbin");
   check("old checklist tick kept", await p.isChecked('[data-check="fr-1"]'));
   check("old 'already own' kept", await p.isChecked('[data-own="LP-01"]'));
@@ -61,36 +61,45 @@ async function ctxOf(b, opts = {}) {
   check("legacy sos_large still written", (await p.evaluate(() => localStorage.getItem("sos_large"))) === "true");
   await p.click('.size-btn[data-size="0"]'); await p.click("#contrastBtn");
 
-  // 3. Every section is reachable from the desktop menu.
+  // 3. Every section is reachable from the main links or the full menu (menu button).
   const ids = await p.evaluate(() => window.SOS_SECTIONS.map(s => s.id));
-  const navIds = await p.evaluate(() => [...document.querySelectorAll("#nav button[data-s]")].map(b => b.dataset.s));
+  const navIds = await p.evaluate(() => [...document.querySelectorAll("#nav button[data-s], #menuList button[data-s]")].map(b => b.dataset.s));
   const missingFromNav = ids.filter(i => !navIds.includes(i));
   check("all " + ids.length + " sections are in the menu", missingFromNav.length === 0, missingFromNav.join(","));
+  const tops = await p.$$eval("#nav .top", bs => bs.map(b => b.innerText.trim()));
+  check("main links in Revision 8 order", tops.join("|") === "Home|Be Prepared|Emergency Guides|Resources|About Us", tops.join("|"));
   let navFail = [];
-  const tops = await p.$$("#nav > li");
-  for (let i = 0; i < tops.length; i++) {
-    const btns = await p.$$eval(`#nav > li:nth-child(${i + 1}) button[data-s]`, bs => bs.map(b => b.dataset.s));
-    for (const id of btns) {
-      const top = await p.$(`#nav > li:nth-child(${i + 1}) > .top`);
-      if (!(await top.getAttribute("data-s"))) await top.click();
-      await p.click(`#nav > li:nth-child(${i + 1}) button[data-s="${id}"]`);
-      const ok = (await p.evaluate(() => location.hash)) === "#" + id && (await p.$("#app h2"));
-      if (!ok) navFail.push(id);
-    }
+  for (const id of await p.$$eval("#nav button[data-s]", bs => bs.map(b => b.dataset.s))) {
+    await p.click(`#nav button[data-s="${id}"]`);
+    const ok = (await p.evaluate(() => location.hash)) === "#" + id && (await p.$("#app h2")) && (await p.$eval(`#nav button[data-s="${id}"]`, b => b.classList.contains("active")));
+    if (!ok) navFail.push(id);
+  }
+  for (const id of [...new Set(await p.$$eval("#menuList button[data-s]", bs => bs.map(b => b.dataset.s)))]) {
+    await p.click("#menuBtn"); await p.click(`#menuList button[data-s="${id}"]`);
+    const ok = (await p.evaluate(() => location.hash)) === "#" + id && (await p.$("#app h2")) && !(await p.isVisible("#menuPanel"));
+    if (!ok) navFail.push(id);
   }
   check("desktop menu: every item opens its page", navFail.length === 0, navFail.join(","));
   // Keyboard
-  await p.goto(BASE + "#home"); await p.focus("#nav > li:nth-child(2) > .top"); await p.keyboard.press("Enter");
-  const opened = await p.$eval("#nav > li:nth-child(2)", li => li.classList.contains("open"));
+  await p.goto(BASE + "#home"); await p.focus("#menuBtn"); await p.keyboard.press("Enter");
+  const opened = await p.isVisible("#menuPanel");
   await p.keyboard.press("Escape");
-  const closed = await p.$eval("#nav > li:nth-child(2)", li => !li.classList.contains("open"));
+  const closed = !(await p.isVisible("#menuPanel")) && (await p.evaluate(() => document.activeElement.id)) === "menuBtn";
   check("keyboard: Enter opens a menu, Escape closes it", opened && closed);
-  // Resource cards
-  const cards = await p.$$eval(".res-card", as => as.map(a => [a.getAttribute("href"), a.querySelector("h3").textContent]));
-  check("six featured categories", cards.length === 6 && cards.map(c => c[1]).join("|") === "Emergency Checklists|Apartment & Condo Prep|Dorm Preparedness|Senior Preparedness|Preparedness on a Budget|Emergency Guides", cards.map(c => c[1]).join("|"));
+  // Revision 9 homepage: four households and eight popular resources
+  await p.goto(BASE + "#home");
+  const hh = await p.$$eval(".hh-card", as => as.map(a => [a.getAttribute("href"), a.querySelector(".hh-label").textContent]));
+  check("four households in order", hh.map(c => c[1]).join("|") === "Apartments & Condos|Dorms|Living Independently 55+|At-Home Care", hh.map(c => c[1]).join("|"));
+  const res = await p.$$eval(".res-tile", as => as.map(a => [a.getAttribute("href"), a.textContent.trim()]));
+  check("eight popular resources", res.map(c => c[1]).join("|") === "Emergency Pantry|Food Preparation|Budget-Friendly Kits|Emergency Guides|Emergency Help & Agencies|Lighting & Power|Car & Go Bag|Pets", res.map(c => c[1]).join("|"));
+  check("one hero button; Five Free Steps button removed", (await p.$$(".hero2 .cta-row a")).length === 1 && !(await p.textContent("#app")).includes("See the Five Free Steps"));
+  check("Be Prepared keeps the five free steps", await (async () => { await p.goto(BASE + "#prepared"); return (await p.textContent("#app")).includes("Five free steps") && (await p.$$("#app [data-check^='ff-']")).length === 5; })());
   let cardFail = [];
-  for (const [href] of cards) { await p.goto(BASE + "#home"); await p.click(`.res-card[href="${href}"]`); await p.waitForTimeout(100); if ((await p.evaluate(() => location.hash)) !== href || !(await p.$("#app h2"))) cardFail.push(href); }
-  check("each featured category opens its content", cardFail.length === 0, cardFail.join(","));
+  for (const [href] of hh.concat(res)) { await p.goto(BASE + "#home"); await p.click(`#app a[href="${href}"] >> nth=0`); await p.waitForTimeout(100); if ((await p.evaluate(() => location.hash)) !== href || !(await p.$("#app h2"))) cardFail.push(href); }
+  check("each household and resource opens its content", cardFail.length === 0, cardFail.join(","));
+  const codes = [];
+  for (const id of ids.concat(["guides"])) { await p.goto(BASE + "#" + id); const t = await p.evaluate(() => document.body.innerText + document.title); if (/SOS-\d/.test(t)) codes.push(id); }
+  check("no SOS-01…SOS-24 codes shown on any page", codes.length === 0, codes.join(","));
   await p.goto(BASE + "#students"); check("Dorm Preparedness opens the Students and Dorms module", (await p.textContent("#app h2")).includes("Dorm"));
   // All in-page hash links point to real pages
   const allIds = ids.concat(["guides", "app", "home"]);
@@ -143,22 +152,22 @@ async function ctxOf(b, opts = {}) {
       }
     }
     await p.goto(BASE + "#home");
-    const taps = await p.$$eval("header button, header a, .res-card, .btn-red, .btn-ghost", els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 40 || r.width < 24); }).map(e => (e.getAttribute("aria-label") || e.textContent.trim()).slice(0, 20) + ":" + Math.round(e.getBoundingClientRect().height)));
+    const taps = await p.$$eval("header button, header a, .hh-card, .res-tile, .btn-red, .btn-ghost", els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 40 || r.width < 24); }).map(e => (e.getAttribute("aria-label") || e.textContent.trim()).slice(0, 20) + ":" + Math.round(e.getBoundingClientRect().height)));
     check(`${name}: no sideways scrolling at standard and largest text`, worst <= 0, "overflow " + worst);
     check(`${name}: smallest text ${smallText}px (>= 12)`, smallText >= 12);
     check(`${name}: header and main buttons are at least 40px tall`, taps.length === 0, taps.join(", "));
     if (name === "Pixel 7") {
       let fail = [];
-      const n = await p.$$eval("#nav > li", l => l.length);
-      for (let i = 1; i <= n; i++) {
-        const items = await p.$$eval(`#nav > li:nth-child(${i}) button[data-s]`, bs => bs.map(b => b.dataset.s));
-        for (const id of items) {
-          await p.click("#menuBtn"); const top = await p.$(`#nav > li:nth-child(${i}) > .top`);
-          if (!(await top.getAttribute("data-s"))) await top.click();
-          await p.click(`#nav > li:nth-child(${i}) button[data-s="${id}"]`);
-          if ((await p.evaluate(() => location.hash)) !== "#" + id || await p.isVisible("#navbar.open")) fail.push(id);
-        }
+      for (const id of [...new Set(await p.$$eval("#menuList button[data-s]", bs => bs.map(b => b.dataset.s)))]) {
+        await p.click("#menuBtn"); await p.click(`#menuList button[data-s="${id}"]`);
+        if ((await p.evaluate(() => location.hash)) !== "#" + id || await p.isVisible("#menuPanel")) fail.push(id);
       }
+      for (const id of await p.$$eval("#nav button[data-s]", bs => bs.map(b => b.dataset.s))) {
+        await p.click(`#nav button[data-s="${id}"]`);
+        if ((await p.evaluate(() => location.hash)) !== "#" + id) fail.push("bar:" + id);
+      }
+      const bar = await p.$eval("#navbar", e => { const r = e.getBoundingClientRect(); return getComputedStyle(e).position === "fixed" && Math.abs(r.bottom - innerHeight) < 2; });
+      if (!bar) fail.push("bottom bar not fixed at the bottom");
       check("phone menu: every item opens its page and the menu closes", fail.length === 0, fail.join(","));
     }
     await ctx.close();

@@ -515,3 +515,186 @@ html[data-route="home"] .hero2.prerender { display: block; }
 .aff-note { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--muted); }
 .institution p { color: #fff; }
 .foot-links a { color: #fff; font-weight: 600; text-decoration: underline; display: inline-block; padding: 0.35rem 0; }
+
+/* ===== Revision 9 homepage and Revision 8 navigation (December 2026) ===== */
+/* Tagline that spells SOS: live text, initials bolder and larger. Coral-red on navy keeps 4.6:1 contrast. */
+.brand-motto {
+  margin: 0; border-left: 1px solid rgba(255,255,255,0.35); padding-left: 1.4rem; margin-left: 0.4rem;
+  font-style: italic; font-weight: 800; font-size: 1.4rem; line-height: 1.2; color: #fff; white-space: normal;
+}
+.sos-tagline .tg { white-space: nowrap; }
+.sos-tagline b { font-weight: 800; font-size: 1.22em; color: #ff5a5f; line-height: 1; }
+footer.site .motto .sos-tagline b { color: #ff5a5f; }
+.static-page .sos-tagline b, .on-light .sos-tagline b { color: #b3122a; }
+
+/* Menu panel (menu button, all widths): every page, plus display settings on phones */
+header.site { position: sticky; }
+.menu-toggle { display: inline-flex; }
+.menu-panel {
+  position: absolute; right: max(0px, calc((100vw - 1320px) / 2)); top: 100%; width: min(420px, 100vw);
+  max-height: calc(100vh - 90px); overflow-y: auto; background: #fff; color: var(--text);
+  border-radius: 0 0 12px 12px; box-shadow: 0 16px 32px rgba(5,20,45,0.3); z-index: 70; padding: 0.4rem 0.6rem 0.8rem;
+}
+.menu-panel[hidden] { display: none; }
+.menu-panel .dd-label { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0.7rem 0.6rem 0.25rem; font-weight: 700; }
+.menu-panel #menuList button {
+  display: block; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text);
+  font: inherit; font-size: 1rem; padding: 0.65rem 0.75rem; border-radius: 8px; cursor: pointer; min-height: 44px;
+}
+.menu-panel #menuList button:hover, .menu-panel #menuList button.active { background: var(--accent-light); color: var(--navy); }
+.menu-panel #menuList button.nav-safety { box-shadow: inset 4px 0 0 #f59e0b; }
+.menu-display { display: none; }
+.menu-display .size-btn { color: var(--navy); border: 1px solid #c9d3e3; min-width: 44px; min-height: 44px; margin-right: 0.3rem; }
+.menu-display .size-btn:hover { background: var(--accent-light); }
+.contrast-toggle {
+  min-height: 44px; padding: 0 0.9rem; border-radius: 10px; border: 1px solid #c9d3e3; background: #fff; color: var(--navy);
+  font: inherit; font-weight: 600; cursor: pointer; margin: 0.4rem 0 0 0.6rem;
+}
+.contrast-toggle[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.menu-display .size-group { margin-left: 0.6rem; display: inline-flex; align-items: baseline; }
+
+/* Main navigation: five links under the header on desktop */
+.navbar { display: block; }
+.mainnav { justify-content: center; gap: 0.5rem; }
+.mainnav .top { gap: 0.5rem; }
+.mainnav .top .lbl-short { display: none; }
+.mainnav .top.active { background: var(--red); border-radius: 4px 4px 0 0; }
+
+/* Hero: wide and shallow, one red button, no swoops */
+.hero2 h2 { font-weight: 700; }
+.hero2 p.lead { font-weight: 400; }
+.hero2 .btn-red { font-weight: 700; }
+@media (min-width: 901px) {
+  .hero2-inner { min-height: 300px; }
+  .hero2-text { max-width: 600px; padding: 1.6rem 0 1.8rem; }
+  .hero2 h2 { font-size: clamp(2.2rem, 3.3vw, 3rem); line-height: 1.08; margin-bottom: 0.6rem; }
+  .hero2 p.lead { font-size: 1.2rem; max-width: 34rem; }
+}
+
+/* Be Prepared, Not Scared. */
+.home-page { padding-top: 1.4rem; }
+.home-motto { text-align: center; margin: 0 0 1.2rem; }
+.home-motto h2 { color: var(--navy); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.7rem); line-height: 1.1; margin: 0; }
+.home-motto p { color: var(--navy); font-style: italic; font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.65rem); margin: 0.2rem 0 0; }
+
+/* Four households: supplied photographs, live navy labels */
+.households { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 1.6rem; padding: 0; }
+.hh-card {
+  position: relative; display: block; border-radius: 14px; overflow: hidden; text-decoration: none; color: #fff;
+  box-shadow: 0 4px 14px rgba(11,42,91,0.16); transition: transform 0.15s, box-shadow 0.15s; background: #eef2f8;
+}
+.hh-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(11,42,91,0.22); }
+.hh-card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 50%; }
+.hh-card img[src*="cat-athome"] { object-position: 46% 50%; }
+.hh-label {
+  position: absolute; left: 0.6rem; right: 0.6rem; bottom: 0.6rem; background: var(--navy); color: #fff;
+  border: 2px solid #fff; border-radius: 10px; padding: 0.45rem 0.6rem; text-align: center;
+  font-weight: 600; font-size: 1.08rem; line-height: 1.2;
+}
+.hh-go { display: none; }
+
+/* Popular Resources: icon tiles */
+.res-tiles { list-style: none; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.75rem; padding: 0; margin: 0 0 1.4rem; }
+.res-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; height: 100%;
+  min-height: 112px; padding: 0.8rem 0.5rem; background: #f1f4f9; border: 1px solid #dfe5ef; border-radius: 12px;
+  color: var(--navy); text-decoration: none; text-align: center; font-weight: 600; font-size: 1rem; line-height: 1.2;
+}
+.res-tile:hover { background: #e3ecfa; border-color: #b8c8e3; }
+.res-tile svg { width: 34px; height: 34px; flex: 0 0 auto; }
+
+/* Hub pages (Be Prepared, Resources) and new content blocks */
+.hub-page { max-width: 900px; padding: 0 0 0.4rem; }
+.hub-page .households { margin-bottom: 1rem; }
+.xref { list-style: none; padding: 0; margin: 0.6rem 0; display: grid; gap: 0.5rem; }
+.xref a {
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; min-height: 48px; padding: 0.6rem 0.9rem; border-radius: 10px;
+  background: #f1f4f9; border: 1px solid #dfe5ef; color: var(--navy); font-weight: 600; text-decoration: none;
+}
+.xref a:hover { background: #e3ecfa; }
+.xref a small { flex-basis: 100%; order: 3; font-weight: 400; color: var(--muted); font-size: 0.9375rem; margin-top: -0.2rem; }
+.xref a span[aria-hidden] { margin-left: auto; font-size: 1.3rem; line-height: 1; }
+.dial { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.dial a {
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.8rem 0.6rem; border-radius: 12px;
+  background: var(--navy); color: #fff; text-decoration: none; min-height: 48px;
+}
+.dial strong { font-size: 2rem; line-height: 1.1; color: #fff; }
+.dial span { font-size: 0.95rem; color: #dbe5f6; }
+.table-wrap { overflow-x: auto; margin: 0.6rem 0 1rem; }
+table.simple { width: 100%; border-collapse: collapse; font-size: 1rem; }
+table.simple th, table.simple td { border-bottom: 1px solid var(--border); padding: 0.55rem 0.6rem; text-align: left; vertical-align: top; }
+table.simple thead th { background: #eef2f8; color: var(--navy); }
+table.simple tbody th { font-weight: 600; }
+table.directory a { font-weight: 600; }
+.fold .group-body ul.plain { margin: 0.2rem 0 0.4rem 1.2rem; list-style: disc; }
+
+/* Tablets and small laptops: tagline on its own line under the logo */
+@media (max-width: 1100px) {
+  .topbar { flex-wrap: wrap; }
+  .brand-motto { display: block; order: 5; flex-basis: 100%; border: 0; padding: 0 0 0.25rem; margin: 0; text-align: center; font-size: 1.1rem; }
+  .res-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Phones and tablets: the five links become a fixed bottom bar; the header scrolls away */
+@media (max-width: 900px) {
+  header.site { position: relative; }
+  .navbar, .navbar.open {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: none; overflow: visible;
+    background: var(--navy); border-top: 1px solid rgba(255,255,255,0.15); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mainnav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0.25rem 0.25rem; flex-direction: row; }
+  .mainnav .top {
+    width: 100%; flex-direction: column; justify-content: center; gap: 0.15rem; padding: 0.35rem 0.1rem; min-height: 58px;
+    font-size: 0.875rem; font-weight: 600; line-height: 1.15; text-align: center; white-space: normal; border-radius: 10px;
+  }
+  .mainnav .top svg { width: 24px; height: 24px; }
+  .mainnav .top.active { border-radius: 10px; }
+  .mainnav .top .lbl-long { display: none; }
+  .mainnav .top .lbl-short { display: inline; }
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .menu-panel { position: absolute; right: 0; left: auto; max-height: calc(100vh - 160px); }
+
+  /* Hero on phones: photo behind, navy fade on the left, text over it */
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-position: 72% 50%; z-index: -2; }
+  .hero2::before { display: block; background: linear-gradient(90deg, rgba(8,30,70,0.98) 0%, rgba(8,30,70,0.94) 42%, rgba(8,30,70,0.55) 62%, rgba(8,30,70,0.05) 80%); }
+  .hero2-text { max-width: 64%; padding: 1.3rem 0 1.4rem; }
+  .hero2 h2 { font-size: clamp(1.5rem, 5.6vw, 2.2rem); line-height: 1.1; margin-bottom: 0.5rem; }
+  .hero2 p.lead { font-size: 1rem; line-height: 1.4; }
+  .cta-row { margin-top: 0.9rem; }
+  .households { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Phones: header shows logo, search and menu, with the tagline underneath. Display settings move to the menu. */
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar::after { display: none; }
+  .top-tools { display: flex; margin-left: auto; }
+  .top-tools .size-group, #contrastBtn, .plan-btn { display: none !important; }
+  #searchBtn, #menuBtn { order: 0; margin-left: 0; }
+  .menu-display { display: block; }
+  .brand-motto { font-size: 0.98rem; padding-bottom: 0.2rem; }
+  .menu-panel { width: 100vw; }
+  .hero2-text { max-width: 66%; }
+  .cta-row a { width: auto; justify-content: flex-start; padding: 0.7rem 0.9rem; font-size: 1rem; white-space: nowrap; }
+
+  /* Four rows: photo left (3:2), label right */
+  .households { grid-template-columns: 1fr; gap: 0.6rem; }
+  .hh-card { display: grid; grid-template-columns: 46% 1fr auto; align-items: center; background: #f1f4f9; border: 1px solid #dfe5ef; color: var(--navy); box-shadow: 0 2px 6px rgba(11,42,91,0.08); }
+  .hh-card:hover { transform: none; }
+  .hh-label { position: static; background: none; border: 0; color: var(--navy); text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0.4rem 0.2rem 0.4rem 0.9rem; }
+  .hh-go { display: block; color: var(--navy); font-size: 1.8rem; font-weight: 700; padding-right: 0.8rem; line-height: 1; }
+  .res-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .res-tile { min-height: 96px; }
+  .dial { grid-template-columns: 1fr; }
+  table.directory thead { display: none; }
+  table.directory tr { display: block; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+  table.directory th, table.directory td { display: block; border: 0; padding: 0.1rem 0; }
+  .dial a { flex-direction: row; gap: 0.8rem; justify-content: flex-start; text-align: left; }
+}
+@media print {
+  .navbar, .menu-panel { display: none !important; }
+  body { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hh-card { transition: none; } }
+html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-color: #000; }
