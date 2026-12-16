@@ -36,4 +36,4 @@ a line-by-line editorial comparison of the reference prose has not been done. No
 - Revision 8 asks to remove interactive checklists, ownership prompts and tracking. The owner approved keeping them (Revision 9: preserve functionality).
 - Revision 8 asks for licensed product thumbnails in compact rows. No licensed product photos exist yet, so the rows use the existing illustrations, which are labelled as not product photos. **Missing:** licensed thumbnails.
 - Revision 8: "Verify prices and retailers." Not re-verified in this round. 50 products still show "Pending verification", and retailer links are search pages, not specific products. **Needs a pricing pass before launch.**
-- Revision 8: no individual links for ordinary basics. Basics such as soap, towels and toilet paper are plain lists without links. Some ordinary items (batteries, socks) still have search links. **Owner decision: keep or remove those links.**
+- Revision 8: no individual links for ordinary basics. Basics such as soap, towels and toilet paper are plain lists without links. Some ordinary items (batteries, socks) still have search links. **Owner decision (16 Dec): keep those links.**

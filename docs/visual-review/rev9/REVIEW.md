@@ -13,6 +13,8 @@ Sources: `SOS-Claude-Rev8.md` (Revision 8), `SOS_Final_Builder_Instructions.docx
 - Tagline initials: coral-red #ff5a5f on navy (4.6:1), deep red on white.
 - Trust strip, brand band and "More ways to start" removed from the home page; their links are on Be Prepared.
 
+- Search links for ordinary basics (batteries, socks and similar) kept (owner decision, 16 Dec).
+
 ## What changed
 - Home: tagline in the header, shallow hero with new headline and introduction, one red button (Start My Emergency Plan, opens First Response Bin), "Be Prepared, Not Scared." heading, four household photos with live labels, eight resource tiles. Swoops and underlines removed.
 - New pages: Be Prepared (five free steps and every planning category), Resources, Emergency Help & Agencies (approved Rev 3 directory), Emergency Pantry (approved Rev 4 copy, 15 groups, 7/14-day example, food safety, print), At-Home Care (new copy, needs review).
