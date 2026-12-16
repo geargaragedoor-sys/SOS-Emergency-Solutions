@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 16 Dec 2026 (final design refinement and QA, branch final-qa)._
+_Last updated: 16 Dec 2026 (Revision 10 on branch rev10, not published)._
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 
@@ -142,3 +142,7 @@ Homepage alignment fixes (labels, resource icons), phone price-text overflow fix
 ## Published final QA, 16 Dec 2026
 
 Christopher approved publication after the final-QA preview. PR #20 merged `final-qa` (6c2a2ae) into `main` as 69b66c0, after CI (static, browser) passed. Live check (automated Chromium, 1024 laptop and 390 phone): sw.js `sos-content-v11`, new styles served, four labels 60 px at 1024, eight resource icons 19 px from tile top, no broken images, no horizontal scroll, no console errors, pantry headings h2, Ready.gov people-disabilities link live, Contact still unpublished. Lighthouse on GitHub Pages: homepage mobile 97 and 100 (two runs), desktop 100; accessibility, best practices, SEO 100; pantry and privacy mobile 100/100/100/100.
+
+## Revision 10, 16 Dec 2026 (branch rev10, not published)
+
+Christopher authorized two changes: photo refinements (SOS_Brighter.css, exact values) and the Babies & Kids section with related checklist and cross-category updates. Built on `rev10` from production 69b66c0: fifth household card (AI-generated photo, filter matched to the others), `#babies` guide and `guides/babies.html`, a one-page printable checklist with write-in backup plan, seniors winter guidance, both thermometers in every audience guide, child entries in Pantry, Warmth, Sanitation, Medical, Vehicle and Go Bags. Service worker v12 deletes only `sos-content-v*` caches (v11 deleted every cache on the shared github.io origin). QA 127/127, upgrade 9/9, 222-page sweep clean, Lighthouse 100 on 63 of 64 runs (home mobile 96). Report and open questions: `docs/REVISION-10-REPORT-2026-12-16.md`. Publication needs Christopher's explicit authorization.

@@ -28,7 +28,7 @@ require("fs").mkdirSync(out, { recursive: true });
     await p.screenshot({ path: `${out}/${name}.png` });
     await p.click(".hh-card[href='#students']"); await p.waitForTimeout(400);
     const dorm = await p.evaluate(() => (document.querySelector("#panel h1,#panel h2") || {}).textContent);
-    const ok = r.heroLoaded && r.cardsLoaded === "4/4" && r.overflow === 0 && navOk && /Dorm/.test(dorm) && !errs.length && !miss.length;
+    const ok = r.heroLoaded && r.cardsLoaded === "5/5" && r.overflow === 0 && navOk && /Dorm/.test(dorm) && !errs.length && !miss.length;
     if (!ok) bad++;
     console.log(name, ok ? "OK" : "PROBLEM", JSON.stringify({ ...r, navOk, dorm, errs, miss }));
     await ctx.close();

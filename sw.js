@@ -1,4 +1,6 @@
-const CACHE = "sos-content-v11";
+const CACHE = "sos-content-v12";
+// Only this site's own caches are ever removed. Other apps on the same github.io origin keep theirs.
+const OWN = /^sos-content-v\d+$/;
 const FILES = [
   "./",
   "./index.html",
@@ -25,6 +27,8 @@ const FILES = [
   "./assets/photos/cat-dorms-960.webp",
   "./assets/photos/cat-55plus-960.webp",
   "./assets/photos/cat-athome-960.webp",
+  "./assets/photos/cat-babies-480.webp",
+  "./assets/photos/cat-babies-960.webp",
   "./assets/fonts/fira-sans-latin-400-normal.woff2",
   "./assets/fonts/fira-sans-latin-500-normal.woff2",
   "./assets/fonts/fira-sans-latin-600-normal.woff2",
@@ -51,7 +55,7 @@ self.addEventListener("install", function (event) {
 self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) {
+      return Promise.all(keys.filter(function (key) { return key !== CACHE && OWN.test(key); }).map(function (key) {
         return caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
@@ -64,7 +68,7 @@ let cleaned = null;
 function removeOldCaches(fresh) {
   if (!cleaned || fresh) {
     cleaned = caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+      return Promise.all(keys.filter(function (key) { return key !== CACHE && OWN.test(key); }).map(function (key) { return caches.delete(key); }));
     }).catch(function () {});
   }
   return cleaned;

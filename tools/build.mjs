@@ -150,6 +150,7 @@ function blocksHtml(blocks) {
     if (b.type === "table") return `<table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
     if (b.type === "xref") return `<ul>${b.items.map((x) => `<li><a href="${NOT_GUIDES.has(x[0]) ? "../index.html#" + x[0] : x[0] + ".html"}">${esc(x[1])}</a></li>`).join("")}</ul>`;
     if (b.type === "print") return "";
+    if (b.type === "blanks") return (b.title ? `<h2>${esc(b.title)}</h2>` : "") + (b.note ? `<p>${esc(b.note)}</p>` : "") + `<ul class="blanks">${b.rows.map((r) => `<li>${r.map((l) => `${esc(l)} ________________________`).join(" &nbsp; ")}</li>`).join("")}</ul>`;
     if (b.type === "dial") return `<ul class="dial">${DIAL.map((d) => `<li><a href="tel:${d[0]}"><strong>${d[0]}</strong></a> — ${esc(d[1])}</li>`).join("")}</ul>`;
     if (b.type === "directory") return (b.title ? `<h2>${esc(b.title)}</h2>` : "") + `<table><thead><tr><th scope="col">I need help with…</th><th scope="col">Where to go</th></tr></thead><tbody>${b.rows.map((r) => `<tr><th scope="row">${esc(r.need)}</th><td>${r.where.map((w) => typeof w === "string" ? esc(w) : `<a href="${esc(w.url)}" rel="noopener noreferrer">${esc(w.label)}</a>`).join(" • ")}</td></tr>`).join("")}</tbody></table>`;
     if (b.type === "calc") return `<p class="tip">The interactive version of this guide includes a drinking-water calculator.</p>`;
@@ -173,7 +174,11 @@ function fixHeadings(html, hasH2) {
 
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
-  const checklist = (s.checklist || []).length ? `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>` : "";
+  const checklist = (s.checklist || []).length ? (s.printable
+    ? `<h2>${esc(s.printable.title)}</h2>${s.printable.intro ? `<p>${esc(s.printable.intro)}</p>` : ""}` +
+      s.printable.groups.map((g) => `<h3>${esc(g[0])}</h3><ul class="checks">${s.checklist.filter((c) => c.id.startsWith(g[1])).map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`).join("") +
+      (s.printable.blanks ? blocksHtml([{ type: "blanks", ...s.printable.blanks, title: "" }]).replace("<ul", `<h3>${esc(s.printable.blanks.title)}</h3><ul`) : "")
+    : `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`) : "";
   const body = `<p class="crumb"><a href="./">All guides</a></p>
 <h1>${esc(plainTitle(s))}</h1>
 ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}
