@@ -365,7 +365,7 @@
       '<img class="hero-photo" src="assets/photos/hero.webp" srcset="assets/photos/hero-960.webp 960w, assets/photos/hero.webp 1774w" sizes="100vw" alt="Home emergency kit on a wooden table: red first aid bag, bottled water, battery lantern, emergency radio, canned food, emergency blankets, flashlight, batteries, a multi-tool and a wool blanket" width="1774" height="887" fetchpriority="high" decoding="async">' +
       '<div class="hero2-inner"><div class="hero2-text">' +
       '<h2 id="heroTitle">Realistic Emergency Preparedness</h2>' +
-      '<p class="lead">Simple plans, practical supplies and guidance for apartments, condos, dorms and adults 55+ — on any budget.</p>' +
+      '<p class="lead">Practical emergency preparedness for apartments, condos, dorms, families with children, adults 55+ and caregivers.</p>' +
       '<div class="cta-row"><a class="btn-red" href="#firstbin">Start My Emergency Plan <span aria-hidden="true">›</span></a></div>' +
       '</div></div></section>' +
       '<div class="page home-page">' +

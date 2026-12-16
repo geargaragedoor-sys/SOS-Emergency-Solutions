@@ -116,7 +116,16 @@ async function ctxOf(b, opts = {}) {
     const t = (await p.textContent("#app")).toLowerCase();
     check(id + ": names both room and refrigerator thermometers", t.includes("room thermometer") && t.includes("refrigerator thermometer"));
   }
+  // Revision 10 final: awake-time comfort items kept out of infant sleep spaces; AAP references; new banner
+  await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
+  {
+    const txt = await p.textContent("#app");
+    check("comfort items are for awake time only, never in the infant sleep space", txt.includes("awake, supervised time only") && txt.includes("free of soft objects and loose bedding") && txt.includes("(for babies, awake time only)"));
+    const aap = await p.$$eval("#app .links a", as => as.map(a => a.href).filter(h => h.includes("healthychildren.org")));
+    check("three AAP references on Babies & Kids", aap.length === 3 && aap.some(h => h.includes("A-Parents-Guide-to-Safe-Sleep")));
+  }
   await p.goto(BASE + "#home"); await p.waitForTimeout(300);
+  check("new audience banner on the homepage", (await p.textContent(".hero2 p.lead")).trim() === "Practical emergency preparedness for apartments, condos, dorms, families with children, adults 55+ and caregivers.");
   check("photo filters applied to all five household photos", await p.evaluate(() => [...document.querySelectorAll(".hh-card img")].every(i => getComputedStyle(i).filter !== "none")));
   let cardFail = [];
   for (const [href] of hh.concat(res)) { await p.goto(BASE + "#home"); await p.click(`#app a[href="${href}"] >> nth=0`); await p.waitForTimeout(100); if ((await p.evaluate(() => location.hash)) !== href || !(await p.$("#app h2"))) cardFail.push(href); }

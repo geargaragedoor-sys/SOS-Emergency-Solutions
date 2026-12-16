@@ -286,7 +286,7 @@
       { type: "p", text: "Prefer bed-height sleeping, easy zippers, lightweight bedding, storage you can reach, and a large-display thermometer. Avoid trip hazards, heavy lifting, a hard tent setup, and hot items on fragile skin. Arrange a check-in and help moving before the apartment is unsafe." },
       { type: "h", text: "Babies and children" },
       { type: "p", text: "Babies lose heat quickly. Watch the room thermometer and how your child is doing, and go to a heated place while travel is safe. The sleeping bags, emergency blankets, bed tents and heated items on this page are for older children and adults, not for babies under one." },
-      { type: "p", text: "For every sleep, place a baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. A properly fitted, unweighted sleep sack can add warmth." },
+      { type: "p", text: "For every sleep, place a baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. A properly fitted, unweighted sleep sack can add warmth. Keep the sleep space free of soft objects and loose bedding." },
       { type: "xref", items: [["babies", "Babies & Kids"]] },
     ]
   });
@@ -569,7 +569,7 @@
       { type: "p", text: "Water, protein bars, crackers, and shelf-stable snacks. Rotate them. Cars freeze and they bake, so follow temperature limits on the food. Carry temperature-sensitive medicines with you. Do not leave them in the car." },
       { type: "group", title: "Hydration and sanitation", productIds: ["WS-02", "EF-10", "EF-05", "VH-ELEC", "VH-URINE", "VH-ALINER", "SH-HWIPE", "SH-BAG", "SH-SANI"] },
       { type: "list", title: "Also pack, as household items", items: ["Tissues", "A small first aid kit (see SOS-10)", "Spare glasses", "A little cash", "Printed emergency contacts"] },
-      { type: "list", title: "Traveling with children", items: ["An appropriate car seat for each child", "Water, food, feeding supplies, diapers, wipes and a change of clothes", "A favorite stuffed animal, blanket or small game", "Arrange a ride early if roads may ice over"] },
+      { type: "list", title: "Traveling with children", items: ["An appropriate car seat for each child", "Water, food, feeding supplies, diapers, wipes and a change of clothes", "A favorite stuffed animal, blanket or small game (for babies, awake time only)", "Arrange a ride early if roads may ice over"] },
       { type: "group", title: "Tools and personal safety", productIds: ["VH-TOOL", "VH-KNIFE", "VH-PEPPER", "CM-ALARM", "VH-CUTTER", "VH-WINDOW"] },
       { type: "h", text: "Seasonal clothing — checklist only" },
       { type: "p", text: "Keep a clothing bag in the vehicle and rotate it with the season. Start with clothes you already own. Pack a complete dry change." },
@@ -657,7 +657,7 @@
     blocks: [
       { type: "p", text: "Personalize the 14 items with seasonal clothing and footwear, glasses or contact supplies, hearing-aid batteries, denture supplies, incontinence supplies, and pet supplies. Last-minute grab, only if you still have time: phone, wallet, keys, the day’s medication, mobility aids, and pets when that is safe. Never delay an urgent evacuation to collect things. Know the route, the ride, and the meeting place. Pack it. Lift it. Walk with it." },
       { type: "group", title: "Products that match the 14-item list", open: true, productIds: ["PT-POUCH", "WS-02", "EF-10", "LP-01", "LP-04", "LP-07", "LP-08", "CM-WHISTLE", "CM-ALARM", "MD-KIT", "WM-MYLAR", "SH-SANI", "SH-BWIPE"] },
-      { type: "list", title: "For each child, including Comfort & Play", items: ["Water, food, feeding supplies, medicines, diapers, wipes and a change of clothes", "Favorite stuffed animal, blanket or “comfy”", "Small toys, games, playing cards, books or coloring supplies", "Paper contacts, allergies, care instructions and a recent photo of each child", "Phone, charger, light, baby carrier if used and appropriate car seat for each child"] },
+      { type: "list", title: "For each child, including Comfort & Play", items: ["Water, food, feeding supplies, medicines, diapers, wipes and a change of clothes", "Favorite stuffed animal, blanket or “comfy” (for babies, awake time only)", "Small toys, games, playing cards, books or coloring supplies", "Paper contacts, allergies, care instructions and a recent photo of each child", "Phone, charger, light, baby carrier if used and appropriate car seat for each child"] },
       { type: "xref", items: [["babies", "Babies & Kids"]] },
       { type: "p", text: "A rain poncho and a backpack were not given individual verified prices. Start with what you already own. A poncho is also on the summer clothing checklist. No separate purchase card is shown for them." },
       { type: "group", title: "Additional reference details (older lists)", lead: "Open only if you want the longer packing notes. The 14-item list above is the one to use first.", items: [
@@ -1134,7 +1134,7 @@
       { id: "bk-h8", text: "For babies, a fitted sleep sack, portable crib and fitted sheet" },
       { id: "bk-h9", text: "First aid kit, medical thermometer, medicines and dosing syringe", productId: "MD-KIT" },
       { id: "bk-t1", text: "Water, food, feeding supplies, medicines, diapers, wipes and a change of clothes" },
-      { id: "bk-t2", text: "Favorite stuffed animal, blanket or “comfy”" },
+      { id: "bk-t2", text: "Favorite stuffed animal, blanket or “comfy” (for babies, awake time only)" },
       { id: "bk-t3", text: "Small toys, games, playing cards, books or coloring supplies" },
       { id: "bk-t4", text: "Paper contacts, allergies, care instructions and a recent photo of each child" },
       { id: "bk-t5", text: "Phone, charger, light, baby carrier if used and appropriate car seat for each child" }
@@ -1148,12 +1148,13 @@
       { type: "p", text: "Check the refrigerator thermometer. Aim for 40°F or below and keep the door closed. Without power, a closed refrigerator generally keeps food cold for about four hours. After that, discard perishable food unless you know it stayed at 40°F or below. Follow separate storage guidance for breast milk and formula." },
       { type: "h", text: "Comfort & Play" },
       { type: "p", text: "Let each child choose a favorite stuffed animal, blanket or “comfy” and a few things to do without electricity. A familiar bedtime story can help an unfamiliar place feel more like home." },
+      { type: "warn", text: "For babies under one, stuffed animals, comfort blankets and toys are for awake, supervised time only. They never go in the crib, bassinet or play yard. A familiar bedtime story or routine can comfort a baby without anything in the sleep space." },
       { type: "p", text: "Babies and toddlers may like a board book or a favorite toy. For older kids, try playing cards, travel games, puzzles, crayons and a drawing pad. A round of I Spy takes no packing at all." },
       { type: "h", text: "Keeping children warm" },
       { type: "p", text: "Watch the room temperature and how your child is doing. If you cannot keep the room comfortably warm, go to a heated location while travel is safe. Babies lose heat quickly. Don’t wait for a particular thermometer reading." },
       { type: "h", text: "Babies under one year" },
       { type: "p", text: "Start with dry, fitted clothing. In general, use no more than one layer more than you would wear to feel comfortable. A properly fitted, unweighted sleep sack can add warmth. Check baby’s chest. If it feels hot or baby is sweating, remove a layer." },
-      { type: "p", text: "For every sleep, place baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. Keep baby’s head uncovered indoors. Skip adult beds, bed tents, heating pads and hot water bottles." },
+      { type: "p", text: "For every sleep, place baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. Keep the sleep space free of soft objects and loose bedding: no pillows, blankets, bumpers, stuffed animals or toys. Keep baby’s head uncovered indoors. Skip adult beds, bed tents, heating pads and hot water bottles." },
       { type: "h", text: "Toddlers and school-age children" },
       { type: "p", text: "Change damp clothing promptly. Try warm pajamas, dry socks and a fleece layer. Keep a spare outfit handy. During the day, move play away from drafts and cold floors. Try a dance break or a game of follow-the-leader." },
       { type: "h", text: "When to get help" },
@@ -1165,6 +1166,7 @@
       { type: "links", items: [
         { label: "Keeping kids warm during a winter power outage (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/warm-when-the-power-goes-out.aspx" },
         { label: "Safe sleep, wearable blankets and overheating (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx" },
+        { label: "A parent’s guide to safe sleep (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx" },
         { label: "Infant feeding during emergencies (CDC)", url: "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html" },
         { label: "Breast milk storage and preparation (CDC)", url: "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html" },
         { label: "Food safety during power outages (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" },
