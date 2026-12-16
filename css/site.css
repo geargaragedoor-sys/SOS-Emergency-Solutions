@@ -769,3 +769,10 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 /* Five across between 1101 and 1269 px: the longest label ("Living Independently 55+") steps down slightly so it stays on one line. */
 @media (min-width: 1101px) and (max-width: 1219px) { .hh-label { font-size: 0.9rem; } }
 @media (min-width: 1220px) and (max-width: 1269px) { .hh-label { font-size: 1rem; } }
+/* Label refinement, text-size setting: on desktop the five category labels keep the standard label size in Large and
+   Largest text (fixed px, the same as standard text), so they stay one slim line. The rest of the page still grows. */
+@media (min-width: 901px) {
+  html.large .hh-label, html.largest .hh-label { font-size: 17.28px; left: 6.4px; right: 6.4px; bottom: 6.4px; padding: 1.92px 6.4px; min-height: 0; }
+}
+@media (min-width: 1101px) and (max-width: 1219px) { html.large .hh-label, html.largest .hh-label { font-size: 14.4px; } }
+@media (min-width: 1220px) and (max-width: 1269px) { html.large .hh-label, html.largest .hh-label { font-size: 16px; } }
