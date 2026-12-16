@@ -760,3 +760,12 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
   html.print-only .print-target { border: 0; padding: 0; margin: 0; }
   html.print-only .print-target .checklist-item { padding-top: 0.3rem; padding-bottom: 0.3rem; }
 }
+/* Label refinement (Dec 2026): slimmer navy labels on desktop and laptop (901 px and up) so more of each photograph shows.
+   Same font, weight, colours and links; single line at every desktop width. Tablets and phones are unchanged. */
+@media (min-width: 901px) {
+  .hh-label { left: 0.4rem; right: 0.4rem; bottom: 0.4rem; padding: 0.12rem 0.4rem; border-width: 1.5px; border-radius: 8px; line-height: 1.15; min-height: 0; }
+  html.large .hh-label, html.largest .hh-label { min-height: calc(2.3em + 0.24rem + 3px); }
+}
+/* Five across between 1101 and 1269 px: the longest label ("Living Independently 55+") steps down slightly so it stays on one line. */
+@media (min-width: 1101px) and (max-width: 1219px) { .hh-label { font-size: 0.9rem; } }
+@media (min-width: 1220px) and (max-width: 1269px) { .hh-label { font-size: 1rem; } }
