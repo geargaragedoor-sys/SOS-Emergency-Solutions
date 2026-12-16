@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 16 Dec 2026 (Revision 10 on branch rev10, not published)._
+_Last updated: 16 Dec 2026 (slimmer category labels published: PR #23, merge 6914699). SOS revision concluded._
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 
@@ -148,3 +148,7 @@ Christopher approved publication after the final-QA preview. PR #20 merged `fina
 Christopher authorized two changes: photo refinements (SOS_Brighter.css, exact values) and the Babies & Kids section with related checklist and cross-category updates. Built on `rev10` from production 69b66c0: fifth household card (AI-generated photo, filter matched to the others), `#babies` guide and `guides/babies.html`, a one-page printable checklist with write-in backup plan, seniors winter guidance, both thermometers in every audience guide, child entries in Pantry, Warmth, Sanitation, Medical, Vehicle and Go Bags. Service worker v12 deletes only `sos-content-v*` caches (v11 deleted every cache on the shared github.io origin). QA 127/127, upgrade 9/9, 222-page sweep clean, Lighthouse 100 on 63 of 64 runs (home mobile 96). Report and open questions: `docs/REVISION-10-REPORT-2026-12-16.md`. Publication needs Christopher's explicit authorization.
 
 Final Revision 10 changes (same branch): AAP verification by ChatGPT recorded (reported by Christopher); comfort items marked awake-time only and infant sleep spaces kept free of soft objects; new homepage audience banner; numbering discrepancy (SOS-18 to SOS-24) recorded; v12 cache protection confirmed and the v11 limitation documented (report section 10). QA 130/130, upgrade 9/9.
+
+## Published slimmer category labels, 16 Dec 2026
+
+Christopher approved, and the change was published as PR #23, merge 6914699 (CSS only). Rollback checkpoint: branch `rollback/pre-labels-2829c77` (Revision 10 as released). Live checks, automated in Chromium: labels are 25.7 px at 1024, 1280, 1440 and 1920, and 22.4 px at 1180, all one line and equal (they were 39.1 px, or 59.9 px where two lines were forced). Tablet 820 (39.1 px) and phone list rows are unchanged. 5/5 photos with filters, 8 Popular Resources tiles, no overflow and no errors. The Revision 10 live check was re-run: 31/31. The SOS revision is concluded; the remaining item is physical-device testing.
