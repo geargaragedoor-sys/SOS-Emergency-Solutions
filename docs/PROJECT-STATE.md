@@ -138,3 +138,7 @@ Christopher approved publication after reviewing the private preview. PR #19 mer
 ## Final design refinement and QA, 16 Dec 2026 (branch final-qa, not published)
 
 Homepage alignment fixes (labels, resource icons), phone price-text overflow fix, guide-card descriptions, Ready.gov disability link, heading order on two guides, and a service-worker update fix (cache v11, old caches removed; new `tools/qa/upgrade-test.cjs` 7/7). QA 115/115, 216-page sweep with no overflow or errors, Lighthouse 100 on 61 of 62 runs (homepage mobile 90–95 on the local server, same as production there). Full report: `docs/FINAL-READINESS-2026-12-16.md`. Production remains b4d988e until Christopher authorizes publication.
+
+## Published final QA, 16 Dec 2026
+
+Christopher approved publication after the final-QA preview. PR #20 merged `final-qa` (6c2a2ae) into `main` as 69b66c0, after CI (static, browser) passed. Live check (automated Chromium, 1024 laptop and 390 phone): sw.js `sos-content-v11`, new styles served, four labels 60 px at 1024, eight resource icons 19 px from tile top, no broken images, no horizontal scroll, no console errors, pantry headings h2, Ready.gov people-disabilities link live, Contact still unpublished. Lighthouse on GitHub Pages: homepage mobile 97 and 100 (two runs), desktop 100; accessibility, best practices, SEO 100; pantry and privacy mobile 100/100/100/100.
