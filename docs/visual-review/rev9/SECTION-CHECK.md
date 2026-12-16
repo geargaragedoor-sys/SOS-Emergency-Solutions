@@ -37,3 +37,7 @@ a line-by-line editorial comparison of the reference prose has not been done. No
 - Revision 8 asks for licensed product thumbnails in compact rows. No licensed product photos exist yet, so the rows use the existing illustrations, which are labelled as not product photos. **Missing:** licensed thumbnails.
 - Revision 8: "Verify prices and retailers." Not re-verified in this round. 50 products still show "Pending verification", and retailer links are search pages, not specific products. **Needs a pricing pass before launch.**
 - Revision 8: no individual links for ordinary basics. Basics such as soap, towels and toilet paper are plain lists without links. Some ordinary items (batteries, socks) still have search links. **Owner decision (16 Dec): keep those links.**
+
+## Update 16 Dec 2026
+
+Pricing: 43 of the 50 pending products are now priced; see VERIFICATION-2026-12-16.md. Still pending: WM-BED, WP-SHADE, SH-SAW, SN-ALERT, MD-CLENS, MD-RXGLASS, VH-12KET. All 12 fuel products remain held.

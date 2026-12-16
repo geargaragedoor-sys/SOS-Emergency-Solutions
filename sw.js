@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v8";
+const CACHE = "sos-content-v9";
 const FILES = [
   "./",
   "./index.html",
