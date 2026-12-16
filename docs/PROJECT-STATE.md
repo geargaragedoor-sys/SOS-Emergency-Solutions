@@ -2,12 +2,55 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
+_Last updated: 16 Dec 2026 (final development phase checkpoint)._
+
+## Checkpoint, 16 Dec 2026: start of the final development phase
+
+Christopher moved development priority from the CRM (StrideHawk/BaseHawk, a separate repository) to SOS for the final phase. The CRM was left clean: its PR #16 is in production and nothing is uncommitted there.
+
+**Live:**
+- https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ serves `main` at `300ac16` (deployed 13 Dec 2026, cache `sos-content-v7`).
+- The live-site monitor runs every two hours and has been green through 16 Dec.
+- The release of PRs #4 to #7 (`7e4e944`) and monitoring PR #12 are in production.
+
+**Verified at this checkpoint:** `node tools/qa/run-all.mjs` on `300ac16` passed every step:
+- build;
+- functional, launch, static-security and browser-security checks;
+- header overlap at 24 widths × 3 text sizes;
+- devices (desktop 1366, Pixel 7, iPhone 13, iPad portrait and landscape);
+- no hero flash.
+
+These are automated browser checks, not physical devices.
+
+**Work branch:** `final-phase`, from `main`. New revisions go here and reach `main` only through a reviewed pull request with Christopher's approval.
+
+**Open pull requests (all drafts except #17; none merged, nothing published):**
+
+| PR | Branch → base | What it holds | State |
+| --- | --- | --- | --- |
+| #11 | `feature/encrypted-backup` → main | Encrypted backup and restore, app file/share plugins, iOS fixes | Mergeable; based on a pre-release main, so it needs a rebase and re-test before release |
+| #13 | `docs/outreach-and-growth` → main | Reviewer candidates, outreach drafts (not sent), growth and revenue plan | Docs only; mergeable |
+| #15 | `seo/ai-discovery` → main | Structured data, sourced questions page, AI/search audit | Mergeable |
+| #16 | `content/founder-story` → #15 | Founder story, mission, brand identity (draft; founder not named publicly until approved) | Stacked on #15 |
+| #18 | `content/after-disaster` → #16 | "After a Disaster: First Steps" research, unpublished | Stacked on #16 |
+| #8 | `launch/final-prep` → `security/hardening` | Domain, migration plan, reviewers, launch strategy, release record | Its base was merged in the release; it needs retargeting to main, or closing once its notes are kept |
+| #17 | Dependabot → main | upload-artifact 4 → 7 | Mergeable; low risk |
+
+Stale branches already contained in `main` (safe to delete later, with approval): `cursor/sos-content-pack-589e`, `design/*`, `fix/phone-header-overlap`, `launch/prep`, `validation/program`, `security/hardening`, `ops/monitoring`.
+
+**Ready for revisions.** Next: Christopher's revision and design instructions. Approved sections are not redesigned and no feature is removed without his instruction. Before release, the final-phase list:
+- feature and content additions;
+- design refinement across desktop, tablet and phone;
+- emergency information checked against authoritative sources;
+- app readiness;
+- accessibility, performance, SEO, privacy and security verification;
+- broken links and dead code;
+- a fully tested production build.
 
 ## Where things are
 | What | Where |
 |---|---|
-| Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `84e1085` |
+| Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `300ac16` |
 | Photo redesign | Branch `design/photo-match`, draft PR #4 (head `98cc132`). Approved-mockup comparison in `docs/visual-review/`. |
 | Launch prep | Branch `launch/prep`, draft PR #5 (base `design/photo-match`; retarget to `main` after #4) |
 | Validation program | Branch `validation/program` (base `launch/prep`). Register, audits, review packages and commercialization plan in `docs/validation/` (start with its README). |
