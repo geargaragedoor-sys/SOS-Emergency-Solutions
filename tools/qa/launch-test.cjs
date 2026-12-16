@@ -94,7 +94,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
   {
     const { ctx, p } = await open({}, withCfg({ institution: { name: "Test University Housing", contact: "Call your RA" } }));
     await p.goto(BASE + "index.html#home"); await p.waitForTimeout(400);
-    check("institution: 'Provided by' line in footer; guide unchanged", (await p.textContent("footer.site")).includes("Provided by Test University Housing") && (await p.$$(".hh-card")).length === 4);
+    check("institution: 'Provided by' line in footer; guide unchanged", (await p.textContent("footer.site")).includes("Provided by Test University Housing") && (await p.$$(".hh-card")).length === 5);
     await ctx.close();
   }
 

@@ -216,6 +216,16 @@
         }).join("") + "</ul>";
       }
       if (block.type === "print") return '<button type="button" class="secondary print-btn">' + escapeHtml(block.label || "Print") + "</button>";
+      if (block.type === "blanks") {
+        // Write-in lines for the printed copy. Nothing here is typed or saved on the device.
+        return (block.title ? '<h3 class="block-title">' + escapeHtml(block.title) + "</h3>" : "") +
+          (block.note ? '<p class="muted">' + escapeHtml(block.note) + "</p>" : "") +
+          '<div class="blanks">' + block.rows.map(function (row) {
+            return '<p class="blank-row">' + row.map(function (label) {
+              return '<span class="blank-field"><span class="blank-label">' + escapeHtml(label) + '</span><span class="blank-line" aria-hidden="true"></span></span>';
+            }).join("") + "</p>";
+          }).join("") + "</div>";
+      }
       if (block.type === "dial") {
         return '<ul class="dial">' + DIAL.map(function (d) {
           return '<li><a href="tel:' + d[0] + '"><strong>' + d[0] + "</strong><span>" + escapeHtml(d[1]) + "</span></a></li>";
@@ -274,6 +284,22 @@
     );
   }
 
+  // Revision 10: a checklist card that can be printed on its own, with write-in lines for the paper copy.
+  function printableCard(section) {
+    const pr = section.printable;
+    return '<div class="card print-target">' +
+      "<h3>" + escapeHtml(pr.title) + "</h3>" +
+      (pr.intro ? "<p>" + escapeHtml(pr.intro) + "</p>" : "") +
+      pr.groups.map(function (g) {
+        return '<h4 class="print-group">' + escapeHtml(g[0]) + "</h4>" +
+          section.checklist.filter(function (c) { return c.id.indexOf(g[1]) === 0; }).map(checkItem).join("");
+      }).join("") +
+      (pr.blanks ? renderBlocks([Object.assign({ type: "blanks" }, pr.blanks)]) : "") +
+      '<p class="muted no-print">Ticks are saved on this device. The printed copy shows your ticks and blank lines for the backup plan.</p>' +
+      '<button type="button" class="secondary print-btn" data-print="checklist">Print this checklist</button> ' +
+      '<button type="button" class="secondary print-btn">Print the whole guide</button></div>';
+  }
+
   function checklistCard(items, label) {
     if (!items || !items.length) return "";
     return (
@@ -284,12 +310,13 @@
   }
 
   const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
-  // Revision 9: four households, each a supplied photograph with a live text label.
+  // Revision 9: four households (Revision 10 adds Babies & Kids as the fifth), each a supplied photograph with a live text label.
   const HOUSEHOLDS = [
     { href: "apartments", img: "cat-apartments", w: 480, h: 270, alt: "Snow-covered entrance of a gray apartment building with two lit lamp posts and a wreath on the door", label: "Apartments & Condos" },
     { href: "students", img: "cat-dorms", w: 480, h: 320, alt: "Cozy two-bed dorm room with navy blankets, a desk and a snowy window", label: "Dorms" },
     { href: "seniors", img: "cat-55plus", w: 480, h: 320, alt: "Woman relaxing in an armchair with a mug, looking out at falling snow", label: "Living Independently 55+" },
-    { href: "athomecare", img: "cat-athome", w: 480, h: 252, alt: "Older man in an armchair reading a newspaper beside a cane, a blood pressure monitor and medications while rain falls outside", label: "At-Home Care" }
+    { href: "athomecare", img: "cat-athome", w: 480, h: 252, alt: "Older man in an armchair reading a newspaper beside a cane, a blood pressure monitor and medications while rain falls outside", label: "At-Home Care" },
+    { href: "babies", img: "cat-babies", w: 480, h: 320, alt: "A laughing baby and an older brother sharing a teddy bear on a soft rug while snow falls outside the window", label: "Babies & Kids" }
   ];
   const RESOURCES = [
     { href: "pantry", icon: "pantry", label: "Emergency Pantry" },
@@ -321,7 +348,7 @@
   function householdTiles() {
     return '<ul class="households">' + HOUSEHOLDS.map(function (c) {
       return '<li><a class="hh-card" href="#' + c.href + '">' +
-        '<img src="assets/photos/' + c.img + '-480.webp" srcset="assets/photos/' + c.img + "-480.webp 480w, assets/photos/" + c.img + '-960.webp 960w" sizes="(min-width: 901px) 25vw, 45vw" alt="' + escapeHtml(c.alt) + '" width="' + c.w + '" height="' + c.h + '" loading="lazy" decoding="async">' +
+        '<img src="assets/photos/' + c.img + '-480.webp" srcset="assets/photos/' + c.img + "-480.webp 480w, assets/photos/" + c.img + '-960.webp 960w" sizes="(min-width: 1101px) 20vw, (min-width: 561px) 33vw, 45vw" alt="' + escapeHtml(c.alt) + '" width="' + c.w + '" height="' + c.h + '" loading="lazy" decoding="async">' +
         '<span class="hh-label">' + escapeHtml(c.label) + '</span><span class="hh-go" aria-hidden="true">›</span></a></li>';
     }).join("") + "</ul>";
   }
@@ -338,7 +365,7 @@
       '<img class="hero-photo" src="assets/photos/hero.webp" srcset="assets/photos/hero-960.webp 960w, assets/photos/hero.webp 1774w" sizes="100vw" alt="Home emergency kit on a wooden table: red first aid bag, bottled water, battery lantern, emergency radio, canned food, emergency blankets, flashlight, batteries, a multi-tool and a wool blanket" width="1774" height="887" fetchpriority="high" decoding="async">' +
       '<div class="hero2-inner"><div class="hero2-text">' +
       '<h2 id="heroTitle">Realistic Emergency Preparedness</h2>' +
-      '<p class="lead">Simple plans, practical supplies and guidance for apartments, condos, dorms and adults 55+ — on any budget.</p>' +
+      '<p class="lead">Practical emergency preparedness for apartments, condos, dorms, families with children, adults 55+ and caregivers.</p>' +
       '<div class="cta-row"><a class="btn-red" href="#firstbin">Start My Emergency Plan <span aria-hidden="true">›</span></a></div>' +
       '</div></div></section>' +
       '<div class="page home-page">' +
@@ -472,7 +499,7 @@
     if (section.kind === "medical") return body + renderMedical();
     if (section.kind === "inventory") return body + renderInventory();
     const label = section.id === "sos14" ? "14-item go-bag checklist" : "Start here";
-    body += checklistCard(section.checklist, label);
+    body += section.printable ? printableCard(section) : checklistCard(section.checklist, label);
     body += '<div class="card">' + renderBlocks(section.blocks) + "</div>";
     return body;
   }
@@ -499,7 +526,7 @@
   // The full menu (menu button): every page that the earlier drop-down menus offered, plus the new ones.
   const MENU_GROUPS = [
     { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["firstbin", "First Response Bin"], ["checklist", "Overall Checklist"], ["sos15", "Budget Kits ($25 to $200)"]] },
-    { label: "Who it's for", items: [["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
+    { label: "Who it's for", items: [["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Kids"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
     { label: "Planning tools, saved on this device", items: [["checklist", "My checklists"], ["sos02", "Water calculator"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] },
     { label: "Resources", items: [["resources", "All resources"], ["help", "Emergency Help & Agencies"], ["pantry", "Emergency Pantry"], ["sos16", "Specialty kits"]] },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]] },
@@ -761,7 +788,11 @@
         const done = document.getElementById("clearMed");
         if (done) done.textContent = "Erased from this device";
       } else if (t.classList.contains("print-btn")) {
+        // "Print this checklist" prints only the checklist card; every other print button prints the page.
+        const only = t.getAttribute("data-print") === "checklist";
+        document.documentElement.classList.toggle("print-only", only);
         window.print();
+        if (only) setTimeout(function () { document.documentElement.classList.remove("print-only"); }, 0);
       } else if (t.closest && t.closest(".guide-list button[data-s]")) {
         show(t.closest("button[data-s]").getAttribute("data-s"));
       }

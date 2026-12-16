@@ -41,3 +41,14 @@ a line-by-line editorial comparison of the reference prose has not been done. No
 ## Update 16 Dec 2026
 
 Pricing: 43 of the 50 pending products are now priced; see VERIFICATION-2026-12-16.md. Still pending: WM-BED, WP-SHADE, SH-SAW, SN-ALERT, MD-CLENS, MD-RXGLASS, VH-12KET. All 12 fuel products remain held.
+
+## Revision 10 update (16 Dec 2026)
+
+| Source | Page (id) | Status | Notes |
+|---|---|---|---|
+| Revision 10 Babies & Kids guide and printable checklist (PDF pages 2–4) | babies | New | Fifth household. Copy used as supplied. Checklist prints on its own (one page) with write-in lines for the backup plan. |
+| Revision 10 site updates (PDF page 5) | seniors, apartments, students, athomecare, families, pantry, sos05, sos08, sos10, sos12, sos14 | Updated | Seniors winter temperatures and 911 guidance; both thermometers named in every audience guide; child entries in Pantry, Warmth & Shelter, Sanitation and Hygiene, Medical and First Aid, Vehicle, Go Bags/evacuation. |
+
+### The "24 sections" in Revision 8
+
+Revision 8 says "Compare all 24 sections with the current project" and "Hide SOS-01 through SOS-24". Its reference copy contains 22 topics: About Us, First Response Bin, SOS-01 to SOS-17 (17 modules), the emergency directory, the pantry copy and Home Care & Caregivers. No content for SOS-18 to SOS-24 appears in Revision 8, in the earlier project files, or on the site (the highest code ever used is SOS-17). The table above has 23 rows because the last row groups the pages that have no Revision 8 source. All 22 sourced topics are present. **Recorded 16 Dec 2026 as a historical numbering discrepancy:** all 22 documented Revision 8 topics are preserved; no content has been created for the unused numbers SOS-18 to SOS-24.

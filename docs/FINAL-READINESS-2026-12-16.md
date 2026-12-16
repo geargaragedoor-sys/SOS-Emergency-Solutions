@@ -29,7 +29,7 @@ Photography, typography, colours and compact layout are unchanged.
 
 | Check | Result |
 |---|---|
-| Revision 8 content | All 54 Rev 8 product IDs present and placed; 23 Rev 8 topics mapped (`docs/visual-review/rev8/SECTION-CHECK.md`) |
+| Revision 8 content | All 54 Rev 8 product IDs present and placed; 23 Rev 8 topics mapped (`docs/visual-review/rev9/SECTION-CHECK.md`) |
 | Functional suite (navigation, search, checklists, contacts, medical, inventory, water calculator, print, text size, contrast, offline, devices, links, axe WCAG 2 A/AA) | 60/60 passed |
 | Launch suite (security policy, guide pages, sitemap, privacy, switches) | 27/27 passed |
 | Static security checks (secrets in files and full git history, CSP on every page, link safety, app settings) | 17/17 passed |

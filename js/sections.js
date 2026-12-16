@@ -283,7 +283,11 @@
       { type: "group", title: "7. Alarms and the decision to leave", productIds: ["LP-20", "LP-19"] },
       { type: "p", text: "Plan a heated destination, transportation, pet arrangements, and check-ins. Older adults and people with medical conditions may become dangerously cold sooner. Seek warmth early. Confusion, slurred speech, or unusual drowsiness can be hypothermia: call 911." },
       { type: "h", text: "Senior and mobility notes" },
-      { type: "p", text: "Prefer bed-height sleeping, easy zippers, lightweight bedding, storage you can reach, and a large-display thermometer. Avoid trip hazards, heavy lifting, a hard tent setup, and hot items on fragile skin. Arrange a check-in and help moving before the apartment is unsafe." }
+      { type: "p", text: "Prefer bed-height sleeping, easy zippers, lightweight bedding, storage you can reach, and a large-display thermometer. Avoid trip hazards, heavy lifting, a hard tent setup, and hot items on fragile skin. Arrange a check-in and help moving before the apartment is unsafe." },
+      { type: "h", text: "Babies and children" },
+      { type: "p", text: "Babies lose heat quickly. Watch the room thermometer and how your child is doing, and go to a heated place while travel is safe. The sleeping bags, emergency blankets, bed tents and heated items on this page are for older children and adults, not for babies under one." },
+      { type: "p", text: "For every sleep, place a baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. A properly fitted, unweighted sleep sack can add warmth. Keep the sleep space free of soft objects and loose bedding." },
+      { type: "xref", items: [["babies", "Babies & Kids"]] },
     ]
   });
 
@@ -387,6 +391,7 @@
       { type: "group", title: "2. Waste containment and absorbents", lead: "Each absorbent is its own record because dust, scent, and suitability differ.", productIds: ["SH-BAG", "SH-LITTER", "SH-PELLET", "SH-SAW", "SH-PINE", "SH-POWDER", "SH-CLINER"] },
       { type: "p", text: "Do not let liners get heavy. Wear gloves, seal without squeezing, and use a second bag if needed. Store bags in a dedicated covered container away from food, children, and pets. Do not assume normal trash pickup will take this waste." },
       { type: "group", title: "3. Personal hygiene", productIds: ["SH-HWIPE", "SH-BWIPE", "SH-SANI", "SH-DRYSH", "SH-MENST"] },
+      { type: "list", title: "Babies and children", items: ["Diapers or pull-ups, wipes, diaper cream, soap and disposal bags", "Spare outfits in current sizes"] },
       { type: "list", title: "Household hygiene to gather, without individual cards", items: ["Soap", "Toilet paper", "Toothbrush and toothpaste (cards are on SOS-10)", "Clean towels", "Deodorant", "Paper towels"] },
       { type: "p", text: "Wash hands with soap and safe water after the toilet and before food. Scrub all surfaces for at least 20 seconds, rinse, and dry with a clean towel. If you cannot wash, sanitizer with at least 60% alcohol is interim, especially until you can wash visibly soiled hands. Alcohol-based hand wipes with at least 60% alcohol are also interim. Never use surface wipes on skin. Do not flush wipes." },
       { type: "h", text: "Two-bottle handwashing station" },
@@ -418,7 +423,8 @@
       { id: "s09-5", text: "Powered medical equipment has a supplier-approved backup plan, not an improvised one" },
       { id: "s09-6", text: "Printed contacts in large type, plus a check-in person", productId: "CM-WHISTLE" },
       { id: "s09-7", text: "Accessible transportation and a heated or cooled destination chosen" },
-      { id: "s09-8", text: "Ice plan: cleats off indoors, no strenuous shoveling, help arranged", productId: "OW-CLEAT" }
+      { id: "s09-8", text: "Ice plan: cleats off indoors, no strenuous shoveling, help arranged", productId: "OW-CLEAT" },
+      { id: "s09-9", text: "Room thermometer you can read easily, and a refrigerator thermometer", productId: "WM-THERM" }
     ],
     blocks: [
       { type: "h", text: "Mobility and fall prevention" },
@@ -436,6 +442,10 @@
       { type: "p", text: "Do not depend on the internet or a charged phone. Keep a large-print paper copy in an agreed place, a copy in the kit, and a wallet card. Include family, trusted friends, neighbors, caregivers, doctors, pharmacy, medical-equipment suppliers, apartment management, emergency maintenance, utilities, local non-emergency police and fire, accessible transportation, and the veterinarian. In the United States, 911 is for immediate emergencies." },
       { type: "p", text: "Also save numbers in the phone’s contacts, a screenshot or PDF stored on the device itself rather than only in the cloud, and lock-screen emergency information if you want it. Lock-screen details may be visible to anyone holding the phone. Test in airplane mode with Wi-Fi off, then turn connections back on. Offline storage does not mean a call will go through." },
       { type: "tip", text: "Use the free Contacts and Medical form pages in this app. They stay on this device." },
+      { type: "h", text: "Staying warm at home in winter" },
+      { type: "p", text: "Aim to keep your room at least 68–70°F. If the heat fails and the room is cooling, arrange a ride to a heated place early. Even 60–65°F indoors can put older adults at risk of hypothermia. Leave sooner if you feel cold, need help getting out or expect icy roads. If you cannot travel safely, call for help." },
+      { type: "warn", text: "Call 911 for suspected hypothermia, including new confusion, slurred speech, unusual drowsiness or loss of coordination. Do not wait for a specific temperature." },
+      { type: "links", items: [{ label: "Indoor temperatures and older adults (National Institutes of Health)", url: "https://wellnessatnih.ors.od.nih.gov/news/Pages/Hypothermia-Staying-Safe-in-Cold-Weather.aspx" }, { label: "Recognizing hypothermia (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html" }] },
       { type: "h", text: "Outdoor winter and accessibility" },
       { type: "p", text: "Ice cleats come off before indoor floors. Choose slip-resistant boots. Skip shoveling that is unsafe for you. Report icy common areas. Ask for an escort to the vehicle rather than crossing an uncleared lot alone. See SOS-06 and SOS-12." },
       { type: "group", title: "Winter access", productIds: ["OW-CLEAT", "OW-BOOT", "OW-GLOVE", "OW-SHOVEL", "WM-THERM"] },
@@ -471,6 +481,7 @@
     ],
     blocks: [
       { type: "group", title: "1. Basic first aid", open: true, productIds: ["MD-KIT"] },
+      { type: "list", title: "Babies and children", items: ["A medical thermometer, each child’s medicines and a dosing syringe", "Written allergies and medicine instructions for each child, with a copy for each regular caregiver"] },
       { type: "h", text: "2. Everyday medications" },
       { type: "p", text: "Keep a current list. Ask the pharmacist about an emergency supply, refill timing, and insurance limits. Rotate stock. Keep labeled containers. Do not skip, ration, share, or change doses on your own." },
       { type: "group", title: "Organizer", productIds: ["MD-PILL"] },
@@ -558,6 +569,7 @@
       { type: "p", text: "Water, protein bars, crackers, and shelf-stable snacks. Rotate them. Cars freeze and they bake, so follow temperature limits on the food. Carry temperature-sensitive medicines with you. Do not leave them in the car." },
       { type: "group", title: "Hydration and sanitation", productIds: ["WS-02", "EF-10", "EF-05", "VH-ELEC", "VH-URINE", "VH-ALINER", "SH-HWIPE", "SH-BAG", "SH-SANI"] },
       { type: "list", title: "Also pack, as household items", items: ["Tissues", "A small first aid kit (see SOS-10)", "Spare glasses", "A little cash", "Printed emergency contacts"] },
+      { type: "list", title: "Traveling with children", items: ["An appropriate car seat for each child", "Water, food, feeding supplies, diapers, wipes and a change of clothes", "A favorite stuffed animal, blanket or small game (for babies, awake time only)", "Arrange a ride early if roads may ice over"] },
       { type: "group", title: "Tools and personal safety", productIds: ["VH-TOOL", "VH-KNIFE", "VH-PEPPER", "CM-ALARM", "VH-CUTTER", "VH-WINDOW"] },
       { type: "h", text: "Seasonal clothing — checklist only" },
       { type: "p", text: "Keep a clothing bag in the vehicle and rotate it with the season. Start with clothes you already own. Pack a complete dry change." },
@@ -645,6 +657,8 @@
     blocks: [
       { type: "p", text: "Personalize the 14 items with seasonal clothing and footwear, glasses or contact supplies, hearing-aid batteries, denture supplies, incontinence supplies, and pet supplies. Last-minute grab, only if you still have time: phone, wallet, keys, the day’s medication, mobility aids, and pets when that is safe. Never delay an urgent evacuation to collect things. Know the route, the ride, and the meeting place. Pack it. Lift it. Walk with it." },
       { type: "group", title: "Products that match the 14-item list", open: true, productIds: ["PT-POUCH", "WS-02", "EF-10", "LP-01", "LP-04", "LP-07", "LP-08", "CM-WHISTLE", "CM-ALARM", "MD-KIT", "WM-MYLAR", "SH-SANI", "SH-BWIPE"] },
+      { type: "list", title: "For each child, including Comfort & Play", items: ["Water, food, feeding supplies, medicines, diapers, wipes and a change of clothes", "Favorite stuffed animal, blanket or “comfy” (for babies, awake time only)", "Small toys, games, playing cards, books or coloring supplies", "Paper contacts, allergies, care instructions and a recent photo of each child", "Phone, charger, light, baby carrier if used and appropriate car seat for each child"] },
+      { type: "xref", items: [["babies", "Babies & Kids"]] },
       { type: "p", text: "A rain poncho and a backpack were not given individual verified prices. Start with what you already own. A poncho is also on the summer clothing checklist. No separate purchase card is shown for them." },
       { type: "group", title: "Additional reference details (older lists)", lead: "Open only if you want the longer packing notes. The 14-item list above is the one to use first.", items: [
         { id: "s14-r-bag", text: "Bag options: backpack, lightweight duffel, or rolling backpack." },
@@ -760,7 +774,8 @@
       { id: "stu-3", text: "Headlamp, batteries, and power bank", productId: "LP-01" },
       { id: "stu-4", text: "No open flame, no Sterno, no fuel heater" },
       { id: "stu-5", text: "Campus alerts, a go bag, and printed campus contacts", productId: "CM-WHISTLE" },
-      { id: "stu-6", text: "First Response Bin separate from the go bag" }
+      { id: "stu-6", text: "First Response Bin separate from the go bag" },
+      { id: "stu-7", text: "Room thermometer, and a refrigerator thermometer if you have a mini fridge", productId: "WM-THERM" }
     ],
     blocks: studentBlocks
   });
@@ -855,7 +870,8 @@
       { id: "apt-6", text: "One-room warmth plan with no outdoor heater indoors", productId: "WM-THERM" },
       { id: "apt-7", text: "Toilet plan if the stack cannot be flushed", productId: "SH-LINER" },
       { id: "apt-8", text: "Carbon monoxide and smoke alarms tested", productId: "LP-19" },
-      { id: "apt-9", text: "Ice: report common-area hazards. Do not clear drive lanes.", productId: "OW-CLEAT" }
+      { id: "apt-9", text: "Ice: report common-area hazards. Do not clear drive lanes.", productId: "OW-CLEAT" },
+      { id: "apt-10", text: "Room thermometer and refrigerator thermometer", productId: "WM-THERM" }
     ],
     blocks: [
       { type: "p", text: "Most preparedness advice assumes a house, a generator, and outdoor cooking. This page repeats the parts that matter in an apartment or condo: storage you can reach, rules you did not write, and exits you share." },
@@ -885,11 +901,12 @@
       { id: "fam-4", text: "A go bag each person can carry, or a named helper for anyone who cannot", productId: "LP-01" },
       { id: "fam-5", text: "An out-of-area check-in contact" },
       { id: "fam-6", text: "Pets included if they live here", productId: "PT-PBAG" },
-      { id: "fam-7", text: "Smoke and carbon monoxide alarms tested", productId: "LP-19" }
+      { id: "fam-7", text: "Smoke and carbon monoxide alarms tested", productId: "LP-19" },
+      { id: "fam-8", text: "Room thermometer and refrigerator thermometer", productId: "WM-THERM" }
     ],
     blocks: [
       { type: "p", text: "Singles: you do not have another adult in the next room. Put the contact list, the whistle, and the headlamp where you can reach them from bed. Arrange a check-in. The About page and the senior module both speak to living independently." },
-      { type: "p", text: "Families: multiply drinking water and meal portions by the number of people. The SOS-03 framework (three meals and snacks per person per day) is a shopping sketch, not a diet. Children and adults with medical diets need the foods they already tolerate. This guide does not add separate pediatric medical products." },
+      { type: "p", text: "Families: multiply drinking water and meal portions by the number of people. The SOS-03 framework (three meals and snacks per person per day) is a shopping sketch, not a diet. Children and adults with medical diets need the foods they already tolerate. For babies and children, see Babies & Kids." },
       { type: "p", text: "Shared household items usually stay one-per-home: manual can opener, radio, fire extinguisher, room thermometer, sanitation setup. Lights and blankets often need to cover everyone at once. Each person who may leave needs identification, medications, and a layer of clothing in a bag they can carry. Someone who cannot carry a bag needs a person assigned to help, not a heavier bag." },
       { type: "group", title: "Scale these records", open: true, productIds: ["WS-01", "WS-02", "EF-01", "EF-02", "EF-03", "EF-05", "EF-18", "LP-01", "LP-07", "MD-KIT", "WM-MYLAR", "WM-BLANKET", "CM-WHISTLE", "SH-SANI", "LP-19", "LP-20"] },
       { type: "p", text: "If animals live with you, open Pets (SOS-13). Their water is extra. It is not inside the human gallon. Budget targets are on SOS-15. The go-bag 14-item list is on SOS-14. Safety rules are on SOS-17." },
@@ -1053,9 +1070,10 @@
       { type: "fold", title: "Fresh foods — when advance warning is available", items: ["Apples", "oranges", "bananas", "other fresh fruit", "bread", "bagels", "muffins", "store-bought pastries and desserts"] },
       { type: "fold", title: "Disposable dining and cleanup supplies", items: ["Paper plates, bowls and cups", "hot beverage cups", "plastic forks, knives and spoons", "napkins", "paper towels", "disposable aluminum pans", "garbage bags"] },
       { type: "fold", title: "Pantry essentials and accessories", items: ["Manual can opener", "digital food thermometer", "refrigerator/freezer thermometer", "insulated thermos", "food storage bags"] },
+      { type: "fold", title: "Babies and children", items: ["Safe drinking water and familiar, age-appropriate foods you can serve without cooking", "Ready-to-feed formula if your baby uses formula. Never add water to it or dilute formula.", "The cup or spoon your child likes, and clean feeding supplies", "Check every food for allergies"] },
       { type: "h", text: "Shopping and safety reminders" },
       { type: "p", text: "Shop Dollar Tree, Walmart, Aldi, local grocery stores or warehouse clubs; compare unit prices. Choose familiar foods, easy-open packages and single servings. Prioritize no-cook meals; reserve safe water for preparation. Follow cooking and storage labels, rotate supplies and discard unsafe perishables. See Water and Storage for water and Emergency Cooking and Food Preparation for safe food preparation." },
-      { type: "xref", items: [["sos02", "Water and Storage"], ["sos04", "Emergency Cooking and Food Preparation"], ["sos17", "Safety First"], ["sos03", "Emergency Food supply cards"]] },
+      { type: "xref", items: [["babies", "Babies & Kids"], ["sos02", "Water and Storage"], ["sos04", "Emergency Cooking and Food Preparation"], ["sos17", "Safety First"], ["sos03", "Emergency Food supply cards"]] },
       { type: "h", text: "A simple 7- or 14-day plan" },
       { type: "p", text: "Example for one adult: plan three meals and snacks per day. This is a shopping framework, not a prescribed diet. Adjust portions for energy, medical and dietary needs." },
       { type: "table", head: ["Food group", "7 days", "14 days"], rows: [["Breakfast portions", "7", "14"], ["Lunch portions", "7", "14"], ["Dinner portions", "7", "14"], ["Fruit/vegetable sides", "14", "28"], ["Snack portions", "14", "28"]] },
@@ -1082,11 +1100,78 @@
       { type: "list", title: "Backup caregivers", items: ["Name at least two people who can step in if the usual caregiver cannot get there.", "Write down the daily routine: medications, meals, mobility help, personal care and anything the person prefers.", "Give a trusted backup a spare key and building access information."] },
       { type: "list", title: "Check-ins", items: ["Arrange for people in the support network to check in regularly by phone, text or visit.", "Decide together in advance who will check on the person in person if nobody can reach them.", "For an immediate emergency in the United States, call 911."] },
       { type: "list", title: "Care contacts", items: ["Doctors, pharmacy, home health agency, equipment supplier and insurance, written on paper and saved on the phone.", "A current medication list with doses, allergies and conditions, plus the style and serial numbers of medical devices.", "Consider a medical alert ID tag or bracelet.", "Keep the Medical Information Form and Emergency Contacts from this guide printed and up to date."] },
-      { type: "list", title: "Essential supplies", items: ["Talk to the doctor or pharmacist about keeping several days of medications on hand.", "For medicines that need refrigeration, keep a cooler and ice packs. CDC: if the power is out for a day or more, throw away refrigerated medicine unless its label says otherwise; if a life depends on it, keep using it until a new supply is available, and ask a pharmacist.", "Personal-care, wound-care and hygiene supplies for several days.", "Spare glasses, hearing-aid batteries, chargers and a power bank.", "Easy-to-eat food and drinking water for both the person and the caregiver."] },
+      { type: "list", title: "Essential supplies", items: ["Talk to the doctor or pharmacist about keeping several days of medications on hand.", "For medicines that need refrigeration, keep a cooler and ice packs. CDC: if the power is out for a day or more, throw away refrigerated medicine unless its label says otherwise; if a life depends on it, keep using it until a new supply is available, and ask a pharmacist.", "Personal-care, wound-care and hygiene supplies for several days.", "Spare glasses, hearing-aid batteries, chargers and a power bank.", "Easy-to-eat food and drinking water for both the person and the caregiver.", "A room thermometer and a refrigerator thermometer, so you know when to move and what food is still safe."] },
       { type: "list", title: "Equipment and power", items: ["For oxygen, CPAP, powered beds, lifts or other powered equipment, make a power plan with the doctor and the equipment supplier: battery runtime, backup power and an alternate powered location.", "Keep a backup oxygen supply if the person uses oxygen, extra batteries for powered wheelchairs and scooters, and a manual wheelchair as backup if possible.", "Tell your electric utility if someone in the home depends on powered medical equipment; many utilities keep a priority list.", "If the person receives dialysis or other regular treatment, know more than one facility that can provide it.", "Ask your local emergency management office whether it keeps a voluntary registry for people with disabilities or medical needs.", "Change treatment only on the clinician's advice. Never run a generator indoors, and never use a gas range, oven or portable camp stove to heat the home. Keep working carbon monoxide alarms with battery backup."] },
       { type: "list", title: "Accessible transport and evacuation", items: ["Identify accessible transport and a heated or cooled place to go.", "Plan for mobility aids, medications, equipment, service animals and pets.", "Ask building management about evacuation procedures and accessible exits. Do not rely on elevators during a fire."] },
       { type: "xref", items: [["seniors", "Living Independently 55+"], ["medical", "Medical Information Form"], ["contacts", "Emergency Contacts"], ["sos10", "Medical and First Aid"], ["sos17", "Safety First"], ["help", "Emergency Help & Agencies"]] },
       { type: "links", items: [{ label: "Preparedness for people with disabilities (Ready.gov)", url: "https://www.ready.gov/people-disabilities" }, { label: "Preparedness for older adults (Ready.gov)", url: "https://www.ready.gov/older-adults" }, { label: "Caregivers (Ready.gov)", url: "https://www.ready.gov/caregivers" }, { label: "Power outages and medicine (CDC)", url: "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html" }] }
+    ]
+  });
+
+  // Revision 10: Babies & Kids, the fifth household guide.
+  add({
+    id: "babies",
+    nav: "Babies & Kids",
+    menu: "Who it's for",
+    title: "Babies & Kids",
+    lede: "What would you need if the power went out just before supper and stayed off overnight?",
+    purpose: "Start with what your child uses between dinner and breakfast. Then add what you would need if you had to leave.",
+    buying: "Start with what you already have. Shared items such as the thermometers, lights and first aid kit count once per household. Baby and child supplies are listed without store links. Choose what your child already uses.",
+    printable: {
+      title: "Babies & Kids | Printable checklist",
+      intro: "Check what you have and cross out what you don’t need. Circle anything you still need to pick up. Keep a copy with each regular caregiver.",
+      groups: [["At home", "bk-h"], ["Ready to take with you", "bk-t"]],
+      blanks: { title: "Our backup plan", note: "Write these in by hand on the printed copy. Nothing in this box is typed in or saved.", rows: [["Heated place to stay"], ["Who can drive us", "Phone"], ["Backup caregiver", "Phone"]] }
+    },
+    checklist: [
+      { id: "bk-h1", text: "Battery room thermometer and spare batteries", productId: "WM-THERM" },
+      { id: "bk-h2", text: "Refrigerator thermometer and a cooler with ice packs", productId: "EF-19" },
+      { id: "bk-h3", text: "Battery lantern, headlamp, charged power bank and phone cable", productId: "LP-02" },
+      { id: "bk-h4", text: "Safe water, familiar no-cook foods, cups, utensils and manual can opener", productId: "EF-18" },
+      { id: "bk-h5", text: "Usual feeding supplies, clean bottles and nipples, ready-to-feed formula if used" },
+      { id: "bk-h6", text: "Diapers or pull-ups, wipes, diaper cream, soap and disposal bags" },
+      { id: "bk-h7", text: "Dry layers, warm pajamas, socks and spare outfits in current sizes" },
+      { id: "bk-h8", text: "For babies, a fitted sleep sack, portable crib and fitted sheet" },
+      { id: "bk-h9", text: "First aid kit, medical thermometer, medicines and dosing syringe", productId: "MD-KIT" },
+      { id: "bk-t1", text: "Water, food, feeding supplies, medicines, diapers, wipes and a change of clothes" },
+      { id: "bk-t2", text: "Favorite stuffed animal, blanket or “comfy” (for babies, awake time only)" },
+      { id: "bk-t3", text: "Small toys, games, playing cards, books or coloring supplies" },
+      { id: "bk-t4", text: "Paper contacts, allergies, care instructions and a recent photo of each child" },
+      { id: "bk-t5", text: "Phone, charger, light, baby carrier if used and appropriate car seat for each child" }
+    ],
+    blocks: [
+      { type: "h", text: "First, get everyone settled" },
+      { type: "p", text: "Gather in a room where you can close the door to hold in warmth. Set out a battery lantern, check the room thermometer and call someone who can offer a heated place to stay. Arrange a ride early if roads may ice over." },
+      { type: "h", text: "Feeding and clean water" },
+      { type: "p", text: "Set aside safe drinking water and familiar, age-appropriate foods. Pack the cup or spoon your child likes. Choose foods you can serve without cooking and check for allergies." },
+      { type: "p", text: "If breastfeeding, plan for feeds during the outage. If you pump, have a manual option or backup power. For formula-fed babies, ready-to-feed formula is the safest emergency choice. Pack clean feeding supplies. Never add water to ready-to-feed formula or stretch formula by diluting it." },
+      { type: "p", text: "Check the refrigerator thermometer. Aim for 40°F or below and keep the door closed. Without power, a closed refrigerator generally keeps food cold for about four hours. After that, discard perishable food unless you know it stayed at 40°F or below. Follow separate storage guidance for breast milk and formula." },
+      { type: "h", text: "Comfort & Play" },
+      { type: "p", text: "Let each child choose a favorite stuffed animal, blanket or “comfy” and a few things to do without electricity. A familiar bedtime story can help an unfamiliar place feel more like home." },
+      { type: "warn", text: "For babies under one, stuffed animals, comfort blankets and toys are for awake, supervised time only. They never go in the crib, bassinet or play yard. A familiar bedtime story or routine can comfort a baby without anything in the sleep space." },
+      { type: "p", text: "Babies and toddlers may like a board book or a favorite toy. For older kids, try playing cards, travel games, puzzles, crayons and a drawing pad. A round of I Spy takes no packing at all." },
+      { type: "h", text: "Keeping children warm" },
+      { type: "p", text: "Watch the room temperature and how your child is doing. If you cannot keep the room comfortably warm, go to a heated location while travel is safe. Babies lose heat quickly. Don’t wait for a particular thermometer reading." },
+      { type: "h", text: "Babies under one year" },
+      { type: "p", text: "Start with dry, fitted clothing. In general, use no more than one layer more than you would wear to feel comfortable. A properly fitted, unweighted sleep sack can add warmth. Check baby’s chest. If it feels hot or baby is sweating, remove a layer." },
+      { type: "p", text: "For every sleep, place baby on their back in their own crib, bassinet or portable play yard with a firm, flat mattress and only a fitted sheet. Keep the sleep space free of soft objects and loose bedding: no pillows, blankets, bumpers, stuffed animals or toys. Keep baby’s head uncovered indoors. Skip adult beds, bed tents, heating pads and hot water bottles." },
+      { type: "h", text: "Toddlers and school-age children" },
+      { type: "p", text: "Change damp clothing promptly. Try warm pajamas, dry socks and a fleece layer. Keep a spare outfit handy. During the day, move play away from drafts and cold floors. Try a dance break or a game of follow-the-leader." },
+      { type: "h", text: "When to get help" },
+      { type: "warn", text: "Call 911 if you suspect hypothermia. A baby may have cold, bright red skin and very little energy. An older child may become confused, unusually sleepy or clumsy, or have slurred speech. Move them somewhere warm and replace wet clothing with dry layers while help is on the way." },
+      { type: "h", text: "Grandparents and other caregivers" },
+      { type: "p", text: "If a parent cannot get home tonight, who can help? Keep a paper copy of contacts, allergies, feeding routines, medicine instructions and pickup permissions. Agree on a meeting place and who has a suitable car seat. Check clothing and diaper sizes each fall and as children grow." },
+      { type: "group", title: "Supplies already in this guide", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
+      { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"], ["sos05", "Warmth & Shelter"], ["pantry", "Emergency Pantry"], ["sos10", "Medical and First Aid"], ["sos14", "Evacuation and Go Bags"], ["sos12", "Vehicle Preparedness"], ["families", "Singles & Families"]] },
+      { type: "links", items: [
+        { label: "Keeping kids warm during a winter power outage (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/warm-when-the-power-goes-out.aspx" },
+        { label: "Safe sleep, wearable blankets and overheating (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx" },
+        { label: "A parent’s guide to safe sleep (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx" },
+        { label: "Infant feeding during emergencies (CDC)", url: "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/faqs.html" },
+        { label: "Breast milk storage and preparation (CDC)", url: "https://www.cdc.gov/breastfeeding/breast-milk-preparation-and-storage/handling-breastmilk.html" },
+        { label: "Food safety during power outages (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" },
+        { label: "Recognizing hypothermia in babies and adults (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html" }
+      ] }
     ]
   });
 
