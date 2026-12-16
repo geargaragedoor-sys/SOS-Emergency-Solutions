@@ -130,3 +130,7 @@ Branch `final-phase` only; not published or merged. Full record: `docs/visual-re
 - Photos: dorm image has OpenAI provenance; apartment image replaced with an authorized photograph (docs/ASSET-REGISTER.md); owner confirmed all other images were generated with ChatGPT on his behalf. All photographs are cleared.
 - Contact link stays unpublished. Service worker cache `sos-content-v10`.
 - Automated QA: functional 60/60, launch 27/27, static security 17/17, browser security 11/11. No physical-device testing.
+
+## Published, 16 Dec 2026
+
+Christopher approved publication after reviewing the private preview. PR #19 merged `final-phase` (3071588) into `main` as b4d988e; GitHub Pages serves it at https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/. CI (static and browser) passed before the merge. Live check after deploy (automated Chromium, desktop and 390 px phone): sw.js cache `sos-content-v10`, new apartment photo byte-identical, five top links, four category photos load, no topic codes, pantry outage rule present, no console errors. Contact link still unpublished.
