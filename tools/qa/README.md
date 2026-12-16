@@ -23,6 +23,9 @@ It serves the repository on a free local port and runs these, in order:
 - `devices.cjs`: desktop, Pixel 7, iPhone 13, iPad portrait and landscape.
 - `noflash.cjs`: the home hero never flashes on other pages.
 
+## Upgrade test, standalone (`upgrade-test.cjs`)
+`node tools/qa/upgrade-test.cjs <folder with the live commit> <folder with the new build>` seeds all nine saved keys on the live version, updates to the new build and checks: only the new cache remains, the new files are served, every key is unchanged, the saved contact still shows, and offline pages and photos still load. Make the live folder with `git archive <live-sha> | tar -x -C <folder>`.
+
 ## Upgrade test (optional, part of site-test)
 This checks that a visitor of the currently live version keeps their data after the update.
 1. Make a folder, e.g. `/tmp/swap`.

@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v10";
+const CACHE = "sos-content-v11";
 const FILES = [
   "./",
   "./index.html",
@@ -58,11 +58,23 @@ self.addEventListener("activate", function (event) {
   );
 });
 
+// A page still controlled by the previous worker can re-create its cache during an update.
+// Look up files only in this version's cache, and clear any other cache at each page load.
+let cleaned = null;
+function removeOldCaches(fresh) {
+  if (!cleaned || fresh) {
+    cleaned = caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (key) { return key !== CACHE; }).map(function (key) { return caches.delete(key); }));
+    }).catch(function () {});
+  }
+  return cleaned;
+}
+
 self.addEventListener("fetch", function (event) {
   const request = event.request;
   if (request.method !== "GET") return;
   event.respondWith(
-    caches.match(request).then(function (cached) {
+    removeOldCaches(request.mode === "navigate").then(function () { return caches.open(CACHE); }).then(function (cache) { return cache.match(request); }).then(function (cached) {
       const fetched = fetch(request).then(function (response) {
         if (response && response.ok && new URL(request.url).origin === self.location.origin) {
           const copy = response.clone();
