@@ -199,7 +199,7 @@
       { type: "p", text: "Breakfast: shelf-stable milk, cereal, and a fruit cup. Lunch: tuna pouch, crackers, and applesauce. Dinner: ready-to-eat beans, canned vegetables, and crackers. Snacks: nut butter, a nutrition shake, or bars. Adjust the amounts to the person eating." },
       { type: "h", text: "Food safety" },
       { type: "p", text: "Use easy-open single servings, familiar textures, and foods that match allergies or medical diets. Store food within easy reach. Rotate stock. Follow package dates. Discard leaking, bulging, or badly damaged cans. Refrigerate opened perishable food promptly, or throw leftovers out if you cannot keep them cold." },
-      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. Source: USDA Food Safety and Inspection Service and FoodSafety.gov power-outage guidance. Follow local health instructions if they differ." },
+      { type: "warn", text: "During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more. Never taste food to decide if it is safe. Use safe refrigerated food first. Source: USDA Food Safety and Inspection Service and FoodSafety.gov power-outage guidance. Follow local health instructions if they differ." },
       { type: "group", title: "Cold-storage thermometer", productIds: ["EF-19"] }
     ]
   });
@@ -244,26 +244,27 @@
     id: "sos05",
     nav: "SOS-05 Warmth",
     menu: "Modules",
-    title: "SOS-05 · Warmth and Indoor Microclimates",
+    title: "SOS-05 · Warmth & Shelter",
     lede: "Room warmth and body warmth only. Cooking fuel is on SOS-04. Safety rules are on SOS-17.",
     purpose: "Keep people warm in one accessible room. Do not try to heat the whole apartment. Do not use outdoor or fuel-burning heaters for this job.",
     buying: "Start with what you already own. Prices are planning estimates.",
     checklist: [
+      { id: "s05-4", text: "Hat, dry socks, and loose layers", productId: "WM-HAT" },
       { id: "s05-1", text: "Choose one accessible room and keep the exit clear" },
       { id: "s05-2", text: "Layer bedding you already own, then add a bag or blanket only if you need it", productId: "WM-BLANKET" },
       { id: "s05-3", text: "Room thermometer with a large display", productId: "WM-THERM" },
-      { id: "s05-4", text: "Hat, dry socks, and loose layers", productId: "WM-HAT" },
       { id: "s05-5", text: "A backup heated place to go, plus a way to get there" },
       { id: "s05-6", text: "Smoke and carbon monoxide alarms working", productId: "LP-19" },
       { id: "s05-7", text: "No fuel-burning heater, oven, grill, or candle used as heat" }
     ],
     blocks: [
       { type: "p", text: "Concentrate on keeping people warm, not on heating every room. Close unused rooms. Gather bedding, water, lighting, medications, and a phone in the room you chose. See SOS-06 for draft control." },
+      { type: "group", title: "1. Dress for warmth first", open: true, lead: "Start with thermal layers, warm socks, slippers, hats, gloves, scarves and outerwear. Dry, loose layers keep body heat in; change damp clothing promptly.", productIds: ["WM-BASE", "WM-SOCKS", "WM-HAT", "OW-GLOVE", "WM-HAND", "WM-TOE"] },
       { type: "h", text: "Start with what you already own" },
       { type: "p", text: "Gather blankets, quilts, dry cardboard only where it is suitable, storage containers, warm clothing, socks, hats, and a thermometer if you have one. Use a thermos you already own for a warm drink. Identify the warm room and a backup heated location. Keep a clear walking path and a headlamp within reach. Start with what you already own." },
       { type: "tip", text: "Build gradually. A $25 illustration from the pack: draft stopper about $8, warm socks about $7, reflective blanket about $5, thermometer about $5. A $50–$100 illustration adds a sleeping bag or more bedding, thermal curtains, or a covered hot water bottle if you actually need them. Buy the gap, not the whole list. Dollar Tree may carry basic hats, gloves, and reflective blankets in season. Check locally." },
-      { type: "group", title: "1. Create a warm room", productIds: ["WM-THERM", "WM-DRAFT", "WM-CURTAIN"] },
-      { type: "h", text: "2. Winterize the sleeping space" },
+      { type: "group", title: "2. Create a warm room", productIds: ["WM-THERM", "WM-DRAFT", "WM-CURTAIN"] },
+      { type: "h", text: "3. Winterize the sleeping space" },
       { type: "p", text: "Insulate below. Layer above. Shelter around. Dress for warmth. Warm from within. A resting adult produces roughly 70–100 watts of metabolic heat. A small ventilated shelter may hold some of that heat, but the gain varies. It is not a substitute for a safe indoor temperature." },
       { type: "list", items: [
         "Insulate below — a dry wool blanket, fleece, or quilt under you, secured under the fitted sheet if you can. Optional dry, flat cardboard between mattress and foundation only if the manufacturer allows it. Under-bed storage may cut a draft, but the thermal benefit is uncertain. Keep ventilation, mattress support, and exits. Keep combustibles away from heaters.",
@@ -273,7 +274,6 @@
         "Floor placement — only if you can get up from the floor safely. Cold air and cold floors pull heat away. Use rugs, dry cardboard, foam, or an insulated pad under bedding. An ordinary air mattress alone may not insulate."
       ] },
       { type: "group", title: "Sleeping supplies", productIds: ["WM-BAG", "WM-BLANKET", "WM-MYLAR", "WM-TENT", "WM-BED", "WM-PAD"] },
-      { type: "group", title: "3. Clothing and personal warmth", productIds: ["WM-BASE", "WM-SOCKS", "WM-HAT", "OW-GLOVE", "WM-HAND", "WM-TOE"] },
       { type: "group", title: "4. Localized warmth", productIds: ["WM-BOTTLE", "WM-HCLOTH", "WM-HBLANK"] },
       { type: "h", text: "5. Warm from within" },
       { type: "p", text: "Warm drinks and a normal meal give modest, temporary comfort and energy for the heat your body already makes. Sip warm tea, coffee, cocoa, broth, or cider. Eat soup, oatmeal, or grits if you can prepare them safely. Stay hydrated. Do not use alcohol as a warming strategy. A warm drink cannot fix an unsafe room temperature. See SOS-04 before you heat water." },
@@ -404,10 +404,10 @@
 
   add({
     id: "seniors",
-    nav: "Seniors · SOS-09",
+    nav: "Living Independently 55+",
     menu: "Who it's for",
-    title: "SOS-09 · Senior and Mobility Preparedness",
-    lede: "Prepare for independence. Plan for assistance.",
+    title: "SOS-09 · Living Independently 55+",
+    lede: "Senior and mobility preparedness. Prepare for independence. Plan for assistance.",
     purpose: "Build around your abilities, not a generic checklist. Keep daily routines possible in an outage, and arrange help before you need it.",
     buying: "Start with what you already own: mobility aids, glasses, medications, chargers, flashlights, and printed contacts. A sample addition in the pack is a motion light about $8, batteries about $5, a jar opener about $7, and a whistle about $5, before tax.",
     checklist: [
@@ -748,7 +748,7 @@
 
   add({
     id: "students",
-    nav: "Students & Dorms",
+    nav: "Dorms",
     menu: "Who it's for",
     title: "Students and Dorm Rooms",
     lede: "Small space. Small budget. Smart preparation.",
@@ -973,6 +973,151 @@
     buying: "Nothing is priced here.",
     checklist: []
   });
+
+
+  // ----- Revision 8/9 additions (December 2026) -----
+  add({
+    id: "prepared",
+    kind: "prepared",
+    nav: "Be Prepared",
+    menu: "Start",
+    title: "Be Prepared",
+    lede: "Prepping one step at a time. Choose what best fits your needs.",
+    checklist: []
+  });
+
+  add({
+    id: "resources",
+    kind: "resources",
+    nav: "Resources",
+    menu: "Start",
+    title: "Resources",
+    lede: "Supplies, kits, help directories and planning tools in one place.",
+    checklist: []
+  });
+
+  add({
+    id: "help",
+    kind: "help",
+    nav: "Emergency Help & Agencies",
+    menu: "Resources",
+    title: "Emergency Help & Resources",
+    lede: "Find food, safe drinking water, shelter and assistance before, during and after an emergency.",
+    purpose: "Free assistance directories you can use without an account. For an immediate emergency in the United States, call 911.",
+    checklist: [],
+    blocks: [
+      { type: "dial" },
+      { type: "directory", title: "I need help with…", rows: [
+        { need: "Food and safe drinking water", where: [{ label: "211.org", url: "https://www.211.org/" }, { label: "FeedingAmerica.org", url: "https://www.feedingamerica.org/find-your-local-foodbank" }, "Local emergency management"] },
+        { need: "Emergency shelter", where: [{ label: "RedCross.org", url: "https://www.redcross.org/get-help/disaster-relief-and-recovery-services/find-an-open-shelter.html" }, "Local emergency management"] },
+        { need: "Government financial assistance", where: [{ label: "DisasterAssistance.gov", url: "https://www.disasterassistance.gov/" }] },
+        { need: "Disaster recovery", where: [{ label: "FEMA.gov", url: "https://www.fema.gov/" }] },
+        { need: "Power outages and water advisories", where: ["Local electric and water providers"] },
+        { need: "Warming and cooling centers", where: [{ label: "211", url: "https://www.211.org/" }, "Local emergency management"] },
+        { need: "Weather warnings", where: [{ label: "Weather.gov", url: "https://www.weather.gov/" }] },
+        { need: "Evacuation and local alerts", where: ["State and local emergency management", { label: "USA.gov/state-emergency-management", url: "https://www.usa.gov/state-emergency-management" }] },
+        { need: "Assistance for seniors", where: [{ label: "Eldercare.acl.gov", url: "https://eldercare.acl.gov/" }] }
+      ] },
+      { type: "h", text: "Find your local emergency management office" },
+      { type: "p", text: "Choose your state in the official USA.gov directory. It links to each state's emergency management agency, which lists county and city offices, shelters and local alert sign-ups. You can also dial 211 and ask for your local emergency management office." },
+      { type: "links", items: [{ label: "State emergency management directory (USA.gov)", url: "https://www.usa.gov/state-emergency-management" }] },
+      { type: "tip", text: "Official alerts: sign up for your county or city alert service and keep Wireless Emergency Alerts turned on in your phone settings. This guide does not send alerts or live updates." },
+      { type: "h", text: "Keep a copy that works offline" },
+      { type: "p", text: "Print this page or save your own numbers on the Emergency Contacts page of this guide. Add your county emergency management office, utilities, building management, pharmacy and doctors. Directory last checked: December 2026." },
+      { type: "xref", items: [["contacts", "Emergency Contacts (saved on this device)"], ["medical", "Medical Information Form"]] },
+      { type: "print", label: "Print this directory" }
+    ]
+  });
+
+  add({
+    id: "pantry",
+    nav: "Emergency Pantry",
+    menu: "Resources",
+    title: "Emergency Pantry",
+    lede: "Shop your pantry first!",
+    checklist: [],
+    blocks: [
+      { type: "p", text: "This is a sample list of primarily shelf-stable products. Choose only foods you and your household enjoy based on dietary needs, budget and available storage space." },
+      { type: "fold", title: "Canned meats and proteins", items: ["Tuna", "chicken", "salmon", "Spam", "Vienna sausages", "corned beef", "canned ham", "canned beans", "baked beans"] },
+      { type: "fold", title: "Canned meals and soups", items: ["Chicken noodle, tomato, vegetable and chunky soups", "beef stew", "chili", "ravioli", "spaghetti and meatballs", "canned pasta meals"] },
+      { type: "fold", title: "Canned vegetables", items: ["Green beans", "corn", "peas", "carrots", "mixed vegetables", "potatoes", "tomatoes"] },
+      { type: "fold", title: "Fruits and shelf-stable desserts", items: ["Peaches", "pears", "pineapple", "mandarin oranges", "fruit cocktail", "applesauce cups", "shelf-stable pudding and gelatin cups", "dried fruit and raisins"] },
+      { type: "fold", title: "Instant and easy-preparation foods", items: ["Instant mashed potatoes", "instant rice", "instant pasta and noodle packets", "macaroni and cheese", "ramen", "instant soups", "instant oatmeal", "instant grits", "powdered whole eggs", "powdered milk", "Butter Buds", "bouillon"] },
+      { type: "fold", title: "Breakfast foods", items: ["Dry cereal", "granola", "breakfast bars", "shelf-stable milk and plant milk"] },
+      { type: "fold", title: "Sandwiches and no-cook foods", items: ["Peanut butter", "jelly or jam", "tuna and chicken pouches", "shelf-stable summer sausage, pepperoni and cheese", "beef jerky", "crackers", "tortillas"] },
+      { type: "fold", title: "Protein and nutritional supplements", items: ["Protein shakes", "Ensure or Boost", "protein bars", "granola bars", "nuts", "trail mix"] },
+      { type: "fold", title: "Beverages", items: ["Bottled drinking water", "instant and regular coffee", "tea bags", "hot chocolate", "powdered apple cider", "powdered creamer", "shelf-stable juice", "electrolyte drink packets"] },
+      { type: "fold", title: "Seasonings and condiments", items: ["Salt and pepper", "sugar", "artificial sweeteners", "honey", "cooking oil", "individual mayonnaise packets", "mustard", "ketchup", "favorite spices"] },
+      { type: "fold", title: "Sweets and comfort foods", items: ["Milk and dark chocolate", "hard candy", "cookies", "mints", "snack cakes"] },
+      { type: "fold", title: "Salty snacks", items: ["Potato chips", "pretzels", "ready-to-eat popcorn", "cheese crackers", "snack mixes"] },
+      { type: "fold", title: "Fresh foods — when advance warning is available", items: ["Apples", "oranges", "bananas", "other fresh fruit", "bread", "bagels", "muffins", "store-bought pastries and desserts"] },
+      { type: "fold", title: "Disposable dining and cleanup supplies", items: ["Paper plates, bowls and cups", "hot beverage cups", "plastic forks, knives and spoons", "napkins", "paper towels", "disposable aluminum pans", "garbage bags"] },
+      { type: "fold", title: "Pantry essentials and accessories", items: ["Manual can opener", "digital food thermometer", "refrigerator/freezer thermometer", "insulated thermos", "food storage bags"] },
+      { type: "h", text: "Shopping and safety reminders" },
+      { type: "p", text: "Shop Dollar Tree, Walmart, Aldi, local grocery stores or warehouse clubs; compare unit prices. Choose familiar foods, easy-open packages and single servings. Prioritize no-cook meals; reserve safe water for preparation. Follow cooking and storage labels, rotate supplies and discard unsafe perishables. See Water and Storage for water and Emergency Cooking and Food Preparation for safe food preparation." },
+      { type: "xref", items: [["sos02", "Water and Storage"], ["sos04", "Emergency Cooking and Food Preparation"], ["sos17", "Safety First"], ["sos03", "Emergency Food supply cards"]] },
+      { type: "h", text: "A simple 7- or 14-day plan" },
+      { type: "p", text: "Example for one adult: plan three meals and snacks per day. This is a shopping framework, not a prescribed diet. Adjust portions for energy, medical and dietary needs." },
+      { type: "table", head: ["Food group", "7 days", "14 days"], rows: [["Breakfast portions", "7", "14"], ["Lunch portions", "7", "14"], ["Dinner portions", "7", "14"], ["Fruit/vegetable sides", "14", "28"], ["Snack portions", "14", "28"]] },
+      { type: "p", text: "Example no-cook day. Breakfast: shelf-stable milk, cereal and fruit cup. Lunch: tuna pouch, crackers and applesauce. Dinner: ready-to-eat beans, canned vegetables and crackers. Snacks: nut butter, nutrition shake or bars. Adjust amounts to meet individual needs." },
+      { type: "h", text: "Accessibility and food safety" },
+      { type: "p", text: "Use easy-open single servings, familiar textures and foods appropriate for allergies or medical diets. Store food within easy reach. Rotate stock and follow package dates and storage instructions. Discard cans that are bulging, leaking, deeply dented or heavily rusted." },
+      { type: "warn", text: "During a power outage, keep the refrigerator and freezer doors closed. An unopened refrigerator keeps food cold for about 4 hours; a full freezer holds its temperature for about 48 hours, a half-full freezer about 24 hours. Keep appliance thermometers in both: the refrigerator should be at 40°F or below and the freezer at 0°F or below. If the power is out longer than 4 hours, move perishables to a cooler with ice. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more (1 hour if it is above 90°F). Frozen food that still has ice crystals or is at 40°F or below can be refrozen or cooked. Never taste food to decide whether it is safe; you cannot rely on appearance or odor. When in doubt, throw it out." },
+      { type: "links", items: [{ label: "Food safety during a power outage (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" }, { label: "Keeping food safe during an emergency (USDA FSIS)", url: "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during" }, { label: "Food and water safety during power outages (FDA)", url: "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods" }] },
+      { type: "print", label: "Print the pantry list" }
+    ]
+  });
+
+  add({
+    id: "athomecare",
+    nav: "At-Home Care",
+    menu: "Who it's for",
+    title: "At-Home Care",
+    lede: "For anyone supporting another person at home, at any age.",
+    purpose: "A short plan for caregivers and the people they support: who steps in, how you check in, and how care continues when the power or the usual help is out.",
+    buying: "Start with what the household already has: medications, supplies for a few extra days, chargers and printed contacts. Ask the doctor and the equipment supplier before buying any backup power.",
+    checklist: [],
+    blocks: [
+      { type: "p", text: "Care at home depends on routines: medications on time, equipment that works, and people who show up. An emergency can interrupt all three. Plan with the person you support, and keep the plan where others can find it." },
+      { type: "list", title: "Backup caregivers", items: ["Name at least two people who can step in if the usual caregiver cannot get there.", "Write down the daily routine: medications, meals, mobility help, personal care and anything the person prefers.", "Give a trusted backup a spare key and building access information."] },
+      { type: "list", title: "Check-ins", items: ["Arrange for people in the support network to check in regularly by phone, text or visit.", "Decide together in advance who will check on the person in person if nobody can reach them.", "For an immediate emergency in the United States, call 911."] },
+      { type: "list", title: "Care contacts", items: ["Doctors, pharmacy, home health agency, equipment supplier and insurance, written on paper and saved on the phone.", "A current medication list with doses, allergies and conditions, plus the style and serial numbers of medical devices.", "Consider a medical alert ID tag or bracelet.", "Keep the Medical Information Form and Emergency Contacts from this guide printed and up to date."] },
+      { type: "list", title: "Essential supplies", items: ["Talk to the doctor or pharmacist about keeping several days of medications on hand.", "For medicines that need refrigeration, keep a cooler and ice packs. CDC: if the power is out for a day or more, throw away refrigerated medicine unless its label says otherwise; if a life depends on it, keep using it until a new supply is available, and ask a pharmacist.", "Personal-care, wound-care and hygiene supplies for several days.", "Spare glasses, hearing-aid batteries, chargers and a power bank.", "Easy-to-eat food and drinking water for both the person and the caregiver."] },
+      { type: "list", title: "Equipment and power", items: ["For oxygen, CPAP, powered beds, lifts or other powered equipment, make a power plan with the doctor and the equipment supplier: battery runtime, backup power and an alternate powered location.", "Keep a backup oxygen supply if the person uses oxygen, extra batteries for powered wheelchairs and scooters, and a manual wheelchair as backup if possible.", "Tell your electric utility if someone in the home depends on powered medical equipment; many utilities keep a priority list.", "If the person receives dialysis or other regular treatment, know more than one facility that can provide it.", "Ask your local emergency management office whether it keeps a voluntary registry for people with disabilities or medical needs.", "Change treatment only on the clinician's advice. Never run a generator indoors, and never use a gas range, oven or portable camp stove to heat the home. Keep working carbon monoxide alarms with battery backup."] },
+      { type: "list", title: "Accessible transport and evacuation", items: ["Identify accessible transport and a heated or cooled place to go.", "Plan for mobility aids, medications, equipment, service animals and pets.", "Ask building management about evacuation procedures and accessible exits. Do not rely on elevators during a fire."] },
+      { type: "xref", items: [["seniors", "Living Independently 55+"], ["medical", "Medical Information Form"], ["contacts", "Emergency Contacts"], ["sos10", "Medical and First Aid"], ["sos17", "Safety First"], ["help", "Emergency Help & Agencies"]] },
+      { type: "links", items: [{ label: "Preparedness for people with disabilities (Ready.gov)", url: "https://www.ready.gov/disability" }, { label: "Preparedness for older adults (Ready.gov)", url: "https://www.ready.gov/older-adults" }, { label: "Caregivers (Ready.gov)", url: "https://www.ready.gov/caregivers" }, { label: "Power outages and medicine (CDC)", url: "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html" }] }
+    ]
+  });
+
+
+  // Revision 8: no SOS-01…SOS-24 codes in anything people see (titles, menus, search, print, cross-links).
+  // Internal ids and page addresses stay the same.
+  const CODE_NAMES = {
+    "01": "Lighting and Power", "02": "Water and Storage", "03": "Emergency Food", "04": "Food Preparation",
+    "05": "Warmth & Shelter", "06": "Weatherproofing", "07": "Weather Emergencies", "08": "Sanitation and Hygiene",
+    "09": "Living Independently 55+", "10": "Medical and First Aid", "11": "Communication and Home Safety",
+    "12": "Vehicle Preparedness", "13": "Pets", "14": "Go Bags", "15": "Budget Kits", "16": "Specialty Kits", "17": "Safety First"
+  };
+  function plain(text) {
+    if (typeof text !== "string" || text.indexOf("SOS-") === -1) return text;
+    return text
+      .replace(/^SOS-\d\d\s*·\s*/, "")
+      .replace(/^SOS-\d\d\s+(?=[A-Z])/, "")
+      .replace(/\s*·\s*SOS-\d\d$/, "")
+      .replace(/\s*\(SOS-\d\d\)/g, "")
+      .replace(/SOS-01 through SOS-08/g, "the topic guides from Lighting and Power through Sanitation and Hygiene")
+      .replace(/SOS-(\d\d) (?=(\w+))/g, function (m, n, next) { const name = CODE_NAMES[n]; return name && name.indexOf(next) === 0 ? "" : m; })
+      .replace(/SOS-(\d\d)/g, function (m, n) { return CODE_NAMES[n] || m; });
+  }
+  function plainAll(obj) {
+    if (Array.isArray(obj)) return obj.map(plainAll);
+    if (obj && typeof obj === "object") { Object.keys(obj).forEach(function (k) { if (k !== "id" && k !== "productId" && k !== "productIds") obj[k] = plainAll(obj[k]); }); return obj; }
+    return plain(obj);
+  }
+  S.forEach(plainAll);
+  (window.SOS_PRODUCTS || []).forEach(plainAll);
+  window.SOS_PLAIN = plain;
 
   window.SOS_HOME_CARDS = [
     { href: "firstbin", icon: "🧰", title: "First Response Bin", text: "The first five minutes. A small bin by the bed, not a go bag.", border: "#2563eb", color: "#1e3a8a" },

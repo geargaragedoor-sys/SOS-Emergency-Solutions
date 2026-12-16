@@ -2,12 +2,62 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
+_Last updated: 16 Dec 2026 (final development phase checkpoint)._
+
+## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
+
+The owner approved the plan with the recommended answers. The homepage, navigation, five new pages, code removal
+and Warmth reorder are built on `final-phase`. The live site is unchanged. Details, decisions and open items:
+`docs/visual-review/rev9/REVIEW.md`. Next: the owner reviews the previews; then the remaining Revision 8 items
+(compact product rows, full section comparison). Publishing needs his separate approval.
+
+## Checkpoint, 16 Dec 2026: start of the final development phase
+
+Christopher moved development priority from the CRM (StrideHawk/BaseHawk, a separate repository) to SOS for the final phase. The CRM was left clean: its PR #16 is in production and nothing is uncommitted there.
+
+**Live:**
+- https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ serves `main` at `300ac16` (deployed 13 Dec 2026, cache `sos-content-v7`).
+- The live-site monitor runs every two hours and has been green through 16 Dec.
+- The release of PRs #4 to #7 (`7e4e944`) and monitoring PR #12 are in production.
+
+**Verified at this checkpoint:** `node tools/qa/run-all.mjs` on `300ac16` passed every step:
+- build;
+- functional, launch, static-security and browser-security checks;
+- header overlap at 24 widths × 3 text sizes;
+- devices (desktop 1366, Pixel 7, iPhone 13, iPad portrait and landscape);
+- no hero flash.
+
+These are automated browser checks, not physical devices.
+
+**Work branch:** `final-phase`, from `main`. New revisions go here and reach `main` only through a reviewed pull request with Christopher's approval.
+
+**Open pull requests (all drafts except #17; none merged, nothing published):**
+
+| PR | Branch → base | What it holds | State |
+| --- | --- | --- | --- |
+| #11 | `feature/encrypted-backup` → main | Encrypted backup and restore, app file/share plugins, iOS fixes | Mergeable; based on a pre-release main, so it needs a rebase and re-test before release |
+| #13 | `docs/outreach-and-growth` → main | Reviewer candidates, outreach drafts (not sent), growth and revenue plan | Docs only; mergeable |
+| #15 | `seo/ai-discovery` → main | Structured data, sourced questions page, AI/search audit | Mergeable |
+| #16 | `content/founder-story` → #15 | Founder story, mission, brand identity (draft; founder not named publicly until approved) | Stacked on #15 |
+| #18 | `content/after-disaster` → #16 | "After a Disaster: First Steps" research, unpublished | Stacked on #16 |
+| #8 | `launch/final-prep` → `security/hardening` | Domain, migration plan, reviewers, launch strategy, release record | Its base was merged in the release; it needs retargeting to main, or closing once its notes are kept |
+| #17 | Dependabot → main | upload-artifact 4 → 7 | Mergeable; low risk |
+
+Stale branches already contained in `main` (safe to delete later, with approval): `cursor/sos-content-pack-589e`, `design/*`, `fix/phone-header-overlap`, `launch/prep`, `validation/program`, `security/hardening`, `ops/monitoring`.
+
+**Ready for revisions.** Next: Christopher's revision and design instructions. Approved sections are not redesigned and no feature is removed without his instruction. Before release, the final-phase list:
+- feature and content additions;
+- design refinement across desktop, tablet and phone;
+- emergency information checked against authoritative sources;
+- app readiness;
+- accessibility, performance, SEO, privacy and security verification;
+- broken links and dead code;
+- a fully tested production build.
 
 ## Where things are
 | What | Where |
 |---|---|
-| Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `84e1085` |
+| Live website | https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/ — GitHub Pages from `main`, currently `300ac16` |
 | Photo redesign | Branch `design/photo-match`, draft PR #4 (head `98cc132`). Approved-mockup comparison in `docs/visual-review/`. |
 | Launch prep | Branch `launch/prep`, draft PR #5 (base `design/photo-match`; retarget to `main` after #4) |
 | Validation program | Branch `validation/program` (base `launch/prep`). Register, audits, review packages and commercialization plan in `docs/validation/` (start with its README). |
@@ -68,3 +118,15 @@ _Last updated: 13 Dec 2026 (security settings verified, rollback rehearsed)._
   - Backup verified: mirror clone, bundle and restore all matched GitHub (S-26).
   - Rollback rehearsed: release merges and revert in a scratch copy; new `tools/qa/rollback-test.cjs` 8/8 (S-25).
   - Release runbook updated: merge #7→#6→#5→#4 so the required checks run on PR #4.
+
+## Final-phase verification, 16 Dec 2026
+
+Branch `final-phase` only; not published or merged. Full record: `docs/visual-review/rev9/VERIFICATION-2026-12-16.md`.
+
+- Pantry food safety checked against USDA FSIS, FoodSafety.gov and FDA. Outage rule now: discard refrigerated perishables after 4 hours without power, or once above 40°F for 2 hours or more (1 hour above 90°F). Added thermometer targets, refreeze rule, cooler tip, damaged-can wording, FSIS and FDA links.
+- At-Home Care revised against Ready.gov and CDC (doctor plus supplier power plans, CDC refrigerated-medicine rule, backup oxygen, device serial numbers, medical ID, registries, backup treatment facility, CO alarms, gas range/camp stove warning).
+- 43 of the 50 unpriced products now show researched price ranges (retail listings, 16 Dec 2026). 7 stay pending on purpose. No links added or changed.
+- Fire-safety review: all 12 fuel products stay held. CPSC, NFPA, USFA and manufacturer pages could not be read from this environment.
+- Photos: dorm image has OpenAI provenance; apartment image replaced with an authorized photograph (docs/ASSET-REGISTER.md); owner confirmed all other images were generated with ChatGPT on his behalf. All photographs are cleared.
+- Contact link stays unpublished. Service worker cache `sos-content-v10`.
+- Automated QA: functional 60/60, launch 27/27, static security 17/17, browser security 11/11. No physical-device testing.

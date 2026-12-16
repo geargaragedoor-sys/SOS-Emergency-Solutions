@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v7";
+const CACHE = "sos-content-v10";
 const FILES = [
   "./",
   "./index.html",
@@ -17,6 +17,14 @@ const FILES = [
   "./assets/photos/seniors.webp",
   "./assets/photos/budget.webp",
   "./assets/photos/storms.webp",
+  "./assets/photos/cat-apartments-480.webp",
+  "./assets/photos/cat-dorms-480.webp",
+  "./assets/photos/cat-55plus-480.webp",
+  "./assets/photos/cat-athome-480.webp",
+  "./assets/photos/cat-apartments-960.webp",
+  "./assets/photos/cat-dorms-960.webp",
+  "./assets/photos/cat-55plus-960.webp",
+  "./assets/photos/cat-athome-960.webp",
   "./assets/fonts/fira-sans-latin-400-normal.woff2",
   "./assets/fonts/fira-sans-latin-500-normal.woff2",
   "./assets/fonts/fira-sans-latin-600-normal.woff2",
