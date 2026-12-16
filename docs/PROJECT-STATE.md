@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 16 Dec 2026 (Revision 10 on branch rev10, not published)._
+_Last updated: 16 Dec 2026 (Revision 10 published: PR #21, merge 2829c77)._
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 
@@ -148,3 +148,7 @@ Christopher approved publication after the final-QA preview. PR #20 merged `fina
 Christopher authorized two changes: photo refinements (SOS_Brighter.css, exact values) and the Babies & Kids section with related checklist and cross-category updates. Built on `rev10` from production 69b66c0: fifth household card (AI-generated photo, filter matched to the others), `#babies` guide and `guides/babies.html`, a one-page printable checklist with write-in backup plan, seniors winter guidance, both thermometers in every audience guide, child entries in Pantry, Warmth, Sanitation, Medical, Vehicle and Go Bags. Service worker v12 deletes only `sos-content-v*` caches (v11 deleted every cache on the shared github.io origin). QA 127/127, upgrade 9/9, 222-page sweep clean, Lighthouse 100 on 63 of 64 runs (home mobile 96). Report and open questions: `docs/REVISION-10-REPORT-2026-12-16.md`. Publication needs Christopher's explicit authorization.
 
 Final Revision 10 changes (same branch): AAP verification by ChatGPT recorded (reported by Christopher); comfort items marked awake-time only and infant sleep spaces kept free of soft objects; new homepage audience banner; numbering discrepancy (SOS-18 to SOS-24) recorded; v12 cache protection confirmed and the v11 limitation documented (report section 10). QA 130/130, upgrade 9/9.
+
+## Published Revision 10, 16 Dec 2026
+
+Christopher authorized publication of b0d98a7. PR #21 passed the required checks (static, browser) and was merged as 2829c77. Rollback checkpoint: branch `rollback/pre-rev10-69b66c0` at 69b66c0 (GitHub refused tag creation from this environment, so a branch holds it). Live checks on the GitHub Pages site, automated Chromium at 1440, 1024, 820 and 390 px: 31/31 pass. All five category photos load with their filters; the banner text is shown; #babies has 14 items; the checklist-only print is 1 page; guides/babies.html is 200 with 3 AAP links; sos-content-v12 is installed and controlling the page, and Babies & Kids works offline; no console errors and no overflow. Live Lighthouse (performance/accessibility/best practices/SEO): home mobile 99/100/100/100, home desktop 100×4, guides/babies.html 100×4 on both mobile and desktop. Physical-device testing (iPhone and Android printing, offline, install) has not been done.
