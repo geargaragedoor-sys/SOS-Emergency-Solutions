@@ -128,10 +128,6 @@
     );
   }
 
-  function field(label, html) {
-    return '<p class="field"><strong>' + label + ":</strong> " + html + "</p>";
-  }
-
   function productCard(id) {
     const p = MAP[id];
     if (!p) {
@@ -155,19 +151,23 @@
     const unfinished = p.hold || /Pending verification/i.test(p.cost) || p.links === "pending"
       ? '<p class="unfinished">Not a finished purchase card until the missing price, retailer, or safety check is verified.</p>'
       : "";
+    // Revision 8: compact row. Name, estimated cost, one practical benefit and buying links; no repeated field headings.
+    // Safety lines stay visible. The longer description and price notes fold away.
+    const desc = String(p.what || "").replace(/^[^—]*—\s*/, "");
+    const more = desc || p.costNote
+      ? '<details class="pc-more"><summary>Details</summary>' + (desc ? "<p>" + escapeHtml(desc) + "</p>" : "") + (note ? "<p>" + note + "</p>" : "") + "</details>"
+      : "";
     return (
-      '<article class="product-card" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
+      '<article class="product-card pc-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
       icon(p.visual, p.name) +
-      "<h3>" + escapeHtml(p.name) + " <span class=\"pid\">" + escapeHtml(p.id) + "</span></h3>" +
-      '<div class="meta">' + tier + prep + "</div>" +
-      field("What", escapeHtml(p.what)) +
-      field("Cost", escapeHtml(p.cost) + note) +
-      field("Why", escapeHtml(p.why)) +
-      field("Where", whereHtml) +
-      safety +
-      unfinished +
+      '<div class="pc-body">' +
+      '<div class="pc-head"><h3>' + escapeHtml(p.name) + '</h3><span class="pc-cost">' + escapeHtml(p.cost) + "</span></div>" +
+      (tier || prep ? '<div class="meta">' + tier + prep + "</div>" : "") +
+      '<p class="pc-why">' + escapeHtml(p.why) + "</p>" +
+      '<div class="pc-where">' + whereHtml + "</div>" +
+      safety + unfinished + more +
       '<label class="own"><input type="checkbox" data-own="' + escapeHtml(p.id) + '"' + (ownedNow ? " checked" : "") + "> I already own this</label>" +
-      "</article>"
+      "</div></article>"
     );
   }
 

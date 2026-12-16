@@ -27,5 +27,6 @@ Sources: `SOS-Claude-Rev8.md` (Revision 8), `SOS_Final_Builder_Instructions.docx
 - ZIP lookup not built (state directory and 211 instead).
 - Contact destination.
 - Retailer prices and links: not re-verified in this round.
-- Revision 8 items not yet done: compact product rows with thumbnails, removal of repeated field headings, full comparison of all sections with the Rev 2 reference copy, legacy-copy safety review.
+- Compact product rows done (name, cost, one benefit, links; safety visible; details folded). Licensed thumbnails missing.
+- Section check: see SECTION-CHECK.md. A line-by-line editorial comparison and a legacy safety-copy review are still to do.
 - Testing is automated browser testing only; no physical devices.

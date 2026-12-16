@@ -698,3 +698,21 @@ table.directory a { font-weight: 600; }
 }
 @media (prefers-reduced-motion: reduce) { .hh-card { transition: none; } }
 html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-color: #000; }
+
+/* Revision 8: compact product rows */
+.product-card.pc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0.25rem 0.9rem; align-items: start; padding: 0.85rem 1rem; }
+.pc-row .visual { width: 56px; height: 56px; margin: 0.1rem 0 0; }
+.pc-head { display: flex; gap: 0.6rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+.pc-head h3 { margin: 0; font-size: 1.05rem; }
+.pc-cost { font-weight: 700; color: var(--navy); white-space: nowrap; }
+.pc-row .meta { margin: 0.2rem 0 0.1rem; }
+.pc-why { margin: 0.2rem 0 0.3rem; }
+.pc-where .links { margin-top: 0; }
+.pc-row .safety { margin: 0.45rem 0 0; }
+.pc-more { margin-top: 0.35rem; }
+.pc-more summary { cursor: pointer; color: var(--navy-2); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
+.pc-more p { margin: 0.25rem 0; font-size: 0.9375rem; color: var(--muted); }
+.pc-row .own { margin-top: 0.4rem; min-height: 40px; align-items: center; }
+.pc-row .own input { margin-top: 0; width: 22px; height: 22px; }
+@media (max-width: 560px) { .product-card.pc-row { grid-template-columns: 44px minmax(0, 1fr); gap: 0.2rem 0.7rem; } .pc-row .visual { width: 44px; height: 44px; } }
+@media print { .pc-more { display: block; } .pc-more summary { display: none; } }
