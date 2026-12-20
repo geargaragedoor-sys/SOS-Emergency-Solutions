@@ -1,28 +1,47 @@
 # SOS Emergency Solutions: quality scorecard
 
-Measured 20 Dec 2026 on the live site (`main` at `d8ea107`, cache v14) and on branch `quality/program-20261220` (cache v15).
+Every point rests on a test, a measurement or a source check listed below. Where evidence needs a person, a real device or an owner decision, the points are withheld, not assumed. Those checks are listed in `docs/HUMAN-CHECKS.md`.
 
-**Published 20 Dec 2026 in PR #28 (merge `cc84dca`). The live site now scores 93.5**; the live re-checks are in `docs/PROJECT-STATE.md`.
-Every point below rests on a test, a measurement or a source check listed under "Evidence". Where evidence needs a person or a device the AI does not have, the points are withheld, not assumed.
+## Current score (phase 2, 20 Dec 2026)
 
-## Score
-
-| Area | Weight | Before (live `d8ea107`) | After (branch) | Points withheld after the branch, and why |
+| Area | Weight | Live now (`cc84dca`, v15), re-measured | Phase 2 branch (v16) | Points still withheld on the branch, and why |
 | --- | ---: | ---: | ---: | --- |
-| Emergency link reliability | 20 | 17.0 | 19.0 | 1.0: 12 official outside links could not be opened from the AI environment (network blocks or bot protection). A person needs to click them once. |
-| Safety content validation | 20 | 18.5 | 18.5 | 1.5: Pat's final content review of the live site is outstanding, including the restored infant safe-sleep wording. |
-| Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers, so the policy is a page meta tag and framing by other sites cannot be blocked. Needs a custom domain behind a host that sets headers. |
-| Accessibility | 15 | 14.0 | 14.0 | 1.0: automated checks only (axe and Lighthouse). No screen-reader pass (VoiceOver or TalkBack) by a person. |
-| Mobile usability | 15 | 13.5 | 14.0 | 1.0: no check on a physical phone (emulation only). |
-| SEO | 10 | 8.5 | 9.0 | 1.0: on the github.io project address, `robots.txt` is ignored (crawlers read it only at the host root) and the sitemap has not been submitted to Google Search Console or Bing. Owner steps. |
-| AI visibility | 5 | 4.0 | 4.5 | 0.5: same robots and submission limit as SEO. |
-| **Total** | **100** | **90.0** | **93.5** | **6.5** |
+| Emergency link reliability | 20 | 19.0 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. The other 10 previously unverified links now load and show the expected topic. |
+| Safety content validation | 20 | 18.0 | 18.5 | 1.5: Pat's content review is outstanding. The live Poison Help 911 line omits "can't be awakened" (0.5); the branch corrects it. |
+| Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers. Needs a custom domain on a host that sets them. |
+| Accessibility | 15 | 13.5 | 14.0 | 1.0: no screen-reader pass by a person. Live text-spacing failure (0.5) is fixed on the branch. |
+| Mobile usability | 15 | 14.0 | 14.0 | 1.0: no check on a physical phone. |
+| SEO | 10 | 9.0 | 9.0 | 1.0: sitemap not submitted to Search Console or Bing; `robots.txt` ignored on the github.io project address. |
+| AI visibility | 5 | 4.5 | 4.5 | 0.5: same submission and robots limit. |
+| **Total** | **100** | **92.5** | **94.25** | **5.75** |
 
-"Before" also withheld points for the four deficiencies fixed on the branch: Poison Help missing (1.0) and no quick numbers on the static Emergency Help page (1.0) under emergency links; numbers splitting on phones (0.5) under mobile; no structured data on guide pages (0.5 SEO, 0.5 AI visibility).
+The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems that were already live: the incomplete Poison Help 911 line and the text-spacing failure. The live score is therefore re-measured at 92.5. With the phase 2 branch it rises to 94.25, and the steps in "To reach 98–99" close the rest.
 
-98–99 is reachable, but only with the steps in "To reach 98–99", which need a person, a device or an owner decision. The score is not raised until they are done.
+## Phase 2 fixes (branch `quality/program-phase2`, not published)
 
-## Deficiencies found and corrected on the branch
+1. **Poison Help: when to call 911** (safety content). The official guidance from National Capital Poison Center (poison.org, an accredited U.S. poison center) is: "If the individual collapses, has a seizure, has trouble breathing, or can't be awakened: Call 911 IMMEDIATELY." The site's line left out "can't be awakened". It now reads: "Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened." The rest of the row was checked and is unchanged:
+   - 1-800-222-1222 (poison.org, America's Poison Centers, MedlinePlus);
+   - "free" and "confidential" (MedlinePlus, poison.org);
+   - "24/7" ("24 hours a day, 7 days a week", MedlinePlus; "24/7/365 at no cost", America's Poison Centers).
+
+   *Pat to review.*
+2. **Text spacing (WCAG 1.4.12)** (accessibility). When a user applies the WCAG text-spacing settings on a 320 px phone, the "Living Independently 55+" home card cut off "Independently" and pushed its › arrow out of the card. The label column can now shrink, and a long word breaks only when it cannot fit. At normal spacing the home page is pixel-identical at 320, 360, 390, 430, 768, 1024 and 1366 px.
+3. **Hourly monitor now watches the emergency numbers** (emergency links). `tools/monitor/live-check.mjs` fails if the published Emergency Help page loses any quick-number call or text link, if a link carries anything but a plain number, or if the Poison Help 911 line changes. On the live site it already flags the pending "can't be awakened" correction. On the corrected build both checks pass.
+4. **Outside links verified** (emergency links). After the owner allowed those sites in the AI environment, 10 of the 12 previously unverified links loaded with the expected page. The site's facts taken from them match their sources:
+   - Asheville lifted its boil-water notice system-wide on November 18, 2024;
+   - Census: 38.5 million one-person households (29%) in 2024, and 40.5 million (30%) in 2026;
+   - University of Michigan poll (2019): 29% of adults 50 to 80 had a stocked emergency kit.
+
+**Deeper accessibility audit, no other failures:**
+- keyboard: every stop shows a visible focus marker, there are no traps, and Emergency Help is reachable;
+- reflow: no sideways scroll on any page at 320 px or at the 200% zoom equivalent (640 px);
+- reduced motion: no animation runs when the device asks for reduced motion;
+- call links: each is announced with its number and its purpose;
+- checkboxes: each sits inside a clickable row of about 239×73 px, above the WCAG 2.2 target-size minimum.
+
+**New tests:** text spacing on the home cards (`handoff-test`), the Poison Help 911 wording on the static page (`launch-test`), and the monitor's two emergency checks.
+
+## Phase 1 fixes (PR #28, published 20 Dec 2026)
 
 1. **Poison Control number missing** (emergency links, safety content). Two checklists tell people to print contacts "including poison control", but the number appeared nowhere. Emergency Help's Quick Numbers now include **Poison Help, 1-800-222-1222**, tap to call, with a "call 911 instead" line for collapse, seizure or trouble breathing. The section summary lists it too. *Needs Pat's review: new safety wording.*
 2. **Static Emergency Help page had no quick numbers** (emergency links, SEO). `guides/help.html`, the page search engines index, did not show 911, 2-1-1, 988, Poison Help or Eldercare as links: the page builder skipped that part of the section and its number list ignored the section's real numbers. It now shows the same cards and links as the app.
@@ -33,7 +52,7 @@ Not changed: design, colours, wording (apart from the Poison Help row and summar
 
 ## Evidence
 
-**Live site, before the branch (20 Dec 2026):**
+**Live site before PR #28 (20 Dec 2026):**
 - Lighthouse 13.9 mobile on all 33 sitemap pages: 100/100/100/100 (performance, accessibility, best practices, SEO) on every page.
 - `site-test` (72), `launch-test` (27), `devices` (5 profiles): all passed against the live site.
 - Live-site monitor: 17 ok, 0 failed. All 80 published files returned 200; no 503s.
@@ -51,13 +70,17 @@ New automated checks on the branch:
 
 ## To reach 98–99
 
+Each step is described in `docs/HUMAN-CHECKS.md`.
+
 | Step | Who | Points |
 | --- | --- | ---: |
-| Pat reviews the live site, including infant safe sleep and the new Poison Help row | Pat | 1.5 |
-| One person clicks the 12 unverified official links (listed in `docs/PROJECT-STATE.md`) | Owner or Pat | 1.0 |
-| Check on a physical iPhone and Android phone (Emergency Help numbers dial, offline, saving) | Owner | 1.0 |
-| Screen-reader pass of Home, Emergency Help and one checklist (VoiceOver and TalkBack) | Owner or tester | 1.0 |
-| Submit the sitemap in Google Search Console and Bing Webmaster Tools (steps in draft PR #15, `docs/launch/SEARCH-CONSOLE-SETUP.md`) | Owner | 0.75 (SEO 0.5, AI 0.25) |
-| Custom domain on a host that sends security headers (also makes `robots.txt` count) | Owner decision | 1.25 (security 0.5, SEO 0.5, AI 0.25) |
+| Pat reviews the Poison Help card and the infant safe-sleep wording | Pat | 1.5 |
+| Open the 2 federal food-safety links | Anyone | 0.25 |
+| Real iPhone and Android check | Owner | 1.0 |
+| Screen-reader pass (VoiceOver or TalkBack) | Owner or tester | 1.0 |
+| Submit the sitemap in Search Console and Bing | Owner | 0.75 |
+| Custom domain on a host that sends security headers | Owner decision | 1.25 |
 
-With every step but the custom domain, the evidence would support about 98.75; with all of them, 100.
+After the phase 2 branch is published:
+- with every step except the custom domain, the evidence would support 98.75;
+- with every step, 100.

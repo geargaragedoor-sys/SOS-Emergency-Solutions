@@ -682,9 +682,9 @@ table.directory a { font-weight: 600; }
 
   /* Four rows: photo left (3:2), label right */
   .households { grid-template-columns: 1fr; gap: 0.6rem; }
-  .hh-card { display: grid; grid-template-columns: 46% 1fr auto; align-items: center; background: #f1f4f9; border: 1px solid #dfe5ef; color: var(--navy); box-shadow: 0 2px 6px rgba(11,42,91,0.08); }
+  .hh-card { display: grid; grid-template-columns: 46% minmax(0, 1fr) auto; align-items: center; background: #f1f4f9; border: 1px solid #dfe5ef; color: var(--navy); box-shadow: 0 2px 6px rgba(11,42,91,0.08); }
   .hh-card:hover { transform: none; }
-  .hh-label { position: static; background: none; border: 0; color: var(--navy); text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0.4rem 0.2rem 0.4rem 0.9rem; }
+  .hh-label { position: static; background: none; border: 0; color: var(--navy); text-align: left; font-weight: 700; font-size: 1.2rem; padding: 0.4rem 0.2rem 0.4rem 0.9rem; overflow-wrap: anywhere; }
   .hh-go { display: block; color: var(--navy); font-size: 1.8rem; font-weight: 700; padding-right: 0.8rem; line-height: 1; }
   .res-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .res-tile { min-height: 96px; }

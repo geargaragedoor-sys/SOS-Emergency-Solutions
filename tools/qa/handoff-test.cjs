@@ -147,6 +147,16 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   }
   check("Amazon and official links are HTTPS and open safely in a new tab", linkBad.length === 0 && amazon > 0 && official > 0, linkBad.slice(0, 3).join(" | ") + " amazon " + amazon + " official " + official);
 
+  // WCAG 1.4.12 text spacing at 320 px: household card labels and arrows stay inside their cards.
+  {
+    const sctx = await b.newContext({ viewport: { width: 320, height: 700 } }); const sp = await sctx.newPage();
+    await sp.goto(BASE + "#home"); await sp.waitForTimeout(400);
+    await sp.addStyleTag({ content: "*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}" }); await sp.waitForTimeout(200);
+    const clipped = await sp.$$eval(".hh-card", (cs) => cs.filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => c.innerText.replace(/\s+/g, " ")));
+    check("text spacing (WCAG 1.4.12) at 320 px: no household card clips its label or arrow", clipped.length === 0, clipped.join(" | "));
+    await sctx.close();
+  }
+
   // Phone: homepage cards stack, Back and Top sit above the bottom navigation.
   const mctx = await b.newContext({ ...devices["Pixel 7"] });
   const m = await mctx.newPage();

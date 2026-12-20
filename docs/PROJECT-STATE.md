@@ -2,7 +2,31 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026 (quality program live: PR #28)._
+_Last updated: 20 Dec 2026 (quality program phase 2 on branch, waiting for approval)._
+
+## Quality program phase 2, 20 Dec 2026 (branch `quality/program-phase2`, not published)
+
+Christopher asked to keep going toward 98–99 and to correct the Poison Help wording for someone who cannot be awakened, using official guidance. Publishing needs his approval.
+
+**Score:** live re-measured at 92.5. Phase 2 found two problems already live: the Poison Help 911 line, and text spacing on the home cards. With the branch: 94.25. Details: `docs/QUALITY-SCORECARD.md`.
+
+**On the branch (cache v16):**
+- Poison Help now says to call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened (National Capital Poison Center, poison.org). Pat to review.
+- WCAG 1.4.12 text-spacing fix on the home cards; the normal layout is pixel-identical.
+- The hourly monitor now fails if any emergency number link, or the Poison Help 911 line, changes on the live Emergency Help page.
+- New tests for each.
+
+**Verified, no change needed:**
+- 10 of the 12 unverified outside links load on topic (the owner allowed those sites in the AI environment on 20 Dec), and the facts taken from them match;
+- keyboard, focus, reflow, reduced motion, and call-link names all pass.
+
+**Still for people** (`docs/HUMAN-CHECKS.md`):
+- Pat's review;
+- 2 federal food-safety links;
+- a real iPhone and Android check;
+- a screen-reader pass;
+- Search Console and Bing submission;
+- a custom-domain decision.
 
 ## Quality program published, 20 Dec 2026 (PR #28, merge `cc84dca`)
 

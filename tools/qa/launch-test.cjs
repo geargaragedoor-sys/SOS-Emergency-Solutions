@@ -123,6 +123,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     const helpHtml = fs.readFileSync(path.join(ROOT, "guides/help.html"), "utf8");
     const helpMissing = ["tel:911", "tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116", "sms:18006771116"].filter((h) => !helpHtml.includes(`href="${h}"`));
     check("static Emergency Help page lists every quick number with a call link (and text links for 988 and Eldercare)", helpMissing.length === 0, helpMissing.join(" "));
+    check("Poison Help tells people to call 911 instead for collapse, seizure, trouble breathing or someone who can't be awakened (poison.org wording)", /has a seizure, has trouble breathing, or can’t be awakened/.test(helpHtml));
     await p.goto(BASE + "guides/students.html");
     await p.click("a.btn-red"); await p.waitForTimeout(800);
     check("guide page button opens the same guide in the interactive app", /Students and Dorm Rooms/.test(await p.textContent("#app")));
