@@ -2,9 +2,23 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026 (quality program branch; PRs #26 and #27 live)._
+_Last updated: 20 Dec 2026 (quality program live: PR #28)._
 
-## Quality program, 20 Dec 2026 (branch `quality/program-20261220`, not published)
+## Quality program published, 20 Dec 2026 (PR #28, merge `cc84dca`)
+
+Christopher said "Publish PR 28 now" before Pat's review of the Poison Help wording; that review is still outstanding. CI (`static`, `browser`) passed on `5b9edcc` before the merge.
+
+**Live checks after deploy (automated Chromium, not physical devices):**
+- cache `sos-content-v15`; `guides/help.html` serves call links for 911, 2-1-1, 988, Poison Help and Eldercare, plus text links for 988 and Eldercare; guide pages serve structured data;
+- `site-test` 72/72, `launch-test` 29/29, `handoff-test` 47/47 (includes the new number and one-line checks), devices OK, monitor 17 ok;
+- offline on desktop, Pixel 7 and iPhone 13: home and all 32 in-app sections, 33/33 standalone pages after one online visit, saved data survives a reload, no errors;
+- Lighthouse mobile: home, `guides/help.html` and `guides/sos01.html` 100/100/100/100.
+
+**Score now live: 93.5** (`docs/QUALITY-SCORECARD.md`).
+
+**Rollback:** revert merge `cc84dca` (previous live `d8ea107`).
+
+## Quality program, 20 Dec 2026 (branch `quality/program-20261220`)
 
 Christopher asked for a quality program targeting 98–99/100. Scorecard, rubric and evidence: `docs/QUALITY-SCORECARD.md`. Measured: **90.0 live, 93.5 on the branch.** The rest needs people, devices or owner decisions (listed in the scorecard); the score is not raised without them.
 
