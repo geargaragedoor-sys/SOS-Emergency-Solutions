@@ -36,6 +36,19 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     check(id + ": visible tap-to-call 2-1-1 and local contact options", tel > 0 && local > 0, "tel " + tel + ", local " + local);
   }
 
+  // Phone and text links are plain numbers (no tracking parameters), on every page.
+  {
+    const badTel = [];
+    const ids = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => !s.hidden).map((s) => s.id));
+    for (const id of ids) {
+      await p.goto(BASE + "#" + id); await p.waitForTimeout(80); await openAll(p);
+      badTel.push(...(await p.$$eval("#app a[href^='tel:'], #app a[href^='sms:']", (as) => as.map((a) => a.getAttribute("href")))).filter((h) => !/^(tel|sms):\+?\d+$/.test(h)).map((h) => id + " " + h));
+    }
+    await p.goto(BASE + "#help"); await p.waitForTimeout(150);
+    const crisis = await p.$$eval("#app a", (as) => as.map((a) => a.getAttribute("href")));
+    check("every tel: and sms: link is a plain number; 988 call and text links present", badTel.length === 0 && crisis.includes("tel:988") && crisis.includes("sms:988"), badTel.slice(0, 3).join(" | "));
+  }
+
   // Specialty Preparedness Kits hidden for v1.
   await p.goto(BASE + "#home"); await p.waitForTimeout(200);
   const inNav = await p.$$eval("#nav [data-s='sos16'], #menuList [data-s='sos16'], a[href='#sos16']", (e) => e.length);
