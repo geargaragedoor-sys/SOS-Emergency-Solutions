@@ -2,7 +2,20 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026 (December 17 review live)._
+_Last updated: 20 Dec 2026 (quality program branch; PRs #26 and #27 live)._
+
+## Quality program, 20 Dec 2026 (branch `quality/program-20261220`, not published)
+
+Christopher asked for a quality program targeting 98–99/100. Scorecard, rubric and evidence: `docs/QUALITY-SCORECARD.md`. Measured: **90.0 live, 93.5 on the branch.** The rest needs people, devices or owner decisions (listed in the scorecard); the score is not raised without them.
+
+**Fixed on the branch (draft PR, waiting for approval to publish; cache v15):**
+- Poison Help (1-800-222-1222) added to Emergency Help's Quick Numbers. *New safety wording: Pat to review.*
+- The static Emergency Help page (`guides/help.html`) now shows every quick number as a call link; before, it showed none.
+- Phone numbers no longer split across lines on phones and tablets.
+- Structured data on every guide, the guide index and privacy (from PR #15, without its unapproved Common Questions page).
+- New tests for each; full `run-all` and the upgrade test from live v14 pass.
+
+**Published 20 Dec 2026:** PR #26 (988 links, merge `a8312c3`) and PR #27 (monitor 5xx retry, merge `d8ea107`, closed issue #22). Live checks after deploy: cache v14, plain `tel:988`/`sms:988`, monitor 17 ok, all 80 published files 200, `site-test` 72/72, `launch-test` 27/27, devices OK, offline OK.
 
 ## Verification after the December 17 release, 20 Dec 2026
 
@@ -11,12 +24,12 @@ _Last updated: 20 Dec 2026 (December 17 review live)._
 - a check on a physical phone (my tests used emulation only).
 
 **Findings:**
-- **988 crisis-line links:** the handoff patch brought in `tel:988?oai_link_source=model_response_hotline` and the same `sms:` link on Emergency Help (live since `fe0b34b`). Fixed to `tel:988` / `sms:988` on `fix/988-crisis-line-links` (cache v14). It waits for Christopher's approval to publish.
+- **988 crisis-line links:** the handoff patch brought in `tel:988?oai_link_source=model_response_hotline` and the same `sms:` link on Emergency Help (live since `fe0b34b`). Fixed to `tel:988` / `sms:988` (cache v14); published in PR #26.
 - **Issue #22 (HTTP 503):**
   - 7 of 85 hourly monitor runs since 16 Dec failed, each on one different file (5 guide pages, `robots.txt`, `logo.svg`, `index.html`). The next run always passed.
   - A probe of 308 requests across every live page and file returned 308 × 200.
   - Cause: brief GitHub Pages errors, roughly 0.1% of requests, and the monitor retries only on dropped connections, not on a 5xx answer. Nothing is wrong with the site.
-  - The monitor change to retry a 5xx is on `fix/monitor-retry-5xx`, also waiting for approval.
+  - The monitor now retries a 5xx (PR #27, published; issue #22 closed).
 - **Offline (live, Chromium on desktop, Pixel 7 and iPhone 13 emulation):** cache v13; all 36 pages load offline; checkmarks and contacts save offline and survive a reload; no errors.
 - **Public links (304 found by rendering every page):**
   - no plain-HTTP links; every outside link opens in a new tab with `noopener`; no broken internal routes;

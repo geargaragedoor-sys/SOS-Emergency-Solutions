@@ -26,6 +26,8 @@ const PMAP = sandbox.window.SOS_PRODUCT_MAP;
 const SITE = CONFIG.siteUrl.replace(/\/?$/, "/");
 const analyticsOn = CONFIG.analytics && CONFIG.analytics.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(CONFIG.analytics.cloudflareToken || "");
 
+// JSON-LD inside <script>: escape "<" so text can never close the element.
+const jsonLd = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const guides = SECTIONS.filter((s) => !NOT_GUIDES.has(s.id));
 const plainTitle = (s) => s.title.replace(/\s*·\s*/g, ": ");
@@ -85,7 +87,7 @@ const head = [
   `<meta property="og:image:alt" content="Home emergency kit with first aid bag, water, lantern and radio">`,
   `<meta name="twitter:card" content="summary_large_image">`,
   `<meta name="twitter:image" content="${shareImg}">`,
-  `<script type="application/ld+json">${JSON.stringify(ld)}</script>`
+  `<script type="application/ld+json">${jsonLd(ld)}</script>`
 ].join("\n");
 index = index.replace(/(<!-- build:head[^>]*-->\n)[\s\S]*?(<!-- \/build:head -->)/, `$1${head}\n$2`);
 index = index.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${shareImg}">`);
@@ -93,7 +95,7 @@ write(indexPath, index);
 
 // ---------- static pages ----------
 const staticCsp = csp("'none'");
-function page({ rel, title, description, canonical, body, depth }) {
+function page({ rel, title, description, canonical, body, depth, ld }) {
   const up = depth ? "../" : "";
   return `<!DOCTYPE html>
 <html lang="en">
@@ -116,7 +118,7 @@ function page({ rel, title, description, canonical, body, depth }) {
 <link rel="icon" href="${up}assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${up}css/site.css">
 <link rel="stylesheet" href="${up}css/static.css">
-</head>
+${ld ? `<script type="application/ld+json">${jsonLd({ "@context": "https://schema.org", "@graph": ld })}</script>\n` : ""}</head>
 <body class="static-page">
 <a class="skip" href="#content">Skip to content</a>
 <header class="static-head"><div class="static-bar">
@@ -151,7 +153,7 @@ function blocksHtml(blocks) {
     if (b.type === "xref") return `<ul>${b.items.map((x) => `<li><a href="${NOT_GUIDES.has(x[0]) ? "../index.html#" + x[0] : x[0] + ".html"}">${esc(x[1])}</a></li>`).join("")}</ul>`;
     if (b.type === "print") return "";
     if (b.type === "blanks") return (b.title ? `<h2>${esc(b.title)}</h2>` : "") + (b.note ? `<p>${esc(b.note)}</p>` : "") + `<ul class="blanks">${b.rows.map((r) => `<li>${r.map((l) => `${esc(l)} ________________________`).join(" &nbsp; ")}</li>`).join("")}</ul>`;
-    if (b.type === "dial") return `<ul class="dial">${DIAL.map((d) => `<li><a href="tel:${d[0]}"><strong>${d[0]}</strong></a> — ${esc(d[1])}</li>`).join("")}</ul>`;
+    if (b.type === "dial") return `<ul class="dial">${(b.items || DIAL).map((d) => `<li><a href="${esc(d[2] || "tel:" + d[0])}"><strong${d[0].length > 6 ? ' class="long"' : ""}>${esc(d[0])}</strong><span>${esc(d[1])}</span></a>${d[3] ? `<a href="${esc(d[3])}">Text ${esc(d[0])}</a>` : ""}</li>`).join("")}</ul>`;
     if (b.type === "directory") return (b.title ? `<h2>${esc(b.title)}</h2>` : "") + `<table><thead><tr><th scope="col">I need help with…</th><th scope="col">Where to go</th></tr></thead><tbody>${b.rows.map((r) => `<tr><th scope="row">${esc(r.need)}</th><td>${r.where.map((w) => typeof w === "string" ? esc(w) : `<a href="${esc(w.url)}" rel="noopener noreferrer">${esc(w.label)}</a>`).join(" • ")}</td></tr>`).join("")}</tbody></table>`;
     if (b.type === "calc") return `<p class="tip">The interactive version of this guide includes a drinking-water calculator.</p>`;
     if (b.type === "group") {
@@ -172,10 +174,15 @@ function fixHeadings(html, hasH2) {
   });
 }
 
+// Structured data for the static pages. It only describes what each page visibly shows.
+const pageRefs = { isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": SITE + "#org" }, inLanguage: "en-US" };
+const articleLd = (url, headline, description) => ({ "@type": "Article", "@id": url + "#article", url, mainEntityOfPage: url, headline, description, image: shareImg, author: { "@id": SITE + "#org" }, ...pageRefs });
+const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
+
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
   const checklist = (s.checklist || []).length ? (s.printable
-    ? `<h2>${esc(s.printable.title)}</h2>${s.printable.intro ? `<p>${esc(s.printable.intro)}</p>` : ""}` +
+    ? `<h2>${esc(s.printable.title)}</h2>${s.printable.intro ? `<p>${esc(s.printable.intro)}</p>` : ""}` + blocksHtml(s.printable.before).replace(/<(\/?)h2>/g, "<$1h3>") +
       s.printable.groups.map((g) => `<h3>${esc(g[0])}</h3><ul class="checks">${s.checklist.filter((c) => c.id.startsWith(g[1])).map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`).join("") +
       (s.printable.blanks ? blocksHtml([{ type: "blanks", ...s.printable.blanks, title: "" }]).replace("<ul", `<h3>${esc(s.printable.blanks.title)}</h3><ul`) : "")
     : `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`) : "";
@@ -187,7 +194,9 @@ ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 <p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>
 ${checklist}
 ${fixHeadings(blocksHtml(s.blocks), !!checklist)}`;
-  write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description: describe(s) || "Practical emergency preparedness guide.", canonical, body, depth: 1 }));
+  const description = describe(s) || "Practical emergency preparedness guide.";
+  write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
+    ld: [articleLd(canonical, plainTitle(s), description), crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`], [plainTitle(s), canonical]])] }));
 }
 const groups = {};
 for (const s of guides) (groups[s.menu || "Guides"] = groups[s.menu || "Guides"] || []).push(s);
@@ -196,6 +205,7 @@ write("guides/index.html", page({
   title: "All emergency preparedness guides | SOS Emergency Solutions",
   description: "Every SOS Emergency Solutions guide: water, food, power, warmth, sanitation, medical, seniors, students, apartments, budget kits and safety.",
   canonical: `${SITE}guides/`,
+  ld: [{ "@type": "CollectionPage", "@id": `${SITE}guides/#page`, url: `${SITE}guides/`, name: "All emergency preparedness guides", ...pageRefs }, crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`]])],
   depth: 1,
   body: `<h1>All guides</h1><p class="lede">Free, practical preparedness for apartments, condos, dorms, seniors and smaller homes.</p>
 ${Object.entries(groups).map(([g, list]) => `<h2>${esc(g)}</h2><ul class="guide-list">${list.map((s) => `<li><a href="${s.id}.html">${esc(plainTitle(s))}</a>${s.purpose ? ` — ${esc(s.purpose)}` : ""}</li>`).join("")}</ul>`).join("\n")}`
@@ -226,7 +236,8 @@ ${analyticsOn
 <h2>Changes</h2>
 <p>If this policy changes, the date above changes with it.</p>
 ${CONFIG.contactEmail ? `<h2>Contact</h2><p>Questions about privacy: <a href="mailto:${esc(CONFIG.contactEmail)}">${esc(CONFIG.contactEmail)}</a></p>` : ""}`;
-write("privacy.html", page({ rel: "privacy.html", title: "Privacy | SOS Emergency Solutions", description: "SOS Emergency Solutions does not collect personal information. What you enter stays on your device.", canonical: `${SITE}privacy.html`, body: privacyBody, depth: 0 }));
+write("privacy.html", page({ rel: "privacy.html", title: "Privacy | SOS Emergency Solutions", description: "SOS Emergency Solutions does not collect personal information. What you enter stays on your device.", canonical: `${SITE}privacy.html`, body: privacyBody, depth: 0,
+  ld: [{ "@type": "WebPage", "@id": `${SITE}privacy.html#page`, url: `${SITE}privacy.html`, name: "Privacy", ...pageRefs }] }));
 
 // ---------- sitemap and robots ----------
 const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id}.html`), `${SITE}privacy.html`];

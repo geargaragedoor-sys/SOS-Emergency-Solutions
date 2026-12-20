@@ -257,7 +257,7 @@
       }
       if (block.type === "dial") {
         return '<ul class="dial">' + (block.items || DIAL).map(function (d) {
-          const call = '<a href="' + escapeHtml(d[2] || "tel:" + d[0]) + '"><strong>' + escapeHtml(d[0]) +
+          const call = '<a href="' + escapeHtml(d[2] || "tel:" + d[0]) + '"><strong' + (d[0].length > 6 ? ' class="long"' : "") + '>' + escapeHtml(d[0]) +
             "</strong><span>" + escapeHtml(d[1]) + "</span></a>";
           const sms = d[3] ? '<a href="' + escapeHtml(d[3]) + '">Text ' + escapeHtml(d[0]) + '</a>' : "";
           return "<li>" + call + sms + "</li>";

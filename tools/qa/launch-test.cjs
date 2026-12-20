@@ -109,15 +109,20 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     const site = urls[0];
     check("sitemap lists the home page, guide index, every guide and privacy", urls.length >= 28 && urls.every((u) => u.startsWith(site)), urls.length + " URLs");
     const { ctx, p, st } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    let bad = [];
+    let bad = [], ldBad = [];
     for (const u of urls) {
       const local = BASE + u.slice(site.length);
       const res = await p.goto(local);
-      const info = await p.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || document.title, scripts: document.scripts.length, ow: document.documentElement.scrollWidth - innerWidth, canon: (document.querySelector('link[rel=canonical]') || {}).href, csp: (window.__csp || []).length }));
+      const info = await p.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent || document.title, scripts: [...document.scripts].filter((s) => s.type !== "application/ld+json").length, ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { const g = JSON.parse(s.textContent)["@graph"] || []; const art = g.find((x) => x["@type"] === "Article"); return { ok: g.length > 0, headline: art ? art.headline : null, url: (g[0] || {}).url || (g[0] || {})["@id"] }; } catch (e) { return { ok: false }; } }), ow: document.documentElement.scrollWidth - innerWidth, canon: (document.querySelector('link[rel=canonical]') || {}).href, csp: (window.__csp || []).length }));
+      if (u !== site) { const l = info.ld[0]; const h = info.h1.trim().replace(/\s*·\s*/g, ": "); if (!l || !l.ok || (u.includes("/guides/") && !u.endsWith("/guides/") && l.headline !== h)) ldBad.push(u + " " + JSON.stringify({ ld: info.ld, h1: h })); }
       if (!res.ok() || !info.h1 || info.ow > 0 || info.csp || info.canon !== u || (u !== site && info.scripts)) bad.push(u + " " + JSON.stringify(info));
     }
     check("every sitemap page loads with a heading, its own canonical address, no scripts, no sideways scroll on a phone", bad.length === 0, bad.slice(0, 2).join(" | "));
+    check("every guide, index and privacy page has valid structured data; each guide's Article headline matches its heading", ldBad.length === 0, ldBad.slice(0, 3).join(" | "));
     check("guide and privacy pages: no errors or missing files", !st.errors.length && !st.missing.length, st.errors.concat(st.missing).slice(0, 3).join(" "));
+    const helpHtml = fs.readFileSync(path.join(ROOT, "guides/help.html"), "utf8");
+    const helpMissing = ["tel:911", "tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116", "sms:18006771116"].filter((h) => !helpHtml.includes(`href="${h}"`));
+    check("static Emergency Help page lists every quick number with a call link (and text links for 988 and Eldercare)", helpMissing.length === 0, helpMissing.join(" "));
     await p.goto(BASE + "guides/students.html");
     await p.click("a.btn-red"); await p.waitForTimeout(800);
     check("guide page button opens the same guide in the interactive app", /Students and Dorm Rooms/.test(await p.textContent("#app")));
