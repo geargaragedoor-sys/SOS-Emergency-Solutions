@@ -36,25 +36,21 @@ async function ctxOf(b, opts = {}) {
   check("old owned data kept on the device (no longer counted on the home page)", JSON.stringify(Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("sos_own") || "{}")))).length > 2 && !(await p.textContent("#app")).includes("Owned items marked"));
   await p.goto(BASE + "#firstbin");
   check("old checklist tick kept", await p.isChecked('[data-check="fr-1"]'));
-  check("old 'already own' kept", await p.isChecked('[data-own="LP-01"]'));
+  check("old 'already own' data left on the device (Dec 17 review removed the control)", (await p.evaluate(() => localStorage.getItem("sos_own"))) === JSON.stringify({ "LP-01": true }) && (await p.$$('[data-own]')).length === 0);
   await p.goto(BASE + "#contacts"); check("old contact kept", (await p.textContent("#app")).includes("TEST Neighbor"));
   await p.goto(BASE + "#inventory"); check("old inventory kept", (await p.textContent("#app")).includes("TEST spare glasses"));
   await p.goto(BASE + "#medical"); check("old medical info kept", (await p.inputValue("#meds")) === "TEST medicine 10mg");
-  await p.goto(BASE + "#sos02"); check("old water inputs kept; 4 people x 5 days = 20", (await p.textContent("#wDrink")) === "20" && (await p.textContent("#wExtraOut")) === "2");
+  await p.goto(BASE + "#sos02"); check("old water calculator data left on the device (calculator removed)", (await p.evaluate(() => localStorage.getItem("sos_water"))) === JSON.stringify({ people: 4, days: 5, extra: 2 }));
 
   // 2. New entries save and survive a refresh.
-  await p.fill("#wPeople", "3"); await p.fill("#wDays", "7"); check("water calc 3 x 7 = 21", (await p.textContent("#wDrink")) === "21");
-  await p.fill("#wPeople", "0"); check("water calc never below 1 person", Number(await p.textContent("#wDrink")) >= 1);
-  await p.fill("#wPeople", "3");
-  await p.goto(BASE + "#firstbin"); await p.check('[data-check="fr-2"]'); await p.check('[data-own="LP-03"]');
+  await p.goto(BASE + "#firstbin"); await p.$eval('[data-check="fr-2"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.$eval('[data-check="fr-2"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-2"]');
   await p.goto(BASE + "#contacts"); await p.fill("#cname", "TEST Pharmacy"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
   await p.goto(BASE + "#medical"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
   check("medical save confirms", (await p.textContent("#saveMed")).includes("Saved on this device"));
   await p.reload();
-  await p.goto(BASE + "#firstbin"); check("new tick survives refresh", await p.isChecked('[data-check="fr-2"]') && await p.isChecked('[data-own="LP-03"]'));
+  await p.goto(BASE + "#firstbin"); check("new tick survives refresh", await p.isChecked('[data-check="fr-2"]'));
   await p.goto(BASE + "#contacts"); check("new contact survives refresh", (await p.textContent("#app")).includes("TEST Pharmacy"));
   await p.goto(BASE + "#medical"); check("medical survives refresh", (await p.inputValue("#allergies")) === "TEST penicillin" && (await p.inputValue("#meds")) === "TEST medicine 10mg");
-  await p.goto(BASE + "#sos02"); check("water inputs survive refresh", (await p.textContent("#wDrink")) === "21");
   // Text size + contrast persist
   await p.click('.size-btn[data-size="2"]'); await p.click("#contrastBtn"); await p.reload();
   check("largest text + contrast persist", await p.evaluate(() => document.documentElement.classList.contains("largest") && document.documentElement.classList.contains("contrast")));
@@ -62,7 +58,7 @@ async function ctxOf(b, opts = {}) {
   await p.click('.size-btn[data-size="0"]'); await p.click("#contrastBtn");
 
   // 3. Every section is reachable from the main links or the full menu (menu button).
-  const ids = await p.evaluate(() => window.SOS_SECTIONS.map(s => s.id));
+  const ids = await p.evaluate(() => window.SOS_SECTIONS.filter(s => !s.hidden).map(s => s.id));
   const navIds = await p.evaluate(() => [...document.querySelectorAll("#nav button[data-s], #menuList button[data-s]")].map(b => b.dataset.s));
   const missingFromNav = ids.filter(i => !navIds.includes(i));
   check("all " + ids.length + " sections are in the menu", missingFromNav.length === 0, missingFromNav.join(","));
@@ -91,19 +87,19 @@ async function ctxOf(b, opts = {}) {
   const hh = await p.$$eval(".hh-card", as => as.map(a => [a.getAttribute("href"), a.querySelector(".hh-label").textContent]));
   check("five households in order (Revision 10 adds Babies & Kids)", hh.map(c => c[1]).join("|") === "Apartments & Condos|Dorms|Living Independently 55+|At-Home Care|Babies & Kids", hh.map(c => c[1]).join("|"));
   const res = await p.$$eval(".res-tile", as => as.map(a => [a.getAttribute("href"), a.textContent.trim()]));
-  check("eight popular resources", res.map(c => c[1]).join("|") === "Emergency Pantry|Food Preparation|Budget-Friendly Kits|Emergency Guides|Emergency Help & Agencies|Lighting & Power|Car & Go Bag|Pets", res.map(c => c[1]).join("|"));
+  check("eight popular resources", res.map(c => c[1]).join("|") === "Emergency Pantry|Food Preparation|Budget-Friendly Kits|Emergency Guides|Emergency Help & Resources|Lighting & Power|Car & Go Bag|Pets", res.map(c => c[1]).join("|"));
   check("one hero button; Five Free Steps button removed", (await p.$$(".hero2 .cta-row a")).length === 1 && !(await p.textContent("#app")).includes("See the Five Free Steps"));
   check("Be Prepared keeps the five free steps", await (async () => { await p.goto(BASE + "#prepared"); return (await p.textContent("#app")).includes("Five free steps") && (await p.$$("#app [data-check^='ff-']")).length === 5; })());
   // Revision 10: Babies & Kids guide, printable checklist, both thermometers, photo filters
   await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
-  check("Babies & Kids opens directly with 14 checklist items", (await p.$$("#app .print-target [data-check^='bk-']")).length === 14);
-  check("Babies & Kids has the backup-plan write-in lines", (await p.$$("#app .blank-line")).length === 5);
+  check("Babies & Littles opens directly with 17 checklist items (At home, Go-bag essentials)", (await p.$$("#app .print-target [data-check^='bk-']")).length === 17);
+  check("Babies & Littles has the backup-plan write-in lines", (await p.$$("#app .blank-line")).length === 5);
   {
     const txt = await p.textContent("#app");
-    check("Babies & Kids covers feeding, safe sleep, warmth, Comfort & Play, caregivers, 911", ["ready-to-feed formula", "on their back", "Keeping children warm", "Comfort & Play", "Grandparents and other caregivers", "Call 911"].every(t => txt.includes(t)));
+    check("Babies & Littles covers feeding, safe sleep, warmth, comfort and play, caregivers, 911, 2-1-1", ["ready-to-feed", "on their back", "Keeping children warm", "Comfort & screen-free play", "backup caregivers", "Call 911", "2-1-1"].every(t => txt.includes(t)));
   }
-  await p.check("[data-check='bk-t2']");
-  check("Babies & Kids tick is saved", (await p.evaluate(() => localStorage.getItem("sos_check") || "")).includes("bk-t2"));
+  await p.$eval("[data-check='bk-t2']", (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check("[data-check='bk-t2']");
+  check("Babies & Littles tick is saved", (await p.evaluate(() => localStorage.getItem("sos_check") || "")).includes("bk-t2"));
   check("checklist-only print hides the guide body", await p.evaluate(() => {
     document.documentElement.classList.add("print-only");
     const other = [...document.querySelectorAll("#panel > :not(.print-target)")];
@@ -114,18 +110,18 @@ async function ctxOf(b, opts = {}) {
   for (const id of ["apartments", "students", "seniors", "athomecare", "families", "babies"]) {
     await p.goto(BASE + "#" + id); await p.waitForTimeout(150);
     const t = (await p.textContent("#app")).toLowerCase();
-    check(id + ": names both room and refrigerator thermometers", t.includes("room thermometer") && t.includes("refrigerator thermometer"));
+    check(id + ": names both room and refrigerator thermometers", t.includes("room thermometer") && (t.includes("refrigerator thermometer") || t.includes("fridge thermometer")));
   }
   // Revision 10 final: awake-time comfort items kept out of infant sleep spaces; AAP references; new banner
   await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
   {
     const txt = await p.textContent("#app");
-    check("comfort items are for awake time only, never in the infant sleep space", txt.includes("awake, supervised time only") && txt.includes("free of soft objects and loose bedding") && txt.includes("(for babies, awake time only)"));
+    check("comfort items are for awake time only, never in the infant sleep space", txt.includes("awake, supervised time only") && txt.includes("no loose bedding") && txt.includes("stuffed animals, or toys in the sleep space") && txt.includes("(for babies, awake time only)"));
     const aap = await p.$$eval("#app .links a", as => as.map(a => a.href).filter(h => h.includes("healthychildren.org")));
-    check("three AAP references on Babies & Kids", aap.length === 3 && aap.some(h => h.includes("A-Parents-Guide-to-Safe-Sleep")));
+    check("three AAP references on Babies & Littles", aap.length === 3 && aap.some(h => h.includes("A-Parents-Guide-to-Safe-Sleep")));
   }
   await p.goto(BASE + "#home"); await p.waitForTimeout(300);
-  check("new audience banner on the homepage", (await p.textContent(".hero2 p.lead")).trim() === "Practical emergency preparedness for apartments, condos, dorms, families with children, adults 55+ and caregivers.");
+  check("Dec 17 welcome copy on the homepage", (await p.textContent(".hero2 p.lead")).trim() === "Emergency planning can start with what you already have and the space you live in. SOS Emergency Solutions is a step-by-step guide for apartments, condos, dorm rooms, and smaller homes, with practical options for adults 55+, families with babies and littles, and pets.");
   check("photo filters applied to all five household photos", await p.evaluate(() => [...document.querySelectorAll(".hh-card img")].every(i => getComputedStyle(i).filter !== "none")));
   let cardFail = [];
   for (const [href] of hh.concat(res)) { await p.goto(BASE + "#home"); await p.click(`#app a[href="${href}"] >> nth=0`); await p.waitForTimeout(100); if ((await p.evaluate(() => location.hash)) !== href || !(await p.$("#app h2"))) cardFail.push(href); }
@@ -212,8 +208,8 @@ async function ctxOf(b, opts = {}) {
   await p.reload(); await p.waitForFunction(() => !!navigator.serviceWorker.controller);
   await ctx.setOffline(true);
   await p.reload(); const offOk = await p.isVisible(".hero2") && await p.evaluate(() => [...document.images].every(i => i.complete && i.naturalWidth > 0));
-  await p.goto(BASE + "#sos02"); const offCalc = await p.isVisible("#wDrink");
-  check("offline: home, artwork and the water calculator load with no connection", offOk && offCalc);
+  await p.goto(BASE + "#sos02"); const offCalc = (await p.textContent("#app")).includes("Water");
+  check("offline: home, artwork and the Water guide load with no connection", offOk && offCalc);
   await ctx.setOffline(false); await ctx.close();
 
   // 6. Upgrade from the live version: same address, old service worker first.
@@ -221,7 +217,7 @@ async function ctxOf(b, opts = {}) {
   ctx = await ctxOf(b); p = await ctx.newPage();
   const OLD = process.env.OLD_BASE || "http://127.0.0.1:8078/site/";
   await p.goto(OLD + "#firstbin"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
-  await p.check('[data-check="fr-3"]'); await p.check('[data-own="LP-04"]');
+  await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-3"]');
   await p.goto(OLD + "#contacts"); await p.fill("#cname", "TEST Old Contact"); await p.fill("#cphone", "555-0123"); await p.click("#addContact");
   fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(REPO, SWAP + "/site");
   await p.reload();
@@ -229,7 +225,7 @@ async function ctxOf(b, opts = {}) {
   await p.reload(); await p.waitForTimeout(300);
   const upgraded = await p.isVisible("header.site .brand-logo");
   await p.goto(OLD + "#firstbin");
-  const kept = await p.isChecked('[data-check="fr-3"]') && await p.isChecked('[data-own="LP-04"]');
+  const kept = await p.isChecked('[data-check="fr-3"]');
   await p.goto(OLD + "#contacts"); const keptC = (await p.textContent("#app")).includes("TEST Old Contact");
   check("upgrade: returning visitors get the new design by the second visit", upgraded);
   check("upgrade: ticks, owned items and contacts from the live version survive", kept && keptC);

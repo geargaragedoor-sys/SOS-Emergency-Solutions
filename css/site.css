@@ -756,7 +756,9 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 .hh-card img[src*="cat-babies-"] { filter: saturate(.62) brightness(1.5) contrast(.93); }
 .print-target h4.print-group { margin: 1rem 0 0.3rem; color: var(--navy); font-size: 1.05rem; }
 @media print {
-  html.print-only #panel > :not(.print-target) { display: none !important; }
+  html.print-only #panel > :not(.print-target):not(:has(.print-target)) { display: none !important; }
+  html.print-only #panel > details:has(.print-target) { border: 0; }
+  html.print-only #panel > details:has(.print-target) > summary { display: none; }
   html.print-only .print-target { border: 0; padding: 0; margin: 0; }
   html.print-only .print-target .checklist-item { padding-top: 0.3rem; padding-bottom: 0.3rem; }
 }
@@ -769,3 +771,54 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 /* Five across between 1101 and 1269 px: the longest label ("Living Independently 55+") steps down slightly so it stays on one line. */
 @media (min-width: 1101px) and (max-width: 1219px) { .hh-label { font-size: 0.9rem; } }
 @media (min-width: 1220px) and (max-width: 1269px) { .hh-label { font-size: 1rem; } }
+
+
+.page-navigation {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  z-index: 65;
+}
+.page-navigation[hidden] { display: none; }
+.page-navigation button {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1.5px solid var(--navy);
+  border-radius: 0.55rem;
+  background: white;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .page-navigation {
+    position: static;
+    padding: 0.25rem 0.5rem 0;
+  }
+  body:has(.page-navigation:not([hidden])) {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+}
+
+.pc-compact.product-card { padding: 0.65rem 0.75rem; }
+.pc-compact h3, .pc-compact p { margin: 0 0 0.3rem; }
+.pc-compact .pc-cost { font-size: 0.9rem; white-space: normal; }
+.pc-compact .pc-actions, .pc-compact .links {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.pc-compact .pc-actions .links { margin: 0; }
+.pc-compact .pc-actions a, .pc-compact .pc-actions summary {
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.9rem;
+}
+.pc-compact .pc-actions summary { cursor: pointer; }
+.pc-compact .pc-more { margin: 0; }
+.pc-compact .pc-more[open] { flex: 1 0 100%; }

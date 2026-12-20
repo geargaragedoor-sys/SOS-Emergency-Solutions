@@ -60,8 +60,12 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     check("affiliate on: Amazon links get the tag and rel=sponsored", amz.length > 0 && amz.every((l) => /[?&]tag=test-20/.test(l[0]) && /sponsored/.test(l[1])));
     check("affiliate on: Walmart links use the template", wm.length > 0 && wm.every((l) => l[0].startsWith("https://goto.walmart.com/c/1/2/3?u=https%3A%2F%2Fwww.walmart.com")));
     check("affiliate on: disclosure shown next to links", (await p.$$eval(".aff-note", (n) => n.filter((x) => x.textContent.includes("TEST DISCLOSURE")).length)) > 0);
-    await p.goto(BASE + "index.html#sos04"); await p.waitForSelector(".product-card", { state: "attached" });
-    const held = await p.$$eval('.product-card[data-hold="true"]', (cs) => cs.map((c) => c.querySelectorAll(".links a").length));
+    // Dec 17 review: held fuel products appear on Lighting (fuel lamps) and Vehicle (road flares).
+    const held = [];
+    for (const r of ["sos01", "sos12"]) {
+      await p.goto(BASE + "index.html#" + r); await p.waitForSelector(".product-card", { state: "attached" });
+      held.push(...await p.$$eval('.product-card[data-hold="true"]', (cs) => cs.map((c) => c.querySelectorAll(".links a, a[href*='amazon'], a[href*='walmart']").length)));
+    }
     check("affiliate on: products held for safety review still have no links", held.length > 0 && held.every((n) => n === 0), held.length + " held");
     await p.goto(BASE + "index.html#sos02"); await p.waitForTimeout(300);
     const gov = await p.$$eval('a[href*=".gov"]', (as) => as.map((a) => a.href));

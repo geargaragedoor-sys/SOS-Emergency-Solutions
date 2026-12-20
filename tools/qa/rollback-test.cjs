@@ -51,7 +51,7 @@ const snapshot = (p) => p.evaluate(() => {
     // 1. New release is live; a visitor saves data.
     point(REPO);
     await p.goto(URL + "#firstbin"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
-    await p.check('[data-check="fr-3"]'); await p.check('[data-own="LP-04"]');
+    await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-3"]');
     await p.goto(URL + "#contacts"); await p.fill("#cname", "TEST Rollback Contact"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
     await p.goto(URL + "#medical"); await p.fill("#medName", "TEST Rollback Person"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
     await p.goto(URL + "#inventory"); await p.fill("#inv-item", "TEST rollback item"); await p.click("#addInv");
@@ -63,7 +63,7 @@ const snapshot = (p) => p.evaluate(() => {
     const kOld = await waitCache(p, OLD_CACHE, NEW_CACHE);
     check("rollback: visitors return to the previous version (old offline cache, new one removed)", kOld.includes(OLD_CACHE) && !kOld.includes(NEW_CACHE), kOld.join(","));
     await p.goto(URL + "#firstbin");
-    const ticks = await p.isChecked('[data-check="fr-3"]') && await p.isChecked('[data-own="LP-04"]');
+    const ticks = await p.isChecked('[data-check="fr-3"]');
     await p.goto(URL + "#contacts"); const cont = (await p.textContent("#app")).includes("TEST Rollback Contact");
     await p.goto(URL + "#medical"); const med = (await p.inputValue("#medName")) === "TEST Rollback Person" && (await p.inputValue("#allergies")) === "TEST penicillin";
     await p.goto(URL + "#inventory"); const inv = (await p.textContent("#app")).includes("TEST rollback item");

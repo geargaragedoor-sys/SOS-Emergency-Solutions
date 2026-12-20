@@ -2,7 +2,11 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 16 Dec 2026 (Revision 10 on branch rev10, not published)._
+_Last updated: 20 Dec 2026._
+
+## December 17 review, 20 Dec 2026 (branch `review/welcome-homepage-20261217`, not published)
+
+Pat's cumulative handoff is applied to live `main` (`6914699`) and the review preview has been sent for Pat. Details, the three differences from the patch and the test results are in `docs/REVIEW-2026-12-17.md`. Every automated check passed. Next: Pat reviews the preview; then Christopher approves a pull request into `main` to publish.
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 

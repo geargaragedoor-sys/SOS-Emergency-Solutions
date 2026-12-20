@@ -24,7 +24,7 @@ srv.listen(0,'127.0.0.1',async()=>{const B=`http://127.0.0.1:${srv.address().por
  ok('offline after update: pantry page loads',await p.evaluate(()=>document.body.innerText.includes('after 4 hours without power')));
  await p.goto(B+'index.html#home');await p.waitForTimeout(800);
  ok('offline after update: new apartment photo loads',await p.evaluate(()=>{const i=document.querySelector('.hh-card img');return i&&i.complete&&i.naturalWidth>0}));
- await p.goto(B+'index.html#babies');await p.waitForTimeout(800);ok('offline after update: Babies & Kids guide loads',await p.evaluate(()=>document.body.innerText.includes('Printable checklist')));
+ await p.goto(B+'index.html#babies');await p.waitForTimeout(800);ok('offline after update: Babies & Littles guide loads',await p.evaluate(()=>document.querySelector('#app h2')?.textContent.includes('Babies & Littles')));
  // New version only, fresh browser: another app's cache on the same origin must survive this site's page loads.
  { const c2=await b.newContext();const q=await c2.newPage();await q.goto(B+'index.html#home');await q.evaluate(async()=>{await navigator.serviceWorker.ready});await q.reload();await q.waitForFunction(()=>!!navigator.serviceWorker.controller);
    await q.evaluate(()=>caches.open('other-app-cache-v1').then(c=>c.put('/other-app/test.txt',new Response('other app'))));
