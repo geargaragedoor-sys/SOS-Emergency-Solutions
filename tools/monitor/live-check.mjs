@@ -71,7 +71,7 @@ for (const p of ["privacy.html", "robots.txt", "manifest.json"]) { const r = awa
 const internal = new Set(); const external = new Set();
 for (const [u, body] of Object.entries(pageBodies)) {
   for (const m of body.matchAll(/<(?:a|link|img|script)\b[^>]*\b(?:href|src)="([^"#]+)/g)) {
-    const raw = m[1]; if (/^(mailto|tel|data):/.test(raw)) continue;
+    const raw = m[1]; if (/^(mailto|tel|sms|data):/.test(raw)) continue;
     const abs = new URL(raw, u).href;
     (abs.startsWith(SITE) ? internal : external).add(abs);
   }
