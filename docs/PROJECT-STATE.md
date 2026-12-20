@@ -2,9 +2,23 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026 (quality program phase 2 on branch, waiting for approval)._
+_Last updated: 20 Dec 2026 (quality program phase 2 published, PR #30)._
 
-## Quality program phase 2, 20 Dec 2026 (branch `quality/program-phase2`, not published)
+## Quality program phase 2 published, 20 Dec 2026 (PR #30, merge `3358e10`)
+
+Christopher said "Publish PR 30" before Pat's review of the Poison Help wording; that review is still outstanding. Before the merge, CI `static` and `browser` passed on `475f735`. The live-site `check` job failed only because the live site did not yet have the new wording.
+
+**Live checks after deploy (automated Chromium, not physical devices):**
+- cache `sos-content-v16`; Emergency Help says to call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened;
+- monitor 19 ok, including the two new emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48, devices OK;
+- offline on Pixel 7 and iPhone 13: home and all 32 in-app sections (4 short sections flagged by the script's length threshold are identical online and offline), 33/33 standalone pages after one online visit, saved data survives a reload;
+- Lighthouse mobile: home and `guides/help.html` 100 in every category.
+
+**Score now live: 94.25** (`docs/QUALITY-SCORECARD.md`). The remaining points need people (`docs/HUMAN-CHECKS.md`). Pat's review and the physical phone check stay outstanding until confirmed.
+
+**Rollback:** revert merge `3358e10` (previous live `055105d`).
+
+## Quality program phase 2, 20 Dec 2026 (branch `quality/program-phase2`)
 
 Christopher asked to keep going toward 98–99 and to correct the Poison Help wording for someone who cannot be awakened, using official guidance. Publishing needs his approval.
 
