@@ -80,6 +80,19 @@ const brokenInternal = [];
 for (const u of internal) { const r = await get(u, { method: "HEAD" }); if (r.status !== 200) brokenInternal.push(`${u} (${r.status || r.error})`); }
 add("links", `internal links and files on published pages (${internal.size})`, brokenInternal.length === 0 ? "ok" : "fail", brokenInternal.join(", "));
 
+// Emergency numbers: the published Emergency Help page must keep every quick-number call/text link,
+// each a plain number, and Poison Help's "call 911 instead" line.
+{
+  const help = pageBodies[SITE + "guides/help.html"] || "";
+  const hrefs = [...help.matchAll(/href="((?:tel|sms):[^"]*)"/g)].map((m) => m[1]);
+  const need = ["tel:911", "tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116", "sms:18006771116"];
+  const missing = need.filter((h) => !hrefs.includes(h));
+  const notPlain = hrefs.filter((h) => !/^(tel|sms):\+?\d+$/.test(h));
+  const poison911 = /has trouble breathing, or can(?:’|'|&#39;|&rsquo;)t be awakened/.test(help);
+  add("emergency", "Emergency Help lists 911, 2-1-1, 988, Poison Help and Eldercare as plain call/text links", help && !missing.length && !notPlain.length ? "ok" : "fail", [missing.length ? "missing " + missing.join(" ") : "", notPlain.length ? "not plain " + notPlain.join(" ") : "", help ? "" : "page not loaded"].filter(Boolean).join("; "));
+  add("emergency", "Poison Help says when to call 911 instead (collapse, seizure, trouble breathing, can't be awakened)", poison911 ? "ok" : "fail", poison911 ? "" : "wording not found");
+}
+
 // 4. Outside links (weekly). Shopping links are search pages that block automated requests,
 // so only one per retailer is tried and failures there are warnings, not broken links.
 if (WITH_LINKS) {
