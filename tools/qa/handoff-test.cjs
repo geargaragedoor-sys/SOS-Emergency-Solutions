@@ -47,6 +47,15 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     await p.goto(BASE + "#help"); await p.waitForTimeout(150);
     const crisis = await p.$$eval("#app a", (as) => as.map((a) => a.getAttribute("href")));
     check("every tel: and sms: link is a plain number; 988 call and text links present", badTel.length === 0 && crisis.includes("tel:988") && crisis.includes("sms:988"), badTel.slice(0, 3).join(" | "));
+    const need = ["tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116", "sms:18006771116"];
+    const missing = need.filter((h) => !crisis.includes(h));
+    for (const w of [320, 390, 768]) {
+      await p.setViewportSize({ width: w, height: 800 }); await p.goto(BASE + "#help"); await p.waitForTimeout(200);
+      const wrapped = await p.$$eval("#app .dial strong", (ss) => ss.filter((x) => x.getBoundingClientRect().height > parseFloat(getComputedStyle(x).lineHeight) * 1.5 || x.getBoundingClientRect().right > x.closest("a").getBoundingClientRect().right + 1).map((x) => x.textContent));
+      if (wrapped.length) missing.push(w + "px wraps " + wrapped.join(","));
+    }
+    await p.setViewportSize({ width: 1440, height: 900 });
+    check("Emergency Help has tap-to-call links for 2-1-1, 988 (call and text), Poison Help and Eldercare Locator; no number splits across lines at 320, 390 or 768 px", missing.length === 0, missing.join(" "));
   }
 
   // Specialty Preparedness Kits hidden for v1.

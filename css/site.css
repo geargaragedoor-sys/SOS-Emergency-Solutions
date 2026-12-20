@@ -620,6 +620,8 @@ header.site { position: sticky; }
   background: var(--navy); color: #fff; text-decoration: none; min-height: 48px;
 }
 .dial strong { font-size: 2rem; line-height: 1.1; color: #fff; }
+/* Long numbers (1-800-…) stay on one line in the three-column layout. */
+.dial strong.long { white-space: nowrap; font-size: clamp(1.25rem, 2.6vw, 2rem); }
 .dial span { font-size: 0.95rem; color: #dbe5f6; }
 .table-wrap { overflow-x: auto; margin: 0.6rem 0 1rem; }
 table.simple { width: 100%; border-collapse: collapse; font-size: 1rem; }
@@ -690,7 +692,10 @@ table.directory a { font-weight: 600; }
   table.directory thead { display: none; }
   table.directory tr { display: block; padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
   table.directory th, table.directory td { display: block; border: 0; padding: 0.1rem 0; }
-  .dial a { flex-direction: row; gap: 0.8rem; justify-content: flex-start; text-align: left; }
+  .dial a { flex-direction: row; gap: 0.3rem 0.8rem; justify-content: flex-start; text-align: left; flex-wrap: wrap; }
+  /* Keep each phone number on one line. A long number moves above its description instead of splitting at every hyphen. */
+  .dial strong, .dial strong.long { white-space: nowrap; font-size: clamp(1.5rem, 7vw, 2rem); }
+  .dial span { flex: 1 1 11rem; min-width: 0; }
 }
 @media print {
   .navbar, .menu-panel { display: none !important; }
