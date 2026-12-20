@@ -4,6 +4,26 @@
 
 _Last updated: 20 Dec 2026 (December 17 review live)._
 
+## Verification after the December 17 release, 20 Dec 2026
+
+**Outstanding until confirmed:**
+- Pat's final content review of the live site, including the restored infant safe-sleep wording;
+- a check on a physical phone (my tests used emulation only).
+
+**Findings:**
+- **988 crisis-line links:** the handoff patch brought in `tel:988?oai_link_source=model_response_hotline` and the same `sms:` link on Emergency Help (live since `fe0b34b`). Fixed to `tel:988` / `sms:988` on `fix/988-crisis-line-links` (cache v14). It waits for Christopher's approval to publish.
+- **Issue #22 (HTTP 503):**
+  - 7 of 85 hourly monitor runs since 16 Dec failed, each on one different file (5 guide pages, `robots.txt`, `logo.svg`, `index.html`). The next run always passed.
+  - A probe of 308 requests across every live page and file returned 308 × 200.
+  - Cause: brief GitHub Pages errors, roughly 0.1% of requests, and the monitor retries only on dropped connections, not on a 5xx answer. Nothing is wrong with the site.
+  - The monitor change to retry a 5xx is on `fix/monitor-retry-5xx`, also waiting for approval.
+- **Offline (live, Chromium on desktop, Pixel 7 and iPhone 13 emulation):** cache v13; all 36 pages load offline; checkmarks and contacts save offline and survive a reload; no errors.
+- **Public links (304 found by rendering every page):**
+  - no plain-HTTP links; every outside link opens in a new tab with `noopener`; no broken internal routes;
+  - 260 Amazon and Walmart search links are well formed, and a sample of 10 loaded;
+  - 24 of 36 official and information links were confirmed loading on the right topic;
+  - 12 could not be checked from the AI environment (network blocks or bot protection): ashevillenc.gov, wellnessatnih (NIH), 511 Virginia, census.gov ×2 (including a 2026 press release), the U-M IHPI PDF, healthychildren.org ×3, foodsafety.gov, FSIS, and CDC extreme heat. None was found broken.
+
 ## December 17 review: published 20 Dec 2026 (PR #24, merge `fe0b34b`)
 
 Christopher said "merge" in the Claude session. CI (`static`, `browser`) passed on `f801ac9` before the merge.

@@ -1721,7 +1721,7 @@
         { type: "dial", items: [
           ["911", "Fire, medical emergencies, gas leaks, carbon monoxide alarms, or immediate danger. Call if you can. Text only if calling isn’t possible and text-to-911 is available locally."],
           ["2-1-1", "Free, confidential local help, including shelters, warming and cooling centers, food banks, utility assistance, and caregiver support.", "tel:211"],
-          ["988", "988 Suicide & Crisis Lifeline. Call or text for crisis support.", "tel:988?oai_link_source=model_response_hotline", "sms:988?oai_link_source=model_response_hotline"],
+          ["988", "988 Suicide & Crisis Lifeline. Call or text for crisis support.", "tel:988", "sms:988"],
           ["1-800-677-1116", "Eldercare Locator. Call or text for referrals to local aging, transportation, and caregiver services.", "tel:18006771116", "sms:18006771116"]
         ] },
         { type: "directory", title: "Where to Go by Need", rows: [
