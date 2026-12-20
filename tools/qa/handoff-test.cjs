@@ -1,0 +1,151 @@
+// December 17 review checks (SOS_Claude_Handoff_Welcome_Homepage.md). Automated Chromium checks, not physical devices.
+const { chromium, devices } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
+const BASE = process.env.BASE || "http://127.0.0.1:8077/";
+const results = []; const errors = [];
+function check(name, ok, detail) { results.push({ name, ok: !!ok, detail: detail || "" }); }
+async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#app details").forEach((d) => { d.open = true; })); }
+
+(async () => {
+  const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+  ctx.on("page", (p) => { p.on("pageerror", (e) => errors.push(String(e))); p.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); }); });
+  const p = await ctx.newPage();
+  await p.addInitScript(() => { window.print = () => { window.__printed = (window.__printed || 0) + 1; }; });
+
+  // Homepage: welcome copy, How It Works, Start My Emergency Plan, five cards in one row on desktop.
+  await p.goto(BASE + "#home"); await p.waitForTimeout(300);
+  const home = await p.textContent("#app");
+  check("homepage: How It Works section", /How It Works/i.test(home));
+  check("homepage: Start My Emergency Plan opens First Response Bin", (await p.getAttribute(".hero2 .cta-row a", "href")) === "#firstbin");
+  const tiles = await p.$$eval(".hh-card", (cs) => cs.map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top)]));
+  check("homepage: five household cards in one row at 1440 px", tiles.length === 5 && new Set(tiles.map((t) => t[1])).size === 1, JSON.stringify(tiles));
+  check("homepage tile still says Babies & Kids", tiles.some((t) => t[0].includes("Babies & Kids")));
+  check("homepage photos load", await p.evaluate(() => [...document.querySelectorAll(".hh-card img")].every((i) => i.complete && i.naturalWidth > 0)));
+
+  // Babies & Littles naming.
+  await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
+  check("guide title says Babies & Littles", (await p.textContent("#app h2")).includes("Babies & Littles"));
+  check("menu entry says Babies & Littles", await p.evaluate(() => [...document.querySelectorAll("#menuList button[data-s='babies']")].some((x) => x.textContent.includes("Babies & Littles"))));
+  check("printable checklist says Babies & Littles", (await p.textContent("#app .print-target")).includes("Babies & Littles"));
+
+  // 2-1-1 and local contact options on four guides.
+  for (const id of ["sos05", "babies", "seniors", "athomecare"]) {
+    await p.goto(BASE + "#" + id); await p.waitForTimeout(200);
+    const tel = await p.$$eval('#app a[href="tel:211"]', (as) => as.filter((a) => a.offsetParent !== null).length);
+    const local = await p.$$eval('#app a[href*="211.org"]', (as) => as.length);
+    check(id + ": visible tap-to-call 2-1-1 and local contact options", tel > 0 && local > 0, "tel " + tel + ", local " + local);
+  }
+
+  // Specialty Preparedness Kits hidden for v1.
+  await p.goto(BASE + "#home"); await p.waitForTimeout(200);
+  const inNav = await p.$$eval("#nav [data-s='sos16'], #menuList [data-s='sos16'], a[href='#sos16']", (e) => e.length);
+  check("Specialty Kits absent from navigation", inNav === 0);
+  for (const id of ["resources", "guides", "checklist"]) {
+    await p.goto(BASE + "#" + id); await p.waitForTimeout(200); await openAll(p);
+    const t = await p.textContent("#app");
+    const links = await p.$$eval("#app a[href='#sos16'], #app [data-s='sos16']", (e) => e.length);
+    check("Specialty Kits absent from " + id, links === 0 && !/Specialty Preparedness Kits/i.test(t));
+  }
+  await p.goto(BASE + "#home"); await p.click("#searchBtn"); await p.fill("#searchInput", "specialty"); await p.waitForTimeout(300);
+  const hits = await p.$$eval("#searchResults [data-s='sos16'], #searchResults a[href='#sos16']", (e) => e.length).catch(() => 0);
+  const sres = await p.textContent("#searchResults").catch(() => "");
+  check("Specialty Kits absent from search", hits === 0 && !/Specialty Preparedness Kits/i.test(sres || ""));
+  await p.keyboard.press("Escape");
+  for (const h of ["sos16", "specialty-kits"]) {
+    await p.goto(BASE + "#home"); await p.goto(BASE + "#" + h); await p.waitForTimeout(300);
+    check("#" + h + " returns to Home", (await p.evaluate(() => location.hash)) === "#home" && (await p.isVisible(".hero2")));
+  }
+  check("sos16 content kept in the repository with the hidden flag", require("fs").readFileSync(require("path").join(__dirname, "../../js/sections.js"), "utf8").match(/id: "sos16",[\s\S]{0,400}hidden: true/) !== null);
+
+  // Back and Top, browser back and forward, direct guide links.
+  await p.goto(BASE + "#home"); await p.waitForTimeout(200);
+  check("Back and Top hidden on Home", await p.isHidden(".page-navigation"));
+  await p.click('#app a[href="#apartments"] >> nth=0').catch(async () => { await p.evaluate(() => { location.hash = "apartments"; }); });
+  await p.waitForTimeout(250);
+  check("Back and Top shown on an interior page", await p.isVisible("#pageBack") && await p.isVisible("#pageTop"));
+  await p.evaluate(() => window.scrollTo(0, 2000)); await p.click("#pageTop"); await p.waitForTimeout(200);
+  check("Top returns to the top of the page", (await p.evaluate(() => window.scrollY)) < 5);
+  await p.click("#pageBack"); await p.waitForTimeout(300);
+  check("Back follows in-app history to Home", (await p.evaluate(() => location.hash)) === "#home");
+  await p.goForward(); await p.waitForTimeout(300);
+  check("browser forward reopens the guide", (await p.evaluate(() => location.hash)) === "#apartments" && (await p.textContent("#app h2")).length > 0);
+  await p.goBack(); await p.waitForTimeout(300);
+  check("browser back returns Home", (await p.evaluate(() => location.hash)) === "#home");
+  const d = await ctx.newPage();
+  await d.goto(BASE + "#extreme-heat"); await d.waitForTimeout(300);
+  check("direct link opens Extreme Heat & Summer Outages", /Extreme Heat/i.test(await d.textContent("#app h2")));
+  await d.click("#pageBack"); await d.waitForTimeout(300);
+  check("Back from a directly opened guide goes Home", (await d.evaluate(() => location.hash)) === "#home" || (await d.isVisible(".hero2")));
+  await d.close();
+
+  // Saved checkmarks, including Be Prepared and Overall Checklist sharing the five free steps.
+  await p.goto(BASE + "#prepared"); await p.waitForTimeout(200); await openAll(p);
+  const ff = await p.$eval("#app [data-check^='ff-']", (e) => e.dataset.check);
+  if (!(await p.isChecked(`[data-check="${ff}"]`))) await p.check(`[data-check="${ff}"]`);
+  await p.reload(); await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
+  check("five free steps share checkmarks between Be Prepared and Overall Checklist, after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
+  await p.goto(BASE + "#resources"); await p.waitForTimeout(200); await openAll(p);
+  const rc = await p.$eval("#app [data-check]", (e) => e.dataset.check).catch(() => null);
+  if (rc) { await p.check(`[data-check="${rc}"]`); await p.reload(); await p.waitForTimeout(200); await openAll(p); }
+  check("Resources checkmark saved after a refresh", rc && await p.isChecked(`[data-check="${rc}"]`));
+
+  // Checklist-only print layouts.
+  for (const id of ["babies", "seniors", "students", "athomecare", "apartments", "sos05", "sos17", "sos03", "sos04"]) {
+    await p.goto(BASE + "#" + id); await p.waitForTimeout(200); await openAll(p);
+    const btn = await p.$('#app .print-btn[data-print="checklist"]');
+    let ok = false, detail = "no checklist print button";
+    if (btn) {
+      await p.evaluate(() => { window.__printed = 0; });
+      await p.emulateMedia({ media: "print" });
+      const r = await p.evaluate(() => {
+        document.documentElement.classList.add("print-only");
+        const target = document.querySelector("#panel .print-target");
+        const visible = target && target.getBoundingClientRect().height > 0 && getComputedStyle(target).display !== "none";
+        const others = [...document.querySelectorAll("#panel > *")].filter((el) => !el.classList.contains("print-target") && !el.querySelector(".print-target") && getComputedStyle(el).display !== "none");
+        document.documentElement.classList.remove("print-only");
+        return { visible: !!visible, others: others.length, items: target ? target.querySelectorAll(".checklist-item").length : 0 };
+      });
+      await p.emulateMedia({ media: "screen" });
+      await btn.click(); ok = r.visible && r.others === 0 && r.items > 0 && (await p.evaluate(() => window.__printed)) === 1; detail = JSON.stringify(r);
+    }
+    check(id + ": checklist-only print shows just the checklist", ok, detail);
+  }
+
+  // Amazon and official guidance links.
+  const linkBad = []; let amazon = 0, official = 0;
+  for (const id of ["sos01", "sos02", "sos03", "sos05", "babies", "apartments", "extreme-heat", "help"]) {
+    await p.goto(BASE + "#" + id); await p.waitForTimeout(150); await openAll(p);
+    const hrefs = await p.$$eval("#app a[href^='http']", (as) => as.map((a) => [a.href, a.target, a.rel]));
+    for (const [h, t, r] of hrefs) {
+      if (!h.startsWith("https://")) linkBad.push(h);
+      if (t !== "_blank" || !/noopener/.test(r)) linkBad.push("target/rel " + h);
+      if (/amazon\.com/.test(h)) amazon++;
+      if (/\.gov\/|healthychildren\.org|211\.org|redcross\.org/.test(h)) official++;
+    }
+  }
+  check("Amazon and official links are HTTPS and open safely in a new tab", linkBad.length === 0 && amazon > 0 && official > 0, linkBad.slice(0, 3).join(" | ") + " amazon " + amazon + " official " + official);
+
+  // Phone: homepage cards stack, Back and Top sit above the bottom navigation.
+  const mctx = await b.newContext({ ...devices["Pixel 7"] });
+  const m = await mctx.newPage();
+  await m.goto(BASE + "#home"); await m.waitForTimeout(300);
+  const mt = await m.$$eval(".hh-card", (cs) => cs.map((c) => Math.round(c.getBoundingClientRect().top)));
+  check("phone: household cards use the stacked layout", new Set(mt).size > 1, JSON.stringify(mt));
+  check("phone: no sideways scroll on Home", await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await m.goto(BASE + "#babies"); await m.waitForTimeout(300);
+  const nav = await m.evaluate(() => {
+    const pn = document.querySelector(".page-navigation"); const r = pn.getBoundingClientRect();
+    const bottom = [...document.querySelectorAll("body *")].filter((e) => { const s = getComputedStyle(e); return s.position === "fixed" && e.getBoundingClientRect().bottom >= window.innerHeight - 2 && e.getBoundingClientRect().height < 120 && !pn.contains(e); })[0];
+    return { shown: !pn.hidden && r.height > 0, overlap: bottom ? !(r.bottom <= bottom.getBoundingClientRect().top || r.top >= bottom.getBoundingClientRect().bottom) : false };
+  });
+  check("phone: Back and Top shown and clear of the bottom navigation", nav.shown && !nav.overlap, JSON.stringify(nav));
+  check("phone: no sideways scroll on Babies & Littles", await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await mctx.close();
+
+  check("no page errors or console errors", errors.length === 0, errors.slice(0, 3).join(" | "));
+  await b.close();
+  let fail = 0;
+  for (const r of results) { if (!r.ok) fail++; console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.ok || !r.detail ? "" : "  [" + r.detail + "]")); }
+  console.log(`\n${results.length - fail} passed, ${fail} failed`);
+  process.exit(fail ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });
