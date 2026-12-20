@@ -2,9 +2,23 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026._
+_Last updated: 20 Dec 2026 (December 17 review live)._
 
-## December 17 review, 20 Dec 2026 (branch `review/welcome-homepage-20261217`, not published)
+## December 17 review: published 20 Dec 2026 (PR #24, merge `fe0b34b`)
+
+Christopher said "merge" in the Claude session. CI (`static`, `browser`) passed on `f801ac9` before the merge.
+
+**Live checks after deploy:**
+- the site serves `sos-content-v13`, the new welcome copy and `guides/extreme-heat.html` (200);
+- `handoff-test.cjs`: 45/45;
+- `devices.cjs`: all five profiles OK;
+- `launch-test.cjs`: 27/27 on the second run (the first run hit a temporary GitHub Pages 503 on one guide page).
+
+These are automated browser checks, not physical devices. Pat's review of the preview was not recorded before the merge.
+
+**Rollback:** revert merge `fe0b34b` (previous live `6914699`).
+
+### Before the merge
 
 Pat's cumulative handoff is applied to live `main` (`6914699`) and the review preview has been sent for Pat. Details, the three differences from the patch and the test results are in `docs/REVIEW-2026-12-17.md`. Every automated check passed. Draft PR #24 is open into `main`. Next: Pat reviews the preview; then Christopher approves the merge of PR #24 to publish.
 
