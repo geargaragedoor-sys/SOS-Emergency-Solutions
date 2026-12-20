@@ -21,7 +21,9 @@ async function get(url, opts = {}) {
     try {
       const r = await fetch(url, { redirect: opts.redirect || "follow", headers: { "user-agent": UA, ...(opts.headers || {}) }, method: opts.method || "GET", signal: AbortSignal.timeout(20000) });
       const body = opts.method === "HEAD" || opts.redirect === "manual" ? "" : await r.text();
-      return { status: r.status, headers: r.headers, body, ms: Date.now() - t0, url: r.url };
+      // GitHub Pages occasionally answers one request with a brief 5xx (issue #22). Retry before reporting it.
+      if (r.status >= 500 && attempt < 3) { await new Promise((res) => setTimeout(res, 3000 * attempt)); continue; }
+      return { status: r.status, headers: r.headers, body, ms: Date.now() - t0, url: r.url, attempts: attempt };
     } catch (e) {
       if (attempt === 3) return { status: 0, error: String(e.cause?.code || e.message || e), ms: Date.now() - t0, headers: new Headers(), body: "" };
       await new Promise((r) => setTimeout(r, 2000 * attempt));
