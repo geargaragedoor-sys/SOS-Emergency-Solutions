@@ -1,6 +1,8 @@
 # SOS Emergency Solutions: quality scorecard
 
 Measured 20 Dec 2026 on the live site (`main` at `d8ea107`, cache v14) and on branch `quality/program-20261220` (cache v15).
+
+**Published 20 Dec 2026 in PR #28 (merge `cc84dca`). The live site now scores 93.5**; the live re-checks are in `docs/PROJECT-STATE.md`.
 Every point below rests on a test, a measurement or a source check listed under "Evidence". Where evidence needs a person or a device the AI does not have, the points are withheld, not assumed.
 
 ## Score
