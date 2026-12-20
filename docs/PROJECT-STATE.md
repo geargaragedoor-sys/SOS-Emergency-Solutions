@@ -6,7 +6,7 @@ _Last updated: 20 Dec 2026._
 
 ## December 17 review, 20 Dec 2026 (branch `review/welcome-homepage-20261217`, not published)
 
-Pat's cumulative handoff is applied to live `main` (`6914699`) and the review preview has been sent for Pat. Details, the three differences from the patch and the test results are in `docs/REVIEW-2026-12-17.md`. Every automated check passed. Next: Pat reviews the preview; then Christopher approves a pull request into `main` to publish.
+Pat's cumulative handoff is applied to live `main` (`6914699`) and the review preview has been sent for Pat. Details, the three differences from the patch and the test results are in `docs/REVIEW-2026-12-17.md`. Every automated check passed. Draft PR #24 is open into `main`. Next: Pat reviews the preview; then Christopher approves the merge of PR #24 to publish.
 
 ## Revision 8/9 build, 16 Dec 2026 (branch final-phase, not published)
 
