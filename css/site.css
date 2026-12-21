@@ -827,3 +827,5 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 .pc-compact .pc-actions summary { cursor: pointer; }
 .pc-compact .pc-more { margin: 0; }
 .pc-compact .pc-more[open] { flex: 1 0 100%; }
+/* Read by screen readers, not shown: the page's level-1 heading (the logo is the visible title). */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
