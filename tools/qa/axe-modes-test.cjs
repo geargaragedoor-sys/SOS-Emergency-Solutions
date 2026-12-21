@@ -19,6 +19,9 @@ const results = [];
       if (store.sos_contrast && !(await p.evaluate(() => document.documentElement.classList.contains("contrast")))) applied = false;
       if (store.sos_textsize && !(await p.evaluate(() => document.documentElement.classList.contains("largest")))) applied = false;
       await p.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
+      // The app re-checks scrollable tables on the next frame after a list opens; let that happen before scanning.
+      await p.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(r)), 0)));
+      await p.waitForTimeout(50);
       if (!(await p.evaluate(() => !!window.axe))) await p.evaluate(AXE);
       const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"] })).violations.map((x) => `${x.id}(${x.impact}, ${x.nodes.length})`));
       if (v.length) bad.push(id + ": " + v.join(", "));
