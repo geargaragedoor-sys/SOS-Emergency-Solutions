@@ -614,7 +614,30 @@
     document.querySelectorAll(".size-btn").forEach(function (b) {
       b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-size")) === level));
     });
+    markScrollRegions();
     return level;
+  }
+
+  // A table that is wider than the screen scrolls sideways. Keyboard users can only scroll it if it can take
+  // focus, so such a table becomes a named, focusable region; a table that fits stays out of the tab order.
+  function markScrollRegions() {
+    document.querySelectorAll("#app .table-wrap").forEach(function (wrap) {
+      const folded = wrap.closest("details:not([open])"); // hidden until opened; re-checked on toggle
+      if (!folded && wrap.scrollWidth > wrap.clientWidth + 1) {
+        if (!wrap.hasAttribute("tabindex")) {
+          let heading = wrap.previousElementSibling;
+          while (heading && !/^H[2-4]$/.test(heading.tagName)) heading = heading.previousElementSibling;
+          const name = (heading ? heading.textContent : (document.querySelector("#app h2") || {}).textContent || "").trim();
+          wrap.setAttribute("tabindex", "0");
+          wrap.setAttribute("role", "region");
+          wrap.setAttribute("aria-label", (name ? name + ", " : "") + "table, scrolls sideways");
+        }
+      } else if (wrap.hasAttribute("tabindex")) {
+        wrap.removeAttribute("tabindex");
+        wrap.removeAttribute("role");
+        wrap.removeAttribute("aria-label");
+      }
+    });
   }
 
   function setContrast(on) {
@@ -692,6 +715,7 @@
     } else {
       app.innerHTML = '<div id="panel" class="' + cls + '">' + html + "</div>";
     }
+    markScrollRegions();
     const top = topFor(section.id);
     document.querySelectorAll("#nav .top").forEach(function (btn) {
       const on = btn.getAttribute("data-top") === top;
@@ -870,6 +894,10 @@
     window.addEventListener("beforeprint", function () {
       document.querySelectorAll("#app details").forEach(function (d) { d.open = true; });
     });
+    let regionFrame = 0;
+    const remark = function () { cancelAnimationFrame(regionFrame); regionFrame = requestAnimationFrame(markScrollRegions); };
+    window.addEventListener("resize", remark);
+    document.addEventListener("toggle", remark, true); // a folded list opened or closed
     window.addEventListener("hashchange", function () {
       const id = location.hash.replace("#", "");
       // Only real pages: the skip link (#app) must not send people to Home.

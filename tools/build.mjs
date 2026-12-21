@@ -4,7 +4,8 @@
 //   node tools/build.mjs          write the files
 //   node tools/build.mjs --check  fail if any written file is out of date (used by tests)
 // It writes: the <head> block of index.html (security policy, canonical, sharing tags, structured data),
-// guides/*.html (one crawlable page per guide), privacy.html, sitemap.xml and robots.txt.
+// guides/*.html (one crawlable page per guide), privacy.html, sitemap.xml (with last-changed dates kept in
+// tools/page-dates.json), robots.txt and the IndexNow key file named in tools/site-identity.json.
 // The interactive app (index.html + js/) is not otherwise changed.
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +25,12 @@ const CONFIG = sandbox.window.SOS_CONFIG;
 const SECTIONS = sandbox.window.SOS_SECTIONS;
 const PMAP = sandbox.window.SOS_PRODUCT_MAP;
 const SITE = CONFIG.siteUrl.replace(/\/?$/, "/");
+const IDENTITY = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/site-identity.json"), "utf8"));
+const TOKEN = /^[A-Za-z0-9_-]{10,100}$/;
+for (const k of ["googleSiteVerification", "bingSiteVerification"]) if (IDENTITY[k] && !TOKEN.test(IDENTITY[k])) throw new Error("tools/site-identity.json: " + k + " is not a verification code");
+for (const u of IDENTITY.sameAs || []) if (!/^https:\/\/[^\s"<>]+$/.test(u)) throw new Error("tools/site-identity.json: sameAs must be https URLs");
+if (IDENTITY.indexNowKey && !/^[a-f0-9]{32}$/.test(IDENTITY.indexNowKey)) throw new Error("tools/site-identity.json: indexNowKey must be 32 lowercase hex characters");
+const DESCRIPTIONS = IDENTITY.descriptions || {};
 const analyticsOn = CONFIG.analytics && CONFIG.analytics.provider === "cloudflare" && /^[a-f0-9]{32}$/.test(CONFIG.analytics.cloudflareToken || "");
 
 // JSON-LD inside <script>: escape "<" so text can never close the element.
@@ -32,12 +39,15 @@ const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</
 const guides = SECTIONS.filter((s) => !NOT_GUIDES.has(s.id));
 const plainTitle = (s) => s.title.replace(/\s*·\s*/g, ": ");
 const describe = (s) => {
+  if (DESCRIPTIONS[s.id]) return DESCRIPTIONS[s.id];
   const d = [s.purpose, s.lede].filter(Boolean).join(" ");
   return d.length > 158 ? d.slice(0, 155).replace(/\s+\S*$/, "") + "…" : d;
 };
 
 let changed = 0;
+const built = {}; // rel -> content, for the sitemap's last-changed dates
 function write(rel, content) {
+  built[rel] = content;
   const file = path.join(ROOT, rel);
   const old = fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null;
   if (old === content) return;
@@ -73,7 +83,10 @@ const ld = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "SOS Emergency Solutions", description: "Free, practical emergency preparedness for apartments, condos, dorms, seniors and smaller homes.", inLanguage: "en-US", publisher: { "@id": SITE + "#org" } },
-    { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: "Be prepared, not scared." }
+    Object.assign(
+      { "@type": "Organization", "@id": SITE + "#org", name: "SOS Emergency Solutions", url: SITE, logo: SITE + "assets/logo.svg", slogan: "Be prepared, not scared.",
+        description: "An independent, free emergency preparedness guide. Not affiliated with any government agency." },
+      (IDENTITY.sameAs || []).length ? { sameAs: IDENTITY.sameAs } : {})
   ]
 };
 const head = [
@@ -87,6 +100,8 @@ const head = [
   `<meta property="og:image:alt" content="Home emergency kit with first aid bag, water, lantern and radio">`,
   `<meta name="twitter:card" content="summary_large_image">`,
   `<meta name="twitter:image" content="${shareImg}">`,
+  ...(IDENTITY.googleSiteVerification ? [`<meta name="google-site-verification" content="${IDENTITY.googleSiteVerification}">`] : []),
+  ...(IDENTITY.bingSiteVerification ? [`<meta name="msvalidate.01" content="${IDENTITY.bingSiteVerification}">`] : []),
   `<script type="application/ld+json">${jsonLd(ld)}</script>`
 ].join("\n");
 index = index.replace(/(<!-- build:head[^>]*-->\n)[\s\S]*?(<!-- \/build:head -->)/, `$1${head}\n$2`);
@@ -241,7 +256,24 @@ write("privacy.html", page({ rel: "privacy.html", title: "Privacy | SOS Emergenc
 
 // ---------- sitemap and robots ----------
 const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id}.html`), `${SITE}privacy.html`];
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// Last-changed date per page: a fingerprint of what the page shows. When the fingerprint changes, the date
+// becomes today (UTC). The home page is the app, so its fingerprint covers the files that make up its content.
+const fileOf = (u) => { const r = u.slice(SITE.length); return !r ? "index.html" : r.endsWith("/") ? r + "index.html" : r; };
+const fingerprint = (u) => {
+  const rel = fileOf(u);
+  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/products.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
+  return crypto.createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
+};
+const datesFile = "tools/page-dates.json";
+const oldDates = fs.existsSync(path.join(ROOT, datesFile)) ? JSON.parse(fs.readFileSync(path.join(ROOT, datesFile), "utf8")) : {};
+const today = new Date().toISOString().slice(0, 10);
+const dates = {};
+for (const u of urls) { const f = fingerprint(u); const o = oldDates[fileOf(u)]; dates[fileOf(u)] = o && o.hash === f ? o : { hash: f, date: today }; }
+write(datesFile, JSON.stringify(dates, null, 1) + "\n");
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${dates[fileOf(u)].date}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+// IndexNow: Bing, Yandex, Seznam, Naver and others accept update notices from a site that publishes its key.
+// .github/workflows/indexnow.yml sends the notice after each publish (tools/indexnow.mjs).
+if (IDENTITY.indexNowKey) write(`${IDENTITY.indexNowKey}.txt`, IDENTITY.indexNowKey);
 // Crawlers read robots.txt only at the root of a domain. On the github.io project address this file is
 // ignored, so the sitemap must be submitted in Google Search Console; with a custom domain it takes effect.
 const BASE = new URL(SITE).pathname;

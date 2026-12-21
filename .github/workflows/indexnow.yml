@@ -1,0 +1,53 @@
+name: indexnow
+
+# After a publish, tells IndexNow search engines (Bing, Yandex, Seznam, Naver and others) which pages changed,
+# so updates appear in their results sooner. Read-only against the repository; no secrets (the key is public
+# by design and served on the site). Google does not take IndexNow; it uses the sitemap via Search Console.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "guides/**"
+      - "privacy.html"
+      - "sitemap.xml"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every sitemap page, not only the changed ones"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Wait until GitHub Pages serves this commit
+        run: |
+          # The site is live once its sitemap matches this commit's sitemap.
+          for i in $(seq 1 60); do
+            if curl -fsS "https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/sitemap.xml?v=$GITHUB_SHA" | cmp -s - sitemap.xml; then echo "live"; exit 0; fi
+            sleep 15
+          done
+          echo "The published sitemap did not match this commit within 15 minutes."; exit 1
+      - name: Send the IndexNow notice
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            node tools/indexnow.mjs --all
+          else
+            node tools/indexnow.mjs --changed-since HEAD^1
+          fi
