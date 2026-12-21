@@ -2,9 +2,25 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 21 Dec 2026 (quality program phase 4 on a branch, waiting for approval)._
+_Last updated: 21 Dec 2026 (quality program phase 4 published, PR #34)._
 
-## Quality program phase 4, 21 Dec 2026 (branch `quality/program-phase4`, not published)
+## Quality program phase 4 published, 21 Dec 2026 (PR #34, merge `96d2981`)
+
+Christopher said "Publish PR 34". CI (`static`, `browser`, `check`) passed on `2fad72f` before the merge.
+
+**After deploy:**
+- cache `sos-content-v18`;
+- the `indexnow` workflow waited for the new sitemap, then sent all 33 pages (HTTP 202 Accepted);
+- monitor 19 ok; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48, `offline-test` 8/8, `a11y-tree-test` 12/12, `axe-modes-test` 4/4, devices OK;
+- Lighthouse mobile 100 in every category (home, Emergency Pantry).
+
+These are automated checks, not physical devices.
+
+**Score now live: 94.5.** Pat's review and the physical phone check stay outstanding (`docs/HUMAN-CHECKS.md`).
+
+**Rollback:** revert merge `96d2981` (previous live `ea06b53`).
+
+## Quality program phase 4, 21 Dec 2026 (branch `quality/program-phase4`)
 
 Christopher asked to merge PR #33 (merged, `ea06b53`) and to continue toward 98–99, prioritizing search and AI visibility, accessibility, security and reliability.
 
