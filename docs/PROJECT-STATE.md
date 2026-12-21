@@ -2,7 +2,25 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 20 Dec 2026 (quality program phase 2 published, PR #30)._
+_Last updated: 21 Dec 2026 (quality program phase 3 on a branch, waiting for approval)._
+
+## Quality program phase 3, 21 Dec 2026 (branch `quality/program-phase3`, not published)
+
+Christopher asked to correct the outdated scorecard wording, merge PR #31, fix the offline script's false failures, finish the remaining technical work, and gather the human checks into one final checklist.
+
+**Done:**
+- Scorecard wording about the Poison Help line corrected, and PR #31 merged (`4b00a20`, docs only).
+- New repo tests, both in `run-all` and CI:
+  - `tools/qa/offline-test.cjs` replaces the old offline script: no false failures, all 35 sections, and a self-test proving it catches a broken offline mode;
+  - `tools/qa/a11y-tree-test.cjs` checks what screen readers receive.
+- A visually hidden level-1 heading for screen readers; the design is pixel-identical.
+- Safety register: no statement left unverified (USFA, Red Cross and FDA pages opened).
+- Monitor workflow `upload-artifact` v7 (the same change as Dependabot PR #17, which can be closed after this merges).
+- Cache v17.
+
+**Tests:** `run-all` passes every step (offline 8/8, accessibility tree 10/10). The upgrade test from live v16 passes 9/9.
+
+**Score:** unchanged at 94.25. All remaining points need people. **The one list of human checks is `docs/HUMAN-CHECKS.md`.**
 
 ## Quality program phase 2 published, 20 Dec 2026 (PR #30, merge `3358e10`)
 
@@ -71,7 +89,7 @@ Christopher asked for a quality program targeting 98–99/100. Scorecard, rubric
 
 ## Verification after the December 17 release, 20 Dec 2026
 
-**Outstanding until confirmed:**
+**Outstanding until confirmed** (now tracked only in `docs/HUMAN-CHECKS.md`):
 - Pat's final content review of the live site, including the restored infant safe-sleep wording;
 - a check on a physical phone (my tests used emulation only).
 

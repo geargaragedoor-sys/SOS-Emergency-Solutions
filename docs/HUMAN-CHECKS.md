@@ -1,33 +1,81 @@
-# Checks that need a person
+# Final checklist: the checks that need a person
 
-Everything else is automated (`tools/qa/run-all.mjs`, the live-site monitor and `docs/QUALITY-SCORECARD.md`). These need a real person, a real phone or an owner decision. Each one, once recorded in `docs/PROJECT-STATE.md`, releases the points shown in the scorecard.
+This is the only list of open human checks for SOS. Everything else is automated:
+- `tools/qa/run-all.mjs`: functional, offline, accessibility tree, security, layout and device tests;
+- the hourly live-site monitor;
+- the sourced safety register, `docs/validation/VALIDATION-REGISTER.md`.
 
-## 1. Pat: content review (about 20 minutes)
-Review on the live site:
-- Emergency Help → Quick Numbers → the **Poison Help** card: "Poison Help. Free, confidential expert advice 24/7 for a possible poisoning, including medicines, household chemicals, and carbon monoxide. Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened." (The 911 conditions follow National Capital Poison Center, poison.org.)
-- Babies & Kids → the restored infant safe-sleep wording.
+When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That releases the points shown in `docs/QUALITY-SCORECARD.md`.
 
-Record "approved" or the changes wanted.
+| # | Check | Who | Time | Points |
+| --- | --- | --- | --- | ---: |
+| 1 | Content review | Pat | about 30 min | 1.5 |
+| 2 | Two federal food-safety links | Anyone | 2 min | 0.25 |
+| 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
+| 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
+| 5 | Search Console and Bing | Owner | 20 min | 0.75 |
+| 6 | Custom domain | Owner decision | n/a | 1.25 |
 
-## 2. Two official links (2 minutes)
-These two federal sites block automated checks. Open each on any computer or phone and confirm it shows outage food-safety guidance:
+Steps 1 to 5 bring the evidence-supported score to 98.75. Step 6 brings it to 100.
+
+**Outstanding until confirmed:** Pat's final content review (step 1) and the physical phone check (step 3).
+
+## 1. Pat: content review (about 30 minutes)
+
+Review on the live site, https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/. For each item, record "approved" or the change wanted.
+
+**A. Wording added or restored since Pat's last review**
+- Emergency Help → Quick Numbers → **Poison Help**: "Poison Help. Free, confidential expert advice 24/7 for a possible poisoning, including medicines, household chemicals, and carbon monoxide. Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened." The 911 conditions follow National Capital Poison Center (poison.org).
+- Babies & Littles → the restored infant safe-sleep wording.
+
+**B. One question from the latest source check**
+
+Safety First → fire extinguishers. The U.S. Fire Administration says young children and older adults should not use fire extinguishers. The site says: "Fight a small fire only if you are trained and the way out is clear. Otherwise leave and call 911." Should the 55+ pages also say that older adults should leave and call 911 rather than use an extinguisher?
+
+**C. Statements that need professional judgment**
+
+Each of these was checked against official sources, and none conflicts with them. Each is still a safety judgment rather than a quoted rule. Keep or change each one:
+
+| Page | Statement | Why it needs a person |
+| --- | --- | --- |
+| Safety First | "A carbon monoxide alarm does not make unsafe equipment safe." | A safety position; CPSC supports the idea |
+| Vehicle | "Never use candles or fuel-burning heaters in a vehicle." | Federal carbon monoxide guidance names homes, tents and campers, not cars |
+| Medical | "Do not skip, ration, share, or change doses on your own." (with the pharmacist emergency supply) | Medication advice |
+| Medical | "Alcohol and peroxide are not for routine open-wound cleaning in this guide." | First-aid advice |
+| Medical | Powered medical equipment plan | Should it mention the electric utility's medical or life-support registry? |
+| Medical | "Prefer glasses when hygiene is limited." | Reasonable, but not a quoted rule (FDA: never expose lenses to any water) |
+| Sanitation | Two lined toilets, one for urine and one for solid waste, "if local guidance allows it" | Not found in public-health sources; the site already qualifies it |
+| Specialty Kits | "a safe hot-water bottle" | Should burn precautions be added (wrap it in a towel; take care with reduced sensation)? |
+
+Sources and notes for each are in `docs/validation/VALIDATION-REGISTER.md` (VR-007, VR-004, VR-029, VR-032, VR-031, VR-033, VR-021, VR-027).
+
+## 2. Two federal links (2 minutes)
+
+These two sites block automated checks, even from a real browser. Open each on any computer or phone and confirm it shows power-outage food-safety guidance:
 - https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage
 - https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during
 
 ## 3. Real phones: one iPhone, one Android (10 minutes each)
+
 1. Open https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/#help.
-2. Tap **2-1-1** and **1-800-222-1222**. The phone's dialler should open with the number filled in. Do not place the call.
+2. Tap **2-1-1** and **1-800-222-1222**. The dialler should open with the number filled in. Do not place the call.
 3. Tap **Text 988**. Messages should open addressed to 988. Do not send.
-4. Open any checklist, tick two items, close the browser, reopen: the ticks are still there.
-5. Turn on airplane mode, reload, open Emergency Help and the Water guide: both load.
-6. Add to Home Screen, open it from the icon: it opens without the browser bar.
+4. Open any checklist, tick two items, then close and reopen the browser. The ticks are still there.
+5. Turn on airplane mode, reload, then open Emergency Help and the Water guide. Both load.
+6. Add the site to the Home Screen and open it from the icon. It opens without the browser bar.
 
-## 4. Screen reader (15 minutes; VoiceOver on iPhone or TalkBack on Android)
-On Home, Emergency Help and one checklist:
-- Swipe through the page: every number card is read as a link with its number and purpose.
-- A checklist item is read with its checked or unchecked state, and double-tap toggles it.
-- The menu opens, and closing it returns you to where you were.
+## 4. Screen reader on a phone (15 minutes; VoiceOver on iPhone or TalkBack on Android)
 
-## 5. Owner decisions
-- **Search Console and Bing:** create the properties and submit `sitemap.xml`. The steps are in draft PR #15 (`docs/launch/SEARCH-CONSOLE-SETUP.md`). Verification codes go in that PR's `tools/site-identity.json`.
-- **Custom domain:** a domain on a host that sends security headers (HSTS, framing protection) also makes `robots.txt` count for search and AI crawlers. Options are in `docs/security/HOSTING-AND-DOMAIN.md`.
+The automated accessibility-tree test already confirms the names, roles and states that screen readers receive. A person still needs to confirm what is actually spoken on a real device, and how the gestures work:
+- On Home, swipe from the top. The first heading read is "SOS Emergency Solutions", and the home cards follow in a sensible order.
+- On Emergency Help, each number card is read as a link with its number and purpose.
+- On a checklist, each item is read with its checked or unchecked state, and double-tap toggles it.
+- The menu opens, and closing it returns you to the Menu button.
+
+## 5. Search Console and Bing (owner, about 20 minutes)
+
+Create the properties and submit `sitemap.xml`. The steps are in draft PR #15 (`docs/launch/SEARCH-CONSOLE-SETUP.md`). Once the verification codes exist, Claude adds them to that PR's `tools/site-identity.json` and finishes the technical part.
+
+## 6. Custom domain (owner decision)
+
+A domain on a host that sends security headers (HSTS, framing protection) also makes `robots.txt` count for search and AI crawlers. GitHub Pages can do neither on the github.io project address. Options are in `docs/security/HOSTING-AND-DOMAIN.md`. Once a domain and host are chosen, Claude can do the migration.

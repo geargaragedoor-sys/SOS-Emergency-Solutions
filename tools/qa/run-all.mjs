@@ -31,6 +31,8 @@ const steps = [
   ["security regression (browser)", ["tools/qa/security-test.cjs"]],
   ["header overlap", ["tools/qa/overlap.cjs"]],
   ["devices", ["tools/qa/devices.cjs"]],
+  ["offline on phones (every section and page)", ["tools/qa/offline-test.cjs"]],
+  ["what a screen reader is given (accessibility tree)", ["tools/qa/a11y-tree-test.cjs"]],
   ["home hero never flashes on other pages", ["tools/qa/noflash.cjs"]]
 ];
 let failed = 0;
