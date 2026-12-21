@@ -2,9 +2,24 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 21 Dec 2026 (quality program phase 3 on a branch, waiting for approval)._
+_Last updated: 21 Dec 2026 (quality program phase 3 published, PR #32)._
 
-## Quality program phase 3, 21 Dec 2026 (branch `quality/program-phase3`, not published)
+## Quality program phase 3 published, 21 Dec 2026 (PR #32, merge `86fe025`)
+
+Christopher said "Publish PR 32". CI (`static`, `browser`, `check`) passed on `68ecdf6` before the merge. Dependabot PR #17 was closed as superseded (same workflow change).
+
+**Live checks after deploy (automated Chromium, not physical devices):**
+- cache `sos-content-v17`; the hidden "SOS Emergency Solutions" level-1 heading is served;
+- monitor 19 ok; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48, devices OK;
+- `offline-test` 8/8 on Pixel 7 and iPhone 13 (all 35 sections, 33 pages, saved data);
+- `a11y-tree-test` 10/10;
+- Lighthouse mobile: home and `guides/help.html` 100 in every category.
+
+**Score now live: 94.25** (unchanged; the rest needs people, see `docs/HUMAN-CHECKS.md`). Pat's review and the physical phone check stay outstanding.
+
+**Rollback:** revert merge `86fe025` (previous live `4b00a20`).
+
+## Quality program phase 3, 21 Dec 2026 (branch `quality/program-phase3`)
 
 Christopher asked to correct the outdated scorecard wording, merge PR #31, fix the offline script's false failures, finish the remaining technical work, and gather the human checks into one final checklist.
 

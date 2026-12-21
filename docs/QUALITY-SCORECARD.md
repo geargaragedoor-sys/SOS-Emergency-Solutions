@@ -2,9 +2,9 @@
 
 Every point rests on a test, a measurement or a source check listed below. Where evidence needs a person, a real device or an owner decision, the points are withheld, not assumed. Those checks are listed in `docs/HUMAN-CHECKS.md`.
 
-## Current score (phase 2 published 20 Dec 2026; phase 3 changes no points)
+## Current score (phase 3 published 21 Dec 2026; phase 3 changes no points)
 
-| Area | Weight | Before phase 2 (`cc84dca`, v15), re-measured | Live now (`3358e10`, v16) | Points still withheld, and why |
+| Area | Weight | Before phase 2 (`cc84dca`, v15), re-measured | Live now (`86fe025`, v17) | Points still withheld, and why |
 | --- | ---: | ---: | ---: | --- |
 | Emergency link reliability | 20 | 19.0 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. The other 10 previously unverified links now load and show the expected topic. |
 | Safety content validation | 20 | 18.0 | 18.5 | 1.5: Pat's content review is outstanding. The Poison Help 911 line, which left out "can't be awakened" before phase 2, was corrected and published with PR #30 (0.5 restored). |
@@ -17,9 +17,11 @@ Every point rests on a test, a measurement or a source check listed below. Where
 
 The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems on the live site at that time: the Poison Help 911 line left out "can't be awakened", and the text-spacing failure. The score was therefore re-measured at 92.5. Both are now fixed on the live site. Phase 2 was published on 20 Dec 2026 (PR #30, merge `3358e10`), and the live score is now **94.25**. The steps in "To reach 98–99" close the rest.
 
-**Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. (An early offline script used a text-length threshold and wrongly flagged 4 short sections; phase 3 replaced it with `tools/qa/offline-test.cjs`, which compares each section offline with its online render.) Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback: revert merge `3358e10` (previous live `055105d`).
+**Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. (An early offline script used a text-length threshold and wrongly flagged 4 short sections; phase 3 replaced it with `tools/qa/offline-test.cjs`, which compares each section offline with its online render.) Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback for PR #30: revert merge `3358e10`.
 
-## Phase 3 (branch `quality/program-phase3`, not published)
+**Live checks after the PR #32 deploy (21 Dec 2026):** cache `sos-content-v17`; monitor 19 ok; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48, `offline-test` 8/8, `a11y-tree-test` 10/10, devices OK; Lighthouse mobile 100 in every category on home and `guides/help.html`. Rollback: revert merge `86fe025` (previous live `4b00a20`).
+
+## Phase 3 (PR #32, published 21 Dec 2026, merge `86fe025`)
 
 Phase 3 changes no points. The remaining 5.75 points all need a person or an owner decision, now gathered in one final checklist, `docs/HUMAN-CHECKS.md`. Phase 3 strengthens the evidence behind the existing points, and narrows what those people have to check.
 
