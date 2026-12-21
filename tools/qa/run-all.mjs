@@ -27,12 +27,14 @@ const steps = [
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
+  ["search engine and AI discovery", ["tools/qa/seo-test.mjs"]],
   ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
   ["security regression (browser)", ["tools/qa/security-test.cjs"]],
   ["header overlap", ["tools/qa/overlap.cjs"]],
   ["devices", ["tools/qa/devices.cjs"]],
   ["offline on phones (every section and page)", ["tools/qa/offline-test.cjs"]],
   ["what a screen reader is given (accessibility tree)", ["tools/qa/a11y-tree-test.cjs"]],
+  ["accessibility in every display mode (all sections)", ["tools/qa/axe-modes-test.cjs"]],
   ["home hero never flashes on other pages", ["tools/qa/noflash.cjs"]]
 ];
 let failed = 0;

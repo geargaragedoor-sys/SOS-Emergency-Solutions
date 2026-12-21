@@ -2,24 +2,67 @@
 
 Every point rests on a test, a measurement or a source check listed below. Where evidence needs a person, a real device or an owner decision, the points are withheld, not assumed. Those checks are listed in `docs/HUMAN-CHECKS.md`.
 
-## Current score (phase 3 published 21 Dec 2026; phase 3 changes no points)
+## Current score (phase 4 on a branch, 21 Dec 2026)
 
-| Area | Weight | Before phase 2 (`cc84dca`, v15), re-measured | Live now (`86fe025`, v17) | Points still withheld, and why |
+| Area | Weight | Live now (`86fe025`, v17), re-measured | Phase 4 branch (v18) | Points still withheld on the branch, and why |
 | --- | ---: | ---: | ---: | --- |
-| Emergency link reliability | 20 | 19.0 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. The other 10 previously unverified links now load and show the expected topic. |
-| Safety content validation | 20 | 18.0 | 18.5 | 1.5: Pat's content review is outstanding. The Poison Help 911 line, which left out "can't be awakened" before phase 2, was corrected and published with PR #30 (0.5 restored). |
+| Emergency link reliability | 20 | 19.75 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. |
+| Safety content validation | 20 | 18.5 | 18.5 | 1.5: Pat's content review is outstanding. |
 | Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers. Needs a custom domain on a host that sets them. |
-| Accessibility | 15 | 13.5 | 14.0 | 1.0: no screen-reader pass by a person. The text-spacing failure found in phase 2 was fixed and published with PR #30 (0.5 restored). |
+| Accessibility | 15 | 13.75 | 14.0 | 1.0: no screen-reader pass by a person. Phase 4 found that, in largest-text mode on a phone, the portion tables on Food and Emergency Pantry scroll sideways but cannot be reached by keyboard (WCAG 2.1.1). This is live now (0.25) and fixed on the branch. |
 | Mobile usability | 15 | 14.0 | 14.0 | 1.0: no check on a physical phone. |
-| SEO | 10 | 9.0 | 9.0 | 1.0: sitemap not submitted to Search Console or Bing; `robots.txt` ignored on the github.io project address. |
+| SEO | 10 | 9.0 | 9.0 | 1.0: sitemap not submitted to Google Search Console or verified in Bing; `robots.txt` ignored on the github.io project address. 0.25 of this is released once the first IndexNow notice to Bing is accepted after publication (see phase 4). |
 | AI visibility | 5 | 4.5 | 4.5 | 0.5: same submission and robots limit. |
-| **Total** | **100** | **92.5** | **94.25** | **5.75** |
+| **Total** | **100** | **94.0** | **94.25** | **5.75** |
+
+**Phase 4 re-measurement:** the live score was 94.25 at the PR #32 release. Phase 4 found the keyboard gap in largest-text mode, which is on the live site now, so the live score is re-measured at 94.0. The branch restores 94.25. If Bing accepts the IndexNow notice after publication, the score becomes 94.5.
 
 The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems on the live site at that time: the Poison Help 911 line left out "can't be awakened", and the text-spacing failure. The score was therefore re-measured at 92.5. Both are now fixed on the live site. Phase 2 was published on 20 Dec 2026 (PR #30, merge `3358e10`), and the live score is now **94.25**. The steps in "To reach 98–99" close the rest.
 
 **Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. (An early offline script used a text-length threshold and wrongly flagged 4 short sections; phase 3 replaced it with `tools/qa/offline-test.cjs`, which compares each section offline with its online render.) Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback for PR #30: revert merge `3358e10`.
 
 **Live checks after the PR #32 deploy (21 Dec 2026):** cache `sos-content-v17`; monitor 19 ok; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48, `offline-test` 8/8, `a11y-tree-test` 10/10, devices OK; Lighthouse mobile 100 in every category on home and `guides/help.html`. Rollback: revert merge `86fe025` (previous live `4b00a20`).
+
+## Phase 4 (branch `quality/program-phase4`, not published)
+
+**Search engine and AI visibility**
+1. **Descriptions.** Search-result descriptions are now 90 to 160 characters on every page.
+   - Before, Emergency Pantry had 23 characters ("Shop your pantry first!"), Practical Skills 38 and Specialty Kits 68. Each now has a short description built only from its own visible headings.
+   - The home description was 238 characters, so results cut it off. It now has 154, in the same wording.
+   - The descriptions are kept in `tools/site-identity.json`.
+2. **Last-changed dates in the sitemap.** Every page now has a `<lastmod>` date. The build keeps a fingerprint of each page's content in `tools/page-dates.json`, and a page's date changes only when what it shows changes. The home page's fingerprint covers the app files that make up its content. The starting dates come from git history.
+3. **IndexNow (Bing, Yandex, Seznam, Naver and others).** These engines accept "this page changed" notices from a site that publishes a key file. Google does not take them.
+   - The build publishes the key (public by design) as a `.txt` file.
+   - A new workflow, `.github/workflows/indexnow.yml`, waits after each publish until GitHub Pages serves the new sitemap. It then sends the pages whose date changed (`tools/indexnow.mjs`).
+   - It needs no account and no secrets, and it can send nothing before a publish. The first publish sends all 33 pages, so Bing gets the sitemap without Bing Webmaster Tools.
+   - Bing Webmaster Tools verification is still the owner's step, for reports and control.
+4. **Ready for the verification codes.** `tools/site-identity.json` has empty slots for the Google and Bing verification codes. Once the owner has the codes, filling them in and rebuilding adds the tags to the home page only. This is ported from draft PR #15, along with the Organization note "Not affiliated with any government agency."
+5. **New test `tools/qa/seo-test.mjs`** (in `run-all` and CI):
+   - robots rules for 11 search and AI crawlers;
+   - sitemap addresses and dates;
+   - the IndexNow key file;
+   - canonicals;
+   - title and description lengths, with no duplicates;
+   - structured data that matches the visible text;
+   - brand consistency;
+   - no personal data in addresses or crawlable pages.
+
+   Removing one description makes it fail, as it should.
+
+**Accessibility**
+6. **Every section, every display mode.** The new test `tools/qa/axe-modes-test.cjs` runs axe (WCAG 2.0, 2.1 and 2.2, A and AA) on all 36 sections, with folded lists opened. It covers standard, largest text, high contrast, and both together, at phone size, and checks first that each mode is really applied. A first version of the test changed only the `#` address, so the saved display setting never took effect; the test now reloads.
+7. **Wide tables are keyboard-reachable.** The test found the WCAG 2.1.1 gap: in largest-text mode on a phone, the portion tables on Food and Emergency Pantry are about 30 px too wide and scroll sideways, but a keyboard could not reach them.
+   - Such a table now becomes a named region ("Build a 7- or 14-day pantry, table, scrolls sideways") that Tab reaches and the arrow keys scroll.
+   - A table that fits stays out of the tab order, and a table inside a closed folded list is re-checked when the list opens.
+   - Nothing looks different until the table has keyboard focus.
+   - `a11y-tree-test` checks both cases.
+
+**Reliability**
+8. **Stuck deploys now raise an alert.** The hourly monitor compared the live offline cache with the repository but only warned on a mismatch. It now also compares the sitemap, which changes whenever any page changes. If a change is more than 45 minutes old and still not live, the scheduled run fails and opens the alert issue. Pull-request runs only warn, because a branch is expected to differ. The failure path was tested with a shortened threshold.
+
+**Security review, no change needed:** secret scanning, push protection and Dependabot security updates are on. Workflows have read-only permissions, plus issue writing for the monitor alert only. The new IndexNow workflow is read-only and uses no secrets. One owner decision: `main` has no branch protection rule (see `docs/HUMAN-CHECKS.md`, step 7).
+
+**Design:** full-page screenshots of the live site and the branch match at 7 widths on 4 pages. The only differences were render noise, which the live site also shows against itself.
 
 ## Phase 3 (PR #32, published 21 Dec 2026, merge `86fe025`)
 
@@ -103,9 +146,9 @@ Each step is described in the final checklist, `docs/HUMAN-CHECKS.md`.
 | Open the 2 federal food-safety links | Anyone | 0.25 |
 | Real iPhone and Android check | Owner | 1.0 |
 | Screen-reader pass (VoiceOver or TalkBack) | Owner or tester | 1.0 |
-| Submit the sitemap in Search Console and Bing | Owner | 0.75 |
+| Verify the site in Google Search Console and Bing, and submit the sitemap | Owner | 0.75 (0.5 once IndexNow is accepted) |
 | Custom domain on a host that sends security headers | Owner decision | 1.25 |
 
-With phase 2 live:
+With phase 4 live and the IndexNow notice accepted (94.5):
 - with every step except the custom domain, the evidence would support 98.75;
 - with every step, 100.

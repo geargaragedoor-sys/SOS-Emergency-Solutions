@@ -6,6 +6,7 @@
 // Writes a Markdown report to $GITHUB_STEP_SUMMARY when run in GitHub Actions, and
 // monitor-report.json in the current folder.
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -40,7 +41,17 @@ const liveSw = await get(SITE + "sw.js");
 const liveCache = (liveSw.body.match(/CACHE\s*=\s*"([^"]+)"/) || [])[1];
 const repoCache = (fs.readFileSync(path.join(ROOT, "sw.js"), "utf8").match(/CACHE\s*=\s*"([^"]+)"/) || [])[1];
 add("uptime", "offline cache file is served", liveSw.status === 200 && liveCache ? "ok" : "fail", liveCache || `HTTP ${liveSw.status}`);
-add("uptime", "live version matches the repository (deploy not stuck)", liveCache === repoCache ? "ok" : "warn", `live ${liveCache}, repository ${repoCache}`);
+// A publish normally goes live within minutes. If the repository changed more than 45 minutes ago and the site
+// still serves the older offline cache or sitemap, the GitHub Pages deploy is stuck: that is an alert.
+const liveMap = (await get(SITE + "sitemap.xml?fresh=" + Date.now())).body;
+const repoMap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+let commitAge = 0;
+try { commitAge = Date.now() / 1000 - Number(execFileSync("git", ["log", "-1", "--format=%ct"], { cwd: ROOT, encoding: "utf8" }).trim()); } catch { commitAge = 0; }
+const sameVersion = liveCache === repoCache && liveMap === repoMap;
+// Only the scheduled and manual runs check main; a pull request is expected to differ from the live site.
+const checksMain = ["schedule", "workflow_dispatch"].includes(process.env.GITHUB_EVENT_NAME || "");
+add("uptime", "live site serves the latest published version (deploy not stuck)", sameVersion ? "ok" : checksMain && commitAge > 45 * 60 ? "fail" : "warn",
+  sameVersion ? liveCache : `live ${liveCache}, repository ${repoCache}${liveMap === repoMap ? "" : "; sitemap differs"}; repository changed ${Math.round(commitAge / 60)} min ago`);
 
 // 2. Security settings
 const plain = await get(SITE.replace(/^https:/, "http:"), { redirect: "manual" });

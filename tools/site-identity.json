@@ -1,0 +1,13 @@
+{
+  "_readme": "Search engine and brand identity for tools/build.mjs. Fill in only real values. Verification codes are public by design (they appear in the page): add them only after the owner creates the Google Search Console or Bing Webmaster Tools property (steps: docs/HUMAN-CHECKS.md, step 5). sameAs lists only official profiles that exist and that the owner controls. indexNowKey is public by design too: tools/build.mjs publishes it as <key>.txt so Bing and other IndexNow search engines can confirm that update notices come from this site.",
+  "googleSiteVerification": "",
+  "bingSiteVerification": "",
+  "sameAs": [],
+  "indexNowKey": "a4cf37ed0924cd0cb6077ac6b48f0d05",
+  "descriptions": {
+    "_readme": "Search-result descriptions for guides whose own summary is too short (under 90 characters). Facts only from the guide's visible headings.",
+    "pantry": "Shop your pantry first. A shelf-stable emergency food list: canned proteins, meals and vegetables, no-cook foods, breakfast, drinks, snacks and supplies.",
+    "skills": "Practice once while the lights are on: store water safely, use a manual can opener and set up one warmer room before a power outage.",
+    "sos16": "Choose a kit for dorms, older adults, winter, summer or sanitation, with checklists for each and a printed contact list for when phones fail."
+  }
+}

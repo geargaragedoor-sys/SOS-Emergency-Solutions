@@ -78,6 +78,22 @@ const digits = (s) => (s || "").replace(/\D/g, "");
   await p.click("#app .checklist-item input"); await p.waitForTimeout(200); // put it back
   check("checklist: the checked state is announced and changes when the item is toggled", wasChecked === "false" && after && after.props.checked === "true", JSON.stringify([wasChecked, after && after.props.checked]));
 
+  // A table wider than the screen (largest text on a phone) becomes a named region that the keyboard can reach
+  // and scroll; a table that fits stays out of the tab order.
+  const c2 = await b.newContext({ viewport: { width: 390, height: 844 } }); const p2 = await c2.newPage();
+  await p2.goto(BASE + "index.html#home"); await p2.evaluate(() => localStorage.setItem("sos_textsize", "2")); await p2.reload();
+  await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
+  for (const sm of await p2.$$("#app details:not([open]) > summary")) await sm.click(); // open folded lists, as a user would
+  await p2.waitForTimeout(300);
+  const region = await p2.evaluate(() => { const w = [...document.querySelectorAll("#app .table-wrap")].find((x) => x.scrollWidth > x.clientWidth + 1); return w ? { tab: w.getAttribute("tabindex"), role: w.getAttribute("role"), name: w.getAttribute("aria-label") } : null; });
+  let scrolled = false;
+  if (region) { await p2.focus("#app .table-wrap[tabindex]"); await p2.keyboard.press("ArrowRight"); await p2.keyboard.press("ArrowRight"); await p2.waitForTimeout(200); scrolled = await p2.evaluate(() => document.querySelector("#app .table-wrap[tabindex]").scrollLeft > 0); }
+  await p2.evaluate(() => localStorage.setItem("sos_textsize", "0")); await p2.setViewportSize({ width: 1366, height: 900 }); await p2.reload(); await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
+  const fitting = await p2.evaluate(() => [...document.querySelectorAll("#app .table-wrap")].every((w) => !w.hasAttribute("tabindex")));
+  check("tables: one wider than the screen is a named region the keyboard can reach and scroll", region && region.tab === "0" && region.role === "region" && /table, scrolls sideways/.test(region.name) && scrolled, JSON.stringify(region) + " scrolled=" + scrolled);
+  check("tables: a table that fits stays out of the tab order", fitting);
+  await c2.close();
+
   await b.close();
   let fail = 0;
   for (const r of results) { if (!r.ok) fail++; console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.ok || !r.detail ? "" : "  [" + r.detail + "]")); }

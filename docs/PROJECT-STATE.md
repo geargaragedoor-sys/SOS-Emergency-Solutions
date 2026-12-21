@@ -2,7 +2,33 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 21 Dec 2026 (quality program phase 3 published, PR #32)._
+_Last updated: 21 Dec 2026 (quality program phase 4 on a branch, waiting for approval)._
+
+## Quality program phase 4, 21 Dec 2026 (branch `quality/program-phase4`, not published)
+
+Christopher asked to merge PR #33 (merged, `ea06b53`) and to continue toward 98–99, prioritizing search and AI visibility, accessibility, security and reliability.
+
+**On the branch (cache v18):**
+- search descriptions are 90 to 160 characters on every page (three were 23–68, and home was 238);
+- last-changed dates in the sitemap (`tools/page-dates.json`);
+- IndexNow key and a post-publish workflow that tells Bing and others which pages changed;
+- slots ready for the Search Console and Bing verification codes (`tools/site-identity.json`);
+- a wide table in largest-text mode is now keyboard-reachable (a WCAG 2.1.1 gap that is live now);
+- the hourly monitor alerts when a publish is stuck for more than 45 minutes.
+
+**New tests, in `run-all` and CI:**
+- `seo-test.mjs`;
+- `axe-modes-test.cjs`: all sections in all four display modes;
+- `a11y-tree-test.cjs` now also covers wide tables.
+
+**Tests:** `run-all` passes every step. The upgrade from live v17 passes 9/9. The design is pixel-identical to the live site.
+
+**Score:**
+- live re-measured at 94.0, because of the table keyboard gap;
+- 94.25 on the branch;
+- 94.5 once Bing accepts the first IndexNow notice after publication.
+
+Remaining items: `docs/HUMAN-CHECKS.md`, with two new optional owner decisions (branch protection, the Common Questions page).
 
 ## Quality program phase 3 published, 21 Dec 2026 (PR #32, merge `86fe025`)
 

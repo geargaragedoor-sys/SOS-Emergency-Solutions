@@ -13,7 +13,7 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 | 2 | Two federal food-safety links | Anyone | 2 min | 0.25 |
 | 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
 | 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
-| 5 | Search Console and Bing | Owner | 20 min | 0.75 |
+| 5 | Search Console and Bing | Owner | 20 min | 0.75 (0.5 once IndexNow is accepted) |
 | 6 | Custom domain | Owner decision | n/a | 1.25 |
 
 Steps 1 to 5 bring the evidence-supported score to 98.75. Step 6 brings it to 100.
@@ -74,8 +74,20 @@ The automated accessibility-tree test already confirms the names, roles and stat
 
 ## 5. Search Console and Bing (owner, about 20 minutes)
 
-Create the properties and submit `sitemap.xml`. The steps are in draft PR #15 (`docs/launch/SEARCH-CONSOLE-SETUP.md`). Once the verification codes exist, Claude adds them to that PR's `tools/site-identity.json` and finishes the technical part.
+Google has no automatic way to receive the sitemap: it needs Search Console. After phase 4 is published, Bing and the other IndexNow engines get every page change automatically. Bing Webmaster Tools still gives reports and control, and it can import the Google property in one step.
+
+1. In Google Search Console, add a URL-prefix property for https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/, choose the **HTML tag** method, and copy only the code inside `content="..."`.
+2. In Bing Webmaster Tools, choose **Import from Google Search Console**, or add the site with the **HTML meta tag** method and copy its code.
+3. Send both codes to Claude. They go into `tools/site-identity.json` (empty slots are ready), and after one small publish you click **Verify** in each tool.
+4. In each tool, submit `sitemap.xml`.
+
+The full steps are in draft PR #15, `docs/launch/SEARCH-CONSOLE-SETUP.md`.
 
 ## 6. Custom domain (owner decision)
 
 A domain on a host that sends security headers (HSTS, framing protection) also makes `robots.txt` count for search and AI crawlers. GitHub Pages can do neither on the github.io project address. Options are in `docs/security/HOSTING-AND-DOMAIN.md`. Once a domain and host are chosen, Claude can do the migration.
+
+## Optional owner decisions (no points)
+
+7. **Protect the `main` branch** (2 minutes, recommended). Today `main` has no protection rule. In GitHub, go to Settings → Branches → Add rule for `main`: require the `static` and `browser` checks to pass before merging, and block force pushes and deletion. Then no change can reach the website without passing the automated tests.
+8. **Common Questions page** (draft PR #15). This new page would have 13 question-and-answer pairs, taken word for word from guide text that the safety register marks Consistent, with FAQ structured data for search and AI answers. It is a new public page, so it needs Pat's review and your approval. Claude can update it to the current site once you want it.
