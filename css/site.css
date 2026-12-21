@@ -755,6 +755,7 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 .blank-field { display: flex; align-items: flex-end; gap: 0.5rem; flex: 1 1 14rem; min-width: 0; }
 .blank-field:last-child:not(:first-child) { flex: 0 1 13rem; }
 .blank-label { font-weight: 600; color: var(--navy); white-space: nowrap; }
+@media (max-width: 30rem) { .blank-field { flex-wrap: wrap; } .blank-label { white-space: normal; } }
 .blank-line { flex: 1 1 auto; min-width: 5rem; height: 1.3em; border-bottom: 1.5px solid #5b6b85; }
 @media print { .blank-line { border-bottom-color: #000; } .blank-row { break-inside: avoid; } }
 /* Babies & Kids photo: same treatment style as the four supplied filters, tuned so its measured brightness matches theirs (card luma 135 vs 134–141). */

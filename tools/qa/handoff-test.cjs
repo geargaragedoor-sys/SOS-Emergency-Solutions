@@ -171,6 +171,25 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     await sctx.close();
   }
 
+  // WCAG 1.4.10 reflow at 320 px: no text or fill-in line is cut off at the right edge in any section.
+  // (html/body hide sideways overflow, so page scroll width alone cannot see clipped content.)
+  {
+    const rctx = await b.newContext({ viewport: { width: 320, height: 700 } }); const rp = await rctx.newPage();
+    await rp.goto(BASE + "#home"); await rp.waitForTimeout(400);
+    const ids = await rp.evaluate(() => (window.SOS_SECTIONS || []).map((x) => x.id));
+    const cut = [];
+    for (const id of ids) {
+      await rp.goto(BASE + "#" + id); await rp.waitForTimeout(150);
+      const out = await rp.evaluate(() => [...document.querySelectorAll("#app *")].filter((e) => {
+        if (e.closest(".table-wrap, .sr-only")) return false; const r = e.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.right > innerWidth + 0.5;
+      }).slice(0, 2).map((e) => e.tagName + "." + e.className + " " + (e.textContent || "").trim().slice(0, 40)));
+      if (out.length) cut.push(id + ": " + out.join(", "));
+    }
+    check("reflow (WCAG 1.4.10) at 320 px: nothing cut off at the right edge in any of " + ids.length + " sections", ids.length > 30 && cut.length === 0, cut.slice(0, 4).join(" | "));
+    await rctx.close();
+  }
+
   // Phone: homepage cards stack, Back and Top sit above the bottom navigation.
   const mctx = await b.newContext({ ...devices["Pixel 7"] });
   const m = await mctx.newPage();
