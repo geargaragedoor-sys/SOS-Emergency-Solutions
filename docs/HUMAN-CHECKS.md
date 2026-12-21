@@ -13,7 +13,7 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 | 2 | Two federal food-safety links | Anyone | 2 min | 0.25 |
 | 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
 | 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
-| 5 | Search Console and Bing | Owner | 20 min | 0.75 (0.5 once IndexNow is accepted) |
+| 5 | Search Console and Bing | Owner | 20 min | 0.5 |
 | 6 | Custom domain | Owner decision | n/a | 1.25 |
 
 Steps 1 to 5 bring the evidence-supported score to 98.75. Step 6 brings it to 100.
@@ -74,7 +74,7 @@ The automated accessibility-tree test already confirms the names, roles and stat
 
 ## 5. Search Console and Bing (owner, about 20 minutes)
 
-Google has no automatic way to receive the sitemap: it needs Search Console. After phase 4 is published, Bing and the other IndexNow engines get every page change automatically. Bing Webmaster Tools still gives reports and control, and it can import the Google property in one step.
+Google has no automatic way to receive the sitemap: it needs Search Console. Bing and the other IndexNow engines already get every page change automatically (the first notice was accepted on 21 Dec 2026). Bing Webmaster Tools still gives reports and control, and it can import the Google property in one step.
 
 1. In Google Search Console, add a URL-prefix property for https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/, choose the **HTML tag** method, and copy only the code inside `content="..."`.
 2. In Bing Webmaster Tools, choose **Import from Google Search Console**, or add the site with the **HTML meta tag** method and copy its code.
