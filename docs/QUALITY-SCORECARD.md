@@ -7,21 +7,21 @@ Every point rests on a test, a measurement or a source check listed below. Where
 | Area | Weight | Before phase 2 (`cc84dca`, v15), re-measured | Live now (`3358e10`, v16) | Points still withheld, and why |
 | --- | ---: | ---: | ---: | --- |
 | Emergency link reliability | 20 | 19.0 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. The other 10 previously unverified links now load and show the expected topic. |
-| Safety content validation | 20 | 18.0 | 18.5 | 1.5: Pat's content review is outstanding. The live Poison Help 911 line omits "can't be awakened" (0.5); the branch corrects it. |
+| Safety content validation | 20 | 18.0 | 18.5 | 1.5: Pat's content review is outstanding. The Poison Help 911 line, which left out "can't be awakened" before phase 2, was corrected and published with PR #30 (0.5 restored). |
 | Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers. Needs a custom domain on a host that sets them. |
-| Accessibility | 15 | 13.5 | 14.0 | 1.0: no screen-reader pass by a person. Live text-spacing failure (0.5) is fixed on the branch. |
+| Accessibility | 15 | 13.5 | 14.0 | 1.0: no screen-reader pass by a person. The text-spacing failure found in phase 2 was fixed and published with PR #30 (0.5 restored). |
 | Mobile usability | 15 | 14.0 | 14.0 | 1.0: no check on a physical phone. |
 | SEO | 10 | 9.0 | 9.0 | 1.0: sitemap not submitted to Search Console or Bing; `robots.txt` ignored on the github.io project address. |
 | AI visibility | 5 | 4.5 | 4.5 | 0.5: same submission and robots limit. |
 | **Total** | **100** | **92.5** | **94.25** | **5.75** |
 
-The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems that were already live: the incomplete Poison Help 911 line and the text-spacing failure, so the score was re-measured at 92.5. Phase 2 was published on 20 Dec 2026 (PR #30, merge `3358e10`), and the live score is now **94.25**. The steps in "To reach 98–99" close the rest.
+The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems on the live site at that time: the Poison Help 911 line left out "can't be awakened", and the text-spacing failure. The score was therefore re-measured at 92.5. Both are now fixed on the live site. Phase 2 was published on 20 Dec 2026 (PR #30, merge `3358e10`), and the live score is now **94.25**. The steps in "To reach 98–99" close the rest.
 
 **Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. The offline script's length threshold flagged 4 short sections, but their text is identical online and offline. Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback: revert merge `3358e10` (previous live `055105d`).
 
 ## Phase 2 fixes (PR #30, published 20 Dec 2026, merge `3358e10`)
 
-1. **Poison Help: when to call 911** (safety content). The official guidance from National Capital Poison Center (poison.org, an accredited U.S. poison center) is: "If the individual collapses, has a seizure, has trouble breathing, or can't be awakened: Call 911 IMMEDIATELY." The site's line left out "can't be awakened". It now reads: "Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened." The rest of the row was checked and is unchanged:
+1. **Poison Help: when to call 911** (safety content). The official guidance from National Capital Poison Center (poison.org, an accredited U.S. poison center) is: "If the individual collapses, has a seizure, has trouble breathing, or can't be awakened: Call 911 IMMEDIATELY." Before PR #30 the site's line left out "can't be awakened". The live site now reads: "Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can't be awakened." The rest of the row was checked and is unchanged:
    - 1-800-222-1222 (poison.org, America's Poison Centers, MedlinePlus);
    - "free" and "confidential" (MedlinePlus, poison.org);
    - "24/7" ("24 hours a day, 7 days a week", MedlinePlus; "24/7/365 at no cost", America's Poison Centers).
@@ -63,10 +63,10 @@ Not changed: design, colours, wording (apart from the Poison Help row and summar
 - Phone links: every `tel:` and `sms:` link is a plain number (test added with PR #26).
 - Workflows: read-only permissions, no secrets, no `pull_request_target`.
 
-**Branch:** see "Test results" in the pull request; `run-all`, the upgrade test from live v14 and the new checks are listed there.
+**PR #28 and PR #30:** see "Test results" in each pull request; `run-all`, the upgrade tests and the new checks are listed there. Live checks after each release are in `docs/PROJECT-STATE.md`.
 
-New automated checks on the branch:
-- Emergency Help must have call links for 2-1-1, 988 (call and text), Poison Help and Eldercare (call and text), and no number may split across lines at 320, 390 or 768 px. Against the live site this check fails, as expected, on the missing Poison Help link and on wrapped numbers at all three widths.
+Automated checks added with PR #28:
+- Emergency Help must have call links for 2-1-1, 988 (call and text), Poison Help and Eldercare (call and text), and no number may split across lines at 320, 390 or 768 px. Before PR #28 the live site failed this check (missing Poison Help link, wrapped numbers); it passes now.
 - The static Emergency Help page must carry every quick-number link.
 - Every guide, index and privacy page must have valid structured data, and each guide's Article headline must match its visible heading.
 
@@ -83,6 +83,6 @@ Each step is described in `docs/HUMAN-CHECKS.md`.
 | Submit the sitemap in Search Console and Bing | Owner | 0.75 |
 | Custom domain on a host that sends security headers | Owner decision | 1.25 |
 
-After the phase 2 branch is published:
+With phase 2 live:
 - with every step except the custom domain, the evidence would support 98.75;
 - with every step, 100.
