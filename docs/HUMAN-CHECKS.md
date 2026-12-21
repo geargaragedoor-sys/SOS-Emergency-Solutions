@@ -10,7 +10,7 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 | # | Check | Who | Time | Points |
 | --- | --- | --- | --- | ---: |
 | 1 | Content review | Pat | about 30 min | 1.5 |
-| 2 | Federal food-safety links | Release verification | 2 min | 0.25 |
+| 2 | Open the FoodSafety.gov link | Anyone | 1 min | 0.25 |
 | 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
 | 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
 | 5 | Search Console and Bing | Owner | 20 min | 0.5 |
@@ -19,6 +19,8 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 Steps 1 to 5 bring the evidence-supported score to 98.75. Step 6 brings it to 100.
 
 **Outstanding until confirmed:** Pat's final content review (step 1) and the physical phone check (step 3).
+
+**Pat's approval (21 Dec 2026):** Christopher reports that Pat has already approved. No written record says what Pat reviewed or when. To release step 1, record which items below (A, B and C) Pat's approval covered and its date; items it did not cover stay open.
 
 ## 1. Pat: content review (about 30 minutes)
 
@@ -49,11 +51,12 @@ Each of these was checked against official sources, and none conflicts with them
 
 Sources and notes for each are in `docs/validation/VALIDATION-REGISTER.md` (VR-007, VR-004, VR-029, VR-032, VR-031, VR-033, VR-021, VR-027).
 
-## 2. Two federal links (2 minutes)
+## 2. FoodSafety.gov link (1 minute)
 
-FoodSafety.gov returned HTTP 200 with the expected outage chart in an independent check. The USDA FSIS link returned 403 in that environment; this does not establish that it is broken for all visitors. The phase 5 branch replaces that public pantry link with relevant CDC emergency food-safety guidance, also independently retrieved successfully. Historical source records are unchanged. After publication, verify both public pantry versions contain the intended links and both destinations load before releasing the 0.25 points:
+Published 21 Dec 2026 (PR #36): the Emergency Pantry now links to CDC "Keep Food Safe After a Disaster or Emergency", in the app and on the standalone page. An independent fetch loaded that CDC page (HTTP 200, expected title and content), so it needs nothing more.
+
+FoodSafety.gov blocks automated checks (HTTP 403 to both fetchers used). On any phone or computer, open the link below and confirm that the power-outage food chart appears. Then record "loads" and the date in `docs/PROJECT-STATE.md`:
 - https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage
-- https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 
 ## 3. Real phones: one iPhone, one Android (10 minutes each)
 

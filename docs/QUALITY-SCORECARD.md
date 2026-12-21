@@ -2,18 +2,20 @@
 
 Every point rests on a test, a measurement or a source check listed below. Where evidence needs a person, a real device or an owner decision, the points are withheld, not assumed. Those checks are listed in `docs/HUMAN-CHECKS.md`.
 
-## Current score (phase 4 published, 21 Dec 2026)
+## Current score (phase 5 and the phone fill-in fix published, 21 Dec 2026)
 
-| Area | Weight | Before phase 4 (`86fe025`, v17), re-measured | Live now (`96d2981`, v18) | Points still withheld, and why |
+| Area | Weight | Before phase 4 (`86fe025`, v17), re-measured | Live now (`f68809a`, v20) | Points still withheld, and why |
 | --- | ---: | ---: | ---: | --- |
-| Emergency link reliability | 20 | 19.75 | 19.75 | 0.25: FoodSafety.gov was independently retrieved; the live USDA FSIS link still returned 403. A verified CDC alternative is prepared on the phase 5 branch. Points withheld until publication and link verification. |
-| Safety content validation | 20 | 18.5 | 18.5 | 1.5: Pat's content review is outstanding. |
+| Emergency link reliability | 20 | 19.75 | 19.75 | 0.25: the pantry now links to CDC (published with PR #36). An independent fetch confirmed the CDC page loads with the expected content. FoodSafety.gov blocks automated checks (403), so a person must open it once. |
+| Safety content validation | 20 | 18.5 | 18.5 | 1.5: Christopher reports Pat's earlier approval. The points are released once it is recorded which checklist items it covered, and when (`docs/HUMAN-CHECKS.md` step 1). |
 | Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers. Needs a custom domain on a host that sets them. |
 | Accessibility | 15 | 13.75 | 14.0 | 1.0: no screen-reader pass by a person. Phase 4 found that, in largest-text mode on a phone, the portion tables on Food and Emergency Pantry scroll sideways but cannot be reached by keyboard (WCAG 2.1.1). Fixed and published with PR #34 (0.25 restored). |
-| Mobile usability | 15 | 14.0 | 14.0 | 1.0: no check on a physical phone. |
+| Mobile usability | 15 | 14.0 | 14.0 | 1.0: no check on a physical phone. Found after phase 4: the printable fill-in lines were cut off on phones in 25 of 36 sections (WCAG 1.4.10). Fixed and published with PR #37, and guarded by a new test across all sections. No points were held for it, so the score is unchanged. |
 | SEO | 10 | 9.0 | 9.25 | 0.75: site not verified in Google Search Console or Bing Webmaster Tools; `robots.txt` ignored on the github.io project address. Bing and the other IndexNow engines now receive every page change: the first notice (all 33 pages) was accepted with HTTP 202 on 21 Dec 2026 (0.25 released). |
 | AI visibility | 5 | 4.5 | 4.5 | 0.5: same submission and robots limit. |
 | **Total** | **100** | **94.0** | **94.5** | **5.5** |
+
+**Phase 5 and PR #37 (21 Dec 2026):** published and verified live (cache v20). The score stays **94.5**: the link points wait for FoodSafety.gov to be opened by a person, and the reflow defect was found on the live site and fixed in the same release. Release details and tests: `docs/PROJECT-STATE.md`. Rollback: revert `f68809a`, then `32e17d8`.
 
 **Phase 4:** the live score was 94.25 at the PR #32 release. Phase 4 found the keyboard gap in largest-text mode, so the score was re-measured at 94.0. PR #34 fixed it and was published on 21 Dec 2026 (merge `96d2981`). The first IndexNow notice was accepted, so the live score is now **94.5**.
 
@@ -152,13 +154,13 @@ Each step is described in the final checklist, `docs/HUMAN-CHECKS.md`.
 
 | Step | Who | Points |
 | --- | --- | ---: |
-| Pat reviews the Poison Help card and the infant safe-sleep wording | Pat | 1.5 |
-| Open the 2 federal food-safety links | Anyone | 0.25 |
+| Record what Pat's approval covered, and its date (checklist step 1) | Owner / Pat | 1.5 |
+| Open the FoodSafety.gov link | Anyone | 0.25 |
 | Real iPhone and Android check | Owner | 1.0 |
 | Screen-reader pass (VoiceOver or TalkBack) | Owner or tester | 1.0 |
 | Verify the site in Google Search Console and Bing, and submit the sitemap | Owner | 0.5 |
 | Custom domain on a host that sends security headers | Owner decision | 1.25 |
 
-With phase 4 live and the IndexNow notice accepted (94.5):
+With phase 5 live (94.5):
 - with every step except the custom domain, the evidence would support 98.75;
 - with every step, 100.

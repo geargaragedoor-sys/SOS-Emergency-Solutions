@@ -78,6 +78,12 @@ check("IndexNow key file stays out of the offline cache list and the sitemap", !
     const f = new URL(url).pathname.split("/").pop();
     return f === "sw.js" ? (++workerReads === 1 ? worker + "\n// stale" : worker) : fake(worker)(url);
   };
+  // Same day, guide-only change, no cache bump: sitemap, worker and key all match the old site,
+  // so only the page itself can show whether the new release is live.
+  const pageUrl = SITE + "guides/pantry.html"; const pageBody = read("guides/pantry.html");
+  const withPage = (livePage) => async (url) => (url.startsWith(pageUrl) ? livePage : fake(worker)(url));
+  const readyPages = (readLive) => waitForPublishedRelease({ site: SITE, key: identityKey, sitemap, worker, pages: [{ url: pageUrl, body: pageBody }], attempts: 1, retryMs: 0, readLive });
+  check("IndexNow waits until every changed page is live, even when sitemap, worker and key already match", !(await readyPages(withPage(pageBody.replace("</main>", "<p>old</p></main>")))) && !(await readyPages(withPage(""))) && await readyPages(withPage(pageBody)));
   check("IndexNow retries a stale release, then accepts the matching deployment", await waitForPublishedRelease({ site: SITE, key: identityKey, sitemap, worker, attempts: 2, retryMs: 0, readLive: eventuallyLive }) && workerReads === 2);
 }
 
