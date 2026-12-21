@@ -2,7 +2,7 @@
 
 Every point rests on a test, a measurement or a source check listed below. Where evidence needs a person, a real device or an owner decision, the points are withheld, not assumed. Those checks are listed in `docs/HUMAN-CHECKS.md`.
 
-## Current score (phase 2 published, 20 Dec 2026)
+## Current score (phase 2 published 20 Dec 2026; phase 3 changes no points)
 
 | Area | Weight | Before phase 2 (`cc84dca`, v15), re-measured | Live now (`3358e10`, v16) | Points still withheld, and why |
 | --- | ---: | ---: | ---: | --- |
@@ -17,7 +17,28 @@ Every point rests on a test, a measurement or a source check listed below. Where
 
 The live site was scored 93.5 at the PR #28 release. Phase 2 found two problems on the live site at that time: the Poison Help 911 line left out "can't be awakened", and the text-spacing failure. The score was therefore re-measured at 92.5. Both are now fixed on the live site. Phase 2 was published on 20 Dec 2026 (PR #30, merge `3358e10`), and the live score is now **94.25**. The steps in "To reach 98–99" close the rest.
 
-**Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. The offline script's length threshold flagged 4 short sections, but their text is identical online and offline. Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback: revert merge `3358e10` (previous live `055105d`).
+**Live checks after the PR #30 deploy** (automated Chromium, not physical devices): cache `sos-content-v16`; the live Emergency Help page has the corrected Poison Help line; monitor 19 ok, including both emergency checks; `site-test` 72/72, `launch-test` 30/30, `handoff-test` 48/48 (including text spacing); devices OK. Offline on Pixel 7 and iPhone 13: home and all 32 in-app sections, all 33 standalone pages after one online visit, saved data survives a reload. (An early offline script used a text-length threshold and wrongly flagged 4 short sections; phase 3 replaced it with `tools/qa/offline-test.cjs`, which compares each section offline with its online render.) Lighthouse mobile: home and `guides/help.html` 100 in every category. Rollback: revert merge `3358e10` (previous live `055105d`).
+
+## Phase 3 (branch `quality/program-phase3`, not published)
+
+Phase 3 changes no points. The remaining 5.75 points all need a person or an owner decision, now gathered in one final checklist, `docs/HUMAN-CHECKS.md`. Phase 3 strengthens the evidence behind the existing points, and narrows what those people have to check.
+
+1. **Offline test rebuilt** (mobile usability, emergency links). `tools/qa/offline-test.cjs` replaces the old scratch script, whose text-length threshold flagged 4 short but working sections (Singles and Families, First Response Bin, Practical Skills, Budget Kits).
+   - The new test compares every in-app section offline with its online render: same heading, same text.
+   - It reads the section list from the app itself, so it covers all 35 sections; the old script covered 32.
+   - Each offline load is a full page load with the browser's HTTP cache cleared, so only the site's offline storage can answer. The old script changed only the `#` address, so nothing reloaded, and the browser cache could answer too. It could not have caught a broken offline mode.
+   - `OFFLINE_SELFTEST=1` wipes the offline storage first. 6 of the 8 checks then fail, which proves the test catches a real break.
+   - The test is now part of `run-all`, so it runs in CI on every pull request.
+2. **What a screen reader is given** (accessibility). `tools/qa/a11y-tree-test.cjs` reads Chromium's accessibility tree at phone size: landmarks; one level-1 heading; a spoken name for every control and image; the menu's collapsed and expanded state, and focus returning to the Menu button on Escape; every Emergency Help call and text link spoken with its number and purpose; no skipped heading levels; checklist items exposed as checkboxes whose state changes when toggled. It found one gap: the app had no level-1 heading.
+3. **Level-1 heading** (accessibility). The app's pages started at level 2. A visually hidden "SOS Emergency Solutions" heading now opens the page for screen readers. Full-page screenshots of the live site and the branch match at 7 widths on 4 pages; the only differences were render noise, and the live site differs from itself the same way.
+4. **Safety register: no statement left unverified** (safety content). Source pages opened on 21 Dec 2026:
+   - fire extinguishers (previously "Not verified"): USFA;
+   - candles in an outage: USFA and Red Cross;
+   - damaged cans: FDA;
+   - lithium batteries: USFA, plus state fire services.
+
+   The register now reads: 27 consistent, 3 corrected and live, 5 partly verified and 3 for professional review. Those 8, and one new question (USFA advises that older adults not use fire extinguishers), are in Pat's part of the checklist.
+5. **Maintenance.** Cache `sos-content-v17`. The monitor workflow's `actions/upload-artifact` moves from v4 to v7, the same change as Dependabot's PR #17: v4 runs on Node 20, which GitHub is retiring.
 
 ## Phase 2 fixes (PR #30, published 20 Dec 2026, merge `3358e10`)
 
@@ -72,7 +93,7 @@ Automated checks added with PR #28:
 
 ## To reach 98–99
 
-Each step is described in `docs/HUMAN-CHECKS.md`.
+Each step is described in the final checklist, `docs/HUMAN-CHECKS.md`.
 
 | Step | Who | Points |
 | --- | --- | ---: |
