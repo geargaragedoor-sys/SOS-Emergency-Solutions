@@ -147,6 +147,20 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   }
   check("Amazon and official links are HTTPS and open safely in a new tab", linkBad.length === 0 && amazon > 0 && official > 0, linkBad.slice(0, 3).join(" | ") + " amazon " + amazon + " official " + official);
 
+  // The pantry guide must expose the same verified federal outage guidance online and in print/static form.
+  {
+    const foodSafety = "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage";
+    const cdc = "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html";
+    const old = "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during";
+    for (const [label, url, selector] of [["app", BASE + "#pantry", "#app a"], ["standalone", BASE + "guides/pantry.html", "main a"]]) {
+      await p.goto(url);
+      if (label === "app") { await p.waitForSelector("#app h2"); await openAll(p); }
+      const links = await p.$$eval(selector, (as) => as.map(a => ({ href: a.href, target: a.target, rel: a.rel, text: a.textContent })));
+      const safe = (href, name) => links.some(a => a.href === href && a.text.includes(name) && ((a.target === "_blank" && /noopener/.test(a.rel)) || (label === "standalone" && ["", "_self"].includes(a.target))));
+      check("Emergency Pantry (" + label + "): verified FoodSafety.gov and CDC guidance, correctly labelled and safely linked", safe(foodSafety, "FoodSafety.gov") && safe(cdc, "CDC") && !links.some(a => a.href === old), JSON.stringify(links.filter(a => [foodSafety, cdc, old].includes(a.href))));
+    }
+  }
+
   // WCAG 1.4.12 text spacing at 320 px: household card labels and arrows stay inside their cards.
   {
     const sctx = await b.newContext({ viewport: { width: 320, height: 700 } }); const sp = await sctx.newPage();

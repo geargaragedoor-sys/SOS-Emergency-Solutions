@@ -51,12 +51,16 @@ const snapshot = (p) => p.evaluate(() => {
     // 1. New release is live; a visitor saves data.
     point(REPO);
     await p.goto(URL + "#firstbin"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
+    // The December 17 redesign removed the "already own" UI but existing visitors can still have this key.
+    const legacyOwned = JSON.stringify({ "LP-01": true });
+    await p.evaluate(value => localStorage.setItem("sos_own", value), legacyOwned);
     await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-3"]');
     await p.goto(URL + "#contacts"); await p.fill("#cname", "TEST Rollback Contact"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
     await p.goto(URL + "#medical"); await p.fill("#medName", "TEST Rollback Person"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
     await p.goto(URL + "#inventory"); await p.fill("#inv-item", "TEST rollback item"); await p.click("#addInv");
     const before = await snapshot(p);
-    check("new release active and data saved", (await p.evaluate(() => caches.keys())).includes(NEW_CACHE) && Object.keys(before).length >= 5, Object.keys(before).join(","));
+    const required = ["sos_own", "sos_check", "sos_c", "sos_med", "sos_inv"];
+    check("new release active and data saved", (await p.evaluate(() => caches.keys())).includes(NEW_CACHE) && required.every(k => typeof before[k] === "string" && before[k].length > 0) && before.sos_own === legacyOwned, Object.keys(before).join(","));
 
     // 2. Roll back to the previous live version.
     deploy(SWAP + "/old");
@@ -67,7 +71,8 @@ const snapshot = (p) => p.evaluate(() => {
     await p.goto(URL + "#contacts"); const cont = (await p.textContent("#app")).includes("TEST Rollback Contact");
     await p.goto(URL + "#medical"); const med = (await p.inputValue("#medName")) === "TEST Rollback Person" && (await p.inputValue("#allergies")) === "TEST penicillin";
     await p.goto(URL + "#inventory"); const inv = (await p.textContent("#app")).includes("TEST rollback item");
-    check("rollback: ticks, owned items, contacts, medical form and inventory all readable in the previous version", ticks && cont && med && inv, JSON.stringify({ ticks, cont, med, inv }));
+    const owned = (await p.evaluate(() => localStorage.getItem("sos_own"))) === legacyOwned;
+    check("rollback: ticks, legacy owned items, contacts, medical form and inventory all readable in the previous version", ticks && owned && cont && med && inv, JSON.stringify({ ticks, owned, cont, med, inv }));
     const afterBack = await snapshot(p);
     check("rollback: stored data unchanged by the previous version", JSON.stringify(afterBack) === JSON.stringify(before));
 

@@ -4,6 +4,15 @@
 
 _Last updated: 21 Dec 2026 (quality program phase 4 published, PR #34)._
 
+## Quality program phase 5 (proposed, not published)
+
+- An independent link check retrieved FoodSafety.gov successfully. The USDA FSIS pantry link returned HTTP 403 in that environment; this does not prove it is broken for every visitor. The proposed branch replaces only the pantry link and its label with the relevant, accessible federal CDC emergency food-safety guidance. FoodSafety.gov and FDA links, the historical validation sources, and all substantive safety wording are unchanged.
+- The browser security test used to attempt search input while the search panel was closed and swallow the timeout. The test now opens the actual search UI, checks each input immediately for execution or injected nodes, and confirms a normal search returns results.
+- The optional rollback rehearsal expected five storage keys but seeded only four after the December 17 removal of the owned-item control. It now seeds and verifies the legacy `sos_own` key explicitly alongside checklist, contacts, medical and inventory data. The former assertion failed while the data-preservation checks passed; the corrected rehearsal passes 8/8.
+- The IndexNow notification now waits for a matching sitemap, service worker and public key. A sitemap may be byte-identical on multiple same-day releases; mocked tests cover a stale service worker and a successful retry. The dry run selects only the home and pantry URLs. No live IndexNow submission has been made by these tests.
+- Cache v19 and regenerated pantry/search metadata are prepared. Fresh local Chromium checks passed: functional 72/72, handoff 50/50 (both new pantry checks failed on the previous version), launch 30/30, static security 17/17, browser security 12/12, search 23/23, offline 8/8, accessibility tree 12/12, display modes 4/4, device/layout and no-flash; upgrade v18 to v19 passed 9/9 and the corrected rollback rehearsal passed 8/8. The deployment gate accepted live v18 and rejected unpublished v19 without sending a notification. No production changes or score increase are claimed yet. Upon explicit publication approval, check the new live links and then record the 0.25 reliability points; all other human and hosting checks remain outstanding.
+- Domain migration planning: existing draft PR #11 contains encrypted local backup and restore work but is not mergeable on current main. Reconcile and retest that existing implementation before any domain migration. No domain purchase, hosting or account change is authorized by this note.
+
 ## Quality program phase 4 published, 21 Dec 2026 (PR #34, merge `96d2981`)
 
 Christopher said "Publish PR 34". CI (`static`, `browser`, `check`) passed on `2fad72f` before the merge.
