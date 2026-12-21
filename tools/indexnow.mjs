@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { waitForPublishedRelease } from "./indexnow-readiness.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const args = process.argv.slice(2);
@@ -37,9 +38,12 @@ const body = { host: new URL(SITE).host, key, keyLocation: `${SITE}${key}.txt`, 
 console.log(`indexnow: ${list.length} page(s)\n  ${list.join("\n  ")}`);
 if (dry) { console.log(JSON.stringify(body, null, 1)); process.exit(0); }
 
-// The key file must be live first, or the search engine rejects the notice.
-const live = await fetch(body.keyLocation, { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
-if (live.trim() !== key) { console.error(`indexnow: ${body.keyLocation} does not serve the key yet`); process.exit(1); }
+// Same-day updates can have identical sitemap bytes. Require the new offline worker as well,
+// so we do not notify IndexNow before the new site is served. The key must also be live.
+if (!(await waitForPublishedRelease({ site: SITE, key, sitemap: read("sitemap.xml"), worker: read("sw.js") }))) {
+  console.error("indexnow: published sitemap, service worker or verification key does not match this release yet");
+  process.exit(1);
+}
 const res = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify(body) });
 console.log(`indexnow: HTTP ${res.status} ${res.statusText}`);
 // 200 OK and 202 Accepted both mean the notice was received.

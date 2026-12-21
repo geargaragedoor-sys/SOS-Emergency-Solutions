@@ -10,7 +10,7 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 | # | Check | Who | Time | Points |
 | --- | --- | --- | --- | ---: |
 | 1 | Content review | Pat | about 30 min | 1.5 |
-| 2 | Two federal food-safety links | Anyone | 2 min | 0.25 |
+| 2 | Federal food-safety links | Release verification | 2 min | 0.25 |
 | 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
 | 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
 | 5 | Search Console and Bing | Owner | 20 min | 0.5 |
@@ -51,9 +51,9 @@ Sources and notes for each are in `docs/validation/VALIDATION-REGISTER.md` (VR-0
 
 ## 2. Two federal links (2 minutes)
 
-These two sites block automated checks, even from a real browser. Open each on any computer or phone and confirm it shows power-outage food-safety guidance:
+FoodSafety.gov returned HTTP 200 with the expected outage chart in an independent check. The USDA FSIS link returned 403 in that environment; this does not establish that it is broken for all visitors. The phase 5 branch replaces that public pantry link with relevant CDC emergency food-safety guidance, also independently retrieved successfully. Historical source records are unchanged. After publication, verify both public pantry versions contain the intended links and both destinations load before releasing the 0.25 points:
 - https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage
-- https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/keeping-food-safe-during
+- https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html
 
 ## 3. Real phones: one iPhone, one Android (10 minutes each)
 

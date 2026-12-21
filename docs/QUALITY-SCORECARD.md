@@ -6,7 +6,7 @@ Every point rests on a test, a measurement or a source check listed below. Where
 
 | Area | Weight | Before phase 4 (`86fe025`, v17), re-measured | Live now (`96d2981`, v18) | Points still withheld, and why |
 | --- | ---: | ---: | ---: | --- |
-| Emergency link reliability | 20 | 19.75 | 19.75 | 0.25: FoodSafety.gov and USDA FSIS block automated checks, so a person must open those 2 links. |
+| Emergency link reliability | 20 | 19.75 | 19.75 | 0.25: FoodSafety.gov was independently retrieved; the live USDA FSIS link still returned 403. A verified CDC alternative is prepared on the phase 5 branch. Points withheld until publication and link verification. |
 | Safety content validation | 20 | 18.5 | 18.5 | 1.5: Pat's content review is outstanding. |
 | Security | 15 | 14.5 | 14.5 | 0.5: GitHub Pages cannot send HTTP security headers. Needs a custom domain on a host that sets them. |
 | Accessibility | 15 | 13.75 | 14.0 | 1.0: no screen-reader pass by a person. Phase 4 found that, in largest-text mode on a phone, the portion tables on Food and Emergency Pantry scroll sideways but cannot be reached by keyboard (WCAG 2.1.1). Fixed and published with PR #34 (0.25 restored). |

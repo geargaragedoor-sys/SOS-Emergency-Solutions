@@ -6,6 +6,7 @@
 // brand name consistency, and that private areas and personal information are never offered to crawlers.
 import fs from "node:fs";
 import path from "node:path";
+import { waitForPublishedRelease } from "../indexnow-readiness.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
@@ -63,6 +64,22 @@ check("sitemap: every page has a last-changed date, none in the future", entries
 const identityKey = JSON.parse(read("tools/site-identity.json")).indexNowKey;
 check("IndexNow key file is published and holds exactly the key", /^[a-f0-9]{32}$/.test(identityKey || "") && fs.existsSync(path.join(ROOT, identityKey + ".txt")) && read(identityKey + ".txt") === identityKey);
 check("IndexNow key file stays out of the offline cache list and the sitemap", !read("sw.js").includes(identityKey) && !sitemap.includes(identityKey));
+// A mocked publish tests the same-day release gate without making any external request.
+{
+  const worker = read("sw.js");
+  const fake = (liveWorker, liveKey = identityKey) => async (url) => {
+    const f = new URL(url).pathname.split("/").pop();
+    return f === "sitemap.xml" ? sitemap : f === "sw.js" ? liveWorker : liveKey;
+  };
+  const ready = readLive => waitForPublishedRelease({ site: SITE, key: identityKey, sitemap, worker, attempts: 1, retryMs: 0, readLive });
+  check("IndexNow waits for same-day deployments; matching sitemap alone is not enough", !(await ready(fake(worker + "\n// stale"))) && !(await ready(fake(worker, "missing"))) && await ready(fake(worker)));
+  let workerReads = 0;
+  const eventuallyLive = async (url) => {
+    const f = new URL(url).pathname.split("/").pop();
+    return f === "sw.js" ? (++workerReads === 1 ? worker + "\n// stale" : worker) : fake(worker)(url);
+  };
+  check("IndexNow retries a stale release, then accepts the matching deployment", await waitForPublishedRelease({ site: SITE, key: identityKey, sitemap, worker, attempts: 2, retryMs: 0, readLive: eventuallyLive }) && workerReads === 2);
+}
 
 // ---------- every sitemap page ----------
 const fileFor = (u) => { let p = u.slice(SITE.length); if (!p || p.endsWith("/")) p += "index.html"; return p; };

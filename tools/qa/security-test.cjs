@@ -52,7 +52,25 @@ const PAYLOADS = [
     await p.goto(BASE + "index.html#medical"); await p.waitForSelector("#meds");
     for (const id of ["medName", "meds", "allergies", "conditions", "devices", "doctors", "pharmacy", "insurance", "medContacts"]) await p.fill("#" + id, PAYLOADS.join(" "));
     await p.click("#saveMed");
-    for (const x of PAYLOADS) { await p.fill("#searchInput", x).catch(() => {}); await p.waitForTimeout(80); }
+    // Search is collapsed by default. Open it as a visitor would; never swallow a failed fill.
+    await p.click("#searchBtn");
+    await p.waitForSelector("#searchInput", { state: "visible" });
+    const searchProblems = [];
+    for (const x of PAYLOADS) {
+      await p.fill("#searchInput", x, { timeout: 3000 });
+      await p.waitForTimeout(80);
+      const state = await p.evaluate(() => ({
+        value: document.getElementById("searchInput").value,
+        text: document.getElementById("searchResults").innerText,
+        injected: !!document.querySelector("#searchResults script, #searchResults [onload], #searchResults [onerror], #searchResults [onmouseover], #searchResults a[href^='javascript:']"),
+        xss: window.__xss || 0
+      }));
+      if (state.value !== x || !state.text || state.injected || state.xss || st.dialogs) searchProblems.push(state);
+    }
+    await p.fill("#searchInput", "water");
+    const ordinaryHits = await p.locator("#searchResults button").count();
+    check("visible search processes all injection inputs as data and returns ordinary results", searchProblems.length === 0 && ordinaryHits > 0, JSON.stringify({ problems: searchProblems.length, ordinaryHits }));
+    await p.keyboard.press("Escape");
     for (const r of ["contacts", "inventory", "medical", "home"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(150); await p.reload(); await p.waitForTimeout(250); }
     await p.goto(BASE + "index.html#contacts"); await p.waitForTimeout(200);
     await p.hover("#clist").catch(() => {});
