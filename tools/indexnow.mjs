@@ -38,10 +38,12 @@ const body = { host: new URL(SITE).host, key, keyLocation: `${SITE}${key}.txt`, 
 console.log(`indexnow: ${list.length} page(s)\n  ${list.join("\n  ")}`);
 if (dry) { console.log(JSON.stringify(body, null, 1)); process.exit(0); }
 
-// Same-day updates can have identical sitemap bytes. Require the new offline worker as well,
-// so we do not notify IndexNow before the new site is served. The key must also be live.
-if (!(await waitForPublishedRelease({ site: SITE, key, sitemap: read("sitemap.xml"), worker: read("sw.js") }))) {
-  console.error("indexnow: published sitemap, service worker or verification key does not match this release yet");
+// Same-day updates can have identical sitemap bytes, and a guide-only change may not touch the
+// offline worker. Require the sitemap, the worker, the key and every page in this notice to be
+// served exactly as this release built them, so IndexNow is never told before the pages are live.
+const pages = list.map((u) => ({ url: u, body: read(fileOf(u)) }));
+if (!(await waitForPublishedRelease({ site: SITE, key, sitemap: read("sitemap.xml"), worker: read("sw.js"), pages }))) {
+  console.error("indexnow: published sitemap, service worker, verification key or a changed page does not match this release yet");
   process.exit(1);
 }
 const res = await fetch("https://api.indexnow.org/indexnow", { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify(body) });

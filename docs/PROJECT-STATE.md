@@ -2,15 +2,46 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 21 Dec 2026 (quality program phase 4 published, PR #34)._
+_Last updated: 21 Dec 2026 (phase 5 and the phone fill-in fix published, PR #36 and PR #37)._
 
-## Quality program phase 5 (proposed, not published)
+## Phase 5 and phone fill-in fix published, 21 Dec 2026 (PR #36 `32e17d8`, PR #37 `f68809a`)
+
+Christopher said "Proceed with publishing PR #36, followed by PR #37. Verify each live deployment before proceeding to the next." Each PR's CI (`static`, `browser`) passed before its merge.
+
+**PR #36 (phase 5, cache v19), live at 04:19 UTC:**
+- the pantry link now goes to CDC "Keep Food Safe After a Disaster or Emergency" in both the app and `guides/pantry.html`; no USDA FSIS link remains;
+- `indexnow` sent 2 pages (home, pantry), HTTP 200;
+- the post-merge `browser` job failed once: the display-mode test scanned before the app marked a newly opened table as focusable (it does so on the next frame). It passed 3/3 against live, and the cause was reproduced (unmarked immediately, marked 100 ms later). The test now waits one frame (shipped with PR #37). Not a site defect.
+
+**PR #37 (phone fill-in lines, cache v20), live at 04:39 UTC:**
+- on screens 480 px wide and narrower, the printable fill-in labels wrap and their writing lines stay on screen. Before, they were cut off at the right edge in 25 of 36 sections at 320 px (WCAG 1.4.10), and live now shows 0 of 36;
+- tablet and desktop widths are pixel-identical to before;
+- a new `handoff-test` check loads all 36 sections at 320 px. It failed on live v18 and passes on live v20;
+- no IndexNow run: only CSS and the service worker changed, with no page HTML or sitemap change, which is correct.
+
+**Tests (local Chromium against each branch, with the live version as the upgrade base):**
+- PR #36: `run-all` all steps passed. Functional 74/74 (72 checks plus 2 upgrade checks that run when an upgrade base is given; the phase 5 note said 72/72, which is the count without the upgrade base). Handoff 50/50, rollback 8/8, launch 30/30, search 23/23, security 17/17 static and 12/12 browser, offline 8/8, accessibility tree 12/12, display modes 4/4, devices, overlap and no-flash. Upgrade v18 to v19: 9/9.
+- PR #37: `run-all` all steps passed with live v19 as the base (functional 74/74, handoff 51/51, rollback 8/8 and the rest as above). Upgrade v19 to v20: 9/9, all nine saved-data keys unchanged.
+
+**Live after both:** cache `sos-content-v20`; monitor 19 ok; `handoff-test` 51/51 against live; Lighthouse mobile 100 in every category on `#help` and `guides/help.html`.
+
+**Link check:** an independent fetch on 21 Dec 2026 loaded the CDC page (HTTP 200, title "Keep Food Safe After a Disaster or Emergency", covers power outages and floods). FoodSafety.gov returned 403 to both automated fetchers, so a person must open it once (`docs/HUMAN-CHECKS.md` step 2).
+
+**IndexNow timing (fixed after release, tooling only):** the release gate checked only the sitemap, `sw.js` and the key. A guide-only change on the same day as another release, with no cache bump, could have notified IndexNow before the new guide was served. The gate now also requires every page in the notice to be served exactly as released. A mocked check covers this; it fails with the old gate and passes with the new one.
+
+**Pat:** on 21 Dec 2026 Christopher asked to "reconcile Pat's previously communicated approval". No written record of that approval (what Pat reviewed, and when) is in the repository, the pull requests or the session history. Step 1 of `docs/HUMAN-CHECKS.md` covers wording published on 20 Dec (the Poison Help 911 line) and questions raised on 21 Dec, so its 1.5 points are recorded once Christopher confirms which of those items Pat's approval covered and its date.
+
+**Score now live: 94.5** (unchanged; see `docs/QUALITY-SCORECARD.md`). The physical phone check stays outstanding.
+
+**Rollback:** revert merge `f68809a` (back to v19), then `32e17d8` (back to v18). Rehearsed: saved data survives.
+
+### Phase 5 proposal notes (as supplied, kept for the record)
 
 - An independent link check retrieved FoodSafety.gov successfully. The USDA FSIS pantry link returned HTTP 403 in that environment; this does not prove it is broken for every visitor. The proposed branch replaces only the pantry link and its label with the relevant, accessible federal CDC emergency food-safety guidance. FoodSafety.gov and FDA links, the historical validation sources, and all substantive safety wording are unchanged.
 - The browser security test used to attempt search input while the search panel was closed and swallow the timeout. The test now opens the actual search UI, checks each input immediately for execution or injected nodes, and confirms a normal search returns results.
 - The optional rollback rehearsal expected five storage keys but seeded only four after the December 17 removal of the owned-item control. It now seeds and verifies the legacy `sos_own` key explicitly alongside checklist, contacts, medical and inventory data. The former assertion failed while the data-preservation checks passed; the corrected rehearsal passes 8/8.
 - The IndexNow notification now waits for a matching sitemap, service worker and public key. A sitemap may be byte-identical on multiple same-day releases; mocked tests cover a stale service worker and a successful retry. The dry run selects only the home and pantry URLs. No live IndexNow submission has been made by these tests.
-- Cache v19 and regenerated pantry/search metadata are prepared. Fresh local Chromium checks passed: functional 72/72, handoff 50/50 (both new pantry checks failed on the previous version), launch 30/30, static security 17/17, browser security 12/12, search 23/23, offline 8/8, accessibility tree 12/12, display modes 4/4, device/layout and no-flash; upgrade v18 to v19 passed 9/9 and the corrected rollback rehearsal passed 8/8. The deployment gate accepted live v18 and rejected unpublished v19 without sending a notification. No production changes or score increase are claimed yet. Upon explicit publication approval, check the new live links and then record the 0.25 reliability points; all other human and hosting checks remain outstanding.
+- Cache v19 and regenerated pantry/search metadata are prepared. Fresh local Chromium checks passed: functional 72/72 (74/74 with the upgrade base), handoff 50/50 (both new pantry checks failed on the previous version), launch 30/30, static security 17/17, browser security 12/12, search 23/23, offline 8/8, accessibility tree 12/12, display modes 4/4, device/layout and no-flash; upgrade v18 to v19 passed 9/9 and the corrected rollback rehearsal passed 8/8. The deployment gate accepted live v18 and rejected unpublished v19 without sending a notification. No production changes or score increase are claimed yet. Upon explicit publication approval, check the new live links and then record the 0.25 reliability points; all other human and hosting checks remain outstanding.
 - Domain migration planning: existing draft PR #11 contains encrypted local backup and restore work but is not mergeable on current main. Reconcile and retest that existing implementation before any domain migration. No domain purchase, hosting or account change is authorized by this note.
 
 ## Quality program phase 4 published, 21 Dec 2026 (PR #34, merge `96d2981`)
