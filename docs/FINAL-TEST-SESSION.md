@@ -14,7 +14,9 @@ This is the one remaining hands-on session for SOS. Everything else is automated
 
 ## Part 0. Set up the computer (about 30 minutes, once)
 
-**0A. Local HTTPS for the unpublished backup feature (all computers).** Phones allow encryption only on HTTPS, so the branch is served over HTTPS with a certificate the phones trust.
+**0A. Website testing: no setup needed.** Use the temporary HTTPS test site. Its link is posted on PR #39, and `docs/PR39-TEST-CHECKLIST.md` (part A) is the simplified website checklist for Christopher and Pat. The local-HTTPS steps below are only a fallback if the test site cannot be started.
+
+**0A (fallback). Local HTTPS for the unpublished backup feature (all computers).** Phones allow encryption only on HTTPS, so the branch is served over HTTPS with a certificate the phones trust.
 1. Install Node.js 24 and [mkcert](https://github.com/FiloSottile/mkcert) (Mac: `brew install mkcert`).
 2. Get the branch:
    ```bash
@@ -79,7 +81,7 @@ Use the **published** site: https://geargaragedoor-sys.github.io/SOS-Emergency-S
 
 ## Part 3. Backup and restore: PR #39, unpublished (about 75 minutes)
 
-**Platforms:** **W** = website from part 0A in the phone browser (Safari on iPhone, Chrome on Android), **A** = Android app (0B), **I** = iOS app (0C). Run each case on every platform listed.
+**Platforms:** **W** = website on the temporary test site (or the part 0A fallback) in the phone browser (Safari on iPhone, Chrome on Android), **A** = Android app (0B), **I** = iOS app (0C). Run each case on every platform listed.
 
 **Test data** (enter the same on every first device):
 
@@ -97,7 +99,7 @@ Before each restore case, screenshot Contacts, Medical and Inventory ("before").
 
 | ID | Platforms | Steps | Pass when |
 | --- | --- | --- | --- |
-| B-00 | W | Open the backup page over plain `http://<computer-ip>:8080/` (run `python3 -m http.server 8080` alongside) | A clear message says encrypted files cannot be made here; nothing changes |
+| B-00 | W | Optional, fallback setup only: open the backup page over plain `http://<computer-ip>:8080/` (run `python3 -m http.server 8080` alongside) | A clear message says encrypted files cannot be made here; nothing changes |
 | B-01 | W A I | Planning tools → "Back up or move my information" | Shows 2 contacts, 1 inventory note, medical form filled in |
 | B-02 | W A I | Save with passphrase A. **Time it** from tap to message | Done in under 10 seconds. Record the seconds |
 | B-03 | W | After B-02 | iPhone: the download or Files prompt appears; Android: the file is in Downloads. The message names the file |

@@ -4,6 +4,37 @@
 
 _Last updated: 22 Dec 2026 (PR #40 published as v21; PR #39 is v22 and PR #43 is v23, both awaiting approval)._
 
+## 22 Dec 2026: temporary HTTPS test site for PR #39
+
+**What it is.** Branch `preview/pr39-testing` (PR #39 plus a test-site workflow) runs a GitHub Actions job that:
+- serves the branch's published files through a free Cloudflare quick tunnel (no account, no cost) at a random `https://*.trycloudflare.com` address;
+- adds a test banner and `noindex` to every page, and a `robots.txt` that keeps crawlers out;
+- adds a fictional sample backup and test-data page (`tools/preview/`);
+- checks everything end to end over the public HTTPS address before posting the link on PR #39;
+- stops after about 4 hours. "Re-run all jobs" in Actions starts it again.
+
+Phones need no certificate and no computer setup.
+
+**Why this and not the alternatives:**
+- A second GitHub Pages site under the same account would share production's origin (`geargaragedoor-sys.github.io`), and with it the saved data and offline caches.
+- Claude artifacts block downloads, confirmation dialogs and service workers.
+- The connected Railway token belongs to StrideHawk's project and would mix the projects and could cost money.
+- Supabase Storage serves HTML as plain text.
+- A new free GitHub organisation would give a permanent separate origin, but only the owner can create one.
+
+**Safety:**
+- runs only on the preview branch; nothing on `main`, GitHub Pages or production changes;
+- separate origin, so no shared storage or cache;
+- only published files are served (internal files return 404);
+- cloudflared is installed from Cloudflare's signed apt repository;
+- fictional data only.
+
+**Checked:**
+- locally, the test copy passes the 8 end-to-end checks and the 22 phone-journey checks;
+- first run (22 Dec, 23:00 UTC): the job's HTTPS check passed and the link was posted on PR #39.
+
+**Checklist:** `docs/PR39-TEST-CHECKLIST.md`. Part A is website testing on phones (Christopher and Pat); part B, the native apps, still needs a computer, the owner's SDK licence acceptance and Xcode.
+
 ## 22 Dec 2026: one final testing session; USFA oxygen source
 
 - **One final session.** Every remaining hands-on check is now in `docs/FINAL-TEST-SESSION.md`, with one results sheet: real phones, screen reader, the PR #39 backup test on physical devices, and Search Console and Bing.
