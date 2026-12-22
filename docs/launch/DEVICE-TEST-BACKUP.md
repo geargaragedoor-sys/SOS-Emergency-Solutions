@@ -1,8 +1,22 @@
 # Physical device test package: encrypted backup and restore
 
-**Status: not run.** Every backup test so far was automated browser testing in Chromium on Linux, and the Android and iOS file and share plugins were **simulated**. This package is for a person testing on real phones. A result is valid only when it is recorded in `DEVICE-TEST-BACKUP-RESULTS.csv` with the device, OS version, build, date and tester.
+**Status of the person-run test: not run.** All backup testing so far is automated, in Chromium on Linux. The Android and iOS file and share plugins are **simulated**. This package is for a person testing on real phones. A result is valid only when it is recorded in `DEVICE-TEST-BACKUP-RESULTS.csv` with the device, OS version, build, date and tester.
 
-**Build under test:** branch `feature/encrypted-backup` (PR #11). It is **unpublished**: do not merge it, deploy it or send it to a store in order to test it.
+**Build under test:** branch `feature/encrypted-backup-v21` (PR #39, cache v22; it replaces PR #11). It is **unpublished**: do not merge it, deploy it or send it to a store in order to test it. The website version can be tested on a phone only after publication, or from a computer on the same network serving the branch.
+
+## Automated phone emulation (done 22 Dec 2026)
+`tools/qa/backup-device-test.cjs` is part of `run-all`: **22/22 passed**. It runs the full "move to a new phone" journey with each phone's screen size, touch input and user agent, in Chromium:
+- iPhone 13 → Pixel 7, and Pixel 7 → iPhone SE (320 px wide);
+- phone A enters contacts, the medical form, inventory and a checklist tick by tapping, has the two keys kept from earlier versions, and uses largest text and high contrast;
+- the backup page fits the screen, every control is at least 24 px, every field is labelled, and axe finds no WCAG 2.2 A/AA issue;
+- the encrypted file contains none of the entered text;
+- phone B, which already has its own entry, restores **offline**; the confirmation names what will be replaced, and all nine saved keys then match phone A exactly, also after an offline reload;
+- phone B backs up again and phone A, cleared, restores it: all nine keys identical to the start;
+- nothing is sent anywhere, and there are no browser errors.
+
+When one older key's restore is broken on purpose, the test fails 4 checks, so it does catch data loss. Also passed against live v21: upgrade with saved data 9/9, rollback 8/8, backup 43/43.
+
+**What emulation cannot show, so a person must check it:** real Safari (WebKit) and the iPhone Files app, Android's download and file picker, the app versions' share sheet and private storage, and very slow or low-memory phones (600,000 key-derivation rounds take longer there). Sections 2 onward cover these.
 
 ## 1. What is needed (owner)
 | Need | Why | Cost |
