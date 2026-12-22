@@ -4,6 +4,13 @@
 
 _Last updated: 22 Dec 2026 (PR #40 published as v21; PR #39 is v22 and PR #43 is v23, both awaiting approval)._
 
+## 22 Dec 2026: one final testing session; USFA oxygen source
+
+- **One final session.** Every remaining hands-on check is now in `docs/FINAL-TEST-SESSION.md`, with one results sheet: real phones, screen reader, the PR #39 backup test on physical devices, and Search Console and Bing.
+  - Encryption needs HTTPS, so phones load the unpublished branch from the owner's computer through the new `tools/qa/serve-https.mjs` and a free mkcert certificate. Checked here: the page counts as secure, encryption is available, the backup downloads, and `.git` and `../` paths are refused.
+  - **PR #39 stays unpublished until the physical-device results are in.**
+- **PR #43:** USFA Pictograph 45 ("Never use a candle, match, lighter or other open flame near medical oxygen"), supplied by Christopher and opened 22 Dec 2026, now supports the candle warning together with FDA. The register entry moved from partly verified to consistent: 37 consistent, 5 partly verified, 3 professional review, 3 corrected. Licensed professional sign-off is still required before publication.
+
 ## 22 Dec 2026: PR #40 published (v21)
 
 Christopher approved PR #40 first. It went live as cache v21 at merge `e3a7b5c`. Verification on production:
