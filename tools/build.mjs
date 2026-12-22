@@ -14,9 +14,9 @@ import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
-const PRIVACY_UPDATED = "December 13, 2026";
+const PRIVACY_UPDATED = "December 22, 2026";
 const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
-const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepared", "resources"]);
+const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "backup", "prepared", "resources"]);
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -236,6 +236,7 @@ const privacyBody = `<h1>Privacy</h1>
 <p>Checklist ticks, emergency contacts, the medical information form, your inventory, the water calculator and your display settings are saved only in your browser's storage on your own device (or inside the app on your phone or tablet). They are not sent to SOS Emergency Solutions or anyone else, and we cannot see them.</p>
 <ul><li>Anyone who can open your device and browser can read them. Avoid shared computers for medical details.</li>
 <li>Clearing your browser data, or uninstalling the app, deletes them. Print a copy if you need one. The medical form also has an Erase button.</li>
+<li>You can save an encrypted backup file on the Back Up or Move page. It is locked with a passphrase you choose (AES-256 encryption) and goes only where you save it. We never receive the file or the passphrase and cannot recover a forgotten passphrase.</li>
 <li>The Android app turns off Google backup and device-to-device transfer for this information. On iPhone and iPad, your own iCloud or computer backup may include it if you have backups turned on.</li>
 <li>Printing or sharing a page is your choice and goes where you send it.</li></ul>
 <h2>Visitor statistics</h2>

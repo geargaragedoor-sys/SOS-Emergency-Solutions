@@ -445,7 +445,7 @@
       return (
         '<div class="checklist-item spread"><div><strong>' + escapeHtml(c.name) + "</strong><br>" +
         escapeHtml(c.phone) + (c.note ? " · " + escapeHtml(c.note) : "") +
-        "</div><button type=\"button\" class=\"secondary\" data-del-contact=\"" + c.id + "\">Remove</button></div>"
+        "</div><button type=\"button\" class=\"secondary\" data-del-contact=\"" + escapeHtml(String(c.id)) + "\">Remove</button></div>"
       );
     }).join("") : '<p class="muted">No contacts yet.</p>';
     return (
@@ -456,7 +456,8 @@
       '<button type="button" class="primary" id="addContact">Add contact</button>' +
       '<div id="clist">' + rows + "</div>" +
       '<button type="button" class="secondary print-btn">Print contacts</button>' +
-      '<p class="muted">Test offline by using airplane mode. A saved number does not guarantee the call will connect. Lock-screen medical ID, if you use it, can be seen by anyone holding the phone.</p></div>'
+      '<p class="muted">Test offline by using airplane mode. A saved number does not guarantee the call will connect. Lock-screen medical ID, if you use it, can be seen by anyone holding the phone.</p>' +
+      '<p class="muted">New phone or computer? <a href="#backup">Back up or move your information</a> with an encrypted file.</p></div>'
     );
   }
 
@@ -482,14 +483,15 @@
       inputs +
       '<button type="button" class="primary" id="saveMed">Save on this device</button> ' +
       '<button type="button" class="secondary print-btn">Print form</button> ' +
-      '<button type="button" class="secondary" id="clearMed">Erase this form</button></div>'
+      '<button type="button" class="secondary" id="clearMed">Erase this form</button>' +
+      '<p class="muted">New phone or computer? <a href="#backup">Back up or move your information</a> with an encrypted file.</p></div>'
     );
   }
 
   function renderInventory() {
     const rows = inventory.length ? inventory.map(function (item) {
       return '<div class="checklist-item spread"><span>' + escapeHtml(item.name) +
-        '</span><button type="button" class="secondary" data-del-inv="' + item.id + '">Remove</button></div>';
+        '</span><button type="button" class="secondary" data-del-inv="' + escapeHtml(String(item.id)) + '">Remove</button></div>';
     }).join("") : '<p class="muted">No extra notes yet.</p>';
     return (
       '<div class="card"><p class="muted">Use product cards for catalog items. Use this list for anything else you want to remember.</p>' +
@@ -497,6 +499,184 @@
       '<button type="button" class="primary" id="addInv">Add item</button><div id="inv-list">' + rows + "</div></div>"
     );
   }
+
+  function renderBackup() {
+    if (!window.SOS_BACKUP || !window.SOS_BACKUP.available()) {
+      return '<div class="card"><div class="warning">This browser cannot make encrypted backup files here. Use Print on the Contacts and Medical Form pages instead.</div></div>';
+    }
+    const medCount = Object.keys(medical).filter(function (k) { return medical[k]; }).length;
+    const tickCount = Object.keys(checks).filter(function (k) { return checks[k]; }).length;
+    return (
+      '<div class="card"><h3>What is saved on this device now</h3>' +
+      '<ul class="plain"><li>' + contacts.length + " contact" + (contacts.length === 1 ? "" : "s") + "</li><li>" +
+      (medCount ? "Medical form: " + medCount + " field" + (medCount === 1 ? "" : "s") + " filled in" : "Medical form: empty") + "</li><li>" +
+      inventory.length + " inventory note" + (inventory.length === 1 ? "" : "s") + "</li><li>" +
+      tickCount + " checklist tick" + (tickCount === 1 ? "" : "s") + "</li></ul></div>" +
+      '<div class="card"><h3>Save an encrypted backup file</h3>' +
+      '<div class="warning">The file is locked with a passphrase you choose. SOS never receives the file or the passphrase and cannot recover a forgotten passphrase. Keep the file and the passphrase in different places.</div>' +
+      '<label>Passphrase (at least ' + window.SOS_BACKUP.MIN_PASS + ' characters; a few unrelated words are easiest to remember) <input id="bkPass" type="password" autocomplete="new-password" spellcheck="false"></label>' +
+      '<label>Type the passphrase again <input id="bkPass2" type="password" autocomplete="new-password" spellcheck="false"></label>' +
+      '<button type="button" class="primary" id="bkSave">Save encrypted backup file</button>' +
+      '<p id="bkSaveStatus" role="status" aria-live="polite"></p></div>' +
+      '<div class="card"><h3>Restore from a backup file</h3>' +
+      '<p class="muted">Restoring replaces the contacts, medical form, inventory, checklist ticks and display settings on this device with the ones in the file. You will be asked to confirm first.</p>' +
+      '<label>Backup file <input id="bkFile" type="file" accept=".json,application/json"></label>' +
+      '<label>Passphrase for that file <input id="bkOpenPass" type="password" autocomplete="current-password" spellcheck="false"></label>' +
+      '<button type="button" class="primary" id="bkRestore">Restore from this file</button>' +
+      '<p id="bkRestoreStatus" role="status" aria-live="polite"></p></div>'
+    );
+  }
+
+  function backupStatus(id, text, ok) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.className = ok === true ? "tip" : ok === false ? "warning" : "muted";
+  }
+
+  // Raw stored text for a key, or undefined. Used so that keys this version no longer edits
+  // (sos_own from the earlier "I have this" buttons, sos_water from the earlier calculator) travel
+  // in the backup unchanged instead of being lost.
+  function rawGet(k) {
+    try { const v = memoryMode ? memory[k] : localStorage.getItem(k); return v === null || v === undefined ? undefined : v; } catch (e) { return undefined; }
+  }
+
+  function backupEntries() {
+    const out = { sos_check: JSON.stringify(checks), sos_c: JSON.stringify(contacts), sos_inv: JSON.stringify(inventory), sos_med: JSON.stringify(medical) };
+    ["sos_own", "sos_water", "sos_large", "sos_textsize", "sos_contrast"].forEach(function (k) {
+      const v = rawGet(k);
+      if (v !== undefined) out[k] = v;
+    });
+    return out;
+  }
+
+  // Removes encrypted backup copies the app left in its private cache after earlier shares.
+  function clearCachedBackups() {
+    const fsys = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Filesystem;
+    if (!fsys || typeof fsys.readdir !== "function" || typeof fsys.deleteFile !== "function") return Promise.resolve();
+    return Promise.resolve().then(function () { return fsys.readdir({ path: "", directory: "CACHE" }); })
+      .then(function (res) {
+        const names = ((res && res.files) || []).map(function (f) { return typeof f === "string" ? f : f && f.name; })
+          .filter(function (n) { return typeof n === "string" && /^sos-backup-[\d-]+\.json$/.test(n); });
+        return Promise.all(names.map(function (n) { return Promise.resolve(fsys.deleteFile({ path: n, directory: "CACHE" })).catch(function () {}); }));
+      }).catch(function () {});
+  }
+
+  function deliverBackup(text, name) {
+    const cap = window.Capacitor;
+    const plugins = cap && cap.Plugins;
+    if (cap && plugins && plugins.Filesystem && plugins.Share) {
+      // In the Android and iOS apps: write to the app's private cache, then open the system share sheet.
+      const removeCopy = function () {
+        if (typeof plugins.Filesystem.deleteFile !== "function") return Promise.resolve();
+        return Promise.resolve().then(function () { return plugins.Filesystem.deleteFile({ path: name, directory: "CACHE" }); }).catch(function () {});
+      };
+      // After a share, the receiving app may still be reading the file, so it is kept until the next save
+      // or the next start of the app (clearCachedBackups). A cancelled share deletes it at once.
+      return clearCachedBackups()
+        .then(function () { return plugins.Filesystem.writeFile({ path: name, data: text, directory: "CACHE", encoding: "utf8" }); })
+        .then(function (res) { return plugins.Share.share({ title: name, url: res.uri, dialogTitle: "Save your SOS backup" }); })
+        .then(function () { return "Choose where to keep the file in the window that opened. Then delete any copy you do not need."; },
+          function (e) {
+            return removeCopy().then(function () {
+              const cancelled = /cancel/i.test(String(e && (e.message || e.code || e)));
+              throw new Error(cancelled ? "Saving was cancelled. No backup file was kept." : "The backup file could not be shared. Nothing was changed.");
+            });
+          });
+    }
+    if (cap) return Promise.reject(new Error("Saving files is not available in this version of the app yet. Use Print instead."));
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    return Promise.resolve("Backup file " + name + " was created. Your browser saves it to your Downloads folder, or asks you where to save it.");
+  }
+
+  function saveBackup() {
+    const p1 = document.getElementById("bkPass"); const p2 = document.getElementById("bkPass2"); const btn = document.getElementById("bkSave");
+    if (p1.value.length < window.SOS_BACKUP.MIN_PASS) return backupStatus("bkSaveStatus", "Use a passphrase of at least " + window.SOS_BACKUP.MIN_PASS + " characters.", false);
+    if (p1.value !== p2.value) return backupStatus("bkSaveStatus", "The two passphrases do not match. Nothing was saved.", false);
+    btn.disabled = true; backupStatus("bkSaveStatus", "Encrypting. This takes a few seconds…");
+    const name = "sos-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    window.SOS_BACKUP.encrypt(backupEntries(), p1.value)
+      .then(function (text) { return deliverBackup(text, name); })
+      .then(function (msg) { p1.value = ""; p2.value = ""; backupStatus("bkSaveStatus", msg, true); })
+      .catch(function (e) { p1.value = ""; p2.value = ""; backupStatus("bkSaveStatus", (e && e.message) || "The backup could not be made. Nothing was changed.", false); })
+      .then(function () { btn.disabled = false; });
+  }
+
+  // Writes every key or none. Returns { ok } on success, or { ok: false, intact } where intact says
+  // whether every earlier value was verified to be back in place.
+  function writeAll(values) {
+    const keys = Object.keys(values);
+    if (memoryMode) { keys.forEach(function (k) { memory[k] = JSON.stringify(values[k]); }); showStorageNotice(); return { ok: true }; }
+    const before = {};
+    try {
+      keys.forEach(function (k) { before[k] = localStorage.getItem(k); });
+    } catch (x) {
+      return { ok: false, intact: true }; // nothing was written yet
+    }
+    const written = [];
+    try {
+      keys.forEach(function (k) { localStorage.setItem(k, JSON.stringify(values[k])); written.push(k); });
+      return { ok: true };
+    } catch (x) {
+      // Undo only what was written: first remove those keys (newest first) to free space,
+      // then put the earlier values back. They fitted before, so they fit again.
+      written.slice().reverse().forEach(function (k) { try { localStorage.removeItem(k); } catch (y) {} });
+      written.forEach(function (k) { try { if (before[k] !== null) localStorage.setItem(k, before[k]); } catch (y) {} });
+      let intact = true;
+      try { keys.forEach(function (k) { if (localStorage.getItem(k) !== before[k]) intact = false; }); } catch (y) { intact = false; }
+      return { ok: false, intact: intact };
+    }
+  }
+
+  function restoreBackup() {
+    const fileEl = document.getElementById("bkFile"); const pass = document.getElementById("bkOpenPass"); const btn = document.getElementById("bkRestore");
+    const file = fileEl.files && fileEl.files[0];
+    if (!file) return backupStatus("bkRestoreStatus", "Choose the backup file first.", false);
+    if (file.size > 5 * 1024 * 1024) return backupStatus("bkRestoreStatus", "This file is too large to be an SOS backup. Nothing was changed.", false);
+    btn.disabled = true; backupStatus("bkRestoreStatus", "Unlocking the file. This takes a few seconds…");
+    file.text().then(function (text) { return window.SOS_BACKUP.decrypt(text, pass.value); })
+      .then(function (res) {
+        const e = res.entries; const get = function (k, d) { try { return e[k] ? JSON.parse(e[k]) : d; } catch (x) { return d; } };
+        const c = get("sos_c", []); const inv = get("sos_inv", []); const med = get("sos_med", {});
+        const when = res.created ? " made on " + res.created.slice(0, 10) : "";
+        const summary = c.length + " contact(s), " + inv.length + " inventory note(s), medical form " + (Object.keys(med).some(function (k) { return med[k]; }) ? "filled in" : "empty");
+        if (!window.confirm("Replace the information on this device with the backup" + when + " (" + summary + ")? What is on this device now will be overwritten. This cannot be undone.")) {
+          pass.value = "";
+          backupStatus("bkRestoreStatus", "Restore cancelled. Nothing on this device was changed.");
+          return;
+        }
+        const next = { sos_check: get("sos_check", {}), sos_c: c, sos_inv: inv, sos_med: med };
+        // Keys this version no longer edits are restored exactly as the file holds them.
+        if (e.sos_own) next.sos_own = get("sos_own", {});
+        if (e.sos_water) next.sos_water = get("sos_water", {});
+        // Older versions saved only sos_large; it still sets the text size.
+        const size = e.sos_textsize ? Math.max(0, Math.min(2, Number(get("sos_textsize", 0)) || 0)) : (e.sos_large ? (get("sos_large", false) ? 1 : 0) : null);
+        if (size !== null) { next.sos_textsize = size; next.sos_large = size >= 1; }
+        if (e.sos_contrast) next.sos_contrast = !!get("sos_contrast", false);
+        const result = writeAll(next);
+        if (!result.ok) {
+          pass.value = "";
+          backupStatus("bkRestoreStatus", result.intact
+            ? "This device could not save the backup (storage is full or blocked). Nothing on this device was changed."
+            : "This device could not save the backup, and some earlier information may not have been put back. Your information as it was is still on this page: before closing it, use \u201cSave an encrypted backup file\u201d above, then free up storage and try again.", false);
+          return;
+        }
+        checks = next.sos_check; contacts = c; inventory = inv; medical = med;
+        askPersistentStorage();
+        if (size !== null) setTextSize(size);
+        if (e.sos_contrast) setContrast(next.sos_contrast);
+        pass.value = "";
+        show("backup");
+        backupStatus("bkRestoreStatus", "Restored" + when + ": " + summary + ". It is now saved on this device" + (memoryMode ? " for this visit only, because this browser is not keeping saved data" : "") + ".", true);
+      })
+      .catch(function (e) { pass.value = ""; backupStatus("bkRestoreStatus", (e && e.message) || "The file could not be opened. Nothing on this device was changed.", false); })
+      .then(function () { const b = document.getElementById("bkRestore"); if (b) b.disabled = false; });
+  }
+
 
   function renderSection(section) {
     if (section.kind === "home") return renderHome();
@@ -512,6 +692,7 @@
     if (section.kind === "contacts") return body + renderContacts();
     if (section.kind === "medical") return body + renderMedical();
     if (section.kind === "inventory") return body + renderInventory();
+    if (section.kind === "backup") return body + renderBackup();
     const label = section.id === "sos14" ? "14-item go-bag checklist" : "Start here";
     const blocks = section.blocks || [];
     const simplifiedGuide = (section.menu === "Modules" || section.menu === "Who it's for" ||
@@ -568,7 +749,7 @@
   const MENU_GROUPS = [
     { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["firstbin", "First Response Bin"], ["checklist", "Overall Checklist"], ["sos15", "Budget Kits ($25 to $200)"]] },
     { label: "Who it's for", items: [["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
-    { label: "Planning tools, saved on this device", items: [["checklist", "My checklists"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] },
+    { label: "Planning tools, saved on this device", items: [["checklist", "My checklists"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"], ["backup", "Back up or move my information"]] },
     { label: "Resources", items: [["resources", "All resources"], ["help", "Emergency Help & Resources"], ["pantry", "Emergency Pantry"], ["sos16", "Specialty kits"]] },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]] },
     { label: "Guides", menu: "Modules" },
@@ -878,6 +1059,10 @@
         inventory = inventory.filter(function (item) { return item.id !== id; });
         persist();
         show("inventory");
+      } else if (t.id === "bkSave") {
+        saveBackup();
+      } else if (t.id === "bkRestore") {
+        restoreBackup();
       } else if (t.id === "saveMed") {
         saveMedical();
       } else if (t.id === "clearMed") {
@@ -966,7 +1151,27 @@
     foot.appendChild(div);
   }
 
+  // Another tab changed saved information (for example a restore): reload it here, so this tab
+  // does not later save its older copy over the newer one.
+  function reloadState() {
+    checks = safeGet("sos_check", {}); contacts = safeGet("sos_c", []);
+    inventory = safeGet("sos_inv", []); medical = safeGet("sos_med", {});
+    const large = safeGet("sos_large", false);
+    setTextSize(safeGet("sos_textsize", large ? 1 : 0));
+    setContrast(safeGet("sos_contrast", false));
+  }
+  window.addEventListener("storage", function (e) {
+    if (memoryMode || (e.key !== null && !/^sos_/.test(e.key))) return;
+    reloadState();
+    const a = document.activeElement;
+    if (a && (a.tagName === "TEXTAREA" || a.tagName === "SELECT" || (a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "radio"))) return;
+    const y = window.scrollY;
+    show(location.hash.replace("#", "") || "home");
+    window.scrollTo(0, y);
+  });
+
   document.addEventListener("DOMContentLoaded", function () {
+    clearCachedBackups();
     renderNav();
     bind();
     if (memoryMode) showStorageNotice();

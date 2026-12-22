@@ -27,6 +27,8 @@ const steps = [
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
+  ["encrypted backup and restore", ["tools/qa/backup-test.cjs"]],
+  ["backup and restore on phones (new-phone journey, offline, round trip)", ["tools/qa/backup-device-test.cjs"]],
   ["search engine and AI discovery", ["tools/qa/seo-test.mjs"]],
   ["safety register quotes the current site wording", ["tools/validation/register-check.mjs"]],
   ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
