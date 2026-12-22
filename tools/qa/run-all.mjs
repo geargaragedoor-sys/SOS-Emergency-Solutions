@@ -29,6 +29,7 @@ const steps = [
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
   ["encrypted backup and restore", ["tools/qa/backup-test.cjs"]],
   ["search engine and AI discovery", ["tools/qa/seo-test.mjs"]],
+  ["safety register quotes the current site wording", ["tools/validation/register-check.mjs"]],
   ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
   ["security regression (browser)", ["tools/qa/security-test.cjs"]],
   ["header overlap", ["tools/qa/overlap.cjs"]],
