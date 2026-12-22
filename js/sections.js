@@ -890,6 +890,7 @@
       { type: "warn", text: "Call 911 immediately for trouble breathing, chest pain, stroke symptoms, severe bleeding, or suspected hypothermia or heat stroke. Seek help right away during an outage." },
       { type: "list", title: "Basic first aid", items: [
         "Gather supplies you already use, such as bandages, sterile gauze, medical tape, gloves, saline wound wash, and scissors.",
+        "Do not use sterile supplies if the packaging is wet or damaged, and do not reuse items made for single use.",
         "Babies & littles: Keep a thermometer, each child’s current medicines, a properly marked dosing syringe, and written allergy and dosing instructions together at home and in the go bag."
       ] },
       { type: "group", title: "Basic first aid kit", compact: true, productIds: ["MD-KIT"] },
@@ -902,11 +903,18 @@
       { type: "p", text: "Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range. CDC advises discarding medicines that require refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it only until a replacement is available and contact a pharmacist right away." },
       { type: "links", items: [{ label: "Refrigerated medicines during an outage (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/refrigerated-drugs.html" }] },
       { type: "h", text: "Monitoring devices" },
-      { type: "p", text: "Keep matching spare batteries for the thermometers, blood pressure cuffs, glucose meters, or pulse oximeters you use. Store test strips according to package directions, away from temperature extremes." },
+      { type: "p", text: "Keep matching spare batteries for the thermometers, blood pressure cuffs, glucose meters, or pulse oximeters you use. Store test strips according to package directions, away from temperature extremes. Heat and humidity can damage glucose meters and test strips and make results inaccurate, so follow the package insert and run a quality-control check if they got hot or damp." },
       { type: "h", text: "Essential powered equipment" },
       { type: "p", text: "Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier. Keep spare glasses and hearing-aid batteries near your bed." },
-      { type: "p", text: "Talk to your medical provider about a power outage plan for powered medical devices and refrigerated medicines. Tell your electric utility about power-dependent equipment and ask about its outage programs." },
-      { type: "p", text: "Oxygen safety: Make a backup oxygen plan with your supplier. Keep oxygen away from flames and heat, use approved power connections, and move to a powered location before backup power runs out." },
+      { type: "p", text: "Talk to your medical provider about a power outage plan for powered medical devices and refrigerated medicines. Tell your electric company and fire department that you have a medical device that needs power." },
+      { type: "list", title: "Powered devices during and after an outage", items: [
+        "If you depend on a device to stay alive and cannot keep it running, call 911 right away.",
+        "Check your device instructions, or call your supplier or manufacturer, to find out whether it can run on batteries or a generator. Keep any generator outdoors, never in a home, basement, or garage, even with doors or windows open.",
+        "Before plugging in, check for water. Do not plug in a cord or device that is wet.",
+        "When the power comes back, check that the device settings have not changed. Many devices reset to their default settings when the power goes out."
+      ] },
+      { type: "p", text: "Oxygen safety: Make a backup oxygen plan with your supplier. Keep oxygen away from flames and heat, use approved power connections, and move to a powered location before backup power runs out. When oxygen is in use, use battery-powered flashlights or lanterns, never candles, gas lights, or torches." },
+      { type: "links", items: [{ label: "Medical devices during power outages and disasters (FDA)", url: "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters" }] },
       { type: "h", text: "Written medical information" },
       { type: "p", text: "Keep a large-print paper copy at home, a wallet card, and a protected offline copy on your phone. Test the copy in airplane mode with Wi-Fi off. Include medications, doses, allergies, conditions, clinician-directed device settings, doctors, pharmacy, insurance, and emergency contacts. Share only with people you trust. The app’s Medical Information and Emergency Contacts entries stay on this device." },
       { type: "xref", items: [["medical", "Medical Information Form"], ["contacts", "Emergency Contacts"]] },
