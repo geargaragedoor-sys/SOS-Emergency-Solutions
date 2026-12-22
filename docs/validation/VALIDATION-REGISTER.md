@@ -8,9 +8,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-001 · Generators / carbon monoxide · Critical
 
-> Use compatible chargers and listed equipment. Follow rated loads. Stop using swollen, damaged, or overheating batteries. Keep charging away from bedding and exits. Generators belong outdoors, at least 20 feet from buildings and openings, with the exhaust pointed away. Never in a garage. Never on an apartment balcony.
+> Use generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away. Keep generators out of apartments, basements, garages, and off balconies.
 
-- Where: section:sos17 (inventory C-34289b3c)
+- Where: section:sos17 (inventory C-63820c70)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC and CPSC: outdoors only, at least 20 feet from windows, doors and vents; never in a home, garage or carport.
 - Sources: [CDC, Use a Generator Safely](https://www.cdc.gov/natural-disasters/psa-toolkit/use-a-generator-safely.html); [CDC, Carbon Monoxide Danger infographic](https://www.cdc.gov/nceh/multimedia/infographics/carbon_monoxide_danger.html); [CPSC, What to Know: Generators (2022)](https://cpsc.gov/s3fs-public/468-WhattoKnowGenerators_2022.pdf)
@@ -18,9 +18,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-002 · Fuel-burning devices indoors · Critical
 
-> Fuel-burning heaters: no product and no purchase link until an indoor-use listing, the instructions, the building rules, and the ventilation requirements are verified for that exact heater. Never use outdoor heaters, grills, ovens, candles, or improvised flame heaters to warm a room. Never run combustion equipment while you sleep or inside a tent. See Safety First (SOS-17).
+> Fire and carbon monoxide: Keep generators, grills, camp stoves, and outdoor heaters outside. Use battery lights and keep ovens off for heating. Keep fuel-burning equipment out of tents and turn it off before sleeping. If a CO alarm sounds, get outside and call 911.
 
-- Where: section:sos05 (inventory C-7fbe2fd0)
+- Where: section:sos05 (inventory C-9449c0b2)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC: never use a gas range or oven to heat a home; never use a charcoal grill, camp stove or generator indoors. EPA notes vented appliances whose vent needs no power can be used to cook; the site is stricter, which is acceptable.
 - Sources: [CDC, Avoiding Carbon Monoxide Poisoning](https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html); [CDC, What to Do to Protect Yourself During a Power Outage](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html); [EPA, Power Outages and Indoor Air Quality](https://epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq)
@@ -28,9 +28,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-003 · Combustion in tents · Critical
 
-> Shelter around — a substantial double-wall cold-weather tent only after you verify it. Never seal vents. Never use a flame or heater inside any tent.
+> Do not use a fuel heater or flame inside any tent or bag shelter. Easy zippers matter if hand strength is limited.
 
-- Where: section:sos05 (inventory C-759b5322)
+- Where: product:WM-BAG (inventory C-57ad8f4b)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC: never use a charcoal grill, hibachi, lantern or portable camping stove inside a home, tent or camper.
 - Sources: [CDC, Avoiding Carbon Monoxide Poisoning](https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html)
@@ -38,19 +38,19 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-004 · Combustion in vehicles · Critical
 
-> Silver mylar blankets and bivy sacks are separate. Never use candles or fuel-burning heaters in a vehicle.
+> Warm the body, not the whole vehicle. Insulate underneath and on top with a coat, blanket, or sleeping bag. Keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.
 
-- Where: section:sos12 (inventory C-c0364412)
+- Where: section:sos12 (inventory C-dd5af026)
 - Status: **Partially verified**. Correction: Open.
-- Notes: The CDC text retrieved names homes, tents and campers, not cars. The vehicle rule is a reasonable extension; confirm wording with a fire-safety reviewer.
+- Notes: The CDC text retrieved names homes, tents and campers, not cars. The vehicle rule is a reasonable extension; confirm wording with a fire-safety reviewer. Wording on the live site since 17 Dec 2026 (was: never use candles or fuel-burning heaters in a vehicle); same meaning, same CDC basis.
 - Sources: [CDC, Avoiding Carbon Monoxide Poisoning](https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html)
 - Professional review: Fire safety; EMS
 
 ## VR-005 · Carbon monoxide alarms · Critical
 
-> Install listed residential carbon monoxide alarms with battery backup, following the manufacturer, on each level and outside sleeping areas. Test them. Replace them at end of life. A digital alarm may not show low readings. A supplemental continuous meter can show changes. Look for documented accuracy, 1 ppm resolution, and continuous operation. It never replaces an alarm, and it never proves that burning fuel indoors is safe.
+> Working smoke alarms and carbon monoxide alarms with fresh battery backup
 
-- Where: section:sos17 (inventory C-66db4697)
+- Where: section:sos01 (inventory C-bfabad22)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Red Cross and Minnesota SFM: CO alarms outside sleeping areas and on every level. Battery backup is consistent with the site's outage focus; no source text on battery backup was retrieved.
 - Sources: [American Red Cross, Fire safety equipment](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html); [Minnesota State Fire Marshal, Smoke and CO alarm tips](https://dps.mn.gov/divisions/sfm/fire-safety/fire-safety-tips/smoke-and-carbon-monoxide-alarm-tips)
@@ -58,9 +58,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-006 · Carbon monoxide alarm sounds · Critical
 
-> If an alarm sounds: everyone out, call 911, stay out
+> If a smoke or carbon monoxide alarm sounds, get everyone outside to fresh air and call 911 from outside. Leave belongings behind and stay out until responders say it’s safe.
 
-- Where: section:sos17 (inventory C-2539d9c6)
+- Where: section:sos11 (inventory C-c35fcb90)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CPSC: get to fresh air, then call 911 or the fire department; Oregon OSFM: call from outside and stay out until responders say it is safe.
 - Sources: [CPSC, Carbon Monoxide Questions and Answers](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers); [Oregon State Fire Marshal, Carbon monoxide](https://www.oregon.gov/osfm/education/Pages/carbon-monoxide.aspx)
@@ -68,19 +68,19 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-007 · Alarms do not make equipment safe · Critical
 
-> Follow each appliance’s manual, its approved fuel, its safety listing, and local fire rules. Retailer links for fuel-burning equipment stay off until those are verified for the exact model. A carbon monoxide alarm does not make unsafe equipment safe.
+> Carbon monoxide (CO) is a poisonous gas you can’t see, smell, or taste. It can build up indoors when fuel burns. A CO alarm does not make outdoor cooking equipment safe indoors.
 
-- Where: section:sos17 (inventory C-d5bcb2db)
+- Where: section:sos04 (inventory C-be2c798f)
 - Status: **Requires professional review**. Correction: Open.
-- Notes: Safety position, not a quoted rule. CPSC says opening doors and windows or running fans is inadequate ventilation, which supports it. Fire-safety reviewer to confirm. The 'working draft' note that preceded this text was removed on validation/program.
+- Notes: Safety position, not a quoted rule. CPSC says opening doors and windows or running fans is inadequate ventilation, which supports it. Fire-safety reviewer to confirm. The 'working draft' note that preceded this text was removed on validation/program. Live wording since 17 Dec 2026 is narrower (outdoor cooking equipment indoors) and directly follows CDC/CPSC: never use grills or camp stoves indoors.
 - Sources: [CPSC, Carbon Monoxide Questions and Answers](https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers)
 - Professional review: Fire safety
 
 ## VR-008 · Smoke alarms · Critical
 
-> These are separate devices. Maintain listed smoke alarms in bedrooms, outside sleeping areas, and on each level. Test monthly. Choose a suitable residential extinguisher, keep it reachable near an exit, and learn the instructions before a fire. Fight a small fire only if you are trained and the way out is clear. Otherwise leave and call 911.
+> Listed smoke alarms in bedrooms, outside sleeping areas, and on each level, tested monthly
 
-- Where: section:sos17 (inventory C-71910c6e)
+- Where: section:sos17 (inventory C-c28cd04a)
 - Status: **Consistent**. Correction: None needed.
 - Notes: USFA and Red Cross: inside bedrooms, outside sleeping areas, every level; test monthly. Omission: the site does not say to replace alarms every 10 years (Red Cross).
 - Sources: [USFA, Smoke alarms](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/); [American Red Cross, Fire safety equipment](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/fire/fire-safety-equipment.html)
@@ -88,9 +88,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-009 · Fire extinguishers · Critical
 
-> These are separate devices. Maintain listed smoke alarms in bedrooms, outside sleeping areas, and on each level. Test monthly. Choose a suitable residential extinguisher, keep it reachable near an exit, and learn the instructions before a fire. Fight a small fire only if you are trained and the way out is clear. Otherwise leave and call 911.
+> Use an extinguisher only if you know how, the fire is small and contained, and your exit is clear. If you’re unsure, leave and call 911.
 
-- Where: section:sos17 (inventory C-71910c6e)
+- Where: section:sos17 (inventory C-7de3eeb1)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Re-checked 21 Dec 2026, source page opened: USFA says to choose a UL-listed extinguisher (multipurpose A-B-C for most home fires), keep it easy to reach, use it only if the fire is small and contained, you are physically able, safe from smoke and have a clear escape route, get training from the fire department, and otherwise alert others, leave and call 911. USFA also says young children and older adults should not use fire extinguishers; Pat to decide whether the 55+ pages should say so. Product note: Kidde plastic-handle extinguishers were recalled (CPSC 2017/2018); any extinguisher link needs a model-level recall check (see PRODUCT-AUDIT.md).
 - Sources: [USFA, Choosing and using fire extinguishers](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/fire-extinguishers/); [USFA, Smoke alarms](https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/)
@@ -98,9 +98,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-010 · Elevators in a fire · Critical
 
-> Ask management about evacuation and accessible exits. Do not rely on elevators in a fire. Plan for the walking aid, medications, pets, and essential equipment. Call emergency services if you need immediate help.
+> Know two exit routes if available. Plan for stairs during a fire unless firefighters direct otherwise, and for elevators being unavailable in a power outage.
 
-- Where: section:seniors (inventory C-abf4ca5e)
+- Where: section:sos14 (inventory C-aa64e8a6)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Ready.gov: do not use the elevator unless the fire department says it is safe. Sources were indexed copies; a current USFA page was not retrieved.
 - Sources: [Ready.gov, Home fires (Words to Know page as indexed)](https://ready.gov/ru/node/11961); [North Carolina OSFM, Home escape plan](https://www.ncosfm.gov/community-risk-reduction/fire-prevention-education/home-escape-plan)
@@ -118,9 +118,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-012 · Candles and outage lighting · Critical
 
-> Start with battery-operated lighting, then add rechargeable equipment and backup charging. Keep a hands-free headlamp within reach of your bed. Avoid candles and oil lanterns as routine outage lighting because of fire and burn risks.
+> Choose battery LEDs for routine outage lighting to reduce fire and burn risks.
 
-- Where: section:sos01 (inventory C-20dc3d7d)
+- Where: section:sos01 (inventory C-47c0560d)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Re-checked 21 Dec 2026, source page opened: USFA: use flashlights, not candles, if you have a power outage, and never use candles for emergency lighting; Red Cross: use flashlights, not candles.
 - Sources: [USFA, Candle fire safety](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/); [USFA, Severe weather fire safety](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/severe-weather/); [American Red Cross, Power outage safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html); [USFA, Campus fire safety flyers](https://www.usfa.fema.gov/downloads/pdf/publications/campus_fire_safety_flyers.pdf)
@@ -128,9 +128,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-013 · Dorm fuel and flame rules · Critical
 
-> No open-flame stoves and no Sterno in dorm rooms. No combustion in a tent. Battery lighting and permitted electric kettles only. A carbon monoxide alarm does not make a prohibited fuel stove acceptable.
+> Check Residence Life rules before buying gear. To prevent fire and carbon monoxide poisoning, keep candles, Sterno, camp stoves, and fuel heaters out of dorm rooms and indoor tents. Use battery lights and housing-approved appliances.
 
-- Where: section:students section:sos16 (inventory C-c08955f6 C-a0ab2fc6)
+- Where: section:students section:sos16 (inventory C-81319ae8 C-f36cd244)
 - Status: **Consistent**. Correction: None needed.
 - Notes: USFA: candles banned at most colleges; cook only where permitted. University policies (e.g., BU, Berkeley) restrict chafing fuel to approved, attended use.
 - Sources: [USFA, Campus fire safety flyers](https://www.usfa.fema.gov/downloads/pdf/publications/campus_fire_safety_flyers.pdf); [USFA, College students](https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/college-students/)
@@ -138,9 +138,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-014 · Canned heat links held · Critical
 
-> Sterno is a brand of canned heat. Gel and wick fuels are separate. These links stay off.
+> Shopping links are held for Sterno gel, wick canned heat, stands, fondue sets, and liquid fuels until the exact setup and approved fuel are verified for residential use. Check housing rules and stay with any open flame.
 
-- Where: section:sos04 (inventory C-bd95768a)
+- Where: section:sos04 (inventory C-48cbbc4d)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Manufacturer: use in well-ventilated areas, never blow out the flame; universities restrict use. Holding the links is the conservative choice. No federal source on canned-heat CO was retrieved.
 - Sources: [Boston University EHS, Sterno safety guidelines](https://www.bu.edu/ehs/ehs-topics/fire-safety/sterno-safety-guidelines); [UC Berkeley EHS, Sterno chafing fuel guidelines](https://ehs.berkeley.edu/sterno-chafing-fuel-guidelines); [Sterno, safety materials (manufacturer)](https://www.sterno.com/media/PDFs/safety_multipg.pdf)
@@ -148,9 +148,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-015 · Lithium batteries and power banks · Critical
 
-> Use compatible chargers and listed equipment. Follow rated loads. Stop using swollen, damaged, or overheating batteries. Keep charging away from bedding and exits. Generators belong outdoors, at least 20 feet from buildings and openings, with the exhaust pointed away. Never in a garage. Never on an apartment balcony.
+> Recharge on the schedule the maker describes. Stop using a pack that is swollen, damaged, or hot. Keep charging away from bedding and exits.
 
-- Where: section:sos17 (inventory C-34289b3c)
+- Where: product:LP-07 (inventory C-dab19153)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Re-checked 21 Dec 2026, source page opened: USFA: stop using lithium-ion batteries that show an odor, color change, too much heat, a change in shape, leaking or odd noises; choose certified products. Charging away from beds, couches and pillows: Massachusetts DFS and other state and city fire services (search summary) and Australia's ACCC. 'Away from exits' is a safety position. Red Cross: generators outdoors only, at least 20 feet from windows. Many CPSC power bank recalls and warnings exist (Casely 2026 with a fatality; Yiisonger, NEWDERY sold on Amazon). Model-level recall checks are required before any link.
 - Sources: [USFA, Battery fire safety](https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/); [Massachusetts Department of Fire Services, Lithium-ion battery safety](https://www.mass.gov/doc/lithium-ion-battery-safety/download); [Australian ACCC Product Safety, Power banks guide (non-US)](https://www.productsafety.gov.au/consumers/be-safe-around-the-home/safely-use-batteries-and-technology/power-banks-guide); [CPSC recall, Casely power banks (2026)](https://cpsc.gov/Recalls/2026/Casely-Reannounces-Recall-of-Wireless-Portable-Power-Banks-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards-One-Fatality-Reported-After-2025-Recall)
@@ -158,9 +158,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-016 · Water quantity · High
 
-> Plan for at least one gallon per person per day for drinking and basic sanitation needs that truly require potable water. Start with three days and work toward 14 days. Allow extra for pets, heat, illness, and individual needs. The calculator below counts a drinking-water minimum only. Add pet and heat needs yourself. Do not type sanitation-only gallons into the drinking total.
+> Store at least three days of safe water and no-cook food. Plan at least one gallon per person per day for drinking, food prep, and basic hygiene, plus extra for pets.
 
-- Where: section:sos02 (inventory C-cea19b9c)
+- Where: section:sos07 (inventory C-9d9c61ec)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Ready.gov and CDC: at least 1 gallon per person per day; at least 3 days; 2 weeks if possible.
 - Sources: [Ready.gov, Water](https://ready.gov/water); [CDC, How to create and store an emergency water supply](https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html)
@@ -168,9 +168,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-017 · Water storage · Critical
 
-> Keep water cool, away from sunlight, fuel, and chemicals. Follow commercial bottle dates. Replace home-filled stored water every six months. Never reuse a container that held toxic substances. Do not drink floodwater or water you suspect of chemical contamination. Boiling and disinfection cannot make that water safe. Follow local boil-water notices.
+> Never reuse a container that held chemicals or fuel. Label the fill date and replace home-filled water every six months.
 
-- Where: section:sos02 (inventory C-6db7858e)
+- Where: product:WS-03 (inventory C-abdcae6f)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Food-grade containers; never containers that held toxic substances; replace every 6 months; follow commercial dates; store cool and dark.
 - Sources: [Ready.gov, Water](https://ready.gov/water); [CDC, How to create and store an emergency water supply](https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html)
@@ -178,9 +178,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-018 · Refrigerated and frozen food · Critical
 
-> During an outage, an unopened refrigerator generally keeps food cold for about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard perishable food held above 40°F for more than 2 hours. Never taste food to decide if it is safe. Use safe refrigerated food first. Source: USDA Food Safety and Inspection Service and FoodSafety.gov power-outage guidance. Follow local health instructions if they differ.
+> An unopened refrigerator generally stays cold about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more. Never taste food to test it. Source: USDA Food Safety and Inspection Service. Follow local health instructions if they differ.
 
-- Where: section:sos03 (inventory C-e17e2d55)
+- Where: product:EF-19 (inventory C-ace32879)
 - Status: **Consistent**. Correction: None needed.
 - Notes: FSIS: 4 hours refrigerator; 48 hours full freezer, 24 hours half full. The 2-hour above 40°F rule was not visible in the retrieved summary; confirm on the FSIS page.
 - Sources: [USDA FSIS, Keep your food safe during emergencies](https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies)
@@ -188,9 +188,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-019 · Damaged cans · Critical
 
-> Use easy-open single servings, familiar textures, and foods that match allergies or medical diets. Store food within easy reach. Rotate stock. Follow package dates. Discard leaking, bulging, or badly damaged cans. Refrigerate opened perishable food promptly, or throw leftovers out if you cannot keep them cold.
+> Discard leaking, bulging, or badly damaged cans. If refrigeration is out, do not save leftovers that need to stay cold.
 
-- Where: section:sos03 product:EF-01 (inventory C-cd33a31e C-11c3937b)
+- Where: product:EF-01 (inventory C-11c3937b)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Re-checked 21 Dec 2026, source page opened: FDA: a swollen or bulging can, a can dented along its seams, a leaking can or a can with rust on its seams may let in or contain dangerous bacteria. The FSIS page itself blocks automated access.
 - Sources: [FDA, Surplus, salvaged and donated foods](https://www.fda.gov/food/buy-store-serve-safe-food/surplus-salvaged-and-donated-foods)
@@ -198,9 +198,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-020 · Hand sanitizer · High
 
-> Wash hands with soap and safe water after the toilet and before food. Scrub all surfaces for at least 20 seconds, rinse, and dry with a clean towel. If you cannot wash, sanitizer with at least 60% alcohol is interim, especially until you can wash visibly soiled hands. Alcohol-based hand wipes with at least 60% alcohol are also interim. Never use surface wipes on skin. Do not flush wipes.
+> Hand sanitizer with at least 60% alcohol and alcohol-based hand wipes as backups
 
-- Where: section:sos08 (inventory C-12649358)
+- Where: section:sos08 (inventory C-a1c30bc9)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC/FDA: soap and water preferred; at least 60% alcohol when unavailable; not effective on visibly dirty hands. Product risk: FDA methanol and subpotent sanitizer list (see PRODUCT-AUDIT.md).
 - Sources: [CDC, Hand sanitizer use](https://cdc.gov/clean-hands/about/hand-sanitizer.html); [FDA, Safely using hand sanitizer](https://www.fda.gov/consumers/consumer-updates/safely-using-hand-sanitizer)
@@ -208,9 +208,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-021 · Emergency toilets · High
 
-> Two bathrooms, two purposes: if local guidance allows it, use one lined toilet for urine and another for solid waste. Label both. A commode or bucket can be the second toilet in a one-bathroom home. Separation can reduce how fast bags soak through. It does not disinfect waste.
+> If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter. Both still need safe handling and disposal.
 
-- Where: section:sos08 (inventory C-8a8cf066)
+- Where: section:sos08 (inventory C-8253b408)
 - Status: **Partially verified**. Correction: Open.
 - Notes: State/local health sources support bag-lined toilets, absorbent and bagged disposal. Separating urine and solid waste was not found in retrieved sources; the site already says 'if local guidance allows it'. Public-health review recommended.
 - Sources: [Washington State DOH, If my toilet doesn't work](https://doh.wa.gov/node/5926); [Wayne County (MI) Emergency Management, Sanitation in an emergency](https://www.waynecountymi.gov/Government/Departments/Homeland-Security-Emergency-Management/Homeland-Security/Sanitation-in-an-Emergency)
@@ -218,9 +218,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-022 · Lightning · High
 
-> Before: secure loose balcony items before the wind arrives. Charge devices and identify interior shelter. During: go inside a substantial building. Stay away from windows, plumbing, and corded electrical equipment during lightning. Wait at least 30 minutes after the last thunder before you go outside. After: avoid downed lines and damaged trees. Report hazards and check outage supplies. Related sections: SOS-01, SOS-11, SOS-17.
+> Shelter in a sturdy building away from windows, plumbing, and plugged-in devices. Wait at least 30 minutes after the last thunder to go outside.
 
-- Where: section:sos07 (inventory C-c9fea1d6)
+- Where: section:sos07 (inventory C-e7e23c8c)
 - Status: **Consistent**. Correction: None needed.
 - Notes: NWS: wait 30 minutes after the last thunder; avoid plumbing, corded phones and electrical equipment.
 - Sources: [NWS, Lightning safety tips](https://www.weather.gov/safety/lightning-tips); [NWS, Indoor lightning safety](https://www.weather.gov/safety/lightning-indoors)
@@ -228,9 +228,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-023 · Floodwater · Critical
 
-> Before: know the flood risk and the route to higher ground. Move essential items higher if you have time. During: move to higher ground when told. Never walk or drive through floodwater. Do not enter a flooded basement or touch wet electrical equipment. After: return only when cleared. Discard contaminated food and follow water advisories. Report damage to management. Related sections: SOS-02, SOS-10, SOS-14.
+> Move to higher ground when warned. Keep out of floodwater and flooded basements. Avoid wet cords and appliances.
 
-- Where: section:sos07 (inventory C-026a6393)
+- Where: section:sos07 (inventory C-3867c235)
 - Status: **Consistent**. Correction: None needed.
 - Notes: NWS Turn Around Don't Drown: 6 inches of moving water can knock a person down; vehicles can be swept away in 12 to 24 inches (thresholds vary by office).
 - Sources: [NWS, Turn Around Don't Drown](https://www.weather.gov/ffc/flood_awareness_tadd); [NWS, Flood safety during](https://www.weather.gov/safety/flood-during)
@@ -238,9 +238,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-024 · Hurricane evacuation zones · Critical
 
-> Before: know your evacuation zone, route, and destination. Secure balcony items if you can do that safely. Gather documents and medications. During: follow evacuation orders. If you are sheltering, stay away from windows, use a safe interior area, and heed flood warnings. After: return only when officials say it is safe. Avoid damaged buildings, floodwater, and downed lines. Related sections: SOS-01, SOS-02, SOS-11, SOS-13, SOS-14.
+> Before. Know your evacuation zone, route, and destination. Bring loose balcony items inside early and gather medications, IDs, and go-bags.
 
-- Where: section:sos07 (inventory C-8e0b2ace)
+- Where: section:sos07 (inventory C-5a5f0574)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Virginia's Know Your Zone tool gives zones A to D for coastal Virginia; local officials announce which zones evacuate. Suggest linking it in Virginia-specific material.
 - Sources: [VDEM, Know Your Zone](https://www.vdem.virginia.gov/know-your-zone/); [Virginia, Hurricane evacuation zone lookup](https://vaemergency.gov/hurricane-evacuation-zone-lookup/)
@@ -248,9 +248,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-025 · Extreme heat · High
 
-> Before: identify an air-conditioned place and a way to get there. Prepare water, light clothing, and a thermometer. During: drink water unless a clinician has restricted fluids. Cool showers or damp cloths help. Fans alone are not enough in dangerous heat. Move to air conditioning early. Confusion or collapse may be heat stroke: call 911 and begin cooling. After: check on neighbors and pets, refill water, and review the cooling plan. Related sections: SOS-02, SOS-09, SOS-10, SOS-13.
+> Open windows only when the air outside is cooler and it is safe to do so. Curtains do not cool a dangerous heat wave. Fans alone are not enough in dangerous heat.
 
-- Where: section:sos07 product:WP-BLACK product:SF-FAN (inventory C-78cf4b6f C-cd07e26a C-2f542733)
+- Where: product:WP-BLACK (inventory C-cd07e26a)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC/EPA: fans may not prevent heat illness in high heat; use air conditioning or cooling centers. 'Drink water unless a clinician has restricted fluids' needs medical review.
 - Sources: [CDC, Heat and low income](https://cdc.gov/heat-health/risk-factors/heat-and-low-income.html); [EPA, Extreme heat and indoor air quality](https://epa.gov/emergencies-iaq/extreme-heat-and-indoor-air-quality)
@@ -258,9 +258,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-026 · Hypothermia · High
 
-> Plan a heated destination, transportation, pet arrangements, and check-ins. Older adults and people with medical conditions may become dangerously cold sooner. Seek warmth early. Confusion, slurred speech, or unusual drowsiness can be hypothermia: call 911.
+> Call 911 for suspected hypothermia, including new confusion, slurred speech, unusual drowsiness, or loss of coordination. Act as soon as you notice symptoms.
 
-- Where: section:sos05 (inventory C-716ba8ef)
+- Where: section:seniors (inventory C-dea1da72)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC signs include shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, drowsiness; below 95°F needs immediate medical attention.
 - Sources: [CDC, Preventing hypothermia](https://cdc.gov/winter-weather/prevention/index.html); [CDC, Recognizing hypothermia](https://cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html)
@@ -270,7 +270,7 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 > Water, ready-to-eat food, headlamp, batteries, power bank, radio, sleeping bag, wool or fleece blankets, thermals, hat, socks, gloves, a safe hot-water bottle, draft stoppers, thermal curtains, carbon monoxide and smoke alarms, and a place to go if the apartment gets too cold. Warm the body, not the whole apartment. No combustion in a sleeping shelter. Add outdoor access: cleats, boots, a small shovel only if shoveling is safe for you, and a vehicle cover plan.
 
-- Where: section:sos16 (inventory C-745e81cd)
+- Where: section:sos16 (inventory C-8a88e6b9)
 - Status: **Partially verified**. Correction: Open.
 - Notes: Retrieved guidance: wrap a hot water bottle or chemical pack in a towel before applying. The site does not give burn precautions for hot-water bottles; consider adding them (older adults, reduced sensation).
 - Sources: [CDC, Recognizing hypothermia](https://cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html)
@@ -278,29 +278,29 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-028 · Stranded vehicle · Critical
 
-> Keep your face uncovered. Keep ventilation. Insulate under you and over you. If snow blocks the exhaust, do not run the engine until it is clear. If you run the engine for heat, the National Weather Service advises about 10 minutes each hour, with the exhaust clear and a window slightly open. Do not sleep with the engine running. Never run an engine in a garage or other enclosed space.
+> Check and clear snow or ice from the tailpipe only when it’s safe to step out. If you can’t confirm the exhaust is clear, keep the engine off. Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.
 
-- Where: section:sos12 (inventory C-bab9e7d4 C-8bcb402e)
-- Status: **Consistent (corrected and published)**. Correction: Corrected on validation/program; not published.
+- Where: section:sos12 (inventory C-19428a8d)
+- Status: **Consistent (corrected and published)**. Correction: Corrected and published.
 - Notes: Omission found: NWS advises running the engine about 10 minutes each hour for heat with the exhaust clear and a window cracked. Added on validation/program (SOS-12, two places), now live.
 - Sources: [NWS, Winter safety one-pager](https://www.weather.gov/media/twc/WinterSafety-OnePager-2-27-19.pdf); [NWS, Winter survivor](https://weather.gov/safety/winter-survivor); [Maine Emergency Management Agency, Stranded with car](https://www.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/stranded-with-car)
 - Professional review: Emergency management; EMS
 
 ## VR-029 · Medication supply · Critical
 
-> Keep a current list. Ask the pharmacist about an emergency supply, refill timing, and insurance limits. Rotate stock. Keep labeled containers. Do not skip, ration, share, or change doses on your own.
+> Keep a current prescription and dose list. Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits. Rotate stock by expiration date, keep original labels, and follow the prescribed doses.
 
-- Where: section:sos10 (inventory C-d8e968e4)
+- Where: section:sos10 (inventory C-feb53be8)
 - Status: **Requires professional review**. Correction: Open.
-- Notes: Consistent in direction with FDA emergency drug guidance; specific supply amounts are not stated on the site. Pharmacist and emergency-medicine review.
+- Notes: Consistent in direction with FDA emergency drug guidance; specific supply amounts are not stated on the site. Pharmacist and emergency-medicine review. Live wording since 17 Dec 2026 says to follow the prescribed doses; the earlier 'do not skip, ration, share, or change doses' line is no longer on the site.
 - Sources: [FDA, Safe drug use after a natural disaster](https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster)
 - Professional review: Emergency medicine
 
 ## VR-030 · Refrigerated medicines · Critical
 
-> Refrigerated medicines have a cold plan
+> Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range. CDC advises discarding medicines that require refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it only until a replacement is available and contact a pharmacist right away.
 
-- Where: section:sos10 (inventory C-7161a265)
+- Where: section:sos10 (inventory C-02a8be88)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC/FDA: keep insulin cool, not frozen; after an outage check storage instructions or ask a pharmacist.
 - Sources: [CDC, Managing insulin in an emergency](https://www.cdc.gov/diabetes/articles/managing-insulin-in-emergency.html); [FDA, Insulin storage in an emergency](https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency)
@@ -308,9 +308,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-031 · Powered medical equipment · Critical
 
-> Plan backup power for CPAP, powered mobility devices, and other prescribed equipment with the supplier. Confirm voltage, wattage, runtime, and compatibility. Keep hearing-aid batteries, glasses, and spare supplies where you can reach them. Oxygen users need the supplier’s backup plan. Keep oxygen away from flames. Do not improvise power connections. Move to a powered location before backup power runs out.
+> Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier. Keep spare glasses and hearing-aid batteries near your bed.
 
-- Where: section:sos10 (inventory C-2b3e404c)
+- Where: section:sos10 (inventory C-603431eb)
 - Status: **Partially verified**. Correction: Open.
 - Notes: Red Cross (page opened 21 Dec 2026): plan backup and non-power alternatives for medical devices with your provider, and evacuate if devices need power. Consistent with disability and local guidance (contact the supplier, backup batteries or tanks). Omission: utility medical-baseline or life-support registries are not mentioned. Ready.gov text was not retrieved directly.
 - Sources: [ADA National Network, Emergency power planning](https://adata.org/factsheet/emergency-power); [Larimer County (CO), Power outage preparedness for energy-dependent medical needs](https://www.larimer.gov/sites/default/files/power-outage-preparedness-individuals-energy-dependent-medical-needs.pdf); [City of Houston, Power-operated medical equipment](https://www.readyhoustontx.gov/wp-content/uploads/POWER-OPERATED-MEDICAL-EQUIPMENT.pdf); [American Red Cross, Power outage safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html)
@@ -318,29 +318,29 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-032 · Wound cleaning · Critical
 
-> Alcohol and peroxide are not for routine open-wound cleaning in this guide.
+> Not recommended in this guide for routine open-wound cleaning. Use safe running water or sterile saline instead.
 
-- Where: section:sos10 (inventory C-93603688)
+- Where: product:MD-PEROX (inventory C-6eec14ff)
 - Status: **Requires professional review**. Correction: Open.
-- Notes: Supported by academic medical centers. No American Red Cross or CDC text was retrieved. Emergency-medicine sign-off required.
+- Notes: Supported by academic medical centers. No American Red Cross or CDC text was retrieved. Emergency-medicine sign-off required. Live wording since 17 Dec 2026 (product cards); adds the safe running water or sterile saline alternative.
 - Sources: [Cleveland Clinic newsroom, Why hydrogen peroxide is not recommended (2026)](https://newsroom.clevelandclinic.org/2026/08/27/treating-wounds-why-hydrogen-peroxide-is-not-recommended); [University of Utah Health, Should you use hydrogen peroxide](https://healthcare.utah.edu/the-scope/health-library/all/2023/04/should-you-use-hydrogen-peroxide-clean-wound)
 - Professional review: Emergency medicine; EMS
 
 ## VR-033 · Contact lenses · High
 
-> The pack points non-medication searches at denture-care supplies and contact-lens solution as examples. Cards above use their own proposed searches. Prices and links are unverified. See SOS-08 for handwashing. Prefer glasses when hygiene is limited.
+> Never use tap water, bottled water, or homemade saline on lenses. Sterile saline alone does not disinfect lenses. Prefer glasses when clean water or hygiene is limited.
 
-- Where: section:sos10 (inventory C-83c9b6b1)
+- Where: product:MD-CLSOL (inventory C-76bf738f)
 - Status: **Partially verified**. Correction: Open.
-- Notes: FDA (page opened 21 Dec 2026): never expose lenses to any water, including tap, bottled or distilled water. CDC: never rinse or store lenses in tap water (Acanthamoeba). 'Prefer glasses' is a reasonable assumption, not a quoted rule.
+- Notes: FDA (page opened 21 Dec 2026): never expose lenses to any water, including tap, bottled or distilled water. CDC: never rinse or store lenses in tap water (Acanthamoeba). 'Prefer glasses' is a reasonable assumption, not a quoted rule. The same card now also says never to use tap water, bottled water or homemade saline on lenses, matching FDA.
 - Sources: [CDC, Water and contact lenses](https://www.cdc.gov/contactlenses/water-and-contact-lenses.html); [FDA, Contact lens risks](https://www.fda.gov/medical-devices/contact-lenses/contact-lens-risks)
 - Professional review: Emergency medicine
 
 ## VR-034 · Pets in evacuation · Critical
 
-> Pack food, water, bowls, waste supplies, medications, records, a leash, and a comfort item. Find pet-friendly lodging and shelters before the event. Give a backup caregiver access instructions. Do not leave animals behind if you can evacuate with them safely. Keep carriers where you can grab them. Plan for stairs if elevators stop.
+> Take pets with you when you evacuate if you can do so safely. Keep them away from open flames and heaters, and keep them out of parked vehicles in extreme heat or cold.
 
-- Where: section:sos13 (inventory C-3f5aa1d2)
+- Where: section:sos13 (inventory C-0303f317)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Ready.gov: take pets with you if practical; know pet-friendly lodging in advance; many shelters do not accept pets.
 - Sources: [Ready.gov, Pets](https://ready.gov/pets); [FEMA blog, Pet preparedness items](https://fema.gov/blog/pet-preparedness-10-items-youll-need-your-pets-hurricane-emergency-kit)
@@ -348,9 +348,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-035 · Human medicine for pets · Critical
 
-> Use smaller food and litter packages. Store them where you can reach them. Test whether you can move a loaded carrier. Keep pets away from open flames, unsafe heaters, and extreme temperatures. Never leave them in a hot or cold parked vehicle. Never give human medicine unless a veterinarian directs it for that animal.
+> Never give a human medicine to a pet unless a veterinarian tells you to for that animal. Call a vet or emergency clinic for serious injury.
 
-- Where: section:sos13 (inventory C-5e4524e3)
+- Where: product:PT-FAID (inventory C-73515b37)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Veterinary schools and the Merck Veterinary Manual: acetaminophen and ibuprofen are dangerous to pets. No FDA page was retrieved; sources are non-government.
 - Sources: [University of Illinois College of Veterinary Medicine, Never give medications for people to pets](https://vetmed.illinois.edu/?p=42141); [Merck Veterinary Manual, Poisoning from human over-the-counter drugs](https://www.merckvetmanual.com/special-pet-topics/poisoning/poisoning-from-human-over-the-counter-drugs)
@@ -358,9 +358,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-036 · Radio · High
 
-> A $25 illustration, not a calculator: battery AM/FM radio about $12, spare batteries about $5, whistle about $3, charging cable about $5. A basic radio is not necessarily a NOAA alert radio. Check what you own first.
+> The $25 communication example uses about $12. A basic radio is not automatically a NOAA alert radio.
 
-- Where: section:sos11 (inventory C-5a3223b0)
+- Where: product:CM-AMFM (inventory C-5d7a5f0d)
 - Status: **Consistent**. Correction: None needed.
 - Notes: FEMA/Ready.gov kit lists a battery-powered or hand-crank radio; a NOAA weather radio is a separate device.
 - Sources: [Ready.gov, Build a kit](https://www.ready.gov/build-a-kit); [FEMA, supply list (print)](https://www.fema.gov/print/pdf/node/503732)
@@ -368,20 +368,20 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-037 · Helene account · Medium
 
-> The Helene account is our family’s experience. Public records show the scale of the water outage: the City of Asheville lifted its systemwide boil water notice on November 18, 2024, about seven weeks after the storm (U.S. Environmental Protection Agency news release).
+> Gas was scarce and store shelves emptied fast. Everyday routines meant cooling boiled water in a bucket to wash hair and figuring out how to flush a toilet without running water. Asheville lifted its systemwide boil-water notice on November 18, 2024, more than seven weeks after the storm reached the city.
 
-- Where: section:about (inventory C-6b726ddf)
-- Status: **Consistent (corrected and published)**. Correction: Corrected on validation/program; not published.
+- Where: section:about (inventory C-4ef9b330)
+- Status: **Consistent (corrected and published)**. Correction: Corrected and published.
 - Notes: The public editorial note ('family story in this draft... should be checked') was replaced with a sourced public record. The family experience itself is owner-attested and cannot be independently verified.
 - Sources: [EPA news release, Asheville lifts boil water notice](https://epa.gov/newsreleases/city-asheville-lifts-systemwide-boil-water-notice-issued-after-hurricane-helene)
 - Professional review: None
 
 ## VR-038 · Cross-reference · Low
 
-> Large-print lists, a wallet card, and an offline phone copy. Include family, neighbors, pharmacy, doctors, building management, utilities, and local help. Use the free Contacts and Medical Form pages in this app. Put on the lock screen only what you are willing for a stranger to see.
+> The app’s Emergency Contacts and Medical Information entries stay on this device. Only display lock-screen details you’re comfortable letting someone else see.
 
-- Where: section:sos11 (inventory C-3f88e0cb)
-- Status: **Consistent (corrected and published)**. Correction: Corrected on validation/program; not published.
+- Where: section:sos11 (inventory C-6227935f)
+- Status: **Consistent (corrected and published)**. Correction: Corrected and published.
 - Notes: SOS-11 pointed to 'the free contact form (SOS-09)', but SOS-09 is the Seniors page. Corrected to name the Contacts and Medical Form pages.
 - Sources: none retrieved
 - Professional review: None

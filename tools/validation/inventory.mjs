@@ -43,12 +43,16 @@ const add = (loc, field, text) => {
 for (const s of S) {
   for (const k of ["title", "lede", "purpose", "buying"]) add(`section:${s.id}`, k, s[k]);
   (s.checklist || []).forEach((c, i) => add(`section:${s.id}`, `checklist[${i}]`, c.text));
-  (s.blocks || []).forEach((b, i) => {
-    add(`section:${s.id}`, `block[${i}].${b.type}`, b.text);
-    add(`section:${s.id}`, `block[${i}].title`, b.title);
-    add(`section:${s.id}`, `block[${i}].lead`, b.lead);
-    (b.items || []).forEach((it, j) => add(`section:${s.id}`, `block[${i}].item[${j}]`, typeof it === "string" ? it : it.text || it.label));
-  });
+  // Every visible text field of every block, at any depth (fold intros and items, table cells,
+  // handwritten-plan rows and notes, link labels). Addresses, ids and style values are not text.
+  const SKIP = new Set(["type", "id", "url", "href", "productId", "productIds", "retailer", "icon", "border", "color", "img", "src", "compact", "kind"]);
+  const walk = (loc, field, v) => {
+    if (typeof v === "string") { if (!/^(https?:|tel:|sms:|mailto:|#)/.test(v)) add(loc, field, v); return; }
+    if (Array.isArray(v)) { v.forEach((x, j) => walk(loc, `${field}[${j}]`, x)); return; }
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) walk(loc, `${field}.${k}`, x);
+  };
+  (s.blocks || []).forEach((b, i) => walk(`section:${s.id}`, `block[${i}]`, b));
+  for (const k of Object.keys(s)) if (!["id", "kind", "nav", "menu", "title", "lede", "purpose", "buying", "checklist", "blocks", "routeAliases", "hidden", "printable"].includes(k)) walk(`section:${s.id}`, k, s[k]);
 }
 for (const p of P) for (const k of ["name", "what", "cost", "costNote", "why", "safety", "prep"]) add(`product:${p.id}${p.hold ? " (held)" : ""}`, k, p[k]);
 (F5 || []).forEach((f, i) => add("first-five", `item[${i}]`, f.text));
