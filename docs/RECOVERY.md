@@ -1,6 +1,18 @@
-# Production recovery point
+# Production recovery points
 
-## Current recovery point (verified 22 Dec 2026)
+Each published release gets its own recovery branch and checksum list. Earlier points are kept.
+
+## Current recovery point: v21 (verified 22 Dec 2026)
+
+| Item | Value |
+| --- | --- |
+| Commit | `e3a7b5c9d849f1d2a91ad03c2d8f279cbaa656e1` (merge of PR #40: unique product-card ids) |
+| Named branch | `recovery/production-2026-12-22-v21` |
+| Live version | offline cache `sos-content-v21` |
+| Verification | all 82 published files fetched from the live site after deployment: 82 identical to this commit (SHA-256). Live monitor 19/19, every-page checks 7/7 on production |
+| File list and checksums | `docs/recovery/production-2026-12-22-v21.sha256` |
+
+## Previous recovery point: v20 (verified 22 Dec 2026)
 
 | Item | Value |
 | --- | --- |
