@@ -1,0 +1,37 @@
+# Production recovery point
+
+## Current recovery point (verified 22 Dec 2026)
+
+| Item | Value |
+| --- | --- |
+| Commit | `9d1e183657dc6141398ae6192fb22ea95407c896` (merge of PR #38) |
+| Named branch | `recovery/production-2026-12-22-v20` (points at that commit; do not push to it) |
+| Live version | offline cache `sos-content-v20` |
+| Verification | all 82 published files fetched from the live site and compared by SHA-256: 82 identical, 0 different |
+| File list and checksums | `docs/recovery/production-2026-12-22-v20.sha256` |
+
+The commit is permanent in `main`'s history, so it stays a recovery point even if the branch is deleted. This environment cannot create git tags; the owner can add one from GitHub Releases if wanted (`docs/HUMAN-CHECKS.md`, item 10).
+
+## How to restore the website to this point
+
+Preferred, keeps history: revert each merge made after `9d1e183`, newest first, through pull requests:
+
+```
+git revert -m 1 <merge-commit>
+```
+
+Each revert publishes through GitHub Pages in about a minute. The offline cache name must stay higher than the one live; a revert that lowers it is fine, because the service worker activates any cache name that differs from the installed one and removes only `sos-content-v*` caches (rehearsed by `tools/qa/rollback-test.cjs`).
+
+If many changes must be undone at once: create a branch from `main`, run `git checkout 9d1e183 -- .` (keeping `docs/` and `tools/` if wanted), bump `CACHE` in `sw.js` above the live number, commit, open a pull request and merge it.
+
+## Saved user data
+
+Visitors' checklists, contacts, medical form, inventory and display settings live only in their own browser storage under nine `sos_` keys. No restore touches them: the rollback rehearsal and the upgrade test both confirm all nine keys are unchanged across version changes in either direction.
+
+## Check a restore
+
+```
+sha256sum -c docs/recovery/production-2026-12-22-v20.sha256
+```
+
+run from a checkout of the restored commit, then compare the live site with the same list (the commands are in the PR that recorded this point).
