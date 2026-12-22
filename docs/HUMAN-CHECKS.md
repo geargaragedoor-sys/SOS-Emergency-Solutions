@@ -66,9 +66,9 @@ A domain on a host that sends security headers (HSTS, framing protection) also m
 ## Approvals and reviews (no points; each needs a person)
 
 7. **Publish the prepared pull requests.** Each is tested and unpublished. Details are in each PR.
-   - Encrypted backup and restore (replaces PR #11): a new feature.
-   - Safety refinements: the B wording on the 55+ page, a provider-and-utility line on the Medical page, and the FDA contact-lens water warning. Pat should see the exact wording.
-   - Duplicate product-card ids on Emergency Food: invisible fix.
+   - PR #39, encrypted backup and restore (replaces PR #11): a new feature.
+   - PR #43, safety refinements: the B wording on the 55+ page, a provider-and-utility line on the Medical page, and the FDA contact-lens water warning. Pat should see the exact wording.
+   - PR #40, duplicate product-card ids on Emergency Food: an invisible fix.
 8. **Professional review** (`docs/validation/PROFESSIONAL-REVIEW-2026-12-22.md`). Three statements need emergency-medicine or fire-safety sign-off, five are partly verified, and the new refinement wording is included. Choose reviewers (candidates are in draft PR #13) and send the packet. Claude cannot contact them.
 9. **Protect the `main` branch** (2 minutes, recommended). Today `main` has no protection rule. In GitHub, go to Settings → Branches → Add rule for `main`: require the `static` and `browser` checks to pass before merging, block force pushes and deletion, and require a pull request. Then no change can reach the website without passing the automated tests.
 10. **Optional: tag the recovery point** (1 minute). This environment cannot create tags. The recovery point is commit `9d1e183`, also held by branch `recovery/production-2026-12-22-v20` (`docs/RECOVERY.md`). If you want a permanent tag: GitHub → Releases → Draft a new release → tag `production-2026-12-22-v20`, target that branch.

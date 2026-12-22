@@ -2,7 +2,7 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 22 Dec 2026 (approvals recorded, recovery point, register re-mapped, every-page checks; four PRs await approval)._
+_Last updated: 22 Dec 2026 (approvals recorded, recovery point, register re-mapped, every-page checks; three site PRs await approval)._
 
 ## 22 Dec 2026: technical completion before Pat's additions
 
@@ -34,6 +34,8 @@ That releases 1.75 points: **score 96.25** (`docs/QUALITY-SCORECARD.md`).
 PR #11 was closed as superseded by #39; its branch was built on an unrelated older history at v8. The three site PRs all use cache v21, so whichever merges second is bumped to v22 first.
 
 **Professional review packet:** `docs/validation/PROFESSIONAL-REVIEW-2026-12-22.md` (9 statements plus 2 proposed). Hot-water-bottle burn precautions were not added: no federal page found states them, so they are a question for the reviewer.
+
+**Build tooling (PR #42, merged 22 Dec 2026):** a high-severity advisory for `plist` (GHSA-rwwr-mcmf-whxp, published 21 Dec) made the `npm audit` step fail on every pull request. The phone-app tooling now uses the patched plist 5.2.2 through an npm override. Nothing on the website changed.
 
 **Pat's branch:** `pat/content-additions` from `9d1e183`, with `docs/PAT-ADDITIONS.md` describing the intake, test and approval steps.
 
