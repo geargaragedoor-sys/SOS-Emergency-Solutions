@@ -2,7 +2,25 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 22 Dec 2026 (approvals recorded, recovery point, register re-mapped, every-page checks; three site PRs await approval)._
+_Last updated: 22 Dec 2026 (PR #40 published as v21; PR #39 is v22 and PR #43 is v23, both awaiting approval)._
+
+## 22 Dec 2026: PR #40 published (v21)
+
+Christopher approved PR #40 first. It went live as cache v21 at merge `e3a7b5c`. Verification on production:
+- all 82 published files identical to `main` (SHA-256);
+- live monitor 19/19;
+- every-page checks 7/7 (no duplicate ids now).
+
+Recovery point: `recovery/production-2026-12-22-v21`; the v20 point is kept (`docs/RECOVERY.md`).
+
+**Cache versions reserved:** PR #39 (backup) is v22 and PR #43 (safety) is v23. Whichever publishes second is re-checked against the then-live version first. If the order changes, PR #43 keeps v23 and PR #39 moves to v24, so no number repeats.
+
+**PR #39** is up to date with main:
+- new phone-journey test, 22/22, in `run-all`: iPhone and Android emulation, offline restore, round trip, all nine keys identical. It fails 4 checks when an older key's restore is broken on purpose;
+- upgrade from live v21 with saved data 9/9, rollback 8/8, backup 43/43;
+- WebKit could not be downloaded in this environment (network blocked), so real Safari stays on the person-run device test.
+
+**PR #43** now includes the FDA guidance on medical devices in power outages (electric company and fire department, 911 for life-sustaining devices, batteries or generator, wet cords, settings after power returns, oxygen lighting, glucose meters, sterile packaging). The utility sentence now has a federal source, and the unsourced clause was removed. Register: 48 entries. The review packet has a source pre-review; licensed sign-off is still needed.
 
 ## 22 Dec 2026: technical completion before Pat's additions
 
