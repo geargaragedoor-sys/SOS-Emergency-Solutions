@@ -2,7 +2,40 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 21 Dec 2026 (phase 5 and the phone fill-in fix published, PR #36 and PR #37)._
+_Last updated: 22 Dec 2026 (approvals recorded, recovery point, register re-mapped, every-page checks; four PRs await approval)._
+
+## 22 Dec 2026: technical completion before Pat's additions
+
+Christopher asked to complete the remaining technical work before Pat's new content and design updates. Nothing on the public site changed today.
+
+**Recorded (reported by Christopher):**
+- Pat approved categories A, B and C (`docs/HUMAN-CHECKS.md`);
+- ChatGPT independently confirmed that FoodSafety.gov loads.
+
+That releases 1.75 points: **score 96.25** (`docs/QUALITY-SCORECARD.md`).
+
+**Recovery point.** Commit `9d1e183` (live v20). All 82 published files are byte-identical to the live site (SHA-256), and the branch `recovery/production-2026-12-22-v20` holds it. Restore steps: `docs/RECOVERY.md`. This environment cannot create git tags; the owner can add one (checklist item 10). `main` has no branch protection; the recommended rule is in checklist item 9.
+
+**Safety register.** 34 of 38 entries quoted wording from before the 16–17 Dec revisions, and the register could no longer be rebuilt. Each entry now quotes the live wording, and no verdict changed (27 consistent, 5 partial, 3 professional review, 3 corrected). The inventory also skipped folded-section text, plan notes and table cells; it now reads every text field (3,228 statements, up from 2,710). `tools/validation/register-check.mjs` in `run-all` fails if the register drifts from the site again (verified: it fails on the old register).
+
+**Every-page checks** (`tools/qa/coverage-test.cjs`):
+- 32 standalone pages and 36 sections: no outside requests, no cookies, axe WCAG 2.2 A/AA clean on every standalone page, image text alternatives present, and all 33 internal links and 38 offline files answer 200;
+- found six repeated product-card ids on Emergency Food, fixed in PR #40.
+
+**Outside links** (`tools/qa/external-links.mjs`): 40 links. 28 answer 200 from here. 11 federal pages refuse cloud networks, and an independent fetch loaded 10 of them on 22 Dec 2026 (FoodSafety.gov is covered by the ChatGPT check). fema.gov also loaded to the independent fetch.
+
+**Lighthouse mobile, all 33 live pages:** 100 in every category, except one 99 for performance (run-to-run variation).
+
+**Prepared, unpublished, awaiting approval:**
+- PR #39 (encrypted backup, replacing PR #11): all tests pass, backup 43/43, upgrade v20 to v21 9/9;
+- PR #40: unique product-card ids plus the coverage test;
+- safety refinements PR: the B wording on the 55+ page, a provider-and-utility line and an FDA contact-lens warning on Medical Needs, with sources in the register.
+
+PR #11 was closed as superseded by #39; its branch was built on an unrelated older history at v8. The three site PRs all use cache v21, so whichever merges second is bumped to v22 first.
+
+**Professional review packet:** `docs/validation/PROFESSIONAL-REVIEW-2026-12-22.md` (9 statements plus 2 proposed). Hot-water-bottle burn precautions were not added: no federal page found states them, so they are a question for the reviewer.
+
+**Pat's branch:** `pat/content-additions` from `9d1e183`, with `docs/PAT-ADDITIONS.md` describing the intake, test and approval steps.
 
 ## Phase 5 and phone fill-in fix published, 21 Dec 2026 (PR #36 `32e17d8`, PR #37 `f68809a`)
 
