@@ -7,6 +7,8 @@ This is the only list of open human checks for SOS. Everything else is automated
 - the hourly live-site monitor;
 - the sourced safety register, `docs/validation/VALIDATION-REGISTER.md`, which now must match the live wording or the tests fail.
 
+**All hands-on checks are gathered into one session: `docs/FINAL-TEST-SESSION.md`** (about 2½ hours, $0, one iPhone, one Android and a computer). It covers steps 3, 4 and 5 below and the PR #39 backup test on physical devices, with one results sheet (`docs/FINAL-TEST-SESSION-RESULTS.csv`). The sections below explain each step's purpose.
+
 When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That releases the points shown in `docs/QUALITY-SCORECARD.md`.
 
 | # | Check | Who | Time | Points |
@@ -14,6 +16,7 @@ When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That
 | 3 | Real iPhone and Android | Owner | 10 min each | 1.0 |
 | 4 | Screen reader on a phone | Owner or tester | 15 min | 1.0 |
 | 5 | Search Console and Bing | Owner | 20 min | 0.5 |
+| — | Backup on physical phones (PR #39, before publication) | Owner | 75 min | none |
 | 6 | Custom domain | Owner decision | n/a | 1.25 |
 
 Steps 3 to 5 bring the evidence-supported score from 96.25 to 98.75. Step 6 brings it to 100.
@@ -68,8 +71,8 @@ A domain on a host that sends security headers (HSTS, framing protection) also m
 7. **Publish the prepared pull requests.** Each is tested and unpublished. Details are in each PR.
    - PR #39, encrypted backup and restore (replaces PR #11): a new feature.
    - PR #43, safety refinements: the B wording on the 55+ page, FDA medical-device outage guidance on Medical Needs, and the FDA contact-lens water warning. Pat should see the exact wording (quoted in the PR, with phone screenshots).
-8. **Professional review** (`docs/validation/PROFESSIONAL-REVIEW-2026-12-22.md`; the PR #43 version adds the FDA items and a source pre-review with a suggested answer for each line). A licensed emergency-medicine clinician or paramedic, a fire-safety professional and a public-health professional each sign off their own section. Claude checked every statement against its source but is not a licensed reviewer. Choose reviewers (candidates are in draft PR #13) and send the packet. Claude cannot contact them.
+8. **Professional review** (`docs/validation/PROFESSIONAL-REVIEW-2026-12-22.md`; the PR #43 version adds the FDA items and a source pre-review with a suggested answer for each line). A licensed emergency-medicine clinician or paramedic, a fire-safety professional and a public-health professional each sign off their own section. **Required before PR #43 is published.** Claude checked every statement against its source but is not a licensed reviewer. Choose reviewers (candidates are in draft PR #13) and send the packet. Claude cannot contact them.
 9. **Protect the `main` branch** (2 minutes, recommended). Today `main` has no protection rule. In GitHub, go to Settings → Branches → Add rule for `main`: require the `static` and `browser` checks to pass before merging, block force pushes and deletion, and require a pull request. Then no change can reach the website without passing the automated tests.
 10. **Optional: tag the recovery point** (1 minute). This environment cannot create tags. The recovery point is commit `9d1e183`, also held by branch `recovery/production-2026-12-22-v20` (`docs/RECOVERY.md`). If you want a permanent tag: GitHub → Releases → Draft a new release → tag `production-2026-12-22-v20`, target that branch.
-11. **Backup feature on real devices** (after you approve it): the Android and iPhone steps in `docs/launch/DEVICE-TEST-BACKUP.md`, and one Xcode build on a Mac for the iOS app.
+11. **Backup feature on real devices, before PR #39 is published:** part 3 of `docs/FINAL-TEST-SESSION.md` (website on both phones over local HTTPS, Android app, iOS app via Xcode). The automated phone-emulation test passes 22/22, but it runs Chromium only; Safari, the Files app, the Android file picker and the app share sheets need real phones.
 12. **Common Questions page** (draft PR #15). This new page would have 13 question-and-answer pairs, taken word for word from guide text that the safety register marks Consistent, with FAQ structured data for search and AI answers. It is a new public page, so it needs Pat's review and your approval.
