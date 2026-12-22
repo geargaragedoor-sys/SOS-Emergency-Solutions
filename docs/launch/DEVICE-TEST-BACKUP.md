@@ -1,5 +1,7 @@
 # Physical device test package: encrypted backup and restore
 
+> **Run this test from `docs/FINAL-TEST-SESSION.md`, part 3** (on `main`). That version has the current test data and a local HTTPS server, so iPhone Safari can test this unpublished branch, and it records results in one sheet. The material below is background; where the two differ, the session document is current. **PR #39 is published only after these results are reviewed.**
+
 **Status of the person-run test: not run.** All backup testing so far is automated, in Chromium on Linux. The Android and iOS file and share plugins are **simulated**. This package is for a person testing on real phones. A result is valid only when it is recorded in `DEVICE-TEST-BACKUP-RESULTS.csv` with the device, OS version, build, date and tester.
 
 **Build under test:** branch `feature/encrypted-backup-v21` (PR #39, cache v22; it replaces PR #11). It is **unpublished**: do not merge it, deploy it or send it to a store in order to test it. The website version can be tested on a phone only after publication, or from a computer on the same network serving the branch.
