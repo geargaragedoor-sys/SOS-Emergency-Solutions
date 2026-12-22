@@ -715,6 +715,12 @@
     } else {
       app.innerHTML = '<div id="panel" class="' + cls + '">' + html + "</div>";
     }
+    // A product can appear in more than one list on a page. Keep its id on the first card only,
+    // so ids stay unique and search results still jump to the first one.
+    const seenCards = {};
+    app.querySelectorAll('article.product-card[id^="product-"]').forEach(function (card) {
+      if (seenCards[card.id]) card.removeAttribute("id"); else seenCards[card.id] = true;
+    });
     markScrollRegions();
     const top = topFor(section.id);
     document.querySelectorAll("#nav .top").forEach(function (btn) {

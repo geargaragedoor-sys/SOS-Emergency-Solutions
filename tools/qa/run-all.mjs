@@ -36,6 +36,7 @@ const steps = [
   ["offline on phones (every section and page)", ["tools/qa/offline-test.cjs"]],
   ["what a screen reader is given (accessibility tree)", ["tools/qa/a11y-tree-test.cjs"]],
   ["accessibility in every display mode (all sections)", ["tools/qa/axe-modes-test.cjs"]],
+  ["every page: privacy, accessibility, unique ids, internal links", ["tools/qa/coverage-test.cjs"]],
   ["home hero never flashes on other pages", ["tools/qa/noflash.cjs"]]
 ];
 let failed = 0;
