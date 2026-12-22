@@ -817,6 +817,7 @@
     blocks: [
       { type: "warn", text: "Hypothermia happens when your body loses heat faster than it can make it. Watch for new confusion, slurred speech, unusual drowsiness, or loss of coordination. Call 911 if you suspect it." },
       { type: "warn", text: "Carbon monoxide is a poisonous gas you can’t see, smell, or taste. Keep grills and generators outdoors. If a CO alarm sounds, get outside and call 911." },
+      { type: "warn", text: "Fire: The U.S. Fire Administration advises that older adults should not use fire extinguishers. If there is a fire, alert others, get out, and call 911 from outside." },
       { type: "list", title: "Mobility & fall prevention", items: [
         "Keep glasses, hearing aids, a flashlight, and your usual cane, walker, or rollator beside the bed. Check tips, brakes, and wheels ahead of time.",
         "Place battery motion lights along the route to the bathroom and exit. Secure loose rugs or cords and wear nonslip footwear.",
@@ -904,6 +905,7 @@
       { type: "p", text: "Keep matching spare batteries for the thermometers, blood pressure cuffs, glucose meters, or pulse oximeters you use. Store test strips according to package directions, away from temperature extremes." },
       { type: "h", text: "Essential powered equipment" },
       { type: "p", text: "Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier. Keep spare glasses and hearing-aid batteries near your bed." },
+      { type: "p", text: "Talk to your medical provider about a power outage plan for powered medical devices and refrigerated medicines. Tell your electric utility about power-dependent equipment and ask about its outage programs." },
       { type: "p", text: "Oxygen safety: Make a backup oxygen plan with your supplier. Keep oxygen away from flames and heat, use approved power connections, and move to a powered location before backup power runs out." },
       { type: "h", text: "Written medical information" },
       { type: "p", text: "Keep a large-print paper copy at home, a wallet card, and a protected offline copy on your phone. Test the copy in airplane mode with Wi-Fi off. Include medications, doses, allergies, conditions, clinician-directed device settings, doctors, pharmacy, insurance, and emergency contacts. Share only with people you trust. The app’s Medical Information and Emergency Contacts entries stay on this device." },
@@ -914,7 +916,7 @@
       { type: "h", text: "Topical supplies" },
       { type: "p", text: "Keep familiar antiseptic wipes, topical products, and barrier ointment in a sealed bag. Follow labels and check expiration dates once a year." },
       { type: "h", text: "Vision and eye care" },
-      { type: "p", text: "Keep spare glasses in a hard case near the bed and in the go bag if possible. Use glasses when clean handwashing is limited. Keep fresh contact-lens solution handy if you wear contacts." },
+      { type: "p", text: "Keep spare glasses in a hard case near the bed and in the go bag if possible. Use glasses when clean handwashing is limited. Keep fresh contact-lens solution handy if you wear contacts. Never rinse or store contact lenses in any water, including tap, bottled, or distilled water." },
       { type: "h", text: "Dental and denture care" },
       { type: "p", text: "Pack a toothbrush, toothpaste, floss, and any denture adhesive, cleanser, and lidded soaking cup you use. Use safe water for rinsing when tap water is disrupted." },
       { type: "xref", items: [["sos08", "Sanitation and Hygiene"], ["athomecare", "At-Home Care"]] }

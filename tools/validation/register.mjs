@@ -36,6 +36,7 @@ const S = {
   usfaBatt: ["USFA, Battery fire safety", "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/batteries/"],
   rcOutage: ["American Red Cross, Power outage safety", "https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html"],
   fdaCans: ["FDA, Surplus, salvaged and donated foods", "https://www.fda.gov/food/buy-store-serve-safe-food/surplus-salvaged-and-donated-foods"],
+  readyPower: ["Ready.gov, Power outages", "https://www.ready.gov/power-outages"],
   fdaLens: ["FDA, Contact lens risks", "https://www.fda.gov/medical-devices/contact-lenses/contact-lens-risks"],
   maDfsLi: ["Massachusetts Department of Fire Services, Lithium-ion battery safety", "https://www.mass.gov/doc/lithium-ion-battery-safety/download"],
   usfaAlarm: ["USFA, Smoke alarms", "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/smoke-alarms/"],
@@ -130,6 +131,9 @@ const ENTRIES = [
   { topic: "Radio", risk: "High", match: "A basic radio is not automatically a NOAA alert radio.", src: ["readyKit", "femaKit"], status: "Consistent", note: "FEMA/Ready.gov kit lists a battery-powered or hand-crank radio; a NOAA weather radio is a separate device.", review: ["EM"] },
   { topic: "Helene account", risk: "Medium", match: "Asheville lifted its systemwide boil-water notice on November 18, 2024", src: ["epaHelene"], status: "Consistent (corrected and published)", note: "The public editorial note ('family story in this draft... should be checked') was replaced with a sourced public record. The family experience itself is owner-attested and cannot be independently verified.", review: [] },
   { topic: "Cross-reference", risk: "Low", match: "The app’s Emergency Contacts and Medical Information entries stay on this device.", src: [], status: "Consistent (corrected and published)", note: "SOS-11 pointed to 'the free contact form (SOS-09)', but SOS-09 is the Seniors page. Corrected to name the Contacts and Medical Form pages.", review: [] },
+  { topic: "Older adults and fire extinguishers", risk: "Critical", match: "advises that older adults should not use fire extinguishers", src: ["usfaExt"], status: "Consistent", note: "Added 22 Dec 2026 on Pat's approval of question B (reported by Christopher). USFA page opened 22 Dec 2026: 'Young children and older adults should not use fire extinguishers.' The rest follows the same page: alert others, leave, call 911. Fire-safety reviewer to confirm the phrasing for this audience.", review: ["FIRE"] },
+  { topic: "Power outage plan for medical devices", risk: "Critical", match: "Talk to your medical provider about a power outage plan for powered medical devices and refrigerated medicines.", src: ["readyPower", "larimer", "houstonPower"], status: "Partially verified", note: "Added 22 Dec 2026. Ready.gov (opened 22 Dec 2026 by independent fetch): 'Talk to your medical provider about a power outage plan for medical devices powered by electricity and refrigerated medicines.' The utility sentence matches the live At-Home Care page and county and city guidance; Ready.gov does not mention the utility.", review: ["MED", "EM"] },
+  { topic: "Contact lenses and water", risk: "High", match: "Never rinse or store contact lenses in any water, including tap, bottled, or distilled water.", src: ["fdaLens", "cdcLens"], status: "Consistent", note: "Added 22 Dec 2026. FDA page opened 22 Dec 2026: 'Do not expose your contact lenses to any water: tap, bottled, distilled, lake or ocean water.'", review: ["MED"] },
 ];
 
 function parseCsv(text) {
