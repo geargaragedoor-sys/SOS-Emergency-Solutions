@@ -1621,6 +1621,18 @@
     checklist: []
   });
 
+  add({
+    id: "backup",
+    kind: "backup",
+    nav: "Back up or move",
+    menu: "Records",
+    title: "Back Up or Move My Information",
+    lede: "An encrypted file you keep. Never uploaded.",
+    purpose: "Save your contacts, medical form, inventory and checklist ticks to one file locked with your passphrase, then restore it on a new phone, a new computer, or after clearing your browser.",
+    buying: "Free. The file is encrypted on this device with your passphrase. SOS never receives it and cannot recover a forgotten passphrase. Printing the Contacts and Medical Form pages is still a good paper backup.",
+    checklist: []
+  });
+
 
   // ----- Revision 8/9 additions (December 2026) -----
   add({

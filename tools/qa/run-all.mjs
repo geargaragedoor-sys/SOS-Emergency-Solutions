@@ -27,6 +27,7 @@ const steps = [
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
+  ["encrypted backup and restore", ["tools/qa/backup-test.cjs"]],
   ["search engine and AI discovery", ["tools/qa/seo-test.mjs"]],
   ["security checks (no browser)", ["tools/security/static-checks.mjs"]],
   ["security regression (browser)", ["tools/qa/security-test.cjs"]],

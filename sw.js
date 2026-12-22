@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v20";
+const CACHE = "sos-content-v21";
 // Only this site's own caches are ever removed. Other apps on the same github.io origin keep theirs.
 const OWN = /^sos-content-v\d+$/;
 const FILES = [
@@ -38,6 +38,7 @@ const FILES = [
   "./js/config.js",
   "./js/products.js",
   "./js/sections.js",
+  "./js/backup.js",
   "./js/app.js",
   "./sw.js"
 ];
