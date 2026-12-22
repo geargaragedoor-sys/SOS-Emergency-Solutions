@@ -9,7 +9,9 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.resolve(__dirname, "../..");
 const BASE = process.env.BASE || "http://127.0.0.1:8077/";
-const AXE = process.env.AXE_PATH ? fs.readFileSync(process.env.AXE_PATH, "utf8") : null;
+const AXE = (function () {
+  try { return fs.readFileSync(process.env.AXE_PATH || require.resolve("axe-core/axe.min.js", { paths: [process.cwd(), __dirname] }), "utf8"); } catch (e) { return null; }
+})();
 const results = [];
 const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
 
