@@ -1,0 +1,17 @@
+{
+ "app": "SOS Emergency Solutions",
+ "format": "sos-backup",
+ "version": 1,
+ "created": "2026-12-22T22:58:30.604Z",
+ "kdf": {
+  "name": "PBKDF2",
+  "hash": "SHA-256",
+  "iterations": 600000,
+  "salt": "HFXmXczbDzdU3GgrVtFZ/g=="
+ },
+ "cipher": {
+  "name": "AES-GCM",
+  "iv": "/ZgHYMkh6exOam0C"
+ },
+ "data": "bnd20ZjY0xbqeAD3UzmtvjMN8NasHiLBIBeESPAyN3yuV/4ealtwVyDrqztl3qNTDdRz+DLPhGpCBGtKoZGT3VVtBQ2TRKshWLQF8PVAXgJTNDZwJJCog5GGJRhHlYdd2HsU/FIa7dRFanzXwjav+9S3da7Bi48Y+hOmIKCEjpV31mFZuSVpJMSP+jUl790DS00Y6EsBDOV4zMl0jG39wDTdXrQ7ejjkmYo2QzvWXiG/zXhrA7tKgaCgVl4IyeVp+nF467HcH4rHm4s8Brn36PbwhM7S1z/uAms9w1D0cWhdzQYaQ2PdEzi+zrr4Y4eZCSj3eFENAxxcNk3Pd3+RE5BQswIaEkPxrvx8G7+0cFr9JpKb6gZ63g4IxaopX+adXgS0r5Buls8y2Ru0/4osTuYH6gQFk4cH7/HOi2eZwqFi0sZ0ecAeEiZdsC7TjNM37d0c8OwYkoKGRQj7kWxOLmIhU8yBdoLRXYfAF/KJyEq84cSKEiHq2o90z+OCpD97XcPHCoMfc5Cfc/+gtpUhjfqzk8yJTt0SCT66ViV7EM4Aj/Fib+isdzveybf7VBKKssMZtJTyKUNnrUGHFljC220pr2Wx1UKPgotR5Vn2ko3AYKw3bi12ambzahfPgztyvrzJiMWO99bfxmGFSVuPlkyTdMD0kR2JxS0BUun09q2cYAdXzn0oBBdOekrpSSUsN0yEHsjWc6qgON1zlWJgK7Nivpwpzl2T0gVFqvU7ci5qBf2qLi8ouTJYARoNtL/p1m3JbkbUiHaNO0JaobGMuGTWAflv71mHWOPSDa0DNQA5jSpfS+KyqjMZ1XIwBMxFHRKKpnw="
+}
