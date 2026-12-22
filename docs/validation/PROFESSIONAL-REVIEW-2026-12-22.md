@@ -29,7 +29,7 @@ The live site is https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/. 
 | --- | --- | --- | --- |
 | VR-007 | Emergency Cooking | "A CO alarm does not make outdoor cooking equipment safe indoors." | Agree? (CDC/CPSC: never use grills or camp stoves indoors.) |
 | VR-004 | Vehicle | "Keep candles, Sterno, and camp stoves out of the car." | CDC names homes, tents and campers; is this extension to cars right? |
-| NEW-9 | Medical Needs, oxygen (PR #43) | "When oxygen is in use, use battery-powered flashlights or lanterns, never candles, gas lights, or torches." | FDA names gas lights and torches; "candles" was added as the most common open flame. Agree? |
+| NEW-9 | Medical Needs, oxygen (PR #43) | "When oxygen is in use, use battery-powered flashlights or lanterns, never candles, gas lights, or torches." | FDA (battery lights, not gas lights or torches) and USFA Pictograph 45 ("Never use a candle, match, lighter or other open flame near medical oxygen"). Phrasing right for lay readers? |
 | NEW-2 | Living Independently 55+ (PR #43, not yet live) | "Fire: The U.S. Fire Administration advises that older adults should not use fire extinguishers. If there is a fire, alert others, get out, and call 911 from outside." | USFA: "Young children and older adults should not use fire extinguishers." Is the phrasing right for this audience? |
 
 ## Public health / emergency management
@@ -53,7 +53,7 @@ Each statement above was checked against its source page on 22 Dec 2026, for acc
 | VR-004 | CDC names enclosed spaces; a car is one | Keep |
 | VR-021 | Only "bag-lined toilet" is sourced; separating urine and solids is not | Reviewer to decide; removing the separation sentence is the cautious option |
 | NEW-1 to NEW-8 | Each matches FDA or Ready.gov closely (exact quotes in the register) | Keep |
-| NEW-9 | FDA plus "candles" | Keep |
+| NEW-9 | FDA plus USFA Pictograph 45; every part of the sentence is now sourced | Keep |
 | NEW-2 | Matches USFA; the "call 911 from outside" step follows USFA home-fire advice | Keep |
 
 Wording is plain (most sentences under 25 words, second person, no jargon except "quality-control check", NEW-7).
