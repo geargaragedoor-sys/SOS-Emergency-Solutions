@@ -7,6 +7,8 @@ This is the only list of open human checks for SOS. Everything else is automated
 - the hourly live-site monitor;
 - the sourced safety register, `docs/validation/VALIDATION-REGISTER.md`, which now must match the live wording or the tests fail.
 
+**Website testing of PR #39 needs no setup:** a temporary HTTPS test site (link on PR #39) and the simple checklist `docs/PR39-TEST-CHECKLIST.md` for Christopher and Pat.
+
 **All hands-on checks are gathered into one session: `docs/FINAL-TEST-SESSION.md`** (about 2½ hours, $0, one iPhone, one Android and a computer). It covers steps 3, 4 and 5 below and the PR #39 backup test on physical devices, with one results sheet (`docs/FINAL-TEST-SESSION-RESULTS.csv`). The sections below explain each step's purpose.
 
 When a step is done, record the result and date in `docs/PROJECT-STATE.md`. That releases the points shown in `docs/QUALITY-SCORECARD.md`.
