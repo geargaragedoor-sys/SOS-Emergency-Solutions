@@ -68,8 +68,28 @@
       { type: "xref", items: [
         ["firstbin", "First Response Bin · Your First Five Minutes"], ["sos17", "Safety First"],
         ["apartments", "Apartments and Condos"], ["students", "Students and Dorm Rooms"],
-        ["seniors", "Living Independently 55+"], ["babies", "Babies & Littles"], ["families", "Singles and Families"]
+        ["seniors", "Living Independently 55+"], ["babies", "Babies & Littles"], ["families", "Singles and Families"],
+        ["review-standards", "Content Review & Safety Standards"]
       ] }
+    ]
+  });
+
+  add({
+    id: "review-standards",
+    kind: "policy",
+    nav: "Content Review & Safety Standards",
+    menu: "About",
+    title: "Content Review & Safety Standards",
+    lede: "Reliable information. Responsible preparedness.",
+    purpose: "SOS Emergency Solutions is committed to practical preparedness information supported by recognized, authoritative sources.",
+    blocks: [
+      { type: "h", text: "Our Commitment to Your Safety" },
+      { type: "p", text: "SOS Emergency Solutions is committed to providing practical emergency preparedness information supported by recognized, authoritative sources." },
+      { type: "p", text: "Our review process includes research from official safety and public-health agencies, seeking independent professional review of selected guidance, and ongoing content updates and corrections." },
+      { type: "p", text: "We welcome qualified medical, fire-safety, emergency management and public-health professionals to participate in our content review program." },
+      { type: "h", text: "Contact Us" },
+      { type: "p", text: "For questions, corrections, or professional review inquiries, email SOS Emergency Solutions. Please do not send personal medical information. This inbox is not an emergency service." },
+      { type: "links", items: [{ label: "sosprepguide@gmail.com", url: "mailto:sosprepguide@gmail.com" }] }
     ]
   });
 

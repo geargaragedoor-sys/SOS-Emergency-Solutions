@@ -556,7 +556,7 @@
   // Which main destination each page belongs to, for highlighting.
   function topFor(id) {
     if (TOPS.some(function (t) { return t.id === id; })) return id;
-    if (["why", "skills"].indexOf(id) !== -1) return "about";
+    if (["why", "skills", "review-standards"].indexOf(id) !== -1) return "about";
     if (["help", "pantry", "sos16"].indexOf(id) !== -1) return "resources";
     const s = SECTIONS.filter(function (x) { return x.id === id; })[0];
     if (!s) return "";
@@ -572,7 +572,7 @@
     { label: "Resources", items: [["resources", "All resources"], ["help", "Emergency Help & Resources"], ["pantry", "Emergency Pantry"], ["sos16", "Specialty kits"]] },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]] },
     { label: "Guides", menu: "Modules" },
-    { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"]] }
+    { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"], ["review-standards", "Content Review & Safety Standards"]] }
   ];
 
   function menuItems(group) {
