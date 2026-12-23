@@ -206,7 +206,7 @@ for (const s of guides) {
 ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}
 ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
-<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>
+${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
 ${checklist}
 ${fixHeadings(blocksHtml(s.blocks), !!checklist)}`;
   const description = describe(s) || "Practical emergency preparedness guide.";

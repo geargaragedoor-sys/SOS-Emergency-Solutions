@@ -1,15 +1,19 @@
 {
  "index.html": {
-  "hash": "3387fb8a1dfb5310",
-  "date": "2026-12-22"
+  "hash": "9459acb0324c11a6",
+  "date": "2026-12-23"
  },
  "guides/index.html": {
-  "hash": "b02010169485d49c",
-  "date": "2026-12-20"
+  "hash": "2af9f46f81664a05",
+  "date": "2026-12-23"
  },
  "guides/about.html": {
-  "hash": "33d52d79e29ecfb7",
-  "date": "2026-12-20"
+  "hash": "3a786d62d4386f71",
+  "date": "2026-12-23"
+ },
+ "guides/review-standards.html": {
+  "hash": "c08f2ce9ccaee7ee",
+  "date": "2026-12-23"
  },
  "guides/firstbin.html": {
   "hash": "234043085e005286",
@@ -128,7 +132,7 @@
   "date": "2026-12-20"
  },
  "privacy.html": {
-  "hash": "227b7ed6b0baed25",
-  "date": "2026-12-20"
+  "hash": "fb4121bcb9109ec2",
+  "date": "2026-12-23"
  }
 }
