@@ -1,0 +1,75 @@
+# Temporary review preview only. Never publishes GitHub Pages or changes production.
+name: Pat branding and policy preview
+on:
+  push:
+    branches: [preview/pat-branding-policy]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pat-branding-policy-preview
+  cancel-in-progress: true
+jobs:
+  serve:
+    if: github.ref == 'refs/heads/preview/pat-branding-policy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 255
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Assemble the preview without internal files
+        run: python3 tools/build-review-preview.py _preview
+      - name: Install Cloudflare's signed tunnel package
+        run: |
+          sudo mkdir -p --mode=0755 /usr/share/keyrings
+          curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+          gpg --show-keys /usr/share/keyrings/cloudflare-main.gpg
+          echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q cloudflared
+      - name: Start the allowlisted review copy on a separate HTTPS origin
+        run: |
+          nohup python3 -m http.server 8080 --bind 127.0.0.1 --directory _preview > server.log 2>&1 &
+          nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > tunnel.log 2>&1 &
+          URL=""
+          for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1 || true); [ -n "$URL" ] && break; sleep 2; done
+          test -n "$URL"
+          for i in $(seq 1 60); do curl -fsS -o /dev/null "$URL/index.html" && break; sleep 5; done
+          curl -fsS "$URL/index.html" -o preview-index.html
+          grep -q 'SOS review preview' preview-index.html
+          curl -fsS "$URL/guides/review-standards.html" -o preview-policy.html
+          grep -q 'Content Review &amp; Safety Standards' preview-policy.html
+          curl -fsS "$URL/robots.txt" -o preview-robots.txt
+          grep -q 'Disallow: /' preview-robots.txt
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/docs/PROJECT-STATE.md")" = 404
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$URL/tools/build.mjs")" = 404
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "Review preview URL: $URL"
+      - name: Verify desktop and phone layouts over HTTPS and capture the preview
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          QA_WORK="$PWD/_preview/preview-checks" node tools/qa/devices.cjs "$URL/index.html"
+      - name: Record verified review links
+        run: |
+          {
+            echo "## Verified temporary review copy"
+            echo "- Homepage: $URL/index.html"
+            echo "- Safety standards: $URL/index.html#review-standards"
+            echo "- Desktop: $URL/preview-checks/devices/desktop-1366.png"
+            echo "- Android: $URL/preview-checks/devices/android-pixel7.png"
+            echo "- iPhone: $URL/preview-checks/devices/iphone-13.png"
+            echo "- Until approximately $(date -u -d '+235 minutes' '+%H:%M UTC on %-d %b %Y')"
+            echo "This is not the live site. No internal files; noindex. Use fictional data only."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep available for review, then stop
+        run: |
+          end=$((SECONDS + 235 * 60))
+          while [ $SECONDS -lt $end ]; do
+            sleep 60
+            pgrep -x cloudflared >/dev/null || { echo "Tunnel stopped"; exit 1; }
+          done
