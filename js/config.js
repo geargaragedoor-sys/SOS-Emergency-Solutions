@@ -9,7 +9,7 @@ window.SOS_CONFIG = {
   siteUrl: "https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/",
 
   // Shown on the privacy page and required by both app stores. Empty = not shown.
-  contactEmail: "",
+  contactEmail: "sosprepguide@gmail.com",
 
   // Visitor statistics. "none" loads nothing.
   // "cloudflare" = Cloudflare Web Analytics (free, no cookies). Needs the site token from the Cloudflare dashboard.
