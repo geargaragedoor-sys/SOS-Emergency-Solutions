@@ -19,6 +19,14 @@ When a scheduled run finds a critical problem, the job fails and opens **one** i
 - Negative test: pointed at a non-existent address, 10 checks failed and the exit code was 1.
 - Outside links could not be tested from this environment (proxy). The pull request run on GitHub covers them.
 
+## Scheduled runs on `main` (verified 2026-12-13 20:06 UTC)
+| Run | Started (UTC) | Commit | Result |
+|---|---|---|---|
+| [49145825026](https://github.com/geargaragedoor-sys/SOS-Emergency-Solutions/actions/runs/49145825026) | 18:17:14 | `300ac16` | Success. Live check passed; the alert step was skipped as designed |
+| [49154460384](https://github.com/geargaragedoor-sys/SOS-Emergency-Solutions/actions/runs/49154460384) | 19:38:14 | `300ac16` | Success |
+
+The workflow was merged at about 16:50 UTC. The first run came about 54 minutes after the first expected slot (17:23), and two schedules ran in roughly three hours. This shows the best-effort timing described below. The failure path was proven separately by the `test_alert` run (issue #14 opened and closed).
+
 ## Limits
 - GitHub's schedule is best-effort: runs can be delayed during busy periods, so detection can take more than an hour. This is not a paging service. A free outside uptime service could be added later (owner sign-up).
 - It checks what the server sends, not how a browser renders it. The browser suites (`tools/qa/`) cover rendering, and can be pointed at the live site with `BASE=`.
