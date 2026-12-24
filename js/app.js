@@ -375,10 +375,10 @@
   function renderHome() {
     return (
       '<section class="hero2" aria-labelledby="heroTitle">' +
-      '<img class="hero-photo" src="assets/photos/hero.webp" srcset="assets/photos/hero-960.webp 960w, assets/photos/hero.webp 1774w" sizes="100vw" alt="Home emergency kit on a wooden table: red first aid bag, bottled water, battery lantern, emergency radio, canned food, emergency blankets, flashlight, batteries, a multi-tool and a wool blanket" width="1774" height="887" fetchpriority="high" decoding="async">' +
+      '<img class="hero-photo" src="assets/pat-home.webp" alt="SOS Emergency Solutions banner: emergency supplies on a table, including water, lantern, radio, first aid kit, blankets and flashlight." width="2032" height="774" fetchpriority="high" decoding="async">' +
       '<div class="hero2-inner"><div class="hero2-text">' +
       '<h2 id="heroTitle">Realistic Emergency Preparedness</h2>' +
-      '<p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be prepared, not scared.</p>' +
+      '<p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be Prepared. Not Scared.</p>' +
       '<p class="lead">Emergency planning can start with what you already have and the space you live in. <strong>SOS Emergency Solutions</strong> is a step-by-step guide for apartments, condos, dorm rooms, and smaller homes, with practical options for adults 55+, families with babies and littles, and pets.</p>' +
       '<div class="cta-row"><a class="btn-red" href="#firstbin">Start My Emergency Plan <span aria-hidden="true">›</span></a></div>' +
       '</div></div></section>' +
