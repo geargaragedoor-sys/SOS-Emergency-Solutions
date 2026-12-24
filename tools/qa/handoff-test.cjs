@@ -18,7 +18,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   check("homepage: How It Works section", /How It Works/i.test(home));
   check("homepage: Start My Emergency Plan opens First Response Bin", (await p.getAttribute(".hero2 .cta-row a", "href")) === "#firstbin");
   const tiles = await p.$$eval(".hh-card", (cs) => cs.map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top)]));
-  check("homepage: five household cards in one row at 1440 px", tiles.length === 5 && new Set(tiles.map((t) => t[1])).size === 1, JSON.stringify(tiles));
+  check("homepage: six household cards in one row at 1440 px", tiles.length === 6 && new Set(tiles.map((t) => t[1])).size === 1, JSON.stringify(tiles));
   check("homepage tile still says Babies & Kids", tiles.some((t) => t[0].includes("Babies & Kids")));
   check("homepage photos load", await p.evaluate(() => [...document.querySelectorAll(".hh-card img")].every((i) => i.complete && i.naturalWidth > 0)));
 

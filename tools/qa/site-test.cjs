@@ -85,7 +85,7 @@ async function ctxOf(b, opts = {}) {
   // Revision 9 homepage (Revision 10: five households) and eight popular resources
   await p.goto(BASE + "#home");
   const hh = await p.$$eval(".hh-card", as => as.map(a => [a.getAttribute("href"), a.querySelector(".hh-label").textContent]));
-  check("five households in order (Revision 10 adds Babies & Kids)", hh.map(c => c[1]).join("|") === "Apartments & Condos|Dorms|Living Independently 55+|At-Home Care|Babies & Kids", hh.map(c => c[1]).join("|"));
+  check("six households in order (adds Homeowners)", hh.map(c => c[1]).join("|") === "Apartments & Condos|Dorms|Living Independently 55+|At-Home Care|Homeowners|Babies & Kids", hh.map(c => c[1]).join("|"));
   const res = await p.$$eval(".res-tile", as => as.map(a => [a.getAttribute("href"), a.textContent.trim()]));
   check("eight popular resources", res.map(c => c[1]).join("|") === "Emergency Pantry|Food Preparation|Budget-Friendly Kits|Emergency Guides|Emergency Help & Resources|Lighting & Power|Car & Go Bag|Pets", res.map(c => c[1]).join("|"));
   check("one hero button; Five Free Steps button removed", (await p.$$(".hero2 .cta-row a")).length === 1 && !(await p.textContent("#app")).includes("See the Five Free Steps"));
