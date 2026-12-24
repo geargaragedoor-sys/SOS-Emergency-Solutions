@@ -381,7 +381,7 @@
       '<div class="hero2-inner"><div class="hero2-text">' +
       '<h2 id="heroTitle">Realistic Emergency Preparedness</h2>' +
       '<p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be Prepared. Not Scared.</p>' +
-      '<p class="lead">Emergency planning can start with what you already have and the space you live in. <strong>SOS Emergency Solutions</strong> is a step-by-step guide for apartments, condos, dorm rooms, and houses, with practical options for adults 55+, families with babies and littles, and pets.</p>' +
+      '<p class="lead">Emergency planning can start with what you already have and the space you live in. <strong>SOS Emergency Solutions</strong> is a step-by-step guide for apartments, condos, dorm rooms, and smaller homes, with practical options for adults 55+, families with babies and littles, and pets.</p>' +
       '<div class="cta-row"><a class="btn-red" href="#firstbin">Start My Emergency Plan <span aria-hidden="true">›</span></a></div>' +
       '</div></div></section>' +
       '<div class="page home-page">' +
@@ -703,7 +703,7 @@
     }
     const app = document.getElementById("app");
     const extraDial = ["sos12", "winter-ice"].includes(section.id) ? [["511", "Road & travel information where available"]] : ["seniors", "athomecare"].includes(section.id) ? [["711", "Telephone relay services"]] : [];
-    const emergencyLinks = '<div class="card emergency-footer" aria-label="Emergency and community assistance">' + renderBlocks([{type:"dial",items:[["911","Emergency assistance — police, fire or medical emergencies"],["211","Community assistance — local resources and referrals"]].concat(extraDial)}]) + '<p><a href="https://www.211.org/" rel="noopener noreferrer">Find local community assistance at 211.org</a></p></div>';
+    const emergencyLinks = '<div class="card emergency-footer" aria-label="Emergency and community assistance">' + renderBlocks([{type:"dial",items:[["911","Emergency assistance — police, fire or medical emergencies"],["211","Community assistance — local resources and referrals"]].concat(extraDial)}]) + '<p><a href="https://www.211.org/" target="_blank" rel="noopener noreferrer">Find local community assistance at 211.org</a></p></div>';
     const html = (section.id === "guides" ? renderGuides() : renderSection(section)) + emergencyLinks;
     const cls = section.kind === "home" ? "section active home-wrap" : "section active";
     // On the first home visit, keep the hero that index.html drew before the scripts ran (same markup)
