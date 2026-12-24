@@ -329,6 +329,7 @@
     { href: "students", img: "cat-dorms", w: 480, h: 320, alt: "Cozy two-bed dorm room with navy blankets, a desk and a snowy window", label: "Dorms" },
     { href: "seniors", img: "cat-55plus", w: 480, h: 320, alt: "Woman relaxing in an armchair with a mug, looking out at falling snow", label: "Living Independently 55+" },
     { href: "athomecare", img: "cat-athome", w: 480, h: 252, alt: "Older man in an armchair reading a newspaper beside a cane, a blood pressure monitor and medications while rain falls outside", label: "At-Home Care" },
+    { href: "homeowners", label: "Homeowners" },
     { href: "babies", img: "cat-babies", w: 480, h: 320, alt: "A laughing baby and an older brother sharing a teddy bear on a soft rug while snow falls outside the window", label: "Babies & Kids" }
   ];
   const RESOURCES = [
@@ -360,6 +361,7 @@
 
   function householdTiles() {
     return '<ul class="households">' + HOUSEHOLDS.filter(function (c) { return !hiddenRoutes.has(c.href); }).map(function (c) {
+      if (!c.img) return '<li><a class="hh-card hh-text" href="#' + c.href + '"><span class="hh-label">' + escapeHtml(c.label) + '</span><span class="hh-go" aria-hidden="true">›</span></a></li>';
       return '<li><a class="hh-card" href="#' + c.href + '">' +
         '<img src="assets/photos/' + c.img + '-480.webp" srcset="assets/photos/' + c.img + "-480.webp 480w, assets/photos/" + c.img + '-960.webp 960w" sizes="(min-width: 1101px) 20vw, (min-width: 561px) 33vw, 45vw" alt="' + escapeHtml(c.alt) + '" width="' + c.w + '" height="' + c.h + '" loading="lazy" decoding="async">' +
         '<span class="hh-label">' + escapeHtml(c.label) + '</span><span class="hh-go" aria-hidden="true">›</span></a></li>';
@@ -455,6 +457,7 @@
       '<label>Note <input id="cnote" type="text" placeholder="Neighbor, pharmacy, building manager"></label>' +
       '<button type="button" class="primary" id="addContact">Add contact</button>' +
       '<div id="clist">' + rows + "</div>" +
+      renderBlocks([{type:"dial",items:[["911","Emergency assistance"],["211","Community assistance"],["511","Road & travel information where available"],["711","Telephone relay services"]]}]) +
       '<button type="button" class="secondary print-btn">Print contacts</button>' +
       '<p class="muted">Test offline by using airplane mode. A saved number does not guarantee the call will connect. Lock-screen medical ID, if you use it, can be seen by anyone holding the phone.</p></div>'
     );
@@ -567,12 +570,12 @@
   // The full menu (menu button): every page that the earlier drop-down menus offered, plus the new ones.
   const MENU_GROUPS = [
     { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["firstbin", "First Response Bin"], ["checklist", "Overall Checklist"], ["sos15", "Budget Kits ($25 to $200)"]] },
-    { label: "Who it's for", items: [["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
+    { label: "Who it's for", items: [["homeowners", "Homeowners"], ["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
     { label: "Planning tools, saved on this device", items: [["checklist", "My checklists"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] },
     { label: "Resources", items: [["resources", "All resources"], ["help", "Emergency Help & Resources"], ["pantry", "Emergency Pantry"], ["sos16", "Specialty kits"]] },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]] },
     { label: "Guides", menu: "Modules" },
-    { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"], ["review-standards", "Content Review & Safety Standards"]] }
+    { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"], ["review-standards", "Content Review & Safety Standards"], ["contact", "Contact Us"]] }
   ];
 
   function menuItems(group) {
@@ -699,7 +702,9 @@
       section = SECTIONS.filter(function (s) { return s.id === id; })[0] || SECTIONS[0];
     }
     const app = document.getElementById("app");
-    const html = section.id === "guides" ? renderGuides() : renderSection(section);
+    const extraDial = ["sos12", "winter-ice"].includes(section.id) ? [["511", "Road & travel information where available"]] : ["seniors", "athomecare"].includes(section.id) ? [["711", "Telephone relay services"]] : [];
+    const emergencyLinks = '<div class="card emergency-footer" aria-label="Emergency and community assistance">' + renderBlocks([{type:"dial",items:[["911","Emergency assistance — police, fire or medical emergencies"],["211","Community assistance — local resources and referrals"]].concat(extraDial)}]) + '<p><a href="https://www.211.org/" target="_blank" rel="noopener noreferrer">Find local community assistance at 211.org</a></p></div>';
+    const html = (section.id === "guides" ? renderGuides() : renderSection(section)) + emergencyLinks;
     const cls = section.kind === "home" ? "section active home-wrap" : "section active";
     // On the first home visit, keep the hero that index.html drew before the scripts ran (same markup)
     // and add the rest of the page after it, so the photo is not painted a second time.

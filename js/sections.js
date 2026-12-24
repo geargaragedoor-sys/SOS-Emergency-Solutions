@@ -13,6 +13,311 @@
   });
 
   add({
+  "id": "homeowners",
+  "nav": "Homeowners",
+  "menu": "Who it's for",
+  "title": "Homeowners",
+  "lede": "Prepare your home for power outages, winter storms and other emergencies. Start with the essentials for your household, then add supplies that protect your property and help you manage longer outages.",
+  "checklist": [
+    {
+      "id": "homeowners-c1",
+      "text": "Review the household essentials checklist and pantry supplies."
+    },
+    {
+      "id": "homeowners-c2",
+      "text": "Gather battery lights, phone charging supplies, a weather radio, blankets and printed contacts."
+    },
+    {
+      "id": "homeowners-c3",
+      "text": "Write down utility and qualified repair service contacts."
+    },
+    {
+      "id": "homeowners-c4",
+      "text": "Keep insurance information and important documents together."
+    },
+    {
+      "id": "homeowners-c5",
+      "text": "Prepare a go-bag and a backup place to stay for your household and pets."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fold",
+      "title": "Household essentials",
+      "items": [
+        "Start with the supplies you already own and use the free checklist to fill gaps.",
+        "Plan for household members and pets; discuss personal medication needs with your pharmacist."
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "checklist",
+          "Overall checklist"
+        ],
+        [
+          "pantry",
+          "Emergency pantry"
+        ],
+        [
+          "sos11",
+          "Communication and home safety"
+        ]
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "Protect your property",
+      "items": [
+        "Locate utility controls and keep the contact information for qualified professionals.",
+        "Make a list of property supplies that fit your home, including leak alarms, suitable flood barriers and document storage."
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos06",
+          "Weatherproofing"
+        ],
+        [
+          "winter-ice",
+          "Winter & Ice Preparedness"
+        ]
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "Power and warmth planning",
+      "items": [
+        "Review your current lighting, phone power and warmth supplies.",
+        "Consult the existing safety and warmth guides before choosing equipment."
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos01",
+          "Lighting and power"
+        ],
+        [
+          "sos05",
+          "Warmth and shelter"
+        ],
+        [
+          "sos17",
+          "Safety First"
+        ]
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "Prepare to leave",
+      "items": [
+        "Identify a backup place to stay and transportation options.",
+        "Plan for family, pets and any equipment or assistance you need."
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos14",
+          "Evacuation and go bags"
+        ],
+        [
+          "contacts",
+          "Emergency contacts"
+        ],
+        [
+          "help",
+          "Emergency Help & Resources"
+        ]
+      ]
+    }
+  ]
+});
+
+  add({
+  "id": "winter-ice",
+  "nav": "Winter & Ice Preparedness",
+  "menu": "Modules",
+  "title": "Winter & Ice Preparedness",
+  "lede": "Prepare before the temperature drops. Focus on staying warm, keeping your home safe and avoiding unnecessary travel.",
+  "checklist": [
+    {
+      "id": "winter-ice-c1",
+      "text": "Charge phones and check battery lighting."
+    },
+    {
+      "id": "winter-ice-c2",
+      "text": "Gather winter clothing and blankets."
+    },
+    {
+      "id": "winter-ice-c3",
+      "text": "Check local weather and road alerts."
+    },
+    {
+      "id": "winter-ice-c4",
+      "text": "Plan where to stay and who to contact if conditions worsen."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fold",
+      "title": "Before a winter storm",
+      "items": [
+        "Review your emergency kit, pantry, batteries and contacts.",
+        "Identify a backup location before the storm."
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "Personal warmth and home protection",
+      "items": [
+        "Gather dry winter clothing, suitable boots and spare blankets.",
+        "Review the existing warmth and weatherproofing guides for guidance specific to your home."
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos05",
+          "Warmth and shelter"
+        ],
+        [
+          "sos06",
+          "Weatherproofing"
+        ],
+        [
+          "microclimate",
+          "Microclimate Heating — planning basics"
+        ]
+      ]
+    },
+    {
+      "type": "fold",
+      "title": "Snow, ice and travel",
+      "items": [
+        "Check forecasts and local road advisories before travelling.",
+        "Review your vehicle preparedness kit and arrange help with snow or ice removal as needed."
+      ]
+    },
+    {
+      "type": "dial",
+      "items": [
+        [
+          "511",
+          "Road & travel information where available"
+        ]
+      ]
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos12",
+          "Vehicle preparedness"
+        ],
+        [
+          "homeowners",
+          "Homeowners"
+        ],
+        [
+          "help",
+          "Emergency Help & Resources"
+        ]
+      ]
+    }
+  ]
+});
+
+  add({
+  "id": "microclimate",
+  "nav": "Microclimate Heating — planning basics",
+  "menu": "Modules",
+  "title": "Microclimate Heating — planning basics",
+  "lede": "Plan ahead for cold-weather outages. Start with your existing warmth supplies and a backup location.",
+  "checklist": [
+    {
+      "id": "microclimate-c1",
+      "text": "Gather spare dry clothing and blankets."
+    },
+    {
+      "id": "microclimate-c2",
+      "text": "Review the household warmth checklist."
+    },
+    {
+      "id": "microclimate-c3",
+      "text": "Identify a nearby alternative place to stay."
+    },
+    {
+      "id": "microclimate-c4",
+      "text": "Write down local assistance contacts."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "This planning guide covers basic preparation. Detailed shelter and heating configurations are undergoing safety review and are not included here."
+    },
+    {
+      "type": "xref",
+      "items": [
+        [
+          "sos05",
+          "Warmth & Shelter"
+        ],
+        [
+          "winter-ice",
+          "Winter & Ice Preparedness"
+        ],
+        [
+          "homeowners",
+          "Homeowners"
+        ],
+        [
+          "help",
+          "Emergency Help & Resources"
+        ]
+      ]
+    }
+  ]
+});
+
+  add({
+  "id": "contact",
+  "nav": "Contact Us",
+  "menu": "About",
+  "title": "Contact Us",
+  "lede": "Looking to bring SOS Emergency Solutions to your community or organization? We love partnering with property managers, apartment and condo communities, senior living facilities, universities, and healthcare providers to help people stay prepared.",
+  "checklist": [],
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Whether you're reaching out about a partnership, sponsorship, marketing opportunity, product idea, or a general question, we’d love to connect."
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Email sosprepguide@gmail.com",
+          "url": "mailto:sosprepguide@gmail.com"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "For immediate emergencies, call 911. For local community assistance, call 211. SOS is not an emergency response service."
+    }
+  ],
+  "kind": "policy"
+});
+
+  add({
     id: "about",
     kind: "about",
     nav: "About Us",
@@ -67,7 +372,7 @@
       { type: "h", text: "Next Steps in Your App" },
       { type: "xref", items: [
         ["firstbin", "First Response Bin · Your First Five Minutes"], ["sos17", "Safety First"],
-        ["apartments", "Apartments and Condos"], ["students", "Students and Dorm Rooms"],
+        ["homeowners", "Homeowners"], ["apartments", "Apartments and Condos"], ["students", "Students and Dorm Rooms"],
         ["seniors", "Living Independently 55+"], ["babies", "Babies & Littles"], ["families", "Singles and Families"],
         ["review-standards", "Content Review & Safety Standards"]
       ] }
@@ -1695,6 +2000,10 @@
       ]],
       ["Living Spaces, Households & Skills", [
         ["guides", "All Emergency Guides", "Explore guides by household, living space, and weather."],
+        ["homeowners", "Homeowners", "Household and property preparation."],
+        ["winter-ice", "Winter & Ice Preparedness", "Plan for cold weather."],
+        ["microclimate", "Microclimate Heating — planning basics", "Plan for cold-weather outages."],
+        ["contact", "Contact Us", "Business and community enquiries."],
         ["extreme-heat", "Extreme Heat & Summer Outages", "Cooling centers, heat-stroke response, and a printable summer outage plan."],
         ["skills", "Practical Skills", "Step-by-step help for common outage tasks."],
         ["why", "Why Preparedness Matters", "Build confidence at your own pace."]
@@ -1740,7 +2049,9 @@
         { type: "h", text: "Quick Numbers to Know" },
         { type: "dial", items: [
           ["911", "Fire, medical emergencies, gas leaks, carbon monoxide alarms, or immediate danger. Call if you can. Text only if calling isn’t possible and text-to-911 is available locally."],
-          ["2-1-1", "Free, confidential local help, including shelters, warming and cooling centers, food banks, utility assistance, and caregiver support.", "tel:211"],
+          ["2-1-1", "Free local help and referrals, including shelters, warming and cooling centers, food and water assistance, transportation, housing, utility assistance, senior and disability support, and disaster recovery. Services vary by location; 211 is not emergency dispatch.", "tel:211"],
+          ["511", "Road & travel information where available.", "tel:511"],
+          ["711", "Telephone relay services for people with hearing or speech disabilities.", "tel:711"],
           ["988", "988 Suicide & Crisis Lifeline. Call or text for crisis support.", "tel:988", "sms:988"],
           ["1-800-222-1222", "Poison Help. Free, confidential expert advice 24/7 for a possible poisoning, including medicines, household chemicals, and carbon monoxide. Call 911 instead if someone collapses, has a seizure, has trouble breathing, or can’t be awakened.", "tel:18002221222"],
           ["1-800-677-1116", "Eldercare Locator. Call or text for referrals to local aging, transportation, and caregiver services.", "tel:18006771116", "sms:18006771116"]
@@ -2020,5 +2331,7 @@
     { href: "sos08", icon: "🧴", title: "Sanitation", text: "Dignity and waste containment when the water stops.", border: "#2563eb", color: "#1e3a8a" }
   ];
 
+  S.find(s => s.id === "sos05").blocks.push({type:"xref",items:[["microclimate","Microclimate Heating — planning basics"],["winter-ice","Winter & Ice Preparedness"]]});
+  S.find(s => s.id === "sos06").blocks.push({type:"xref",items:[["winter-ice","Winter & Ice Preparedness"],["homeowners","Homeowners"]]});
   window.SOS_FIRST_FIVE = firstFive;
 })();
