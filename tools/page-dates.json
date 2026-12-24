@@ -1,138 +1,154 @@
 {
  "index.html": {
-  "hash": "6bca3cf84557f7f1",
-  "date": "2026-12-23"
+  "hash": "f68fdcc338f4d22d",
+  "date": "2026-12-24"
  },
  "guides/index.html": {
-  "hash": "2af9f46f81664a05",
-  "date": "2026-12-23"
+  "hash": "3e4158857852a2f3",
+  "date": "2026-12-24"
+ },
+ "guides/homeowners.html": {
+  "hash": "86f62e6393dcf983",
+  "date": "2026-12-24"
+ },
+ "guides/winter-ice.html": {
+  "hash": "ee684e3e336757fb",
+  "date": "2026-12-24"
+ },
+ "guides/microclimate.html": {
+  "hash": "c17817420879ea74",
+  "date": "2026-12-24"
+ },
+ "guides/contact.html": {
+  "hash": "e33b3600f8fab211",
+  "date": "2026-12-24"
  },
  "guides/about.html": {
-  "hash": "3a786d62d4386f71",
-  "date": "2026-12-23"
+  "hash": "dd6c2cd9fd23951b",
+  "date": "2026-12-24"
  },
  "guides/review-standards.html": {
-  "hash": "c08f2ce9ccaee7ee",
-  "date": "2026-12-23"
+  "hash": "8939d8b68adaa0f5",
+  "date": "2026-12-24"
  },
  "guides/firstbin.html": {
-  "hash": "234043085e005286",
-  "date": "2026-12-20"
+  "hash": "f42d91cccc56ab2c",
+  "date": "2026-12-24"
  },
  "guides/checklist.html": {
-  "hash": "75340eaac7fea35b",
-  "date": "2026-12-20"
+  "hash": "8e728f046030403d",
+  "date": "2026-12-24"
  },
  "guides/sos01.html": {
-  "hash": "3908fcb35f4c95c2",
-  "date": "2026-12-20"
+  "hash": "d986f5bd4f1076d6",
+  "date": "2026-12-24"
  },
  "guides/sos02.html": {
-  "hash": "a9506f1f2c91fb96",
-  "date": "2026-12-20"
+  "hash": "fee39410e52e0f09",
+  "date": "2026-12-24"
  },
  "guides/sos03.html": {
-  "hash": "95775b489a3781fa",
-  "date": "2026-12-20"
+  "hash": "19dcdb79846582db",
+  "date": "2026-12-24"
  },
  "guides/sos04.html": {
-  "hash": "52b100269061df08",
-  "date": "2026-12-20"
+  "hash": "c173255ce6d399a3",
+  "date": "2026-12-24"
  },
  "guides/sos05.html": {
-  "hash": "8b5100be3356f725",
-  "date": "2026-12-20"
+  "hash": "329d9ecaea0f2bf6",
+  "date": "2026-12-24"
  },
  "guides/sos06.html": {
-  "hash": "69a98923a562f8b4",
-  "date": "2026-12-20"
+  "hash": "07d85a4b7d224e87",
+  "date": "2026-12-24"
  },
  "guides/sos07.html": {
-  "hash": "27543f59860065d2",
-  "date": "2026-12-20"
+  "hash": "bd5b68b561d84c26",
+  "date": "2026-12-24"
  },
  "guides/extreme-heat.html": {
-  "hash": "4aa0afcc9fe79c78",
-  "date": "2026-12-20"
+  "hash": "778d368db0cdfee1",
+  "date": "2026-12-24"
  },
  "guides/sos08.html": {
-  "hash": "dc90a5097070f019",
-  "date": "2026-12-20"
+  "hash": "5704478eb86c3bee",
+  "date": "2026-12-24"
  },
  "guides/seniors.html": {
-  "hash": "17a64d3f3206fa71",
-  "date": "2026-12-20"
+  "hash": "360ff56d1a3efbe2",
+  "date": "2026-12-24"
  },
  "guides/sos10.html": {
-  "hash": "418c0f6aa3c718c1",
-  "date": "2026-12-20"
+  "hash": "7d98473801889b98",
+  "date": "2026-12-24"
  },
  "guides/sos11.html": {
-  "hash": "3eabeaf3ba794aa8",
-  "date": "2026-12-20"
+  "hash": "4430a1a50c211a35",
+  "date": "2026-12-24"
  },
  "guides/sos12.html": {
-  "hash": "4b553ea048cbc17c",
-  "date": "2026-12-20"
+  "hash": "94e3092f4358cfd7",
+  "date": "2026-12-24"
  },
  "guides/sos13.html": {
-  "hash": "090b140f817a7857",
-  "date": "2026-12-20"
+  "hash": "e74ccf559cb93441",
+  "date": "2026-12-24"
  },
  "guides/sos14.html": {
-  "hash": "006a4adb8e2cb0b9",
-  "date": "2026-12-20"
+  "hash": "5f15b0ed3c24ff9a",
+  "date": "2026-12-24"
  },
  "guides/sos15.html": {
-  "hash": "ecb5118ec480c2cb",
-  "date": "2026-12-20"
+  "hash": "d2f84ba5b3de425d",
+  "date": "2026-12-24"
  },
  "guides/students.html": {
-  "hash": "00abdda79cd8c57c",
-  "date": "2026-12-20"
+  "hash": "1dfa7e01f22c6b52",
+  "date": "2026-12-24"
  },
  "guides/sos16.html": {
-  "hash": "f276efa310241efe",
-  "date": "2026-12-21"
+  "hash": "5d2cbc2571007cb1",
+  "date": "2026-12-24"
  },
  "guides/sos17.html": {
-  "hash": "5fef5c7c911e2b4b",
-  "date": "2026-12-20"
+  "hash": "f34bf6d83899a8cd",
+  "date": "2026-12-24"
  },
  "guides/apartments.html": {
-  "hash": "6b55c7a82f5926c2",
-  "date": "2026-12-20"
+  "hash": "158c83656f2a41d8",
+  "date": "2026-12-24"
  },
  "guides/families.html": {
-  "hash": "941f618f27cf1051",
-  "date": "2026-12-20"
+  "hash": "1c3beb8fe94606f7",
+  "date": "2026-12-24"
  },
  "guides/skills.html": {
-  "hash": "021431e4bd475817",
-  "date": "2026-12-21"
+  "hash": "e1a3439ae6885865",
+  "date": "2026-12-24"
  },
  "guides/why.html": {
-  "hash": "23dfa7433074e8e0",
-  "date": "2026-12-20"
+  "hash": "3030c711dcca126a",
+  "date": "2026-12-24"
  },
  "guides/help.html": {
-  "hash": "2ccaba8256b52f59",
-  "date": "2026-12-20"
+  "hash": "6fbb719190e06540",
+  "date": "2026-12-24"
  },
  "guides/pantry.html": {
-  "hash": "7749de86c74eba9e",
-  "date": "2026-12-21"
+  "hash": "781512f35be13700",
+  "date": "2026-12-24"
  },
  "guides/athomecare.html": {
-  "hash": "a2cc6165ea447087",
-  "date": "2026-12-20"
+  "hash": "a1af61ef5b09a0ab",
+  "date": "2026-12-24"
  },
  "guides/babies.html": {
-  "hash": "29a8ed05cacc204b",
-  "date": "2026-12-20"
+  "hash": "0f1eb9544824a1d8",
+  "date": "2026-12-24"
  },
  "privacy.html": {
-  "hash": "fb4121bcb9109ec2",
-  "date": "2026-12-23"
+  "hash": "4df8f52dc7ff6022",
+  "date": "2026-12-24"
  }
 }

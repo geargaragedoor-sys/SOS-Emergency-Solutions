@@ -143,8 +143,8 @@ ${ld ? `<script type="application/ld+json">${jsonLd({ "@context": "https://schem
 <main id="content" class="static-main">
 ${body}
 </main>
-<footer class="static-foot"><p>SOS Emergency Solutions is an independent guide and is not affiliated with any government agency. It is general preparedness information, not medical, legal or professional advice. For an immediate emergency in the United States, call 911.</p>
-<p><a href="${up}index.html">Interactive guide</a> · <a href="${up}guides/">All guides</a> · <a href="${up}privacy.html">Privacy</a></p></footer>
+<footer class="static-foot"><ul class="dial sos-quick-numbers"><li><a href="tel:911"><strong>911</strong><span>Emergency assistance</span></a></li><li><a href="tel:211"><strong>211</strong><span>Community assistance</span></a></li></ul><p><a href="https://www.211.org/">Find local community resources at 211.org</a></p><p>SOS Emergency Solutions is an independent guide and is not affiliated with any government agency. It is general preparedness information, not medical, legal or professional advice. For an immediate emergency in the United States, call 911.</p>
+<p><a href="${up}index.html">Interactive guide</a> · <a href="${up}guides/">All guides</a> · <a href="${up}privacy.html">Privacy</a> · <a href="${up}guides/review-standards.html">Content Review &amp; Safety Standards</a> · <a href="${up}guides/contact.html">Contact Us</a></p></footer>
 </body>
 </html>
 `;
@@ -208,7 +208,8 @@ ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 ${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
 ${checklist}
-${fixHeadings(blocksHtml(s.blocks), !!checklist)}`;
+${fixHeadings(blocksHtml(s.blocks), !!checklist)}
+${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511","Road & travel information where available"]]}]) : ["seniors","athomecare"].includes(s.id) ? blocksHtml([{type:"dial",items:[["711","Telephone relay services"]]}]) : ""}`;
   const description = describe(s) || "Practical emergency preparedness guide.";
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
     ld: [articleLd(canonical, plainTitle(s), description), crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`], [plainTitle(s), canonical]])] }));
