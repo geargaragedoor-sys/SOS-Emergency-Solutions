@@ -194,13 +194,39 @@ const pageRefs = { isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": S
 const articleLd = (url, headline, description) => ({ "@type": "Article", "@id": url + "#article", url, mainEntityOfPage: url, headline, description, image: shareImg, author: { "@id": SITE + "#org" }, ...pageRefs });
 const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
+// One topic of the master checklist for the static pages: printed groups, any item outside them, write-in lines.
+const staticName = (s) => s.nav || plainTitle(s);
+function staticList(s, h) {
+  const pr = s.printable;
+  const used = new Set();
+  let out = pr && pr.intro ? `<p>${esc(pr.intro)}</p>` : "";
+  if (pr) out += pr.groups.map((g) => {
+    const items = s.checklist.filter((c) => (Array.isArray(g[1]) ? g[1].includes(c.id) : c.id.startsWith(g[1])));
+    items.forEach((c) => used.add(c.id));
+    return items.length ? `<${h}>${esc(g[0])}</${h}><ul class="checks">${items.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>` : "";
+  }).join("");
+  const others = s.checklist.filter((c) => !used.has(c.id));
+  if (others.length) out += (pr ? `<${h}>More items</${h}>` : "") + `<ul class="checks">${others.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`;
+  if (pr && pr.blanks) out += blocksHtml([{ type: "blanks", ...pr.blanks, title: "" }]).replace("<ul", `<${h}>${esc(pr.blanks.title)}</${h}><ul`);
+  return out;
+}
+// Same topic order as MASTER_ORDER in js/app.js. Pages not listed there are added at the end.
+const MASTER_ORDER = ["homeowners", "apartments", "students", "seniors", "athomecare", "babies", "families", "firstbin", "sos15", "sos14", "sos12", "sos13", "sos16",
+  "sos17", "sos01", "sos02", "sos03", "sos04", "sos05", "sos06", "winter-ice", "microclimate", "sos07", "extreme-heat", "sos08", "sos10", "sos11", "help", "resources", "skills", "about", "why"];
+function masterStatic(core) {
+  const withLists = SECTIONS.filter((x) => x.id !== "checklist" && !x.hidden && (x.checklist || []).length);
+  const ordered = MASTER_ORDER.map((id) => withLists.find((x) => x.id === id)).filter(Boolean).concat(withLists.filter((x) => !MASTER_ORDER.includes(x.id)));
+  return `<h2>${esc(core.printable.title)}</h2>` + staticList(core, "h3") +
+    ordered.map((x) => `<h2 id="${x.id}">${esc(staticName(x))}</h2>` + staticList(x, "h3") + (guides.includes(x) ? `<p><a href="${x.id}.html">Open the ${esc(staticName(x))} guide</a></p>` : "")).join("");
+}
+
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
-  const checklist = (s.checklist || []).length ? (s.printable
-    ? `<h2>${esc(s.printable.title)}</h2>${s.printable.intro ? `<p>${esc(s.printable.intro)}</p>` : ""}` + blocksHtml(s.printable.before).replace(/<(\/?)h2>/g, "<$1h3>") +
-      s.printable.groups.map((g) => `<h3>${esc(g[0])}</h3><ul class="checks">${s.checklist.filter((c) => c.id.startsWith(g[1])).map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`).join("") +
-      (s.printable.blanks ? blocksHtml([{ type: "blanks", ...s.printable.blanks, title: "" }]).replace("<ul", `<h3>${esc(s.printable.blanks.title)}</h3><ul`) : "")
-    : `<h2>Start here</h2><ul class="checks">${s.checklist.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`) : "";
+  // Final navigation revision: every checklist is on the Master Preparedness Checklist (guides/checklist.html).
+  // Other guides link to their part of it, as the app does.
+  const checklist = s.id === "checklist" ? masterStatic(s)
+    : ((s.printable && (s.printable.before || []).length ? `<h2>${esc(s.printable.title)}</h2>` + blocksHtml(s.printable.before).replace(/<(\/?)h2>/g, "<$1h3>") : "") +
+      ((s.checklist || []).length ? `<p class="open-app"><a href="checklist.html#${s.id}">${esc(staticName(s))} checklist: ${s.checklist.length} items on the Master Preparedness Checklist</a></p>` : ""));
   const body = `<p class="crumb"><a href="./">All guides</a></p>
 <h1>${esc(plainTitle(s))}</h1>
 ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}

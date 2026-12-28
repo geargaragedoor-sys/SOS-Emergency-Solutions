@@ -54,7 +54,7 @@
       "items": [
         [
           "checklist",
-          "Overall checklist"
+          "Master Preparedness Checklist"
         ],
         [
           "pantry",
@@ -457,10 +457,10 @@
   add({
     id: "checklist",
     kind: "checklist",
-    nav: "Overall Checklist",
+    nav: "Master Checklist",
     menu: "Start",
-    title: "Overall Checklist",
-    lede: "Simple Prepping. Own Pace. Safer Home. A printable master checklist with the core steps from across the guide.",
+    title: "Master Preparedness Checklist",
+    lede: "Simple Prepping. Own Pace. Safer Home. Every checklist from across the guide in one place: start with the core steps, then open the lists for your household and situation.",
     printable: {
       title: "Printable Master Checklist",
       intro: "Print this sheet or check off items on this device as you go.",
@@ -2313,7 +2313,7 @@
 
   window.SOS_HOME_CARDS = [
     { href: "firstbin", icon: "🧰", title: "First Response Bin", text: "The first five minutes. A small bin by the bed, not a go bag.", border: "#2563eb", color: "#1e3a8a" },
-    { href: "checklist", icon: "📋", title: "Overall Checklist", text: "Short lists from every module, plus five free steps.", border: "#2563eb", color: "#1e3a8a" },
+    { href: "checklist", icon: "📋", title: "Master Preparedness Checklist", text: "Every checklist in one place, plus five free steps.", border: "#2563eb", color: "#1e3a8a" },
     { href: "sos15", icon: "💵", title: "Budget Kits", text: "$25, $50, $100, and $200. Start with what you already own.", border: "#16a34a", color: "#166534" },
     { href: "about", icon: "♡", title: "About Us", text: "Our story. Why this guide is for smaller homes.", border: "#2563eb", color: "#1e3a8a" },
     { href: "seniors", icon: "🤲", title: "Seniors", text: "Mobility, medications, and a plan for help.", border: "#2563eb", color: "#1e3a8a" },
