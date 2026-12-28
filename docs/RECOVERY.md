@@ -47,3 +47,7 @@ sha256sum -c docs/recovery/production-2026-12-22-v20.sha256
 ```
 
 run from a checkout of the restored commit, then compare the live site with the same list (the commands are in the PR that recorded this point).
+
+## 28 Dec 2026 recovery points
+- `recovery/production-2026-12-28-v26` (`1e7f026`, navigation and layout revisions): 90 published files, manifest `docs/recovery/production-2026-12-28-v26.sha256`. Current live version.
+- `recovery/production-2026-12-28-v25` (`3733966`, PRs #48 to #51): 88 published files, manifest `docs/recovery/production-2026-12-28-v25.sha256`. To roll back, restore the published files from this branch and give `sw.js` a new, higher cache number. The rollback rehearsal (v26 → v25 → v26) passed 8/8 with saved data intact.

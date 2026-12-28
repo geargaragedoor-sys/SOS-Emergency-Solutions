@@ -2,7 +2,24 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 28 Dec 2026 (live is v25 from PRs #48 to #51; navigation and layout revisions are v26 on `design/nav-layout-revisions`, awaiting approval; PR #39 and PR #43 need cache numbers above v26 before publishing)._
+_Last updated: 28 Dec 2026 (navigation and layout revisions published as v26 at merge `1e7f026`; PR #39 and PR #43 still held and need cache numbers v27/v28)._
+
+## 28 Dec 2026: v26 published
+
+Christopher approved ("upload everything"). PR #56 was merged as `1e7f026`.
+
+**Verified on production:**
+- all 90 published files identical to `main` (SHA-256);
+- live monitor 19/19;
+- the review smoke check passed against the live site: six household photos, tips shown directly, supplies with retailer links, compact 911/211 lines, 711 on the master checklist, checklist line opens its topic, tick saved after refresh, internal files hidden. The test-banner check is expected to fail on the real site.
+
+**Recovery points:**
+- `recovery/production-2026-12-28-v26` (manifest `docs/recovery/production-2026-12-28-v26.sha256`);
+- the previous version stays at `recovery/production-2026-12-28-v25` (manifest added).
+
+**Still held, not covered by this approval:**
+- PR #39 (encrypted backup) waits for the physical-device backup test.
+- PR #43 (safety refinements) waits for Pat's wording review and the licensed professional sign-off.
 
 ## 28 Dec 2026: final navigation and layout revisions (v26, not published)
 
@@ -16,7 +33,7 @@ _Last updated: 28 Dec 2026 (live is v25 from PRs #48 to #51; navigation and layo
 - **Tests:** every step of `run-all` passes, including upgrade from v25 (9/9) and rollback (8/8). All 578 retailer links are kept and no phone link was lost.
 - **Full report and screenshots:** `docs/reviews/NAV-REVISIONS-2026-12-28.md`.
 - **Open questions for Christopher:** whether the longer category pages are acceptable, and products for Homeowners and At-Home Care (Pat).
-- **Cache numbers:** this release is v26; PR #39 and PR #43 take v27 and v28 in publishing order.
+- **Cache numbers:** this release is v26 (published); PR #39 and PR #43 take v27 and v28 in publishing order.
 
 ## 22 Dec 2026: temporary HTTPS test site for PR #39
 
