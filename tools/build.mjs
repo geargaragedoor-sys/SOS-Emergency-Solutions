@@ -20,7 +20,7 @@ const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepare
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const f of ["js/config.js", "js/products.js", "js/sections.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f });
+for (const f of ["js/config.js", "js/products.js", "js/sections.js", "js/master-checklist.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f });
 const CONFIG = sandbox.window.SOS_CONFIG;
 const SECTIONS = sandbox.window.SOS_SECTIONS;
 const PMAP = sandbox.window.SOS_PRODUCT_MAP;
@@ -194,39 +194,35 @@ const pageRefs = { isPartOf: { "@id": SITE + "#website" }, publisher: { "@id": S
 const articleLd = (url, headline, description) => ({ "@type": "Article", "@id": url + "#article", url, mainEntityOfPage: url, headline, description, image: shareImg, author: { "@id": SITE + "#org" }, ...pageRefs });
 const crumbsLd = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) });
 
-// One topic of the master checklist for the static pages: printed groups, any item outside them, write-in lines.
+// The consolidated Master Preparedness Checklist (js/master-checklist.js), as plain lists for the static pages.
 const staticName = (s) => s.nav || plainTitle(s);
-function staticList(s, h) {
-  const pr = s.printable;
-  const used = new Set();
-  let out = pr && pr.intro ? `<p>${esc(pr.intro)}</p>` : "";
-  if (pr) out += pr.groups.map((g) => {
-    const items = s.checklist.filter((c) => (Array.isArray(g[1]) ? g[1].includes(c.id) : c.id.startsWith(g[1])));
-    items.forEach((c) => used.add(c.id));
-    return items.length ? `<${h}>${esc(g[0])}</${h}><ul class="checks">${items.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>` : "";
-  }).join("");
-  const others = s.checklist.filter((c) => !used.has(c.id));
-  if (others.length) out += (pr ? `<${h}>More items</${h}>` : "") + `<ul class="checks">${others.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`;
-  if (pr && pr.blanks) out += blocksHtml([{ type: "blanks", ...pr.blanks, title: "" }]).replace("<ul", `<${h}>${esc(pr.blanks.title)}</${h}><ul`);
+const MASTER = sandbox.window.SOS_MASTER_CHECKLIST;
+const MASTER_LISTS = MASTER.flatMap((g) => g.lists);
+const listFor = (id) => MASTER_LISTS.find((l) => l.id === id) || MASTER_LISTS.find((l) => l.pages.includes(id));
+const listCount = (l) => l.subs.reduce((n, sub) => n + sub.items.length, 0);
+function staticList(l, h) {
+  let out = l.subs.map((sub) => (sub.title ? `<${h}>${esc(sub.title)}</${h}>` : "") + `<ul class="checks">${sub.items.map((c) => `<li>${esc(c.text)}</li>`).join("")}</ul>`).join("");
+  const from = l.blanksFrom && SECTIONS.find((x) => x.id === l.blanksFrom);
+  const bl = from && from.printable && from.printable.blanks;
+  if (bl) out += blocksHtml([{ type: "blanks", ...bl, title: "" }]).replace("<ul", `<${h}>${esc(bl.title)}</${h}><ul`);
   return out;
 }
-// Same topic order as MASTER_ORDER in js/app.js. Pages not listed there are added at the end.
-const MASTER_ORDER = ["homeowners", "apartments", "students", "seniors", "athomecare", "babies", "families", "firstbin", "sos15", "sos14", "sos12", "sos13", "sos16",
-  "sos17", "sos01", "sos02", "sos03", "sos04", "sos05", "sos06", "winter-ice", "microclimate", "sos07", "extreme-heat", "sos08", "sos10", "sos11", "help", "resources", "skills", "about", "why"];
-function masterStatic(core) {
-  const withLists = SECTIONS.filter((x) => x.id !== "checklist" && !x.hidden && (x.checklist || []).length);
-  const ordered = MASTER_ORDER.map((id) => withLists.find((x) => x.id === id)).filter(Boolean).concat(withLists.filter((x) => !MASTER_ORDER.includes(x.id)));
-  return `<h2>${esc(core.printable.title)}</h2>` + staticList(core, "h3") +
-    ordered.map((x) => `<h2 id="${x.id}">${esc(staticName(x))}</h2>` + staticList(x, "h3") + (guides.includes(x) ? `<p><a href="${x.id}.html">Open the ${esc(staticName(x))} guide</a></p>` : "")).join("");
+function masterStatic() {
+  return `<p>Start with the household essentials. Then add the lists for your household and needs. Each item appears once.</p>` +
+    MASTER.map((g) => `<h2>${esc(g.title)}</h2>` + g.lists.map((l) => {
+      const guide = l.id.startsWith("core-") ? null : guides.find((x) => l.pages.includes(x.id));
+      return `<h3 id="${l.id}">${esc(l.title)}</h3>` + staticList(l, "h4") + (guide ? `<p><a href="${guide.id}.html">Open ${esc(staticName(guide))}</a></p>` : "");
+    }).join("")).join("");
 }
 
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
   // Final navigation revision: every checklist is on the Master Preparedness Checklist (guides/checklist.html).
   // Other guides link to their part of it, as the app does.
-  const checklist = s.id === "checklist" ? masterStatic(s)
+  const cl = listFor(s.id);
+  const checklist = s.id === "checklist" ? masterStatic()
     : ((s.printable && (s.printable.before || []).length ? `<h2>${esc(s.printable.title)}</h2>` + blocksHtml(s.printable.before).replace(/<(\/?)h2>/g, "<$1h3>") : "") +
-      ((s.checklist || []).length ? `<p class="open-app"><a href="checklist.html#${s.id}">${esc(staticName(s))} checklist: ${s.checklist.length} items on the Master Preparedness Checklist</a></p>` : ""));
+      (cl ? `<p class="open-app"><a href="checklist.html#${cl.id}">${esc(cl.id.startsWith("core-") ? "Household essentials: " + cl.title.toLowerCase() : cl.title + " checklist")}: ${listCount(cl)} items on the Master Preparedness Checklist</a></p>` : ""));
   const body = `<p class="crumb"><a href="./">All guides</a></p>
 <h1>${esc(plainTitle(s))}</h1>
 ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}
@@ -234,7 +230,7 @@ ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 ${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
 ${checklist}
-${fixHeadings(blocksHtml(s.blocks), !!checklist)}
+${s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}
 ${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511","Road & travel information where available"]]}]) : ["seniors","athomecare"].includes(s.id) ? blocksHtml([{type:"dial",items:[["711","Telephone relay services"]]}]) : ""}`;
   const description = describe(s) || "Practical emergency preparedness guide.";
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
@@ -288,7 +284,7 @@ const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id
 const fileOf = (u) => { const r = u.slice(SITE.length); return !r ? "index.html" : r.endsWith("/") ? r + "index.html" : r; };
 const fingerprint = (u) => {
   const rel = fileOf(u);
-  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/products.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
+  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/master-checklist.js", "js/products.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
   return crypto.createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
 };
 const datesFile = "tools/page-dates.json";

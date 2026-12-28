@@ -948,3 +948,52 @@ html.contrast .cl-link a { border-color: #000; }
 /* Homeowners photo (SOS_Homeowners.webp): same treatment style as the other household photos, tuned to the same
    measured brightness range (card luma 133, others 133–162). The file itself is the supplied photo, resized only. */
 .hh-card img[src*="cat-homeowners-"] { filter: saturate(.6) brightness(1.2) contrast(.95); }
+
+/* Site-wide simplification (Dec 2026): topics separated by thin dividers, products as rows, no nested boxes. */
+.topics { padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.topic { padding: 0.9rem 0; border-top: 1px solid var(--border); }
+.topic:first-child { border-top: 0; padding-top: 0.3rem; }
+.topic-title { margin: 0 0 0.4rem; font-size: 1.15rem; color: var(--navy); }
+.topic > ul, .topic > p { margin: 0.3rem 0; }
+.topic-more { margin: 0.35rem 0 0.2rem; }
+.topic-more > summary, .more-products > summary { cursor: pointer; color: var(--navy-2); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.topic-more-body { padding: 0 0 0.3rem; }
+.related { margin: 0.3rem 0; font-size: 0.9375rem; }
+.sources { margin: 0.6rem 0.2rem; font-size: 0.875rem; color: var(--muted); }
+.prows { margin-top: 0.4rem; }
+.pgroup { margin: 0.7rem 0 0.1rem; font-size: 1rem; color: var(--navy); }
+.pgroup-lead { margin: 0.1rem 0 0.3rem; font-size: 0.9375rem; color: var(--muted); }
+.product-card.prow { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; align-items: start;
+  padding: 0.65rem 0; margin: 0; background: none; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; }
+.prow .visual { width: 40px; height: 40px; margin: 0.1rem 0 0; }
+.prow h4 { margin: 0; font-size: 1rem; line-height: 1.35; }
+.prow .pc-cost { font-weight: 600; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.prow .pc-why { margin: 0.15rem 0 0; font-size: 0.9375rem; }
+.prow .safety { margin: 0.35rem 0 0; padding: 0.35rem 0.6rem; font-size: 0.875rem; }
+.prow .pc-more { margin-top: 0.1rem; }
+.prow .pc-more summary { min-height: 36px; font-size: 0.875rem; }
+.prow-links { display: flex; flex-direction: column; gap: 0.35rem; align-self: center; }
+.prow-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 88px; padding: 0 0.7rem;
+  border: 1px solid var(--navy); border-radius: 8px; font-weight: 600; font-size: 0.875rem; text-decoration: none; color: var(--navy); background: #fff; }
+.prow-links a:hover, .prow-links a:focus-visible { background: var(--navy); color: #fff; }
+.prow-links.held { font-size: 0.8125rem; max-width: 11rem; color: var(--muted); }
+.prow .unfinished { margin: 0.2rem 0 0; font-size: 0.8125rem; }
+.more-products > .prow:first-of-type { border-top: 1px solid var(--border); }
+@media (max-width: 560px) {
+  .product-card.prow { grid-template-columns: 36px minmax(0, 1fr); }
+  .prow .visual { width: 36px; height: 36px; }
+  .prow-links { grid-column: 2; flex-direction: row; flex-wrap: wrap; }
+  .prow-links a { min-height: 44px; flex: 1 1 0; }
+}
+html.contrast .prow-links a { border-width: 2px; }
+@media print { .prow-links a { border: 0; padding: 0; min-height: 0; } .topic-more, .more-products { display: block; } }
+.link-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.5rem; }
+.link-grid a { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; min-height: 48px; padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--navy); font-weight: 600; text-decoration: none; }
+.link-grid a:hover, .link-grid a:focus-visible { background: var(--accent-light); }
+@media (max-width: 560px) { .link-grid { grid-template-columns: 1fr 1fr; } .link-grid a { font-size: 0.9375rem; padding: 0.4rem 0.6rem; } }
+.topic ul { padding-left: 1.2rem; }
+@media (max-width: 560px) { .prow-links a { flex: 0 1 auto; min-width: 0; padding: 0 0.85rem; } }
+.prow-links.links { margin-top: 0; }
+@media (max-width: 560px) { .prow .pc-cost { white-space: normal; } }
+@media (max-width: 359px) { .link-grid { grid-template-columns: 1fr; } }

@@ -460,7 +460,7 @@
     nav: "Master Checklist",
     menu: "Start",
     title: "Master Preparedness Checklist",
-    lede: "Simple Prepping. Own Pace. Safer Home. Every checklist from across the guide in one place: start with the core steps, then open the lists for your household and situation.",
+    lede: "Simple Prepping. Own Pace. Safer Home. One list for every household. Each item appears once.",
     printable: {
       title: "Printable Master Checklist",
       intro: "Print this sheet or check off items on this device as you go.",
