@@ -68,3 +68,18 @@ The Standing AI Directive is saved as `docs/SOS-STANDING-AI-DIRECTIVE.md`; `CLAU
 - Functional suite 77/77 (adds: a partial legacy tick does not complete a merged item and stays saved).
 - Upgrade live v26 → branch 9/9, all nine saved keys unchanged.
 - Every page, live vs branch: retailer links 578 = 578, product counts identical, no tel/sms lost, 0 broken images, no overflow.
+
+---
+
+## Corrections round 3 (28 Dec)
+
+| # | Correction | Status |
+|---|---|---|
+| 1 | Product photographs | **Partly done.** 15 of 138 products (53 of 301 product rows) use pictures cropped from the approved home banner. The other 123 keep icons until pictures are supplied. The mobile concept image did not arrive with the request. Wikimedia Commons (public domain and CC0 only) was tried: the service limited this connection and few results were usable, so none are used. |
+| 2, 3, 4 | Filters, saved ticks, Trusted Resources | Done in round 2, re-tested. All 315 carried-over old ids map to exactly one item. |
+| 5 | Products beside their topics | Done. Placed by hand on 55+, Dorms, Apartments, Warmth, Cooking, Extreme Heat and Vehicle. Tested: none lost, none repeated. |
+| 6 | Retailer links | Same links as the live site on every page. Held products still have none; the held notice prints once. Affiliate tracking still off. |
+| 7 | Editorial standards | Introductions are two sentences at most. Internal editing notes removed from 32 product descriptions. **Waiting for approval of Babies & Littles:** the tips and safety callouts on the other pages. |
+| 8 | Testing | Full suite, upgrade from live v26 and rollback pass. Not done: real Safari, VoiceOver, TalkBack, physical phones, Pat's content review. |
+
+Owner to confirm: the source of the home banner (`assets/pat-home.webp`), which has no entry in `docs/ASSET-REGISTER.md`.

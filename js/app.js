@@ -261,7 +261,7 @@
     // Product photographs: set "photo" on a product (file name in assets/products/, 160 x 160 WebP) and it replaces
     // the drawn icon. Until then the icon shows.
     const picture = p.photo
-      ? '<img class="prow-photo" src="assets/products/' + escapeHtml(p.photo) + '" width="160" height="160" alt="' + escapeHtml(p.name) + '" loading="lazy" decoding="async">'
+      ? '<img class="prow-photo" src="assets/products/' + escapeHtml(p.photo) + '" width="160" height="160" alt="Example of ' + escapeHtml(p.name) + '. Not a specific brand or an endorsement." loading="lazy" decoding="async">'
       : icon(p.visual, p.name);
     return '<article class="product-card prow" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
       picture +

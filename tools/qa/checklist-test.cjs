@@ -81,6 +81,13 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   check("page introductions are two sentences at most", longIntro.length === 0, longIntro.join(", "));
   const notes = await p.evaluate(() => { const used = new Set(window.SOS_SECTIONS.filter((s) => !s.hidden).flatMap((s) => (s.blocks || []).flatMap((x) => x.productIds || []))); return window.SOS_PRODUCTS.filter((x) => used.has(x.id) && /\b(split from|one record|the pack|pack lists|content pack)\b/i.test(x.why)).map((x) => x.id); });
   check("no internal editing notes in the product descriptions people see", notes.length === 0, notes.join(", "));
+  await open("firstbin");
+  await p.$$eval("#app details", (d) => d.forEach((x) => { x.open = true; }));
+  const pics = await p.$$eval("#app .prow-photo", async (im) => { for (const i of im) { i.loading = "eager"; await i.decode().catch(() => {}); } return im.map((i) => i.naturalWidth); });
+  const expected = await p.evaluate(() => window.SOS_SECTIONS.find((s) => s.id === "firstbin").blocks.flatMap((x) => x.productIds || []).filter((id) => window.SOS_PRODUCT_MAP[id].photo).length);
+  check("product pictures load", expected > 0 && pics.length === expected && pics.every((w) => w === 160), pics.join());
+  const cached = await p.evaluate(async () => { const sw = await (await fetch("sw.js")).text(); return window.SOS_PRODUCTS.filter((x) => x.photo && !sw.includes("./assets/products/" + x.photo)).map((x) => x.photo); });
+  check("every product picture is saved for offline use", cached.length === 0, cached.join(", "));
   check("no page errors", errors.length === 0, errors.join(" | "));
 
   await b.close();
