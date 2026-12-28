@@ -24,7 +24,7 @@ MASTER = [
     ["s17-1", "s17-2", "about-h2", "ff-3", "s01-5", "s04-1", "s04-2", "s05-6", "s06-3", "heat-h7", "s09-10", "apt-8", "fam-7", "resources-h3", "care-h1", "bk-h10"]),
    ("Household fire extinguisher reachable along your exit path with the doorway clear.",
     ["s17-3", "s04-3", "s11-5"]),
-   ("Battery LED lights: a hands-free headlamp within reach of the bed, a lantern for a shared room and a backup flashlight in a fixed, easy-to-find spot. One light for each person.",
+   ("Battery LED lights: a headlamp by the bed, plus a lantern or flashlight.",
     ["s01-1", "s01-2", "fr-1", "fr-2", "why-h1", "fam-10", "s17-8", "heat-h6", "s05-8", "stu-3", "apt-4", "bk-h3", "s07-3"]),
    ("Matching spare batteries for each light, thermometer, radio and alarm, kept in their original packaging.",
     ["s01-3", "fr-3", "master-h2"]),
@@ -34,13 +34,13 @@ MASTER = [
     ["s01-8", "fr-5", "s11-1", "s07-1"]),
    ("Whistle or personal alarm within reach of the bed.",
     ["fr-6", "s11-3"]),
-   ("At least one gallon of safe water per person per day for three days, for drinking, food prep and basic hygiene, in jugs or bottles you can lift. Set aside extra for pets, infant formula if used, hot weather or medical needs.",
+   ("At least one gallon of safe water per person per day, for three days.",
     ["s02-1", "s02-4", "s02-5", "about-h4", "master-h3", "s04-7", "heat-h1", "s07-4", "stu-2", "apt-3", "fam-1", "fr-8"]),
-   ("Three days of familiar, ready-to-eat, no-cook food per person you can eat with the stove and microwave off. Account for allergy, medical, infant and pet diets.",
+   ("Three days of familiar, ready-to-eat, no-cook food per person.",
     ["s03-1", "s03-5", "ff-4", "master-h4", "s04-4", "heat-h3", "fam-2", "apt-5", "stu-8", "fr-9", "s09-12"]),
    ("Tested manual can opener, plus pull-tab cans and easy-open pouches where possible.",
     ["s03-2", "s04-5", "fam-9", "bk-h4"]),
-   ("Dry blankets, wool or fleece layers, warm socks and hats, plus a reflective emergency blanket. Warm the body, not the whole unit.",
+   ("Dry blankets, warm layers, socks and hats. Warm the body, not the whole unit.",
     ["about-h3", "master-h5", "why-h4", "resources-h4", "fam-11", "s05-2", "s05-4", "stu-9", "s07-9", "s17-10", "winter-ice-c2", "microclimate-c1", "apt-6", "fr-10", "s09-14", "care-h11", "bk-h11", "bk-h7"]),
    ("Battery room thermometer and refrigerator thermometer, plus an appliance thermometer in the freezer.",
     ["s03-4", "s05-3", "s06-i3", "fam-8", "apt-10", "bk-h1", "s09-9", "s07-10"]),
@@ -48,7 +48,7 @@ MASTER = [
     ["s10-1", "fam-13", "stu-11"]),
    ("Emergency medication supply and refill timing confirmed with your pharmacist, plus a printed list of doses.",
     ["s10-7", "why-h2", "s07-5", "master-h8"]),
-   ("Toilet backup: a lidded bucket with heavy-duty liners, toilet paper, liquid soap, hand sanitizer with at least 60% alcohol and body wipes.",
+   ("Toilet backup: a lidded bucket with heavy-duty liners, plus toilet paper, soap and hand sanitizer with at least 60% alcohol.",
     ["master-h7", "s08-1", "s08-2", "s08-7", "apt-7", "s08-3", "s08-4", "s08-8", "stu-10"]),
    ("Printed emergency contacts at home and in the go bag: family, an out-of-area contact, doctors, pharmacy, building management or utility outage line, poison control, 911 and 2-1-1.",
     ["ff-5", "fr-7", "s01-9", "s02-9", "s03h-8", "s04-10", "s05-10", "s06-i4", "s08-11", "s11-4", "s17-9", "apt-2", "stu-5", "care-h2", "master-h9"]),
@@ -64,7 +64,7 @@ MASTER = [
     ["s14-2", "about-g3", "s07g-2", "heat-g4", "help-g1", "s11g-4", "stug-4", "aptg-4", "s10g-2", "s09g-4", "care-g2", "why-g2"]),
    ("Small bills or coins and spare keys.",
     ["s14-3", "frg-2", "help-g4"]),
-   ("A 3–7-day supply of prescriptions if approved by your pharmacist, plus a printed dose and allergy list, spare glasses and hearing-aid batteries.",
+   ("A 3–7-day supply of prescriptions if your pharmacist agrees, plus a printed dose and allergy list.",
     ["s14-4", "frg-3", "s07g-1", "heat-g3", "s10g-1", "resources-g2", "fam-3", "s05g-2", "s09g-1", "s17g-4", "stug-5"]),
    ("Printed emergency contacts, including 911 and 2-1-1.",
     ["s14-5", "s01g-3", "s02g-3", "s03g-4", "s04g-4", "s05g-4", "s08g-5", "s11g-3", "s17g-3", "stug-6", "aptg-5"]),
@@ -86,7 +86,7 @@ MASTER = [
     ["s14-11"]),
    ("Rain poncho.",
     ["s14-12"]),
-   ("Change of clothing, underwear and socks in a zip-top bag, plus seasonal layers and sturdy, slip-resistant shoes near your bed.",
+   ("Change of clothing, underwear and socks in a zip-top bag.",
     ["s14-13", "s07g-3", "s05g-1", "stug-2", "aptg-2", "s09g-2", "s17g-5", "care-g5", "frg-4", "s08g-4"]),
    ("Travel-size sanitizer with at least 60% alcohol, bathing wipes, toothbrush, toothpaste and tissues.",
     ["s14-14", "s08g-1", "s08g-2"]),
@@ -149,7 +149,8 @@ MASTER = [
   ("sos13", "Pets", ["sos13"], "sos13", [
    ("At home", [
     ("Separate bottled drinking water for pets. Ask your vet how much each animal needs daily.", ["s13-1"]),
-    ("Up to two weeks of familiar dry food or single-serving wet food, with three to seven days in manageable portions for the pet go bag.", ["s13h-2", "s13-6"]),
+    ("Up to two weeks of familiar dry food or single-serving wet food.", ["s13h-2"]),
+    ("Three to seven days of familiar food and bottled water in manageable portions for the pet go bag.", ["s13-6"]),
     ("Dedicated manual opener tested on pet food cans.", ["s13h-3"]),
     ("Extra litter, pads, waste bags, paper towels and a dedicated scoop, with some packed for travel.", ["s13h-4", "s13g-4"]),
     ("Dry towels and blankets for the crate or carrier.", ["s13h-5"]),
@@ -192,7 +193,8 @@ MASTER = [
    ("Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing instructions.", ["s02-8"]),
   ])]),
   ("sos03", "Food & Cooking", ["sos03", "sos04"], None, [("", [
-   ("Single-serving portions to avoid leftovers that need refrigeration, stored within easy reach.", ["s03h-3", "s03h-7"]),
+   ("Single-serving portions to avoid leftovers that need refrigeration.", ["s03h-3"]),
+   ("Food stored within easy reach.", ["s03h-7"]),
    ("Disposable plates, bowls, cups, utensils, napkins and heavy-duty trash bags to save water on dishes.", ["s03h-6", "s04-8"]),
    ("Insulated thermos to fill with hot water or a hot drink before a predicted outage.", ["s04-6", "s05-9"]),
    ("Cooler and ice packs for the refrigerator and freezer.", ["s04-9"]),
@@ -205,7 +207,8 @@ MASTER = [
    ("Traction sand or pet-safe ice melt for small personal areas if building rules allow it.", ["s06-5"]),
    ("Help or a ride arranged if parking lots or walkways ice over.", ["s06-7"]),
    ("Review the household warmth checklist.", ["microclimate-c2"]),
-   ("Identify a nearby alternative place to stay and write down local assistance contacts.", ["microclimate-c3", "microclimate-c4"]),
+   ("Identify a nearby alternative place to stay.", ["microclimate-c3"]),
+   ("Write down local assistance contacts.", ["microclimate-c4"]),
   ])]),
   ("sos08", "Sanitation & Hygiene", ["sos08"], None, [("", [
    ("Dedicated covered container for sealed waste bags, away from food, children and pets.", ["s08-5"]),
@@ -230,7 +233,8 @@ MASTER = [
   ("sos07", "Severe Weather", ["sos07", "winter-ice"], None, [("", [
    ("Check local weather and road alerts.", ["winter-ice-c3"]),
    ("Arrange rides, check-ins, and a plan for pets.", ["s07-6"]),
-   ("Plan where to stay and who to contact if conditions worsen, and review your plan to leave promptly if officials order evacuation.", ["s07-7", "winter-ice-c4"]),
+   ("Plan where to stay and who to contact if conditions worsen.", ["winter-ice-c4"]),
+   ("Review your plan to leave promptly if officials order evacuation.", ["s07-7"]),
   ])]),
   ("extreme-heat", "Extreme Heat", ["extreme-heat"], None, [("", [
    ("Optional electrolyte packets for heavy sweating. Check with your clinician if you limit fluids or sodium.", ["heat-h2"]),
@@ -262,6 +266,28 @@ MASTER = [
  ]),
 ]
 
+# Original items that are only part of the merged requirement (or a different requirement listed with it).
+# Their saved ticks stay on the device untouched, but they do not mark the merged item done, and ticking the
+# merged item does not tick them. Every other listed original id is the same requirement: its tick carries over.
+PARTIAL = {
+ "homeowners-c1", "homeowners-c2",
+ "s17-1", "s17-2", "ff-3", "s04-1", "s04-2", "apt-8", "s11-5", "master-h9",
+ "s01-1", "s01-2", "fr-1", "fr-2", "why-h1", "fam-10",
+ "winter-ice-c1",
+ "s02-4", "s02-5", "s04-7", "s07-4", "fr-8", "ff-4",
+ "s03-5", "fr-9", "s07-5",
+ "s05-2", "s05-4", "fr-10", "bk-h11", "bk-h7",
+ "s03-4", "s05-3", "s06-i3", "bk-h1", "s07-10",
+ "s08-1", "s08-2", "s08-7", "s08-3", "s08-4", "s08-8", "stu-10",
+ "fr-7",
+ "s11g-4", "help-g4",
+ "s03g-2", "s04g-2", "s01g-4",
+ "s07g-3", "s05g-1", "stug-2", "aptg-2", "s09g-2", "s17g-5", "care-g5", "frg-4", "s08g-4",
+ "s08g-1", "s08g-2",
+ "s09g-3", "resources-g3", "famg-1", "famg-2", "famg-5",
+ "s13g-4", "s06-6", "s06-4",
+}
+
 def old_items():
     js = "global.window={};require(%r);const o=[];for(const s of window.SOS_SECTIONS){if(s.hidden||!s.checklist)continue;for(const c of s.checklist)o.push([s.id,c.id,c.text]);}console.log(JSON.stringify(o))" % os.path.join(ROOT, "js/sections.js")
     return json.loads(subprocess.check_output(["node", "-e", js]))
@@ -284,10 +310,12 @@ def build():
                         if f in seen: problems.append("%s used twice (%s, %s)" % (f, seen[f], nid))
                         seen[f] = nid
                         if f not in old_ids: problems.append("%s is not an existing checklist id" % f)
-                    s_out["items"].append({"id": nid, "text": text, "from": frm})
+                    s_out["items"].append({"id": nid, "text": text, "from": [f for f in frm if f not in PARTIAL], "partial": [f for f in frm if f in PARTIAL]})
                 lst["subs"].append(s_out)
             g["lists"].append(lst)
         out_groups.append(g)
+    for f in PARTIAL:
+        if f not in seen: problems.append("PARTIAL lists %s, which no item uses" % f)
     missing = [i for i in old_ids if i not in seen]
     if missing: problems.append("not carried over: " + ", ".join(missing))
     dup_ids = sorted({i for i in old_ids if old_ids.count(i) > 1})

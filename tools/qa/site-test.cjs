@@ -24,7 +24,7 @@ async function ctxOf(b, opts = {}) {
   await p.goto(BASE + "#home");
   await p.evaluate(() => {
     localStorage.setItem("sos_own", JSON.stringify({ "LP-01": true }));
-    localStorage.setItem("sos_check", JSON.stringify({ "fr-1": true }));
+    localStorage.setItem("sos_check", JSON.stringify({ "fr-1": true, "fr-3": true }));
     localStorage.setItem("sos_c", JSON.stringify([{ id: 1, name: "TEST Neighbor", phone: "555-0100", note: "TEST note" }]));
     localStorage.setItem("sos_inv", JSON.stringify([{ id: 2, name: "TEST spare glasses" }]));
     localStorage.setItem("sos_med", JSON.stringify({ meds: "TEST medicine 10mg" }));
@@ -35,7 +35,8 @@ async function ctxOf(b, opts = {}) {
   check("old 'larger text' setting still applies", await p.evaluate(() => document.documentElement.classList.contains("large")) && (await p.getAttribute('.size-btn[data-size="1"]', "aria-pressed")) === "true");
   check("old owned data kept on the device (no longer counted on the home page)", JSON.stringify(Object.keys(await p.evaluate(() => JSON.parse(localStorage.getItem("sos_own") || "{}")))).length > 2 && !(await p.textContent("#app")).includes("Owned items marked"));
   await p.goto(BASE + "#checklist");
-  check("old checklist tick kept (First Response Bin fr-1, now the merged lights item on the Master Preparedness Checklist)", await p.isChecked('[data-check="m-core-home-4"]'));
+  check("old checklist tick kept (First Response Bin fr-3, the same requirement as the merged spare-batteries item)", await p.isChecked('[data-check="m-core-home-5"]'));
+  check("an old tick that was only part of a merged item does not complete it (fr-1, headlamp in the bin), and stays saved", !(await p.isChecked('[data-check="m-core-home-4"]')) && await p.evaluate(() => JSON.parse(localStorage.getItem("sos_check"))["fr-1"] === true));
   check("old 'already own' data left on the device (Dec 17 review removed the control)", (await p.evaluate(() => localStorage.getItem("sos_own"))) === JSON.stringify({ "LP-01": true }) && (await p.$$('[data-own]')).length === 0);
   await p.goto(BASE + "#contacts"); check("old contact kept", (await p.textContent("#app")).includes("TEST Neighbor"));
   await p.goto(BASE + "#inventory"); check("old inventory kept", (await p.textContent("#app")).includes("TEST spare glasses"));
@@ -101,7 +102,7 @@ async function ctxOf(b, opts = {}) {
   {
     const txt = (await p.textContent("#cl-babies")) + (await (async () => { await p.goto(BASE + "#babies"); await p.waitForTimeout(150); return p.textContent("#app"); })());
     await p.goto(BASE + "#checklist"); await p.waitForTimeout(150); await p.evaluate(() => { document.getElementById("cl-babies").open = true; });
-    check("Babies & Littles covers feeding, safe sleep, warmth, comfort and play, caregivers, 911, 2-1-1", ["ready-to-feed", "on their back", "Keeping children warm", "Comfort & screen-free play", "backup caregivers", "Call 911", "2-1-1"].every(t => txt.includes(t)));
+    check("Babies & Littles covers feeding, safe sleep, warmth, comfort items, caregivers, 911, 2-1-1", ["ready-to-feed", "on their back", "Staying warm", "awake, supervised time only", "backup caregiver", "call 911", "2-1-1"].every(t => txt.includes(t)));
   }
   await p.check("[data-check='m-babies-6']");
   check("Babies & Littles tick is saved (merged id and original id bk-t2, so a rollback keeps it)", await p.evaluate(() => { const c = JSON.parse(localStorage.getItem("sos_check") || "{}"); return !!c["m-babies-6"] && !!c["bk-t2"]; }));

@@ -25,7 +25,9 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "ff-1",
          "about-h1",
-         "resources-h1",
+         "resources-h1"
+        ],
+        "partial": [
          "homeowners-c1",
          "homeowners-c2"
         ]
@@ -34,22 +36,24 @@ window.SOS_MASTER_CHECKLIST = [
         "id": "m-core-home-2",
         "text": "Listed smoke alarms and carbon monoxide alarms with fresh battery backup in bedrooms, outside sleeping areas and on each level, tested monthly.",
         "from": [
-         "s17-1",
-         "s17-2",
          "about-h2",
-         "ff-3",
          "s01-5",
-         "s04-1",
-         "s04-2",
          "s05-6",
          "s06-3",
          "heat-h7",
          "s09-10",
-         "apt-8",
          "fam-7",
          "resources-h3",
          "care-h1",
          "bk-h10"
+        ],
+        "partial": [
+         "s17-1",
+         "s17-2",
+         "ff-3",
+         "s04-1",
+         "s04-2",
+         "apt-8"
         ]
        },
        {
@@ -57,20 +61,16 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Household fire extinguisher reachable along your exit path with the doorway clear.",
         "from": [
          "s17-3",
-         "s04-3",
+         "s04-3"
+        ],
+        "partial": [
          "s11-5"
         ]
        },
        {
         "id": "m-core-home-4",
-        "text": "Battery LED lights: a hands-free headlamp within reach of the bed, a lantern for a shared room and a backup flashlight in a fixed, easy-to-find spot. One light for each person.",
+        "text": "Battery LED lights: a headlamp by the bed, plus a lantern or flashlight.",
         "from": [
-         "s01-1",
-         "s01-2",
-         "fr-1",
-         "fr-2",
-         "why-h1",
-         "fam-10",
          "s17-8",
          "heat-h6",
          "s05-8",
@@ -78,6 +78,14 @@ window.SOS_MASTER_CHECKLIST = [
          "apt-4",
          "bk-h3",
          "s07-3"
+        ],
+        "partial": [
+         "s01-1",
+         "s01-2",
+         "fr-1",
+         "fr-2",
+         "why-h1",
+         "fam-10"
         ]
        },
        {
@@ -87,7 +95,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s01-3",
          "fr-3",
          "master-h2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-6",
@@ -96,7 +105,9 @@ window.SOS_MASTER_CHECKLIST = [
          "s01-4",
          "fr-4",
          "s11-2",
-         "fam-12",
+         "fam-12"
+        ],
+        "partial": [
          "winter-ice-c1"
         ]
        },
@@ -108,7 +119,8 @@ window.SOS_MASTER_CHECKLIST = [
          "fr-5",
          "s11-1",
          "s07-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-8",
@@ -116,41 +128,46 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "fr-6",
          "s11-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-9",
-        "text": "At least one gallon of safe water per person per day for three days, for drinking, food prep and basic hygiene, in jugs or bottles you can lift. Set aside extra for pets, infant formula if used, hot weather or medical needs.",
+        "text": "At least one gallon of safe water per person per day, for three days.",
         "from": [
          "s02-1",
-         "s02-4",
-         "s02-5",
          "about-h4",
          "master-h3",
-         "s04-7",
          "heat-h1",
-         "s07-4",
          "stu-2",
          "apt-3",
-         "fam-1",
+         "fam-1"
+        ],
+        "partial": [
+         "s02-4",
+         "s02-5",
+         "s04-7",
+         "s07-4",
          "fr-8"
         ]
        },
        {
         "id": "m-core-home-10",
-        "text": "Three days of familiar, ready-to-eat, no-cook food per person you can eat with the stove and microwave off. Account for allergy, medical, infant and pet diets.",
+        "text": "Three days of familiar, ready-to-eat, no-cook food per person.",
         "from": [
          "s03-1",
-         "s03-5",
-         "ff-4",
          "master-h4",
          "s04-4",
          "heat-h3",
          "fam-2",
          "apt-5",
          "stu-8",
-         "fr-9",
          "s09-12"
+        ],
+        "partial": [
+         "s03-5",
+         "ff-4",
+         "fr-9"
         ]
        },
        {
@@ -161,28 +178,31 @@ window.SOS_MASTER_CHECKLIST = [
          "s04-5",
          "fam-9",
          "bk-h4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-12",
-        "text": "Dry blankets, wool or fleece layers, warm socks and hats, plus a reflective emergency blanket. Warm the body, not the whole unit.",
+        "text": "Dry blankets, warm layers, socks and hats. Warm the body, not the whole unit.",
         "from": [
          "about-h3",
          "master-h5",
          "why-h4",
          "resources-h4",
          "fam-11",
-         "s05-2",
-         "s05-4",
          "stu-9",
          "s07-9",
          "s17-10",
          "winter-ice-c2",
          "microclimate-c1",
          "apt-6",
-         "fr-10",
          "s09-14",
-         "care-h11",
+         "care-h11"
+        ],
+        "partial": [
+         "s05-2",
+         "s05-4",
+         "fr-10",
          "bk-h11",
          "bk-h7"
         ]
@@ -191,13 +211,15 @@ window.SOS_MASTER_CHECKLIST = [
         "id": "m-core-home-13",
         "text": "Battery room thermometer and refrigerator thermometer, plus an appliance thermometer in the freezer.",
         "from": [
+         "fam-8",
+         "apt-10",
+         "s09-9"
+        ],
+        "partial": [
          "s03-4",
          "s05-3",
          "s06-i3",
-         "fam-8",
-         "apt-10",
          "bk-h1",
-         "s09-9",
          "s07-10"
         ]
        },
@@ -208,7 +230,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s10-1",
          "fam-13",
          "stu-11"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-15",
@@ -216,19 +239,23 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s10-7",
          "why-h2",
-         "s07-5",
          "master-h8"
+        ],
+        "partial": [
+         "s07-5"
         ]
        },
        {
         "id": "m-core-home-16",
-        "text": "Toilet backup: a lidded bucket with heavy-duty liners, toilet paper, liquid soap, hand sanitizer with at least 60% alcohol and body wipes.",
+        "text": "Toilet backup: a lidded bucket with heavy-duty liners, plus toilet paper, soap and hand sanitizer with at least 60% alcohol.",
         "from": [
          "master-h7",
+         "apt-7"
+        ],
+        "partial": [
          "s08-1",
          "s08-2",
          "s08-7",
-         "apt-7",
          "s08-3",
          "s08-4",
          "s08-8",
@@ -240,7 +267,6 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Printed emergency contacts at home and in the go bag: family, an out-of-area contact, doctors, pharmacy, building management or utility outage line, poison control, 911 and 2-1-1.",
         "from": [
          "ff-5",
-         "fr-7",
          "s01-9",
          "s02-9",
          "s03h-8",
@@ -252,7 +278,10 @@ window.SOS_MASTER_CHECKLIST = [
          "s17-9",
          "apt-2",
          "stu-5",
-         "care-h2",
+         "care-h2"
+        ],
+        "partial": [
+         "fr-7",
          "master-h9"
         ]
        },
@@ -262,7 +291,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "ff-2",
          "s14h-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-home-19",
@@ -272,7 +302,8 @@ window.SOS_MASTER_CHECKLIST = [
          "apt-11",
          "master-h1",
          "resources-h2"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -303,7 +334,8 @@ window.SOS_MASTER_CHECKLIST = [
          "why-g1",
          "master-g1",
          "resources-g1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-2",
@@ -314,13 +346,15 @@ window.SOS_MASTER_CHECKLIST = [
          "s07g-2",
          "heat-g4",
          "help-g1",
-         "s11g-4",
          "stug-4",
          "aptg-4",
          "s10g-2",
          "s09g-4",
          "care-g2",
          "why-g2"
+        ],
+        "partial": [
+         "s11g-4"
         ]
        },
        {
@@ -328,13 +362,15 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Small bills or coins and spare keys.",
         "from": [
          "s14-3",
-         "frg-2",
+         "frg-2"
+        ],
+        "partial": [
          "help-g4"
         ]
        },
        {
         "id": "m-core-go-4",
-        "text": "A 3–7-day supply of prescriptions if approved by your pharmacist, plus a printed dose and allergy list, spare glasses and hearing-aid batteries.",
+        "text": "A 3–7-day supply of prescriptions if your pharmacist agrees, plus a printed dose and allergy list.",
         "from": [
          "s14-4",
          "frg-3",
@@ -347,7 +383,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s09g-1",
          "s17g-4",
          "stug-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-5",
@@ -364,7 +401,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s17g-3",
          "stug-6",
          "aptg-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-6",
@@ -379,13 +417,16 @@ window.SOS_MASTER_CHECKLIST = [
          "stug-1",
          "aptg-1",
          "about-g2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-7",
         "text": "Electrolyte packets and drinking-water purification tablets.",
         "from": [
-         "s02g-2",
+         "s02g-2"
+        ],
+        "partial": [
          "s03g-2",
          "s04g-2"
         ]
@@ -396,7 +437,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s03g-3",
          "s04g-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-9",
@@ -404,8 +446,10 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s14-7",
          "s01g-1",
-         "s01g-4",
          "s07g-5"
+        ],
+        "partial": [
+         "s01g-4"
         ]
        },
        {
@@ -423,7 +467,8 @@ window.SOS_MASTER_CHECKLIST = [
          "aptg-3",
          "s17g-2",
          "frg-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-11",
@@ -432,7 +477,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s14-9",
          "s11g-2",
          "s17g-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-12",
@@ -440,27 +486,32 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s14-10",
          "s10g-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-13",
         "text": "Reflective emergency blanket and an extra dry layer.",
         "from": [
          "s14-11"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-14",
         "text": "Rain poncho.",
         "from": [
          "s14-12"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-core-go-15",
-        "text": "Change of clothing, underwear and socks in a zip-top bag, plus seasonal layers and sturdy, slip-resistant shoes near your bed.",
+        "text": "Change of clothing, underwear and socks in a zip-top bag.",
         "from": [
-         "s14-13",
+         "s14-13"
+        ],
+        "partial": [
          "s07g-3",
          "s05g-1",
          "stug-2",
@@ -476,7 +527,9 @@ window.SOS_MASTER_CHECKLIST = [
         "id": "m-core-go-16",
         "text": "Travel-size sanitizer with at least 60% alcohol, bathing wipes, toothbrush, toothpaste and tissues.",
         "from": [
-         "s14-14",
+         "s14-14"
+        ],
+        "partial": [
          "s08g-1",
          "s08g-2"
         ]
@@ -486,7 +539,8 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Battery or NOAA weather radio for local updates.",
         "from": [
          "help-g3"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -513,21 +567,24 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Write down utility and qualified repair service contacts.",
         "from": [
          "homeowners-c3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-homeowners-2",
         "text": "Keep insurance information and important documents together.",
         "from": [
          "homeowners-c4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-homeowners-3",
         "text": "Prepare a go-bag and a backup place to stay for your household and pets.",
         "from": [
          "homeowners-c5"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -549,21 +606,24 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Walk the building exit routes and stairs. Pick an outside meeting point. Use stairs in a fire unless firefighters direct otherwise.",
         "from": [
          "apt-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-apartments-2",
         "text": "Secure loose balcony items before a storm.",
         "from": [
          "s07-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-apartments-3",
         "text": "Clear exits that open from inside without a key.",
         "from": [
          "s11-7"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -585,21 +645,24 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Campus housing rules checked before buying appliances, heaters or sanitation gear.",
         "from": [
          "stu-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-students-2",
         "text": "Smoke detector checked, plus a fridge thermometer if you have a mini-fridge.",
         "from": [
          "stu-7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-students-3",
         "text": "Housing-approved pop-up tent or removable hooks or clamps for drafts, clear of sprinklers, detectors, vents and exits.",
         "from": [
          "stu-12"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -621,14 +684,16 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Usual cane, walker or rollator within reach, with spare tips if used.",
         "from": [
          "s09-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-2",
         "text": "Nonslip footwear beside the bed, with rugs and cords clear of walkways.",
         "from": [
          "s09-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-3",
@@ -637,34 +702,40 @@ window.SOS_MASTER_CHECKLIST = [
          "s09-11",
          "s01-7",
          "s08-10"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-4",
         "text": "Ergonomic manual can and jar openers, plus lightweight cookware.",
         "from": [
          "s09-13"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-5",
         "text": "Large-print list of medications, dosages, pharmacy and doctor numbers.",
         "from": [
          "s09-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-6",
         "text": "Emergency medication supply and cold-storage plan confirmed with your pharmacist.",
         "from": [
          "s09-4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-7",
         "text": "Spare glasses, hearing-aid batteries, chargers, and a personal whistle or medical alert device.",
         "from": [
-         "s09-15",
+         "s09-15"
+        ],
+        "partial": [
          "s09g-3"
         ]
        },
@@ -673,14 +744,16 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Bedside commode if needed, liners, hygiene and incontinence supplies.",
         "from": [
          "s09-16"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-9",
         "text": "Large-print emergency contacts, a check-in buddy, and 2-1-1 written down for help finding local rides or shelter.",
         "from": [
          "s09-6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-seniors-10",
@@ -688,7 +761,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s09g-5",
          "master-g3"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -711,14 +785,16 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "care-h4",
          "care-g1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-2",
         "text": "Utility notified of power-dependent equipment and local voluntary medical or disability registry checked.",
         "from": [
          "care-h7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-3",
@@ -726,7 +802,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "care-h8",
          "care-g3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-4",
@@ -734,28 +811,32 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "care-h9",
          "care-g4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-5",
         "text": "Easy-to-eat food and drinking water for the person receiving care and the caregiver.",
         "from": [
          "care-h10"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-6",
         "text": "Spare key and building access instructions shared with a trusted backup caregiver.",
         "from": [
          "care-h12"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-athomecare-7",
         "text": "Mobility aids, device chargers or batteries, and supplies for service animals or pets in the go bag.",
         "from": [
          "care-g6"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -777,7 +858,8 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Usual feeding supplies, clean bottles and nipples, ready-to-feed formula and manual pump (if used).",
         "from": [
          "bk-h5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-2",
@@ -785,28 +867,33 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "bk-h6",
          "s08-9"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-3",
         "text": "Dry layers, warm pajamas, socks and spare outfits in current sizes.",
         "from": [
          "bk-t6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-4",
         "text": "For babies: fitted sleep sack, portable crib and fitted sheet.",
         "from": [
          "bk-h8"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-5",
         "text": "Water, food, feeding supplies, medicines, diapers and wipes in the go bag.",
         "from": [
          "bk-t1",
-         "master-g2",
+         "master-g2"
+        ],
+        "partial": [
          "resources-g3"
         ]
        },
@@ -815,28 +902,32 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Favorite stuffed animal, blanket or “comfy” (for babies, awake time only).",
         "from": [
          "bk-t2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-7",
         "text": "Small toys, games, playing cards, books or coloring supplies.",
         "from": [
          "bk-t3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-8",
         "text": "Paper contacts, allergies, care instructions and a recent photo of each child.",
         "from": [
          "bk-t4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-babies-9",
         "text": "Phone, charger, light, baby carrier (if used) and appropriate car seat for each child.",
         "from": [
          "bk-t5"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -856,7 +947,8 @@ window.SOS_MASTER_CHECKLIST = [
        {
         "id": "m-families-1",
         "text": "One go bag per person, with water bottles, snacks, a light and an emergency whistle for each.",
-        "from": [
+        "from": [],
+        "partial": [
          "famg-1",
          "famg-2",
          "famg-5"
@@ -867,7 +959,8 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Reflective emergency blanket and an extra dry layer for each person.",
         "from": [
          "famg-4"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -889,44 +982,58 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Separate bottled drinking water for pets. Ask your vet how much each animal needs daily.",
         "from": [
          "s13-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-2",
-        "text": "Up to two weeks of familiar dry food or single-serving wet food, with three to seven days in manageable portions for the pet go bag.",
+        "text": "Up to two weeks of familiar dry food or single-serving wet food.",
         "from": [
-         "s13h-2",
-         "s13-6"
-        ]
+         "s13h-2"
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-3",
-        "text": "Dedicated manual opener tested on pet food cans.",
+        "text": "Three to seven days of familiar food and bottled water in manageable portions for the pet go bag.",
         "from": [
-         "s13h-3"
-        ]
+         "s13-6"
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-4",
+        "text": "Dedicated manual opener tested on pet food cans.",
+        "from": [
+         "s13h-3"
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos13-5",
         "text": "Extra litter, pads, waste bags, paper towels and a dedicated scoop, with some packed for travel.",
         "from": [
-         "s13h-4",
+         "s13h-4"
+        ],
+        "partial": [
          "s13g-4"
         ]
        },
        {
-        "id": "m-sos13-5",
+        "id": "m-sos13-6",
         "text": "Dry towels and blankets for the crate or carrier.",
         "from": [
          "s13h-5"
-        ]
+        ],
+        "partial": []
        },
        {
-        "id": "m-sos13-6",
+        "id": "m-sos13-7",
         "text": "Carrier within reach that you can move safely.",
         "from": [
          "s13-2"
-        ]
+        ],
+        "partial": []
        }
       ]
      },
@@ -934,33 +1041,37 @@ window.SOS_MASTER_CHECKLIST = [
       "title": "Pet go bag",
       "items": [
        {
-        "id": "m-sos13-7",
+        "id": "m-sos13-8",
         "text": "Collapsible food and water bowls. Wash them with safe water.",
         "from": [
          "s13g-2"
-        ]
+        ],
+        "partial": []
        },
        {
-        "id": "m-sos13-8",
+        "id": "m-sos13-9",
         "text": "Leash, fitted collar or harness, and ID tags with current contact information.",
         "from": [
          "s13-3",
          "master-g4"
-        ]
-       },
-       {
-        "id": "m-sos13-9",
-        "text": "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid.",
-        "from": [
-         "s13-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-10",
+        "text": "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid.",
+        "from": [
+         "s13-5"
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos13-11",
         "text": "Familiar toy or small blanket from home.",
         "from": [
          "s13g-6"
-        ]
+        ],
+        "partial": []
        }
       ]
      },
@@ -968,39 +1079,44 @@ window.SOS_MASTER_CHECKLIST = [
       "title": "Records and contacts",
       "items": [
        {
-        "id": "m-sos13-11",
+        "id": "m-sos13-12",
         "text": "Printed vet contacts, rabies and vaccine records, and prescription list.",
         "from": [
          "s13-4"
-        ]
-       },
-       {
-        "id": "m-sos13-12",
-        "text": "Microchip ID, registry contact, and copies of adoption or ownership papers.",
-        "from": [
-         "s13p-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-13",
-        "text": "Recent printed photos of you with each pet.",
+        "text": "Microchip ID, registry contact, and copies of adoption or ownership papers.",
         "from": [
-         "s13p-3"
-        ]
+         "s13p-2"
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-14",
-        "text": "Backup caregiver briefed on food, medicines and access.",
+        "text": "Recent printed photos of you with each pet.",
         "from": [
-         "s13p-4"
-        ]
+         "s13p-3"
+        ],
+        "partial": []
        },
        {
         "id": "m-sos13-15",
+        "text": "Backup caregiver briefed on food, medicines and access.",
+        "from": [
+         "s13p-4"
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos13-16",
         "text": "Two pet-friendly places to stay or board outside your area, plus 2-1-1 for local shelter referrals.",
         "from": [
          "s13-7"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1023,69 +1139,80 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s12-1",
          "master-g5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-2",
         "text": "LED flashlight or headlamp, spare batteries, and a whistle or personal alarm.",
         "from": [
          "s12-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-3",
         "text": "Phone cable, car adapter and charged USB power bank.",
         "from": [
          "s12-8"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-4",
         "text": "Bottled water and shelf-stable snacks, rotated as temperatures change.",
         "from": [
          "s12-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-5",
         "text": "Small first aid kit, tissues, hand sanitizer with at least 60% alcohol, body wipes and zip-top disposal bags.",
         "from": [
          "s12-9"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-6",
         "text": "Spare glasses, a little cash, and offline maps downloaded to your phone.",
         "from": [
          "s12-10"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-7",
         "text": "Printed contacts in the glovebox: family, roadside assistance, insurance, 911, Virginia 511 and 2-1-1.",
         "from": [
          "s12-11"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-8",
         "text": "Seasonal clothing bag checked and rotated each spring and fall.",
         "from": [
          "s12-7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-9",
         "text": "Wool or fleece blanket or sleeping bag.",
         "from": [
          "s12-4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-10",
         "text": "Windshield cover or clean tarp, scraper or brush, folding shovel, and traction sand or cat litter.",
         "from": [
-         "s12-5",
+         "s12-5"
+        ],
+        "partial": [
          "s06-6"
         ]
        },
@@ -1093,7 +1220,9 @@ window.SOS_MASTER_CHECKLIST = [
         "id": "m-sos12-11",
         "text": "Removable ice cleats for outdoor use. Take them off before walking on smooth indoor floors.",
         "from": [
-         "s12w-1",
+         "s12w-1"
+        ],
+        "partial": [
          "s06-4"
         ]
        },
@@ -1103,14 +1232,16 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s12w-2",
          "s06-o1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos12-13",
         "text": "Fuel tank at least half full during winter weather.",
         "from": [
          "s12w-3"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1137,21 +1268,24 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Reusable water bottles, a clean pitcher and electrolyte packets.",
         "from": [
          "s02-6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos02-2",
         "text": "Food-grade drinking-water bladder to fill before a predicted storm.",
         "from": [
          "s02-7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos02-3",
         "text": "Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing instructions.",
         "from": [
          "s02-8"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1171,34 +1305,45 @@ window.SOS_MASTER_CHECKLIST = [
       "items": [
        {
         "id": "m-sos03-1",
-        "text": "Single-serving portions to avoid leftovers that need refrigeration, stored within easy reach.",
+        "text": "Single-serving portions to avoid leftovers that need refrigeration.",
         "from": [
-         "s03h-3",
-         "s03h-7"
-        ]
+         "s03h-3"
+        ],
+        "partial": []
        },
        {
         "id": "m-sos03-2",
+        "text": "Food stored within easy reach.",
+        "from": [
+         "s03h-7"
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos03-3",
         "text": "Disposable plates, bowls, cups, utensils, napkins and heavy-duty trash bags to save water on dishes.",
         "from": [
          "s03h-6",
          "s04-8"
-        ]
+        ],
+        "partial": []
        },
        {
-        "id": "m-sos03-3",
+        "id": "m-sos03-4",
         "text": "Insulated thermos to fill with hot water or a hot drink before a predicted outage.",
         "from": [
          "s04-6",
          "s05-9"
-        ]
+        ],
+        "partial": []
        },
        {
-        "id": "m-sos03-4",
+        "id": "m-sos03-5",
         "text": "Cooler and ice packs for the refrigerator and freezer.",
         "from": [
          "s04-9"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1223,7 +1368,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s05-1",
          "s06-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-2",
@@ -1231,50 +1377,64 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s06-i1",
          "master-h6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-3",
         "text": "Removable window film, weatherstripping, or a tension rod and curtain if needed.",
         "from": [
          "s06-i2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-4",
         "text": "Escape windows, air vents, radiators and sprinklers clear and usable.",
         "from": [
          "s06-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-5",
         "text": "Traction sand or pet-safe ice melt for small personal areas if building rules allow it.",
         "from": [
          "s06-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-6",
         "text": "Help or a ride arranged if parking lots or walkways ice over.",
         "from": [
          "s06-7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-7",
         "text": "Review the household warmth checklist.",
         "from": [
          "microclimate-c2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos05-8",
-        "text": "Identify a nearby alternative place to stay and write down local assistance contacts.",
+        "text": "Identify a nearby alternative place to stay.",
         "from": [
-         "microclimate-c3",
+         "microclimate-c3"
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos05-9",
+        "text": "Write down local assistance contacts.",
+        "from": [
          "microclimate-c4"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1296,14 +1456,16 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Dedicated covered container for sealed waste bags, away from food, children and pets.",
         "from": [
          "s08-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos08-2",
         "text": "Menstrual supplies, incontinence items, or baby diapers and wipes as needed.",
         "from": [
          "s08g-3"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1326,7 +1488,8 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s10-2",
          "care-h3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-2",
@@ -1335,7 +1498,8 @@ window.SOS_MASTER_CHECKLIST = [
          "s10-3",
          "care-h5",
          "bk-h2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-3",
@@ -1345,21 +1509,24 @@ window.SOS_MASTER_CHECKLIST = [
          "s09-5",
          "care-h6",
          "why-h3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-4",
         "text": "Familiar over-the-counter medicines checked for expiration dates and interactions.",
         "from": [
          "s10-9"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-5",
         "text": "Spare glasses, contact-lens solution, denture supplies and extra hearing-aid batteries.",
         "from": [
          "s10-10"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-6",
@@ -1367,14 +1534,16 @@ window.SOS_MASTER_CHECKLIST = [
         "from": [
          "s10-11",
          "bk-h9"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos10-7",
         "text": "Large-print Medical Information Form and Emergency Contacts at home and in the go bag.",
         "from": [
          "s10-4"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1397,35 +1566,40 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Everyone knows to keep outdoor stoves, grills and charcoal outdoors.",
         "from": [
          "s17-4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos17-2",
         "text": "Everyone knows to keep fuel-burning heat out of tents and dorms and turn it off before sleeping.",
         "from": [
          "s17-5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos17-3",
         "text": "Battery-only backup or generator outdoors at least 20 feet from buildings, doors, windows and vents.",
         "from": [
          "s17-6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos17-4",
         "text": "Everyone knows the emergency plan: get outside, call 911, and stay out.",
         "from": [
          "s17-7"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos17-5",
         "text": "Daily check-in buddy and a plan for a missed check-in.",
         "from": [
          "s11-6"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1448,22 +1622,32 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Check local weather and road alerts.",
         "from": [
          "winter-ice-c3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos07-2",
         "text": "Arrange rides, check-ins, and a plan for pets.",
         "from": [
          "s07-6"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos07-3",
-        "text": "Plan where to stay and who to contact if conditions worsen, and review your plan to leave promptly if officials order evacuation.",
+        "text": "Plan where to stay and who to contact if conditions worsen.",
         "from": [
-         "s07-7",
          "winter-ice-c4"
-        ]
+        ],
+        "partial": []
+       },
+       {
+        "id": "m-sos07-4",
+        "text": "Review your plan to leave promptly if officials order evacuation.",
+        "from": [
+         "s07-7"
+        ],
+        "partial": []
        }
       ]
      }
@@ -1485,28 +1669,32 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Optional electrolyte packets for heavy sweating. Check with your clinician if you limit fluids or sodium.",
         "from": [
          "heat-h2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-extreme-heat-2",
         "text": "Damp cloth or cooling towel, spray bottle, light clothing, and a battery fan for indoor temperatures below 90°F.",
         "from": [
          "heat-h4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-extreme-heat-3",
         "text": "Blinds or curtains and ice packs.",
         "from": [
          "heat-h5"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-extreme-heat-4",
         "text": "Cooling towel and wide-brim hat in the go bag.",
         "from": [
          "heat-g2"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1529,49 +1717,56 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Turn on Wireless Emergency Alerts in your phone settings.",
         "from": [
          "help-h1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-2",
         "text": "Sign up for local city or county alerts, or ask 2-1-1 how to find your local program.",
         "from": [
          "help-h2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-3",
         "text": "Print the Emergency Help directory and keep it near the bed or inside your First Response Bin.",
         "from": [
          "help-h3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-4",
         "text": "Write down nearby warming and cooling options and check which ones are open before leaving.",
         "from": [
          "help-h4"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-5",
         "text": "Store go bags near the door or bed with the walking path clear.",
         "from": [
          "s14h-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-6",
         "text": "Keep backup copies of IDs and medical papers safely at home.",
         "from": [
          "s14h-3"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-help-7",
         "text": "Plan your ride or transit route and your outside meeting spot.",
         "from": [
          "s14h-4"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1593,21 +1788,24 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "Filled and labeled one drinking-water container.",
         "from": [
          "sk-1"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-skills-2",
         "text": "Opened one can with the manual opener.",
         "from": [
          "sk-2"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-skills-3",
         "text": "Walked the warm-room plan and the exit.",
         "from": [
          "sk-3"
-        ]
+        ],
+        "partial": []
        }
       ]
      }
@@ -1629,35 +1827,40 @@ window.SOS_MASTER_CHECKLIST = [
         "text": "I looked at what I already own before using a tier.",
         "from": [
          "s15-0"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos15-2",
         "text": "I am using the $25 tier as a first purchase target.",
         "from": [
          "s15-25"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos15-3",
         "text": "I am using the $50 tier (includes the $25 items).",
         "from": [
          "s15-50"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos15-4",
         "text": "I am using the $100 tier (includes earlier tiers).",
         "from": [
          "s15-100"
-        ]
+        ],
+        "partial": []
        },
        {
         "id": "m-sos15-5",
         "text": "I am using the $200 tier (includes earlier tiers).",
         "from": [
          "s15-200"
-        ]
+        ],
+        "partial": []
        }
       ]
      }

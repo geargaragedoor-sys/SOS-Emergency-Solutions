@@ -38,3 +38,33 @@ Tests changed to follow the new structure (same intent): checklist checks use th
 - Products are grouped where the content already grouped them. Pages whose products sit in one group (for example 55+) show that group as its own topic after the tips; finer placement needs a product-to-topic decision for Pat.
 - Homeowners and At-Home Care still have no product lists (content decision for Pat).
 - Real Safari, VoiceOver and TalkBack checks; Pat's content review and physical phone verification remain outstanding.
+
+---
+
+## Corrections round 2 (28 Dec): Standing AI Directive and PR #58 corrections
+
+The Standing AI Directive is saved as `docs/SOS-STANDING-AI-DIRECTIVE.md`; `CLAUDE.md` points every AI developer to it (both excluded from the public site).
+
+| # | Correction | Status |
+|---|---|---|
+| 1 | Product photographs instead of icons | **Blocked: needs a photo source decision.** The site has no product photos; retailer images belong to the retailers or manufacturers, stock photos cost money, and generated "product photos" could mislead. Product rows now show a photo automatically when one is supplied (`photo` on a product, 160 × 160 WebP in `assets/products/`); icons show until then. |
+| 2 | Household and needs filters with accurate progress | Done. Household buttons on the master checklist; needs inside a collapsed "Filter by need". Selecting shows household essentials plus the chosen lists; progress counts only those items; the choice is saved on the device; "Show all lists" clears it. |
+| 3 | One legacy tick must not complete distinct requirements | Done. Each original item is classed as the same requirement (315, tick carries over) or only part of it (68, tick stays saved untouched but does not complete the merged item). Four merged items that bundled two requirements were split (152 → 156 items). Unticking a carried-over item sticks. Rollback still sees the same-requirement ticks. |
+| 4 | One expandable Trusted Resources section per page | Done on every in-app page (collapsed, book icon, one-line subtitle). Babies & Littles: "Trusted Resources for Parents — Verified guidance from trusted health and child safety organizations." Topic "See also" cross-reference lines removed site-wide. |
+| 5 | Products beside their topics | Done where pages already grouped products by topic, and by hand on Babies & Littles. Automatic matching was tried and rejected (it misplaced products). Remaining one-group pages (55+, Dorms, Apartments, Water, Weather, Communication) keep their products together until placed by hand after approval of the representative page. |
+| 6 | Retailer links accessible; held links and affiliate settings kept | Verified: 578 = 578 retailer links on every page; held products still have no links; affiliate tracking still off. |
+| 7 | Editorial standards on every page | **Representative page first, as the directive requires:** Babies & Littles rewritten into Feeding & formula, Diapers & hygiene, Safe sleep, Staying warm, Medications & first aid, Evacuation essentials (two-line introduction, two-sentence callouts, three visible bullets per topic, the rest under "More about…"). Site-wide now: product rows show one sentence (the rest moves to Details), Trusted Resources, no cross-reference lines, one-sentence guide descriptions. The text rewrite of the other pages waits for approval of Babies & Littles. |
+| 8 | Testing | See below. |
+
+### For Pat's review on Babies & Littles
+- The two yellow callouts were shortened to two sentences with every fact kept:
+  - "Hypothermia signs: cold, bright red skin and low energy in babies; shivering, confusion or clumsiness in children. Call 911 if you suspect it."
+  - "Carbon monoxide is invisible and poisonous: never use candles or warm your home with gas ovens, camp stoves, grills or generators. If a CO alarm sounds, get kids outside and call 911."
+- "Warmth and cooling": the page has approved warmth guidance but no approved infant cooling guidance, so the topic is "Staying warm". Cooling content needs Pat's source before it is added.
+- "Diapers & hygiene" uses the approved checklist wording only.
+
+### Verified (round 2)
+- `run-all`: all 17 steps pass (functional 77/77, Dec 17 review 56/56, rollback 8/8, launch 30/30, security 17/17 + 12/12, offline 8/8, a11y tree 12/12, axe 4/4, coverage 7/7, devices, overlap, SEO, register). New step "master checklist: carry-over, filters, products by topic" 21/21.
+- Functional suite 77/77 (adds: a partial legacy tick does not complete a merged item and stays saved).
+- Upgrade live v26 → branch 9/9, all nine saved keys unchanged.
+- Every page, live vs branch: retailer links 578 = 578, product counts identical, no tel/sms lost, 0 broken images, no overflow.
