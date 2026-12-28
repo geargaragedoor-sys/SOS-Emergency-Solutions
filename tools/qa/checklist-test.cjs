@@ -68,6 +68,19 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   check("…all eight products still shown, each once", Object.values(placed).flat().length === 8);
   check("Trusted Resources for Parents is one collapsed section", (await p.$$("#app details.trusted")).length === 1 && !(await p.$eval("#app details.trusted", (d) => d.open)) && (await p.textContent("#app details.trusted summary")).includes("Trusted Resources for Parents"));
   check("safety warnings stay visible above the topics", (await p.$$eval("#app > .warning, #app .warning", (w) => w.filter((x) => x.offsetParent !== null).length)) >= 2);
+  // Every page with hand-placed products: each one sits under its topic, none lost, none repeated; introductions stay short.
+  const cfg = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => s.placement).map((s) => ({ id: s.id, placement: s.placement, ids: (s.blocks || []).filter((x) => x.type === "group").flatMap((g) => g.productIds || []) })));
+  for (const s of cfg) {
+    await open(s.id);
+    const got = await p.$$eval("#app .topic", (ts) => ts.map((t) => ({ title: (t.querySelector(".topic-title") || {}).textContent || "", ids: [...t.querySelectorAll(".prow")].map((r) => r.dataset.product) })));
+    const wrong = Object.entries(s.placement).filter(([title, ids]) => { const t = got.find((g) => g.title === title); return !t || ids.some((id) => !t.ids.includes(id)); }).map((e) => e[0]);
+    const all = got.flatMap((g) => g.ids).sort().join();
+    check(`${s.id}: products sit beside their topics, none lost or repeated`, !wrong.length && all === [...s.ids].sort().join(), wrong.join(", ") || all);
+  }
+  const longIntro = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => ((s.lede || "").replace(/^Simple Prepping\. Own Pace\. Safer Home\.\s*/, "").match(/[.!?](\s|$)/g) || []).length > 2).map((s) => s.id));
+  check("page introductions are two sentences at most", longIntro.length === 0, longIntro.join(", "));
+  const notes = await p.evaluate(() => { const used = new Set(window.SOS_SECTIONS.filter((s) => !s.hidden).flatMap((s) => (s.blocks || []).flatMap((x) => x.productIds || []))); return window.SOS_PRODUCTS.filter((x) => used.has(x.id) && /\b(split from|one record|the pack|pack lists|content pack)\b/i.test(x.why)).map((x) => x.id); });
+  check("no internal editing notes in the product descriptions people see", notes.length === 0, notes.join(", "));
   check("no page errors", errors.length === 0, errors.join(" | "));
 
   await b.close();

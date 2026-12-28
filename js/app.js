@@ -239,7 +239,8 @@
     const p = MAP[id];
     if (!p) return '<div class="warning">Missing product record ' + escapeHtml(id) + ".</div>";
     let links;
-    if (p.hold) links = '<span class="hold-label">Purchase links withheld for safety.</span> ' + escapeHtml(p.whereText);
+    // The held-link notice is already in the product's safety note above, so it is not printed a second time.
+    if (p.hold) links = '<span class="hold-label">Purchase links withheld for safety.</span>' + (String(p.safety).indexOf(p.whereText) === -1 ? " " + escapeHtml(p.whereText) : "");
     else if (!p.where.length) links = escapeHtml(p.whereText || "Pending verification.");
     else links = p.where.map(function (link) {
       return '<a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(link.label.startsWith("Dollar Tree") ? "Dollar Tree" : link.label) + "</a>";
@@ -304,27 +305,42 @@
         return '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a></li>";
       }).join("") + "</ul></details>";
   }
-  // Products beside their topic. Most pages already group products by topic. Where a page keeps them in one group,
-  // its "placement" (topic heading -> product ids, chosen by hand) moves each product to its topic; any product not
-  // placed stays in the group's own topic, so nothing is dropped.
+  // Products beside their topic. Most pages already group products by topic. Where a group sits under the wrong
+  // heading, the page's "placement" (topic heading -> product ids, chosen by hand) moves each product to its topic.
+  // A heading that is not on the page becomes its own topic straight after the group it came from. A product that is
+  // not placed stays where it was, so nothing is dropped.
   function placeProducts(topics, section) {
     const fixed = section.placement;
-    const groupTopics = topics.filter(function (t) { return t.groups.length; });
-    if (!fixed || groupTopics.length !== 1) return topics;
-    const home = groupTopics[0];
-    const g = home.groups[0];
-    const placed = [];
-    Object.keys(fixed).forEach(function (title) {
-      const t = topics.find(function (x) { return x.title === title && x !== home; });
-      const ids = fixed[title].filter(function (id) { return (g.productIds || []).indexOf(id) !== -1 && placed.indexOf(id) === -1; });
-      if (!t || !ids.length) return;
-      t.groups.push({ type: "group", title: "", productIds: ids });
-      placed.push.apply(placed, ids);
+    if (!fixed) return topics;
+    const placed = {};
+    const moves = Object.keys(fixed).map(function (title) {
+      let from = null;
+      const ids = fixed[title].filter(function (id) {
+        const t = topics.find(function (x) { return x.groups.some(function (g) { return (g.productIds || []).indexOf(id) !== -1; }); });
+        if (!t || placed[id]) return false;
+        from = from || t;
+        placed[id] = true;
+        return true;
+      });
+      return { title: title, ids: ids, from: from };
+    }).filter(function (m) { return m.ids.length; });
+    topics.forEach(function (t) {
+      t.groups = t.groups.map(function (g) {
+        return Object.assign({}, g, { productIds: (g.productIds || []).filter(function (id) { return !placed[id]; }) });
+      }).filter(function (g) { return g.productIds.length || (g.items || []).length; });
     });
-    const rest = (g.productIds || []).filter(function (id) { return placed.indexOf(id) === -1; });
-    home.groups[0] = Object.assign({}, g, { productIds: rest });
-    if (!rest.length && !(g.items || []).length && !home.blocks.length) return topics.filter(function (t) { return t !== home; });
-    return topics;
+    const after = new Map();
+    moves.forEach(function (m) {
+      let t = topics.find(function (x) { return x.title === m.title; });
+      if (!t) {
+        t = { title: m.title, blocks: [], groups: [] };
+        const anchor = after.get(m.from) || m.from;
+        topics.splice(topics.indexOf(anchor) + 1, 0, t);
+        after.set(m.from, t);
+      }
+      t.groups.push({ type: "group", title: "", productIds: m.ids });
+    });
+    return topics.filter(function (t) { return t.blocks.length || t.groups.length; });
   }
   function renderTopic(t) {
     const shown = [], detail = [];

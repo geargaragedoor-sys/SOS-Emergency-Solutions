@@ -710,6 +710,7 @@
 
   add({
     id: "sos04",
+    placement: {"Safety equipment first": ["LP-19", "EC-MON", "LP-21", "LP-20", "EC-EXT"]},
     nav: "SOS-04 Cooking",
     menu: "Modules",
     title: "Emergency Cooking and Food Preparation",
@@ -776,10 +777,11 @@
 
   add({
     id: "sos05",
+    placement: {"Create one small warm room": ["WM-DRAFT"], "Winterize your sleeping space": ["WM-BLANKET", "WM-BAG", "WM-BED"], "Localized warmth & warming from within": ["WM-BOTTLE", "EC-THERMOS"], "Safe heat & carbon monoxide protection": ["WM-EHEAT"], "Alarms & knowing when to leave": ["WM-THERM"]},
     nav: "SOS-05 Warmth",
     menu: "Modules",
     title: "Warmth & Shelter",
-    lede: "Warm the body, not the whole unit. Practical, indoor-safe ways to hold in heat and know when to head somewhere warm. See Emergency Cooking for food preparation and Safety First for fire and carbon monoxide.",
+    lede: "Warm the body, not the whole unit. Practical, indoor-safe ways to hold in heat and know when to head somewhere warm.",
     purpose: "Keep everyone warm in one accessible room using layers, insulated bedding, and safe indoor habits—with a clear backup plan before indoor temperatures drop too low.",
     warmingCenterHelp: true,
     foldChecklist: true,
@@ -963,6 +965,7 @@
 
   add({
     id: "extreme-heat",
+    placement: {"Body Cooling & Hydration": ["SF-FAN", "VH-CTOWEL", "WS-01", "WS-02", "VH-ELEC"], "Food & Medicine During an Outage": ["EF-19", "HEAT-COOLER"], "Temperature Checks & Light": ["WM-THERM", "LP-01", "LP-07"]},
     routeAliases: ["extreme-heat-and-summer-outages"],
     nav: "Extreme Heat & Summer Outages",
     menu: "Modules",
@@ -1105,6 +1108,7 @@
 
   add({
     id: "seniors",
+    placement: {"Mobility & fall prevention": ["LP-11", "SN-SHOE", "SN-TIP"], "Hands, food & bathroom access": ["EF-18", "SN-JAR", "SN-REACH", "SH-COMMODE", "SN-RAISE", "SN-FRAME"], "Check-ins & building evacuation": ["SN-ALERT", "CM-ALARM"], "Staying warm at home in winter": ["WM-THERM"], "Outdoor winter & shared walkways": ["OW-CLEAT"]},
     nav: "Living Independently 55+",
     menu: "Who it's for",
     title: "Living Independently 55+",
@@ -1305,6 +1309,7 @@
 
   add({
     id: "sos12",
+    placement: {"Roadside safety": ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"]},
     nav: "Vehicle · SOS-12",
     menu: "Who it's for",
     title: "Vehicle Preparedness",
@@ -1336,7 +1341,7 @@
       { type: "warn", text: "If stranded, get out of traffic if you can do so safely, turn on hazard lights, and share your exact location. Call 911 for immediate danger or medical emergencies. Keep the engine off if the exhaust is blocked or you’re in an enclosed space." },
       { type: "h", text: "Why keep supplies in the car year-round?" },
       { type: "p", text: "In January 2022, a winter storm and crashes stranded hundreds of drivers overnight on I-95 near Fredericksburg, Virginia. Some waited 20 hours or more. Ice, flooding, or downed lines can turn a short errand into an overnight wait." },
-      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: ["VH-VEST", "VH-TRI", "VH-FLARE", "VH-LED"] },
+      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"] },
       { type: "group", title: "Vehicle essentials", compact: true, productIds: ["VH-CABLE", "VH-JUMP", "VH-INFL", "VH-GAUGE"] },
       { type: "group", title: "Lighting and communication", compact: true, productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
       { type: "list", title: "Winter warmth in the vehicle", items: [
@@ -1500,7 +1505,7 @@
     nav: "Budget Kits · SOS-15",
     menu: "Start",
     title: "Budget Kits",
-    lede: "Choose a spending target. Prices are estimates. Budget separately for food and any additional water your household needs.",
+    lede: "Prices are estimates. Budget separately for food and any additional water your household needs.",
     checklist: [
       { id: "s15-0", text: "I looked at what I already own before using a tier" },
       { id: "s15-25", text: "I am using the $25 tier as a first purchase target" },
@@ -1577,10 +1582,11 @@
 
   add({
     id: "students",
+    placement: {"Water & no-cook food": ["WS-01", "EF-03", "EF-10", "WS-02", "WS-08", "WS-10", "VH-ELEC", "EF-08", "EF-18", "EC-KETTLE", "EC-THERMOS"], "Warmth & dorm safety": ["WM-BLANKET", "WM-BASE", "WM-SOCKS", "WM-BAG", "WM-HAT", "WM-HAND", "WM-TOE", "WM-BOTTLE", "OW-GLOVE", "OW-CLEAT"], "Hygiene & dorm sanitation": ["SH-BWIPE", "SH-HWIPE", "SH-SANI", "SH-SWIPE", "SH-DRYSH", "SH-MENST", "SH-SPRAY", "SH-BUCKET", "SH-SEAT", "SH-BAG", "SH-LITTER", "SH-GLOVE"], "Tools & smart storage": ["LP-01", "MD-KIT", "VH-TOOL", "LP-02", "LP-04", "LP-15", "WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "CM-WHISTLE", "CM-ALARM"], "Keep a printed contact list": ["LP-07"]},
     nav: "Dorms",
     menu: "Who it's for",
     title: "Students and Dorm Rooms",
-    lede: "Small space. Small budget. Smart preparation. Practical outage prep built around residence-hall rules, under-bed storage, and campus resources.",
+    lede: "Practical outage prep built around residence-hall rules, under-bed storage, and campus resources.",
     purpose: "A realistic, dorm-compliant plan to stay warm, hydrated, and connected during a multi-day campus outage—whether sheltering in your room or heading to a campus warming hub.",
     printable: {
       title: "Students and Dorm Rooms | Printable checklist",
@@ -1724,10 +1730,11 @@
 
   add({
     id: "apartments",
+    placement: {"Light, alarms, and a phone charge": ["LP-01", "LP-02", "LP-03", "LP-07", "LP-08", "LP-19", "LP-20", "EC-EXT"]},
     nav: "Apartments & Condos",
     menu: "Who it's for",
     title: "Apartments and Condos",
-    lede: "Smaller homes. Shared buildings. Renter-friendly steps. Practical outage prep built around storage you can reach, rules you did not write, and exits you share.",
+    lede: "Practical outage prep built around storage you can reach, rules you did not write, and exits you share.",
     purpose: "A realistic starting point for multi-day outages when you don’t have a garage, a yard, or control over the sidewalks and the boiler.",
     printable: {
       title: "Apartments and Condos | Printable checklist",
