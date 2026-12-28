@@ -127,7 +127,7 @@ main { max-width: 860px; margin: 0 auto; padding: 1rem; width: 100%; }
   background: #f8fafc; border-radius: 14px; padding: 1.1rem; margin: 0.8rem 0;
   border: 1px solid var(--border);
 }
-.product-card h3 { color: var(--accent-dark); margin-bottom: 0.35rem; font-size: 1.05rem; }
+.product-card h3, .product-card h4 { color: var(--accent-dark); margin-bottom: 0.35rem; font-size: 1.05rem; }
 .pid { color: var(--muted); font-size: 0.8rem; font-weight: 500; }
 .visual { width: 64px; height: 64px; display: block; margin-bottom: 0.55rem; }
 .field { margin: 0.35rem 0; }
@@ -708,7 +708,7 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 .product-card.pc-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0.25rem 0.9rem; align-items: start; padding: 0.85rem 1rem; }
 .pc-row .visual { width: 56px; height: 56px; margin: 0.1rem 0 0; }
 .pc-head { display: flex; gap: 0.6rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-.pc-head h3 { margin: 0; font-size: 1.05rem; }
+.pc-head h3, .pc-head h4 { margin: 0; font-size: 1.05rem; }
 .pc-cost { font-weight: 700; color: var(--navy); white-space: nowrap; max-width: 100%; }
 @media (max-width: 560px) { .pc-cost { white-space: normal; } }
 .pc-row .meta { margin: 0.2rem 0 0.1rem; }
@@ -760,13 +760,14 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 @media print { .blank-line { border-bottom-color: #000; } .blank-row { break-inside: avoid; } }
 /* Babies & Kids photo: same treatment style as the four supplied filters, tuned so its measured brightness matches theirs (card luma 135 vs 134–141). */
 .hh-card img[src*="cat-babies-"] { filter: saturate(.62) brightness(1.5) contrast(.93); }
-.print-target h4.print-group { margin: 1rem 0 0.3rem; color: var(--navy); font-size: 1.05rem; }
+.print-target h4.print-group, .cl-sec h4.print-group { margin: 1rem 0 0.3rem; color: var(--navy); font-size: 1.05rem; }
 @media print {
-  html.print-only #panel > :not(.print-target):not(:has(.print-target)) { display: none !important; }
-  html.print-only #panel > details:has(.print-target) { border: 0; }
-  html.print-only #panel > details:has(.print-target) > summary { display: none; }
-  html.print-only .print-target { border: 0; padding: 0; margin: 0; }
-  html.print-only .print-target .checklist-item { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  /* "Print this checklist" / "Print this list": only the card or master-list topic whose button was pressed. */
+  html.print-only #panel > :not(.print-now):not(:has(.print-now)) { display: none !important; }
+  html.print-only .cl-all > :not(.print-now) { display: none !important; }
+  html.print-only .print-now { border: 0; padding: 0; margin: 0; }
+  html.print-only .print-now .checklist-item { padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  html.print-only .print-now .cl-actions { display: none; }
 }
 /* Label refinement (Dec 2026): slimmer navy labels on desktop and laptop (901 px and up) so more of each photograph shows.
    Same font, weight, colours and links; single line at every desktop width. Tablets and phones are unchanged. */
@@ -811,7 +812,7 @@ html.contrast .hh-card, html.contrast .res-tile, html.contrast .xref a { border-
 }
 
 .pc-compact.product-card { padding: 0.65rem 0.75rem; }
-.pc-compact h3, .pc-compact p { margin: 0 0 0.3rem; }
+.pc-compact h3, .pc-compact h4, .pc-compact p { margin: 0 0 0.3rem; }
 .pc-compact .pc-cost { font-size: 0.9rem; white-space: normal; }
 .pc-compact .pc-actions, .pc-compact .links {
   display: flex;
@@ -869,3 +870,81 @@ footer.site .foot img { width: 106px; height: auto; border-radius: 50%; }
 @media (min-width: 561px) and (max-width: 1100px) { .households > li:nth-child(4), .households > li:nth-child(5) { grid-column: span 2; } }
 .emergency-footer .dial, .sos-quick-numbers { grid-template-columns: repeat(2,minmax(0,1fr)); }
 @media(max-width: 560px) { .emergency-footer .dial, .sos-quick-numbers { grid-template-columns: 1fr; } }
+
+/* Final navigation and layout revisions (Dec 2026).
+   Compact tap-to-call lines replace the large number boxes; supplies show directly; one master checklist;
+   tighter spacing on phones and tablets. Same fonts, colours and logo. */
+.call-lines { list-style: none; margin: 0.4rem 0; padding: 0; }
+.call-lines li { margin: 0; }
+.call-lines a { display: inline-block; min-height: 44px; padding: 0.55rem 0 0.45rem; line-height: 1.4; color: var(--navy); font-weight: 600; text-decoration: none; }
+.call-lines a strong { font-size: 1.1rem; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.call-lines .call-what { font-weight: 500; }
+.call-lines a:hover .call-what, .call-lines a:focus-visible .call-what { text-decoration: underline; }
+.call-lines .call-sms { margin-left: 0.6rem; text-decoration: underline; }
+.call-lines .call-more a { text-decoration: underline; }
+.call-lines .call-sms { font-weight: 600; }
+.call-lines .call-more a { font-weight: 400; }
+.emergency-footer { max-width: 900px; margin: 0.4rem auto 1rem; padding: 0.4rem 0.2rem 0; border-top: 1px solid var(--border); }
+.emergency-footer .call-lines { margin: 0; }
+html.contrast .call-lines a { color: #000; }
+.supplies-title { font-size: 1.2rem; margin: 0 0 0.2rem; color: var(--navy); }
+.supply-group { margin: 0 0 0.4rem; }
+.supply-group + .supply-group { border-top: 1px solid var(--border); padding-top: 0.2rem; }
+.supply-group .product-card { margin: 0.6rem 0; }
+.cl-link { max-width: 900px; margin: 0 auto 1.1rem; }
+.cl-link a {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.75rem; min-height: 48px; padding: 0.6rem 0.9rem;
+  border-radius: 12px; background: #f1f4f9; border: 1px solid #dfe5ef; color: var(--navy); font-weight: 600; text-decoration: none;
+}
+.cl-link a:hover { background: #e3ecfa; }
+.cl-link a { flex-wrap: nowrap; }
+.cl-link-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.cl-link-text small { font-weight: 400; color: var(--muted); font-size: 0.9375rem; }
+.cl-link-text small .cl-count { font-size: inherit; }
+.cl-count { font-weight: 400; color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
+.cl-go { font-size: 1.3rem; line-height: 1; }
+html.contrast .cl-link a { border-color: #000; }
+.cl-total { margin: 0.5rem 0 0.2rem; }
+.cl-all { max-width: 900px; margin: 0 auto 1.1rem; }
+.cl-group-title { color: var(--navy); font-size: 1.15rem; margin: 1.1rem 0 0.45rem; }
+.cl-sec { scroll-margin-top: 1rem; }
+.cl-sec > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.1rem 0.75rem; }
+.cl-sec .cl-name { flex: 1 1 auto; }
+.cl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 0.9rem 0 0.2rem; }
+.cl-actions a { font-weight: 600; color: var(--navy); min-height: 44px; display: inline-flex; align-items: center; }
+@media (min-width: 901px) { .cl-sec { scroll-margin-top: 4.5rem; } }
+@media print { .cl-link, .emergency-footer .call-more, .cl-actions { display: none; } .cl-sec > summary .cl-count { color: #000; } }
+
+/* Phones and tablets: less padding and whitespace, same readable text sizes. */
+@media (max-width: 900px) {
+  main { padding: 0.75rem; }
+  .card { padding: 1.05rem; border-radius: 14px; margin-bottom: 0.85rem; }
+  .detail-header { padding: 1.1rem 1.15rem; border-radius: 14px; margin-bottom: 0.85rem; }
+  .detail-header h2 { font-size: 1.35rem; }
+  .product-card { padding: 0.85rem; }
+}
+/* Phone bottom bar: each label sized to its words, with equal space between all five (fixes the tight
+   Resources / About Us pair). Tablets keep five equal columns. */
+@media (max-width: 560px) {
+  .mainnav { display: flex; justify-content: space-between; gap: 0.15rem; padding: 0.25rem 0.35rem; }
+  .mainnav > li { flex: 0 1 auto; min-width: 0; }
+  .mainnav .top { padding: 0.35rem 0.45rem; font-size: 0.8125rem; min-width: 56px; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .mainnav { padding: 0.25rem 0.15rem; gap: 0; }
+  .mainnav .top { padding: 0.35rem 0.3rem; font-size: 0.78rem; }
+}
+/* Phones: household rows keep the photo at the same 3:2 shape, with room for each name on one or two lines. */
+@media (max-width: 560px) {
+  .hh-card { grid-template-columns: 42% minmax(0, 1fr) auto; }
+  .hh-label { font-size: clamp(1.02rem, 4.6vw, 1.2rem); line-height: 1.2; overflow-wrap: normal; hyphens: none; text-wrap: balance; padding-left: 0.8rem; }
+  .hh-go { padding-right: 0.65rem; }
+}
+/* Six household cards on desktop: every name on one line, so all six labels are the same height. */
+@media (min-width: 1101px) {
+  .households .hh-label { white-space: nowrap; font-size: clamp(0.8rem, 1.02vw, 1.05rem); min-height: 0; }
+  html.large .households .hh-label, html.largest .households .hh-label { white-space: normal; }
+}
+/* Homeowners photo (SOS_Homeowners.webp): same treatment style as the other household photos, tuned to the same
+   measured brightness range (card luma 133, others 133–162). The file itself is the supplied photo, resized only. */
+.hh-card img[src*="cat-homeowners-"] { filter: saturate(.6) brightness(1.2) contrast(.95); }

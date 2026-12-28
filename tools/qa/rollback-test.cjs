@@ -50,7 +50,8 @@ const snapshot = (p) => p.evaluate(() => {
   try {
     // 1. New release is live; a visitor saves data.
     point(REPO);
-    await p.goto(URL + "#firstbin"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
+    // The new release keeps every checklist on the Master Preparedness Checklist; the previous version shows fr-3 on First Response Bin.
+    await p.goto(URL + "#checklist"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
     // The December 17 redesign removed the "already own" UI but existing visitors can still have this key.
     const legacyOwned = JSON.stringify({ "LP-01": true });
     await p.evaluate(value => localStorage.setItem("sos_own", value), legacyOwned);

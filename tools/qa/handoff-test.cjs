@@ -26,7 +26,9 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
   check("guide title says Babies & Littles", (await p.textContent("#app h2")).includes("Babies & Littles"));
   check("menu entry says Babies & Littles", await p.evaluate(() => [...document.querySelectorAll("#menuList button[data-s='babies']")].some((x) => x.textContent.includes("Babies & Littles"))));
-  check("printable checklist says Babies & Littles", (await p.textContent("#app .print-target")).includes("Babies & Littles"));
+  check("checklist line says Babies & Littles", (await p.textContent("#app .cl-link")).includes("Babies & Littles"));
+  await p.goto(BASE + "#checklist"); await p.waitForTimeout(200);
+  check("master checklist topic says Babies & Littles", (await p.textContent("#cl-babies > summary")).includes("Babies & Littles"));
 
   // 2-1-1 and local contact options on four guides.
   for (const id of ["sos05", "babies", "seniors", "athomecare"]) {
@@ -51,7 +53,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     const missing = need.filter((h) => !crisis.includes(h));
     for (const w of [320, 390, 768]) {
       await p.setViewportSize({ width: w, height: 800 }); await p.goto(BASE + "#help"); await p.waitForTimeout(200);
-      const wrapped = await p.$$eval("#app .dial strong", (ss) => ss.filter((x) => x.getBoundingClientRect().height > parseFloat(getComputedStyle(x).lineHeight) * 1.5 || x.getBoundingClientRect().right > x.closest("a").getBoundingClientRect().right + 1).map((x) => x.textContent));
+      const wrapped = await p.$$eval("#app .call-lines strong", (ss) => ss.filter((x) => x.getBoundingClientRect().height > parseFloat(getComputedStyle(x).lineHeight) * 1.5 || x.getBoundingClientRect().right > x.closest("a").getBoundingClientRect().right + 1).map((x) => x.textContent));
       if (wrapped.length) missing.push(w + "px wraps " + wrapped.join(","));
     }
     await p.setViewportSize({ width: 1440, height: 900 });
@@ -100,37 +102,44 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   check("Back from a directly opened guide goes Home", (await d.evaluate(() => location.hash)) === "#home" || (await d.isVisible(".hero2")));
   await d.close();
 
-  // Saved checkmarks, including Be Prepared and Overall Checklist sharing the five free steps.
-  await p.goto(BASE + "#prepared"); await p.waitForTimeout(200); await openAll(p);
+  // Saved checkmarks on the Master Preparedness Checklist (final navigation revision: one list for every page).
+  await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
   const ff = await p.$eval("#app [data-check^='ff-']", (e) => e.dataset.check);
   if (!(await p.isChecked(`[data-check="${ff}"]`))) await p.check(`[data-check="${ff}"]`);
   await p.reload(); await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-  check("five free steps share checkmarks between Be Prepared and Overall Checklist, after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
-  await p.goto(BASE + "#resources"); await p.waitForTimeout(200); await openAll(p);
-  const rc = await p.$eval("#app [data-check]", (e) => e.dataset.check).catch(() => null);
+  check("five free steps checkmark saved on the master checklist after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
+  const rc = await p.$eval("#cl-resources [data-check]", (e) => e.dataset.check).catch(() => null);
   if (rc) { await p.check(`[data-check="${rc}"]`); await p.reload(); await p.waitForTimeout(200); await openAll(p); }
   check("Resources checkmark saved after a refresh", rc && await p.isChecked(`[data-check="${rc}"]`));
+  // The same item under two topics is one item: Warmth s05-6 and Living Independently 55+ s09-10.
+  await p.check('[data-check="s05-6"]'); await p.reload(); await p.waitForTimeout(200); await openAll(p);
+  check("an item listed under two topics ticks in both, after a refresh", await p.isChecked('[data-check="s09-10"]') && await p.isChecked('[data-check="s05-6"]'));
+  await p.uncheck('[data-check="s09-10"]'); await p.waitForTimeout(100);
+  check("…and unticks in both", !(await p.isChecked('[data-check="s05-6"]')));
+  await p.goto(BASE + "#resources"); await p.waitForTimeout(200);
+  check("Resources page shows its checklist line with the saved tick", /[1-9]\d* of \d+ done/.test(await p.textContent("#app .cl-link")));
 
-  // Checklist-only print layouts.
+  // "Print this list" on the master checklist prints only that topic.
   for (const id of ["babies", "seniors", "students", "athomecare", "apartments", "sos05", "sos17", "sos03", "sos04"]) {
-    await p.goto(BASE + "#" + id); await p.waitForTimeout(200); await openAll(p);
-    const btn = await p.$('#app .print-btn[data-print="checklist"]');
-    let ok = false, detail = "no checklist print button";
+    await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
+    const btn = await p.$(`#cl-${id} .print-btn[data-print="checklist"]`);
+    let ok = false, detail = "no print button for this topic";
     if (btn) {
       await p.evaluate(() => { window.__printed = 0; });
       await p.emulateMedia({ media: "print" });
-      const r = await p.evaluate(() => {
-        document.documentElement.classList.add("print-only");
-        const target = document.querySelector("#panel .print-target");
-        const visible = target && target.getBoundingClientRect().height > 0 && getComputedStyle(target).display !== "none";
-        const others = [...document.querySelectorAll("#panel > *")].filter((el) => !el.classList.contains("print-target") && !el.querySelector(".print-target") && getComputedStyle(el).display !== "none");
-        document.documentElement.classList.remove("print-only");
-        return { visible: !!visible, others: others.length, items: target ? target.querySelectorAll(".checklist-item").length : 0 };
-      });
+      const r = await p.evaluate((id) => {
+        const target = document.getElementById("cl-" + id);
+        target.classList.add("print-now"); document.documentElement.classList.add("print-only");
+        const shown = (el) => getComputedStyle(el).display !== "none";
+        const visible = target.getBoundingClientRect().height > 0 && shown(target);
+        const others = [...document.querySelectorAll("#panel > *, .cl-all > *")].filter((el) => el !== target && !el.contains(target) && shown(el));
+        document.documentElement.classList.remove("print-only"); target.classList.remove("print-now");
+        return { visible, others: others.length, items: target.querySelectorAll(".checklist-item").length };
+      }, id);
       await p.emulateMedia({ media: "screen" });
       await btn.click(); ok = r.visible && r.others === 0 && r.items > 0 && (await p.evaluate(() => window.__printed)) === 1; detail = JSON.stringify(r);
     }
-    check(id + ": checklist-only print shows just the checklist", ok, detail);
+    check(id + ": \"Print this list\" prints just that checklist", ok, detail);
   }
 
   // Amazon and official guidance links.
@@ -200,7 +209,8 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   await m.goto(BASE + "#babies"); await m.waitForTimeout(300);
   const nav = await m.evaluate(() => {
     const pn = document.querySelector(".page-navigation"); const r = pn.getBoundingClientRect();
-    const bottom = [...document.querySelectorAll("body *")].filter((e) => { const s = getComputedStyle(e); return s.position === "fixed" && e.getBoundingClientRect().bottom >= window.innerHeight - 2 && e.getBoundingClientRect().height < 120 && !pn.contains(e); })[0];
+    // The bottom bar itself (the five links). Back and Top sit above it inside the same fixed strip.
+    const bottom = document.querySelector("#nav");
     return { shown: !pn.hidden && r.height > 0, overlap: bottom ? !(r.bottom <= bottom.getBoundingClientRect().top || r.top >= bottom.getBoundingClientRect().bottom) : false };
   });
   check("phone: Back and Top shown and clear of the bottom navigation", nav.shown && !nav.overlap, JSON.stringify(nav));

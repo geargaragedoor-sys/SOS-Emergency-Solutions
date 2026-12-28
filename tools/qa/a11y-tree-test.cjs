@@ -60,7 +60,7 @@ const digits = (s) => (s || "").replace(/\D/g, "");
   check("help: headings never skip a level", skips.length === 0, levels.join(","));
 
   // Checklist: every item is a named checkbox, and its checked state is announced and changes on toggle.
-  await go("firstbin");
+  await go("checklist"); // every checklist is on the Master Preparedness Checklist
   const closedBefore = (await tree(cdp)).filter((n) => n.role === "checkbox").length;
   const summaries = await p.$$("#app details:not([open]) > summary");
   for (const s of summaries) await s.click();   // open the folded lists, as a user would
@@ -80,7 +80,8 @@ const digits = (s) => (s || "").replace(/\D/g, "");
 
   // A table wider than the screen (largest text on a phone) becomes a named region that the keyboard can reach
   // and scroll; a table that fits stays out of the tab order.
-  const c2 = await b.newContext({ viewport: { width: 390, height: 844 } }); const p2 = await c2.newPage();
+  // 320 px (WCAG reflow width): since the final navigation revision the table fits at 390 px.
+  const c2 = await b.newContext({ viewport: { width: 320, height: 844 } }); const p2 = await c2.newPage();
   await p2.goto(BASE + "index.html#home"); await p2.evaluate(() => localStorage.setItem("sos_textsize", "2")); await p2.reload();
   await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
   for (const sm of await p2.$$("#app details:not([open]) > summary")) await sm.click(); // open folded lists, as a user would

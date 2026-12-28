@@ -173,7 +173,7 @@
         (desc ? '<p>' + escapeHtml(desc) + '</p>' : '') +
         (note ? '<p>' + note + '</p>' : '') + extra + '</details>';
       return '<article class="product-card pc-compact" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
-        '<h3>' + escapeHtml(p.name) + '</h3><p class="pc-cost">' + escapeHtml(p.cost) + tier + '</p>' +
+        '<h4>' + escapeHtml(p.name) + '</h4><p class="pc-cost">' + escapeHtml(p.cost) + tier + '</p>' +
         '<p class="pc-why">' + escapeHtml(p.why) + '</p>' +
         '<div class="pc-actions">' + whereHtml + compactDetails + '</div>' + safety + unfinished + '</article>';
     }
@@ -181,7 +181,7 @@
       '<article class="product-card pc-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
       icon(p.visual, p.name) +
       '<div class="pc-body">' +
-      '<div class="pc-head"><h3>' + escapeHtml(p.name) + '</h3><span class="pc-cost">' + escapeHtml(p.cost) + "</span></div>" +
+      '<div class="pc-head"><h4>' + escapeHtml(p.name) + '</h4><span class="pc-cost">' + escapeHtml(p.cost) + "</span></div>" +
       (prep ? '<div class="meta">' + prep + "</div>" : "") +
       '<p class="pc-why">' + escapeHtml(p.why) + "</p>" +
       '<div class="pc-where">' + whereHtml + "</div>" +
@@ -190,8 +190,35 @@
     );
   }
 
+  // Final navigation revision: one Master Preparedness Checklist. Every item keeps its original id, so ticks saved
+  // before this change still show. The same item listed under two topics is one item: ticking either ticks both.
+  const normCheck = function (text) { return String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); };
+  const CHECK_ALIASES = {};
+  (function () {
+    const byText = {};
+    SECTIONS.forEach(function (s) {
+      (s.checklist || []).forEach(function (c) { (byText[normCheck(c.text)] = byText[normCheck(c.text)] || []).push(c.id); });
+    });
+    Object.keys(byText).forEach(function (k) {
+      const ids = byText[k].filter(function (id, i, all) { return all.indexOf(id) === i; });
+      if (ids.length > 1) ids.forEach(function (id) { CHECK_ALIASES[id] = ids; });
+    });
+  })();
+  function isChecked(id) {
+    return (CHECK_ALIASES[id] || [id]).some(function (a) { return !!checks[a]; });
+  }
+  function doneCount(items) {
+    return (items || []).filter(function (c) { return isChecked(c.id); }).length;
+  }
+  function progressText(items) {
+    return doneCount(items) + " of " + items.length + " done";
+  }
+  function sectionName(s) {
+    return s.nav || s.title;
+  }
+
   function checkItem(item) {
-    const on = !!checks[item.id];
+    const on = isChecked(item.id);
     return (
       '<label class="checklist-item"><input type="checkbox" data-check="' + escapeHtml(item.id) + '"' + (on ? " checked" : "") + ">" +
       "<span>" + escapeHtml(item.text) + "</span></label>"
@@ -225,6 +252,9 @@
       }
       if (block.type === "fold") {
         const hasPreview = !!(block.intro || block.preview);
+        // Final navigation revision: a short fold (three points or fewer) is a tip, so it is shown directly.
+        // Longer reference lists stay one tap away.
+        if (!hasPreview && block.items.length <= 3) return renderBlocks([{ type: "list", title: block.title, items: block.items }]);
         const intro = hasPreview ? '<h3 class="block-title">' + escapeHtml(block.title) + '</h3>' : "";
         const preview = block.preview ? renderBlocks([{ type: "list", items: block.preview }]) :
           block.intro ? '<p>' + escapeHtml(block.intro) + '</p>' : "";
@@ -256,12 +286,8 @@
           }).join("") + "</div>";
       }
       if (block.type === "dial") {
-        return '<ul class="dial">' + (block.items || DIAL).map(function (d) {
-          const call = '<a href="' + escapeHtml(d[2] || "tel:" + d[0]) + '"><strong' + (d[0].length > 6 ? ' class="long"' : "") + '>' + escapeHtml(d[0]) +
-            "</strong><span>" + escapeHtml(d[1]) + "</span></a>";
-          const sms = d[3] ? '<a href="' + escapeHtml(d[3]) + '">Text ' + escapeHtml(d[0]) + '</a>' : "";
-          return "<li>" + call + sms + "</li>";
-        }).join("") + "</ul>";
+        // Final navigation revision: compact tap-to-call lines instead of large number boxes.
+        return callLines(block.items || DIAL);
       }
       if (block.type === "directory") {
         return (block.title ? '<h3 class="block-title">' + escapeHtml(block.title) + "</h3>" : "") +
@@ -273,15 +299,16 @@
           }).join("") + "</tbody></table></div>";
       }
       if (block.type === "group") {
+        // Final navigation revision: recommended supplies are shown directly, with a plain heading.
+        // No folded box and no nested "Product options" box. Product cards keep their own Details link.
         const products = (block.productIds || []).map(function (id) { return productCard(id, block.compact); }).join("");
         const items = (block.items || []).map(checkItem).join("");
         const lead = block.lead ? "<p>" + escapeHtml(block.lead) + "</p>" : "";
         return (
-          "<details class=\"group\"" + (block.open && !block.productIds?.length ? " open" : "") + ">" +
-          "<summary>" + escapeHtml(block.title) + "</summary>" +
-          '<div class="group-body">' + lead + items +
-          (items && products ? '<details class="group"><summary>Product options</summary>' + products + '</details>' : products) +
-          "</div></details>"
+          '<section class="supply-group">' +
+          '<h3 class="block-title">' + escapeHtml(block.title) + "</h3>" +
+          lead + items + products +
+          "</section>"
         );
       }
       return "";
@@ -313,6 +340,84 @@
       '<button type="button" class="secondary print-btn">Print the whole guide</button></div>';
   }
 
+  // One line on each guide page: where its checklist is now, and how much of it is ticked on this device.
+  function checklistLink(section) {
+    const items = section.checklist || [];
+    if (!items.length) return "";
+    return '<p class="cl-link"><a href="#checklist" data-cl="' + escapeHtml(section.id) + '">' +
+      '<span class="cl-link-text"><span>' + escapeHtml(sectionName(section)) + " checklist</span>" +
+      '<small><span class="cl-count" data-cl-count="' + escapeHtml(section.id) + '">' + progressText(items) + "</span> · on the Master Preparedness Checklist</small></span>" +
+      '<span class="cl-go" aria-hidden="true">›</span></a></p>';
+  }
+
+  // The order of topics on the Master Preparedness Checklist. Any page with a checklist that is not listed here
+  // still appears, at the end, so no item can drop off the master list.
+  const MASTER_ORDER = [
+    ["Households", ["homeowners", "apartments", "students", "seniors", "athomecare", "babies", "families"]],
+    ["First steps, kits and go bags", ["firstbin", "sos15", "sos14", "sos12", "sos13", "sos16"]],
+    ["Emergency guides", ["sos17", "sos01", "sos02", "sos03", "sos04", "sos05", "sos06", "winter-ice", "microclimate", "sos07", "extreme-heat", "sos08", "sos10", "sos11"]],
+    ["Records, skills and help", ["help", "resources", "skills", "about", "why"]]
+  ];
+  function masterGroups() {
+    const listed = {};
+    const groups = MASTER_ORDER.map(function (g) {
+      return [g[0], g[1].map(function (id) {
+        listed[id] = true;
+        return SECTIONS.find(function (s) { return s.id === id; });
+      }).filter(function (s) { return s && (s.checklist || []).length && !hiddenRoutes.has(s.id); })];
+    });
+    const rest = SECTIONS.filter(function (s) { return s.id !== "checklist" && !listed[s.id] && (s.checklist || []).length && !hiddenRoutes.has(s.id); });
+    if (rest.length) groups[groups.length - 1][1] = groups[groups.length - 1][1].concat(rest);
+    return groups;
+  }
+
+  // One topic on the master list: its printed groups (At home, Go bag…), any item outside those groups, and the
+  // write-in lines for the paper copy.
+  function masterSection(s) {
+    const pr = s.printable;
+    const used = {};
+    let inner = "";
+    if (pr) {
+      inner += pr.intro ? "<p>" + escapeHtml(pr.intro) + "</p>" : "";
+      inner += pr.groups.map(function (g) {
+        const items = s.checklist.filter(function (c) { return Array.isArray(g[1]) ? g[1].includes(c.id) : c.id.startsWith(g[1]); });
+        items.forEach(function (c) { used[c.id] = true; });
+        return items.length ? '<h4 class="print-group">' + escapeHtml(g[0]) + "</h4>" + items.map(checkItem).join("") : "";
+      }).join("");
+    }
+    const others = s.checklist.filter(function (c) { return !used[c.id]; });
+    if (others.length) inner += (pr ? '<h4 class="print-group">More items</h4>' : "") + others.map(checkItem).join("");
+    if (pr && pr.blanks) inner += renderBlocks([Object.assign({ type: "blanks" }, pr.blanks)]);
+    return '<details class="group cl-sec" id="cl-' + escapeHtml(s.id) + '"><summary><span class="cl-name">' + escapeHtml(sectionName(s)) + "</span>" +
+      '<span class="cl-count" data-cl-count="' + escapeHtml(s.id) + '">' + progressText(s.checklist) + "</span></summary>" +
+      '<div class="group-body">' + inner +
+      '<p class="cl-actions"><a href="#' + escapeHtml(s.id) + '">Open the ' + escapeHtml(sectionName(s)) + ' guide <span aria-hidden="true">›</span></a> ' +
+      '<button type="button" class="secondary print-btn" data-print="checklist">Print this list</button></p></div></details>';
+  }
+
+  function renderMaster(section) {
+    const all = [];
+    SECTIONS.forEach(function (s) { if ((s.checklist || []).length && !hiddenRoutes.has(s.id)) all.push.apply(all, s.checklist); });
+    return '<div class="card">' + renderBlocks([section.blocks[0]]) +
+      '<p class="cl-total"><strong data-cl-count="all">' + progressText(all) + "</strong> across every list. Ticks are saved on this device only.</p>" +
+      callLines([["911", "Emergency assistance"], ["211", "Warming centers & community assistance"], ["711", "Telephone relay services for people with hearing or speech disabilities"]]) +
+      "</div>" +
+      printableCard(section) +
+      '<div class="cl-all">' + masterGroups().map(function (g) {
+        return '<h3 class="cl-group-title">' + escapeHtml(g[0]) + "</h3>" + g[1].map(masterSection).join("");
+      }).join("") + "</div>" +
+      '<div class="card">' + renderBlocks(section.blocks.slice(1)) +
+      '<button type="button" class="secondary print-btn">Print the full checklist</button></div>';
+  }
+
+  // Compact, tap-to-call lines. They replace the large number boxes.
+  function callLines(items, more) {
+    return '<ul class="call-lines">' + items.map(function (d) {
+      return '<li><a href="' + escapeHtml(d[2] || "tel:" + d[0]) + '"><strong>' + escapeHtml(d[0]) + '</strong> <span class="call-what">— ' + escapeHtml(d[1]) + "</span></a>" +
+        (d[3] ? ' <a class="call-sms" href="' + escapeHtml(d[3]) + '">Text ' + escapeHtml(d[0]) + "</a>" : "") + "</li>";
+    }).join("") + (more || "") + "</ul>";
+  }
+
   function checklistCard(items, label, footer) {
     if (!items || !items.length) return "";
     return (
@@ -329,7 +434,7 @@
     { href: "students", img: "cat-dorms", w: 480, h: 320, alt: "Cozy two-bed dorm room with navy blankets, a desk and a snowy window", label: "Dorms" },
     { href: "seniors", img: "cat-55plus", w: 480, h: 320, alt: "Woman relaxing in an armchair with a mug, looking out at falling snow", label: "Living Independently 55+" },
     { href: "athomecare", img: "cat-athome", w: 480, h: 252, alt: "Older man in an armchair reading a newspaper beside a cane, a blood pressure monitor and medications while rain falls outside", label: "At-Home Care" },
-    { href: "homeowners", label: "Homeowners" },
+    { href: "homeowners", img: "cat-homeowners", w: 480, h: 320, alt: "Cream two-story house with navy shutters, a lit front porch, shrubs and a green lawn", label: "Homeowners" },
     { href: "babies", img: "cat-babies", w: 480, h: 320, alt: "A laughing baby and an older brother sharing a teddy bear on a soft rug while snow falls outside the window", label: "Babies & Kids" }
   ];
   const RESOURCES = [
@@ -412,10 +517,9 @@
       .map(function (c) { return [c.href, c.title, c.text]; });
     return (
       '<div class="page hub-page">' + householdTiles() + "</div>" +
-      checklistCard(window.SOS_FIRST_FIVE, "Five free steps") +
-      hubLinks("Start here", [["firstbin", "First Response Bin", "Your first five minutes"], ["checklist", "Overall Checklist", "Short lists from every guide"], ["sos15", "Budget Kits ($25 to $200)", "Start with what you already own"]]) +
-      hubLinks("More households and situations", [["athomecare", "At-Home Care", "Supporting someone at home"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]]) +
-      hubLinks("Planning tools, saved on this device", [["checklist", "My checklists"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]]) +
+      hubLinks("More households and situations", [["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]]) +
+      hubLinks("Start here", [["firstbin", "First Response Bin", "Your first five minutes"], ["checklist", "Master Preparedness Checklist", "Every checklist in one place"], ["sos15", "Budget Kits ($25 to $200)", "Start with what you already own"]]) +
+      hubLinks("Planning tools, saved on this device", [["checklist", "Master Preparedness Checklist"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]]) +
       hubLinks("Guides by topic", cards)
     );
   }
@@ -423,13 +527,14 @@
   function renderResources(section) {
     return '<div class="card">' + renderBlocks(section.blocks) + "</div>" +
       section.linkGroups.map(function (group) { return hubLinks(group[0], group[1]); }).join("") +
-      printableCard(section);
+      checklistLink(section);
   }
 
   function renderGuides() {
     const mods = SECTIONS.filter(function (s) { return s.menu === "Modules"; });
     return (
       '<div class="detail-header"><h2>Emergency Guides</h2><p>Read Safety First before buying or using fuel-burning equipment.</p></div>' +
+      hubLinks("Checklist", [["checklist", "Master Preparedness Checklist", "Every checklist in one place, saved on this device"]]) +
       '<div class="card"><div class="guide-list">' + mods.map(function (s) {
         return '<button type="button" data-s="' + escapeHtml(s.id) + '"><strong>' + escapeHtml(s.nav) + "</strong>" + escapeHtml((/^Simple Prepping\./.test(s.lede || "") ? s.purpose : s.lede) || s.purpose || "") + "</button>";
       }).join("") + "</div></div>"
@@ -437,9 +542,15 @@
   }
 
   function renderChecklistPage(section) {
+    if (section.id === "checklist") return renderMaster(section);
     const introduction = section.blocks[0];
-    return '<div class="card">' + renderBlocks([introduction]) + "</div>" +
-      printableCard(section) + '<div class="card">' + renderBlocks(section.blocks.slice(1)) + "</div>";
+    const pr = section.printable;
+    const directory = pr && pr.before && pr.before.length
+      ? '<div class="card print-target"><h3>' + escapeHtml(pr.title) + "</h3>" + renderBlocks(pr.before) +
+        '<button type="button" class="secondary print-btn" data-print="checklist">Print this directory</button></div>'
+      : "";
+    return '<div class="card">' + renderBlocks([introduction]) + "</div>" + directory + checklistLink(section) +
+      '<div class="card">' + renderBlocks(section.blocks.slice(1)) + "</div>";
   }
 
   function renderContacts() {
@@ -510,40 +621,25 @@
     if (section.kind === "about" || section.id === "why") {
       const nextSteps = section.blocks.slice(-2);
       return body + '<div class="card">' + renderBlocks(section.blocks.slice(0, -2)) + "</div>" +
-        printableCard(section) + '<div class="card">' + renderBlocks(nextSteps) + "</div>";
+        checklistLink(section) + '<div class="card">' + renderBlocks(nextSteps) + "</div>";
     }
     if (section.kind === "contacts") return body + renderContacts();
     if (section.kind === "medical") return body + renderMedical();
     if (section.kind === "inventory") return body + renderInventory();
-    const label = section.id === "sos14" ? "14-item go-bag checklist" : "Start here";
+    // Final navigation revision: Be Prepared → category → products. Each page shows its warnings, its tips and
+    // then its recommended supplies, with nothing to open first. The checklist is one line linking to its part of
+    // the Master Preparedness Checklist. Longer reference lists stay one tap away.
     const blocks = section.blocks || [];
-    const simplifiedGuide = (section.menu === "Modules" || section.menu === "Who it's for" ||
-      ["firstbin", "sos15", "students", "skills"].includes(section.id)) &&
-      !["sos02", "sos04", "sos05", "sos17"].includes(section.id);
-    const liftWarnings = simplifiedGuide || ["sos04", "sos05", "sos17"].includes(section.id);
-    const alerts = liftWarnings ? blocks.filter(function (block) { return block.type === "warn"; }) : [];
-    if (alerts.length) body += renderBlocks(alerts);
+    body += renderBlocks(blocks.filter(function (block) { return block.type === "warn"; }));
     if (section.lead) body += '<div class="card">' + renderBlocks(section.lead) + "</div>";
-    if (section.warmingCenterHelp) {
-      body += '<div class="card"><p>Need a warm place to go? Call 2-1-1 for help finding a local warming center or shelter.</p>' +
-        '<div class="links"><a href="tel:211">Call 2-1-1</a>' +
-        '<a href="https://www.211.org/about-us/your-local-211" target="_blank" rel="noopener noreferrer">Find local text and online options</a></div></div>';
-    }
-
-    const checklist = section.printable ? printableCard(section) : checklistCard(section.checklist, label, section.checklistFooter);
-    const foldChecklist = section.foldChecklist || simplifiedGuide;
-    if (!foldChecklist) body += checklist;
-
-    const guidance = liftWarnings ? blocks.filter(function (block) { return block.type !== "warn"; }) : blocks;
-    if (guidance.length) {
-      const details = renderBlocks(guidance);
-      body += simplifiedGuide
-        ? '<details class="group card"><summary>Learn how</summary><div class="group-body">' + details + '</div></details>'
-        : '<div class="card">' + details + "</div>";
-    }
-    if (foldChecklist && checklist) {
-      const checklistLabel = section.id === "sos05" ? "Warmth checklist" : "Open checklist";
-      body += '<details class="group"><summary>' + checklistLabel + '</summary>' + checklist + "</details>";
+    const tips = blocks.filter(function (block) { return block.type !== "warn" && block.type !== "group"; });
+    const supplies = blocks.filter(function (block) { return block.type === "group"; });
+    if (tips.length) body += '<div class="card tips">' + renderBlocks(tips) + "</div>";
+    body += checklistLink(section);
+    if (supplies.length) {
+      body += '<section class="card supplies" aria-labelledby="supplies-' + escapeHtml(section.id) + '">' +
+        '<h3 class="supplies-title" id="supplies-' + escapeHtml(section.id) + '">' + (section.id === "sos15" ? "Budget kits" : "Recommended supplies") + "</h3>" +
+        renderBlocks(supplies) + "</section>";
     }
     return body;
   }
@@ -560,6 +656,7 @@
   function topFor(id) {
     if (TOPS.some(function (t) { return t.id === id; })) return id;
     if (["why", "skills", "review-standards"].indexOf(id) !== -1) return "about";
+    if (id === "checklist") return "guides";
     if (["help", "pantry", "sos16"].indexOf(id) !== -1) return "resources";
     const s = SECTIONS.filter(function (x) { return x.id === id; })[0];
     if (!s) return "";
@@ -569,11 +666,11 @@
 
   // The full menu (menu button): every page that the earlier drop-down menus offered, plus the new ones.
   const MENU_GROUPS = [
-    { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["firstbin", "First Response Bin"], ["checklist", "Overall Checklist"], ["sos15", "Budget Kits ($25 to $200)"]] },
+    { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["firstbin", "First Response Bin"], ["sos15", "Budget Kits ($25 to $200)"]] },
     { label: "Who it's for", items: [["homeowners", "Homeowners"], ["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
-    { label: "Planning tools, saved on this device", items: [["checklist", "My checklists"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] },
+    { label: "Planning tools, saved on this device", items: [["checklist", "Master Preparedness Checklist"], ["contacts", "Emergency contacts"], ["medical", "Medical information form"], ["inventory", "My inventory"]] },
     { label: "Resources", items: [["resources", "All resources"], ["help", "Emergency Help & Resources"], ["pantry", "Emergency Pantry"], ["sos16", "Specialty kits"]] },
-    { label: "Emergency Guides", items: [["guides", "All emergency guides"]] },
+    { label: "Emergency Guides", items: [["guides", "All emergency guides"], ["checklist", "Master Preparedness Checklist"]] },
     { label: "Guides", menu: "Modules" },
     { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["skills", "Practical skills"], ["review-standards", "Content Review & Safety Standards"], ["contact", "Contact Us"]] }
   ];
@@ -686,6 +783,7 @@
     }).join("") : '<li class="muted">No matches. Try a simpler word, like water, light or medicine.</li>';
   }
 
+  let pendingChecklist = "";
   function show(id, productTarget, fromLocation) {
     if (hiddenRoutes.has(id)) {
       id = "home";
@@ -703,7 +801,11 @@
     }
     const app = document.getElementById("app");
     const extraDial = ["sos12", "winter-ice"].includes(section.id) ? [["511", "Road & travel information where available"]] : ["seniors", "athomecare"].includes(section.id) ? [["711", "Telephone relay services"]] : [];
-    const emergencyLinks = '<div class="card emergency-footer" aria-label="Emergency and community assistance">' + renderBlocks([{type:"dial",items:[["911","Emergency assistance — police, fire or medical emergencies"],["211","Community assistance — local resources and referrals"]].concat(extraDial)}]) + '<p><a href="https://www.211.org/" target="_blank" rel="noopener noreferrer">Find local community assistance at 211.org</a></p></div>';
+    // Final navigation revision: compact tap-to-call lines on every page instead of large number boxes.
+    // The master checklist shows 911, 211 and 711 at the top instead.
+    const emergencyLinks = section.id === "checklist" ? "" : '<aside class="emergency-footer" aria-label="Emergency and community assistance">' +
+      callLines([["911", "Emergency assistance"], ["211", "Warming centers & community assistance"]].concat(extraDial),
+        '<li class="call-more"><a href="https://www.211.org/about-us/your-local-211" target="_blank" rel="noopener noreferrer">Find your local 211 online</a></li>') + "</aside>";
     const html = (section.id === "guides" ? renderGuides() : renderSection(section)) + emergencyLinks;
     const cls = section.kind === "home" ? "section active home-wrap" : "section active";
     // On the first home visit, keep the hero that index.html drew before the scripts ran (same markup)
@@ -756,6 +858,16 @@
     }
     document.querySelector(".page-navigation").hidden = section.id === "home";
     window.scrollTo(0, 0);
+    // Arriving from a guide's checklist line: open that topic on the master list and go to it.
+    const clTarget = section.id === "checklist" && pendingChecklist ? document.getElementById("cl-" + pendingChecklist) : null;
+    pendingChecklist = "";
+    if (clTarget) {
+      clTarget.open = true;
+      clTarget.scrollIntoView({ block: "start" });
+      const summary = clTarget.querySelector("summary");
+      if (summary) summary.focus({ preventScroll: true });
+      return;
+    }
     if (productTarget) {
       const card = document.getElementById("product-" + productTarget);
       if (card) {
@@ -846,12 +958,19 @@
     document.getElementById("app").addEventListener("change", function (event) {
       const t = event.target;
       if (t.matches("[data-check]")) {
-        checks[t.getAttribute("data-check")] = t.checked;
+        const id = t.getAttribute("data-check");
+        (CHECK_ALIASES[id] || [id]).forEach(function (a) { checks[a] = t.checked; });
         persist();
+        (CHECK_ALIASES[id] || []).forEach(function (a) {
+          document.querySelectorAll('#app input[data-check="' + a + '"]').forEach(function (box) { box.checked = t.checked; });
+        });
+        updateCounts();
       }
     });
     document.getElementById("app").addEventListener("click", function (event) {
       const t = event.target;
+      const clLink = t.closest && t.closest("a[data-cl]");
+      if (clLink) pendingChecklist = clLink.getAttribute("data-cl");
       if (t.id === "addContact") {
         const name = document.getElementById("cname").value.trim();
         const phone = document.getElementById("cphone").value.trim();
@@ -895,9 +1014,14 @@
       } else if (t.classList.contains("print-btn")) {
         // "Print this checklist" prints only the checklist card; every other print button prints the page.
         const only = t.getAttribute("data-print") === "checklist";
+        const target = only ? t.closest(".print-target, .cl-sec") : null;
+        if (target) target.classList.add("print-now");
         document.documentElement.classList.toggle("print-only", only);
         window.print();
-        if (only) setTimeout(function () { document.documentElement.classList.remove("print-only"); }, 0);
+        if (only) setTimeout(function () {
+          document.documentElement.classList.remove("print-only");
+          if (target) target.classList.remove("print-now");
+        }, 0);
       } else if (t.closest && t.closest(".guide-list button[data-s]")) {
         show(t.closest("button[data-s]").getAttribute("data-s"));
       }
@@ -913,6 +1037,21 @@
       const id = location.hash.replace("#", "");
       // Only real pages: the skip link (#app) must not send people to Home.
       if (id && (id === "guides" || hiddenRoutes.has(id) || SECTIONS.some(function (s) { return s.id === id || s.routeAliases?.includes(id); }))) show(id, null, true);
+    });
+  }
+
+  // Refresh every "x of y done" count on the page after a tick.
+  function updateCounts() {
+    document.querySelectorAll("#app [data-cl-count]").forEach(function (el) {
+      const id = el.getAttribute("data-cl-count");
+      let items = [];
+      if (id === "all") {
+        SECTIONS.forEach(function (s) { if ((s.checklist || []).length && !hiddenRoutes.has(s.id)) items = items.concat(s.checklist); });
+      } else {
+        const s = SECTIONS.find(function (x) { return x.id === id; });
+        items = (s && s.checklist) || [];
+      }
+      el.textContent = progressText(items);
     });
   }
 

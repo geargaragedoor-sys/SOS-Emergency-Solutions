@@ -2,7 +2,21 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 22 Dec 2026 (PR #40 published as v21; PR #39 is v22 and PR #43 is v23, both awaiting approval)._
+_Last updated: 28 Dec 2026 (live is v25 from PRs #48 to #51; navigation and layout revisions are v26 on `design/nav-layout-revisions`, awaiting approval; PR #39 and PR #43 need cache numbers above v26 before publishing)._
+
+## 28 Dec 2026: final navigation and layout revisions (v26, not published)
+
+- **Recovery point:** `recovery/production-2026-12-28-v25` (`3733966`). All 88 published files on the live site matched it byte for byte (SHA-256) before work started.
+- **What the branch changes:**
+  - Be Prepared → category → products, with no "Learn how", "Open checklist" or nested product boxes;
+  - one Master Preparedness Checklist under Guides (all 386 items, same ids, saved ticks kept);
+  - compact tap-to-call lines (911, 211; 711 on the master checklist) instead of large number boxes;
+  - Homeowners photo card from `SOS_Homeowners.webp`;
+  - phone and tablet spacing, wrapping and bottom-bar fixes.
+- **Tests:** every step of `run-all` passes, including upgrade from v25 (9/9) and rollback (8/8). All 578 retailer links are kept and no phone link was lost.
+- **Full report and screenshots:** `docs/reviews/NAV-REVISIONS-2026-12-28.md`.
+- **Open questions for Christopher:** whether the longer category pages are acceptable, and products for Homeowners and At-Home Care (Pat).
+- **Cache numbers:** this release is v26; PR #39 and PR #43 take v27 and v28 in publishing order.
 
 ## 22 Dec 2026: temporary HTTPS test site for PR #39
 
