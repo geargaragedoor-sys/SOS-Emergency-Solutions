@@ -21,7 +21,7 @@ const results = []; const check = (n, ok, d) => results.push([n, !!ok, d || ""])
   check("711 at the top of the master checklist", !!(await p.$('#app .card .call-lines a[href="tel:711"]')));
   await p.check('[data-check="m-seniors-1"]'); await p.reload(); await p.waitForTimeout(500);
   check("a tick survives a refresh", await p.isChecked('[data-check="m-seniors-1"]'));
-  check("master checklist has 152 items", (await p.$$("#app .cl-all [data-check]")).length === 152);
+  check("master checklist has 156 items and household filters", (await p.$$("#app .cl-all [data-check]")).length === 156 && (await p.$$("#app [data-clf]")).length > 10);
   for (const path of ["docs/PROJECT-STATE.md", "tools/build.mjs", ".git/config"]) {
     const r = await p.request.get(URL + path); check("internal file hidden: " + path, r.status() === 404, String(r.status()));
   }

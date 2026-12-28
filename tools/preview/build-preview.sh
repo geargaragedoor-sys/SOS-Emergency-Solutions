@@ -8,7 +8,7 @@ OUT="${1:-_preview}"
 LABEL="${2:-Test copy of SOS}"
 mkdir "$OUT"
 git ls-files -z \
-  | grep -zv -E '^(docs|tools|app|store|\.github)/|^(README\.md|UPGRADE-NOTES\.md|SECURITY\.md|package\.json|package-lock\.json|_config\.yml)$|^[^/]*\.txt$' \
+  | grep -zv -E '^(docs|tools|app|store|\.github)/|^(README\.md|CLAUDE\.md|UPGRADE-NOTES\.md|SECURITY\.md|package\.json|package-lock\.json|_config\.yml)$|^[^/]*\.txt$' \
   | xargs -0 cp --parents -t "$OUT"
 # Keep search engines and AI crawlers out of the test copy.
 printf 'User-agent: *\nDisallow: /\n' > "$OUT/robots.txt"
