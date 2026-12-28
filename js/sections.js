@@ -2212,7 +2212,16 @@
     nav: "Babies & Littles",
     menu: "Who it's for",
     title: "Babies & Littles",
-    lede: "Practical ways to keep infants and children warm, fed, and protected when the heat goes out in small spaces.",
+    lede: "Keep babies and little ones warm, fed and sleeping safely during an outage.",
+    // Standing directive (28 Dec 2026): representative page for the editorial standards. References are in one
+    // collapsed Trusted Resources section; products sit beside the topic they serve.
+    trusted: { title: "Trusted Resources for Parents", sub: "Verified guidance from trusted health and child safety organizations." },
+    placement: {
+      "Feeding & formula": ["EF-19", "EF-18"],
+      "Staying warm": ["WM-THERM", "LP-02", "LP-01"],
+      "Medications & first aid": ["MD-KIT", "MD-THERM"],
+      "Evacuation essentials": ["LP-07"]
+    },
     warmingCenterHelp: true,
     purpose: "Practical, indoor-safe steps to keep babies and little ones warm, fed, and sleeping safely during a multi-day outage—at home or on the go.",
     printable: {
@@ -2242,34 +2251,45 @@
       { id: "bk-t5", text: "Phone, charger, light, baby carrier (if used), and appropriate car seat for each child" }
     ],
     blocks: [
-      { type: "warn", text: "Hypothermia happens when the body loses heat too fast. Watch for cold, bright red skin and low energy in babies, or shivering, confusion, or clumsiness in children. Call 911 if you suspect it." },
-      { type: "warn", text: "Carbon monoxide is an invisible, poisonous gas. Never use candles (fire risk) or warm an apartment with gas ovens, camp stoves, grills, or generators. If a CO alarm sounds, get kids outside and call 911." },
-      { type: "list", title: "First, build one small warm zone", items: [
-        "Warm the body, not the whole unit. Choose a small room with few windows. Close the door and block drafts with blankets or rolled towels, keeping vents and exits clear. Use battery lights.",
-        "A ventilated pop-up tent with sleeping bags and blankets can help older children and adults hold body heat. Keep flames and heaters outside it. Babies under one need their own firm, flat sleep surface outside the tent, with a fitted sheet and no loose bedding. Place them on their back for every sleep, with no pillows, blankets, bumpers, stuffed animals, or toys in the sleep space."
+      { type: "warn", text: "Hypothermia signs: cold, bright red skin and low energy in babies; shivering, confusion or clumsiness in children. Call 911 if you suspect it." },
+      { type: "warn", text: "Carbon monoxide is invisible and poisonous: never use candles or warm your home with gas ovens, camp stoves, grills or generators. If a CO alarm sounds, get kids outside and call 911." },
+      { type: "list", title: "Feeding & formula", items: [
+        "For babies who use formula, ready-to-feed is the safest option during an outage. Never add water to it.",
+        "Keep the fridge closed. An unopened fridge stays cold for about four hours; discard perishable food after four hours unless it stayed at 40°F or below.",
+        "Set aside safe water and familiar no-cook foods that fit your child’s allergies, plus a favorite cup or spoon.",
+        "If you pump, keep a manual pump or charged battery backup and clean feeding supplies.",
+        "Follow CDC’s separate storage guidance for breast milk and formula."
       ] },
-      { type: "list", title: "Monitor the temp & know when to go", items: [
-        "Keep a battery thermometer in your warm zone to track the indoor temperature. Plan ahead for a heated friend’s home, hotel, or local warming center. Call 2-1-1 for help finding local options.",
-        "Confirm a ride early if roads may ice over. Babies lose heat fast, so leave while travel is still safe if you can’t keep the room warm."
+      { type: "list", title: "Diapers & hygiene", items: [
+        "Diapers or pull-ups, wipes, diaper cream, soap and disposal bags.",
+        "Pack diapers and wipes in the go bag too."
       ] },
-      { type: "list", title: "Feeding & clean water", items: [
-        "Kids and toddlers: Set aside safe water, familiar no-cook foods that fit their allergies, and their favorite cup or spoon.",
-        "Infants: For babies who use formula, ready-to-feed is the safest formula option during an outage. Never add water to it. If you pump, keep a manual pump or charged battery backup and clean feeding supplies.",
-        "Fridge safety: Keep the door closed. An unopened fridge stays cold for about four hours. Discard perishable food after four hours unless it stayed at 40°F or below. Follow CDC’s separate storage guidance for breast milk and formula."
+      { type: "list", title: "Safe sleep", items: [
+        "Babies under one need their own firm, flat sleep surface with a fitted sheet and no loose bedding, outside any shared tent.",
+        "Place them on their back for every sleep, with no pillows, blankets, bumpers, stuffed animals, or toys in the sleep space.",
+        "Use a fitted, unweighted sleep sack. A favorite comfort item is for awake, supervised time only."
       ] },
-      { type: "h", text: "Comfort & screen-free play" },
-      { type: "p", text: "A favorite stuffed animal, blanket, or “comfy” can come along. For babies under one, these are for awake, supervised time only and never go in the crib, bassinet, or play yard. Pack board books, cards, travel games, puzzles, or coloring supplies. I Spy and a familiar bedtime story work without packing anything." },
-      { type: "list", title: "Keeping children warm", items: [
-        "Use dry layers and replace sweaty or damp clothes promptly.",
-        "Babies under one: Try about one more fitted layer than you’re wearing and a fitted, unweighted sleep sack. Remove a layer if their chest feels hot or they’re sweating.",
-        "Toddlers and older kids: Try dry socks, warm pajamas, and a fleece layer. A quick dance break or game of follow-the-leader can help them warm up."
+      { type: "list", title: "Staying warm", items: [
+        "Warm the body, not the whole unit: pick a small room, close the door and block drafts with blankets or rolled towels, keeping vents and exits clear.",
+        "Babies under one: about one more fitted layer than you’re wearing. Remove a layer if their chest feels hot or they’re sweating.",
+        "Toddlers and older kids: dry socks, warm pajamas and a fleece layer. Replace damp clothes promptly.",
+        "A ventilated pop-up tent with sleeping bags and blankets can help older children and adults hold body heat. Keep flames and heaters outside it.",
+        "Keep a battery thermometer in your warm zone to track the indoor temperature.",
+        "A quick dance break or game of follow-the-leader can help kids warm up."
       ] },
-      { type: "h", text: "When to call 911" },
-      { type: "p", text: "Call 911 if you suspect hypothermia. Watch for cold, bright red skin and low energy in babies, or confusion, clumsiness, unusual sleepiness, or slurred speech in older children. Move them somewhere warm and replace wet clothes with dry layers while waiting." },
-      { type: "h", text: "Grandparents & backup caregivers" },
-      { type: "p", text: "If ice or snow strands you, give your backup caregiver a paper copy of emergency contacts, allergies, feeding routines, medicine doses, and pickup permissions. Agree on a meeting spot and make sure they have the right car seat." },
-      { type: "group", title: "Supplies for a winter outage", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
-      { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"], ["sos05", "Warmth & Shelter"], ["pantry", "Emergency Pantry"], ["sos10", "Medical and First Aid"], ["sos14", "Evacuation and Go Bags"], ["sos12", "Vehicle Preparedness"], ["families", "Singles & Families"]] },
+      { type: "list", title: "Medications & first aid", items: [
+        "First aid kit, medical thermometer, children’s medicines and a marked dosing syringe.",
+        "If you suspect hypothermia, call 911. Move them somewhere warm and replace wet clothes with dry layers while waiting.",
+        "Keep written allergies, medicine doses and care instructions with your paper contacts."
+      ] },
+      { type: "list", title: "Evacuation essentials", items: [
+        "Plan a heated place to go: a friend’s home, hotel or warming center. Call 2-1-1 for local options.",
+        "Babies lose heat fast. If you can’t keep the room warm, leave while roads are still safe.",
+        "Pack water, food, feeding supplies, medicines, diapers, wipes, a comfort item and the right car seat for each child.",
+        "Give a backup caregiver a paper copy of emergency contacts, allergies, feeding routines, medicine doses and pickup permissions. Agree on a meeting spot.",
+        "For the wait: board books, cards, travel games, puzzles or coloring supplies. I Spy and a familiar bedtime story need nothing packed."
+      ] },
+      { type: "group", title: "Supplies", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
       { type: "links", items: [
         { label: "Keeping kids warm during a winter power outage (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/warm-when-the-power-goes-out.aspx" },
         { label: "Safe sleep, wearable blankets and overheating (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx" },

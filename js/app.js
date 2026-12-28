@@ -196,11 +196,11 @@
   // rollback. Product shopping ticks on the pages use the same ids and stay in step.
   const MASTER = window.SOS_MASTER_CHECKLIST || [];
   const MASTER_LISTS = [];
-  const CHECK_ALIASES = {};
+  const MASTER_ITEM = {};
   MASTER.forEach(function (g) {
     g.lists.forEach(function (l) {
       l.items = [];
-      l.subs.forEach(function (sub) { sub.items.forEach(function (it) { l.items.push(it); const ids = [it.id].concat(it.from); ids.forEach(function (id) { CHECK_ALIASES[id] = ids; }); }); });
+      l.subs.forEach(function (sub) { sub.items.forEach(function (it) { l.items.push(it); MASTER_ITEM[it.id] = it; }); });
       MASTER_LISTS.push(l);
     });
   });
@@ -210,12 +210,17 @@
       MASTER_LISTS.find(function (l) { return l.pages.indexOf(sectionId) !== -1; });
   }
   function itemsForCount(id) {
-    if (id === "all") return ALL_MASTER_ITEMS;
+    if (id === "all") return applicableItems();
     const l = MASTER_LISTS.find(function (x) { return x.id === id; });
     return l ? l.items : [];
   }
   function isChecked(id) {
-    return (CHECK_ALIASES[id] || [id]).some(function (a) { return !!checks[a]; });
+    // A merged item: its own saved state wins once set; before that, a tick on an original item that is the same
+    // requirement carries over. Original items that were only part of it ("partial") never mark it done.
+    const it = MASTER_ITEM[id];
+    if (!it) return !!checks[id];
+    if (Object.prototype.hasOwnProperty.call(checks, id)) return !!checks[id];
+    return it.from.some(function (a) { return !!checks[a]; });
   }
   function doneCount(items) {
     return (items || []).filter(function (c) { return isChecked(c.id); }).length;
@@ -241,17 +246,26 @@
     }).join("");
     const showWarning = p.hold || productWarnings.has(p.id);
     const desc = String(p.what || "").replace(/^[^—]*—\s*/, "");
+    // Standing directive: one short sentence on the row; the rest of the description moves into Details.
+    const whyParts = String(p.why || "").match(/^(.+?[.!?])\s+(?=[A-Z0-9“"])([\s\S]*)$/);
+    const whyShort = whyParts ? whyParts[1] : p.why;
+    const whyRest = whyParts ? whyParts[2] : "";
     const extra = !showWarning && p.safety ? "<p>" + escapeHtml(p.safety) + "</p>" : "";
     const note = p.costNote ? "<p>" + escapeHtml(p.costNote) + "</p>" : "";
-    const more = desc || note || extra || p.prep
-      ? '<details class="pc-more"><summary>Details<span class="sr-only"> about ' + escapeHtml(p.name) + "</span></summary>" + (desc ? "<p>" + escapeHtml(desc) + "</p>" : "") +
+    const more = desc || note || extra || p.prep || whyRest
+      ? '<details class="pc-more"><summary>Details<span class="sr-only"> about ' + escapeHtml(p.name) + "</span></summary>" + (whyRest ? "<p>" + escapeHtml(whyRest) + "</p>" : "") + (desc ? "<p>" + escapeHtml(desc) + "</p>" : "") +
         (p.prep ? "<p>" + escapeHtml(p.prep) + "</p>" : "") + note + extra + "</details>"
       : "";
     const unfinished = /Pending verification/i.test(p.cost) || p.links === "pending" ? '<p class="unfinished">Price or retailer verification pending.</p>' : "";
+    // Product photographs: set "photo" on a product (file name in assets/products/, 160 x 160 WebP) and it replaces
+    // the drawn icon. Until then the icon shows.
+    const picture = p.photo
+      ? '<img class="prow-photo" src="assets/products/' + escapeHtml(p.photo) + '" width="160" height="160" alt="' + escapeHtml(p.name) + '" loading="lazy" decoding="async">'
+      : icon(p.visual, p.name);
     return '<article class="product-card prow" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
-      icon(p.visual, p.name) +
+      picture +
       '<div class="prow-main"><h4>' + escapeHtml(p.name) + ' <span class="pc-cost">' + escapeHtml(p.cost) + "</span></h4>" +
-      '<p class="pc-why">' + escapeHtml(p.why) + "</p>" +
+      '<p class="pc-why">' + escapeHtml(whyShort) + "</p>" +
       (showWarning && p.safety ? '<div class="safety">' + escapeHtml(p.safety) + "</div>" : "") + unfinished + more + "</div>" +
       '<div class="links prow-links' + (p.hold ? " held" : "") + '">' + links + "</div>" +
       (AFF_ON && !p.hold && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") +
@@ -280,11 +294,43 @@
     });
     return topics;
   }
+  // Standing directive: government and trusted references sit in one collapsed Trusted Resources section per page.
+  function trustedResources(section, sources) {
+    if (!sources.length) return "";
+    const t = section.trusted || {};
+    return '<details class="trusted card"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="1.8"/></svg>' +
+      '<span><span class="trusted-title">' + escapeHtml(t.title || "Trusted Resources") + '</span><span class="trusted-sub">' + escapeHtml(t.sub || "Verified guidance from trusted organizations.") + "</span></span></summary>" +
+      '<ul class="sources">' + sources.map(function (l) {
+        return '<li><a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a></li>";
+      }).join("") + "</ul></details>";
+  }
+  // Products beside their topic. Most pages already group products by topic. Where a page keeps them in one group,
+  // its "placement" (topic heading -> product ids, chosen by hand) moves each product to its topic; any product not
+  // placed stays in the group's own topic, so nothing is dropped.
+  function placeProducts(topics, section) {
+    const fixed = section.placement;
+    const groupTopics = topics.filter(function (t) { return t.groups.length; });
+    if (!fixed || groupTopics.length !== 1) return topics;
+    const home = groupTopics[0];
+    const g = home.groups[0];
+    const placed = [];
+    Object.keys(fixed).forEach(function (title) {
+      const t = topics.find(function (x) { return x.title === title && x !== home; });
+      const ids = fixed[title].filter(function (id) { return (g.productIds || []).indexOf(id) !== -1 && placed.indexOf(id) === -1; });
+      if (!t || !ids.length) return;
+      t.groups.push({ type: "group", title: "", productIds: ids });
+      placed.push.apply(placed, ids);
+    });
+    const rest = (g.productIds || []).filter(function (id) { return placed.indexOf(id) === -1; });
+    home.groups[0] = Object.assign({}, g, { productIds: rest });
+    if (!rest.length && !(g.items || []).length && !home.blocks.length) return topics.filter(function (t) { return t !== home; });
+    return topics;
+  }
   function renderTopic(t) {
-    const shown = [], detail = [], related = [];
+    const shown = [], detail = [];
     let listShown = false;
     t.blocks.forEach(function (b) {
-      if (b.type === "xref") { related.push.apply(related, b.items.filter(function (x) { return !hiddenRoutes.has(x[0]); })); return; }
+      if (b.type === "xref") return; // standing directive: no repeated cross-references
       if (b.type === "list" && !listShown) {
         listShown = true;
         shown.push({ type: "list", items: b.items.slice(0, 3) });
@@ -300,7 +346,7 @@
     const products = [];
     t.groups.forEach(function (g) { (g.productIds || []).forEach(function (id) { products.push(id); }); });
     const groupItems = t.groups.map(function (g) {
-      return (t.groups.length > 1 || (g.title && g.title !== t.title) ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
+      return (g.title && (t.groups.length > 1 || g.title !== t.title) ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
         (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + (g.items || []).map(checkItem).join("");
     });
     let productHtml = "";
@@ -309,7 +355,7 @@
       productHtml = '<div class="prows">' + t.groups.map(function (g, i) {
         const ids = g.productIds || [];
         const first = ids.slice(0, 3).map(productRow).join("");
-        const rest = ids.length > 3 ? '<details class="more-products"><summary>More ' + escapeHtml(g.title || "options") + " (" + (ids.length - 3) + ")</summary>" + ids.slice(3).map(productRow).join("") + "</details>" : "";
+        const rest = ids.length > 3 ? '<details class="more-products"><summary>More ' + escapeHtml(g.title || ("for " + (t.title || "this topic").toLowerCase())) + " (" + (ids.length - 3) + ")</summary>" + ids.slice(3).map(productRow).join("") + "</details>" : "";
         return groupItems[i] + first + rest;
       }).join("") + "</div>";
     }
@@ -317,7 +363,6 @@
     return '<section class="topic">' + (t.title ? '<h3 class="topic-title">' + escapeHtml(t.title) + "</h3>" : "") +
       renderBlocks(shown) +
       (detail.length ? '<details class="topic-more"><summary>' + escapeHtml(label) + '</summary><div class="topic-more-body">' + renderBlocks(detail) + "</div></details>" : "") +
-      (related.length ? '<p class="related">See also: ' + related.map(function (x) { return '<a href="#' + escapeHtml(x[0]) + '">' + escapeHtml(x[1]) + "</a>"; }).join(" · ") + "</p>" : "") +
       productHtml + "</section>";
   }
 
@@ -458,10 +503,44 @@
       '<button type="button" class="secondary print-btn" data-print="checklist">Print this list</button></p></div></details>';
   }
 
+  // Household and needs filters. Nothing selected shows every list. Selecting shows the household essentials
+  // plus the chosen lists, and progress counts only those items. The choice is saved on this device.
+  let clFilter = safeGet("sos_cl_filter", []);
+  if (!Array.isArray(clFilter)) clFilter = [];
+  function visibleLists() {
+    const chosen = clFilter.filter(function (id) { return MASTER_LISTS.some(function (l) { return l.id === id; }); });
+    if (!chosen.length) return MASTER_LISTS;
+    return MASTER_LISTS.filter(function (l) { return l.id.indexOf("core-") === 0 || chosen.indexOf(l.id) !== -1; });
+  }
+  function applicableItems() {
+    return [].concat.apply([], visibleLists().map(function (l) { return l.items; }));
+  }
+  function filterChips(g, label) {
+    return '<div class="cl-chips" role="group" aria-label="' + escapeHtml(label) + '">' + (label === "Your household" ? '<span class="cl-chips-label">' + escapeHtml(label) + "</span>" : "") +
+      g.lists.map(function (l) {
+        return '<button type="button" class="chip" data-clf="' + escapeHtml(l.id) + '" aria-pressed="' + (clFilter.indexOf(l.id) !== -1) + '">' + escapeHtml(l.title) + "</button>";
+      }).join("") + "</div>";
+  }
+  function applyFilter() {
+    const shown = visibleLists().map(function (l) { return l.id; });
+    document.querySelectorAll("#app .cl-sec").forEach(function (el) { el.hidden = shown.indexOf(el.id.slice(3)) === -1; });
+    document.querySelectorAll("#app .cl-group-title").forEach(function (h) {
+      const lists = [];
+      for (let n = h.nextElementSibling; n && n.classList.contains("cl-sec"); n = n.nextElementSibling) lists.push(n);
+      h.hidden = lists.every(function (x) { return x.hidden; });
+    });
+    document.querySelectorAll("#app [data-clf]").forEach(function (b) { b.setAttribute("aria-pressed", String(clFilter.indexOf(b.getAttribute("data-clf")) !== -1)); });
+    const all = document.querySelector("#app [data-clf-all]");
+    if (all) all.hidden = !clFilter.length;
+    updateCounts();
+  }
   function renderMaster(section) {
     return '<div class="card">' +
-      '<p>Start with the household essentials. Then open the lists for your household and needs.</p>' +
-      '<p class="cl-total"><strong data-cl-count="all">' + progressText(ALL_MASTER_ITEMS) + "</strong> in total. Ticks are saved on this device only.</p>" +
+      '<p>Pick your household and needs to see only the lists that apply.</p>' +
+      (MASTER[1] ? filterChips(MASTER[1], "Your household") : "") +
+      (MASTER[2] ? '<details class="cl-needs"' + (MASTER[2].lists.some(function (l) { return clFilter.indexOf(l.id) !== -1; }) ? " open" : "") + '><summary>Filter by need</summary>' + filterChips(MASTER[2], "Your needs") + "</details>" : "") +
+      '<p class="cl-total"><strong data-cl-count="all">' + progressText(applicableItems()) + '</strong> <span class="muted">of the items that apply. Saved on this device only.</span> ' +
+      '<button type="button" class="link-btn" data-clf-all' + (clFilter.length ? "" : " hidden") + ">Show all lists</button></p>" +
       callLines([["911", "Emergency assistance"], ["211", "Warming centers & community assistance"], ["711", "Telephone relay services for people with hearing or speech disabilities"]]) +
       "</div>" +
       '<div class="cl-all">' + MASTER.map(function (g, i) {
@@ -563,7 +642,7 @@
   const SUPPLY_TOPICS = [["sos01", "Lighting & Power"], ["sos02", "Water"], ["sos03", "Food"], ["sos04", "Cooking"], ["sos05", "Warmth"],
     ["sos06", "Weatherproofing"], ["sos08", "Sanitation"], ["sos10", "Medical & First Aid"], ["sos11", "Communication"]];
   const GUIDE_LIST = [
-    ["sos17", "Safety First", "Fire, carbon monoxide and outage safety. Read first."],
+    ["sos17", "Safety First", "Read first: fire, carbon monoxide and outage safety."],
     ["sos07", "Severe Weather", "Alerts and what to do before, during and after."],
     ["winter-ice", "Winter & Ice", "Cold weather and icy roads."],
     ["extreme-heat", "Extreme Heat", "Staying cool in summer outages."],
@@ -691,16 +770,12 @@
     // products beside them, detail on demand), the checklist line, and the official sources in one short line.
     const blocks = (section.lead || []).concat(section.blocks || []);
     body += renderBlocks(blocks.filter(function (block) { return block.type === "warn"; }));
-    const topics = topicsOf(blocks);
+    const topics = placeProducts(topicsOf(blocks), section);
     if (topics.length) body += '<div class="card topics">' + topics.map(renderTopic).join("") + "</div>";
     body += checklistLink(section);
     const sources = [];
     blocks.forEach(function (block) { if (block.type === "links") sources.push.apply(sources, block.items); });
-    if (sources.length) {
-      body += '<p class="sources">Official sources: ' + sources.map(function (l) {
-        return '<a href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + "</a>";
-      }).join(" · ") + "</p>";
-    }
+    body += trustedResources(section, sources);
     return body;
   }
 
@@ -916,10 +991,12 @@
     document.querySelector(".page-navigation").hidden = section.id === "home";
     window.scrollTo(0, 0);
     // Arriving from a guide's checklist line: open that topic on the master list and go to it.
+    if (section.id === "checklist") applyFilter();
     const clTarget = section.id === "checklist" && pendingChecklist ? document.getElementById("cl-" + pendingChecklist) : null;
     pendingChecklist = "";
     if (clTarget) {
       clTarget.open = true;
+      clTarget.hidden = false; // a list opened from its page always shows, whatever the filter
       clTarget.scrollIntoView({ block: "start" });
       const summary = clTarget.querySelector("summary");
       if (summary) summary.focus({ preventScroll: true });
@@ -1016,16 +1093,26 @@
       const t = event.target;
       if (t.matches("[data-check]")) {
         const id = t.getAttribute("data-check");
-        (CHECK_ALIASES[id] || [id]).forEach(function (a) { checks[a] = t.checked; });
+        checks[id] = t.checked;
+        // The original ids that are the same requirement follow, so the previous version shows the same tick after a
+        // rollback. Partial originals are left exactly as the visitor saved them.
+        if (MASTER_ITEM[id]) MASTER_ITEM[id].from.forEach(function (a) { checks[a] = t.checked; });
         persist();
-        (CHECK_ALIASES[id] || []).forEach(function (a) {
-          document.querySelectorAll('#app input[data-check="' + a + '"]').forEach(function (box) { box.checked = t.checked; });
-        });
+        document.querySelectorAll("#app input[data-check]").forEach(function (box) { box.checked = isChecked(box.getAttribute("data-check")); });
         updateCounts();
       }
     });
     document.getElementById("app").addEventListener("click", function (event) {
       const t = event.target;
+      const chip = t.closest && t.closest("[data-clf]");
+      if (chip) {
+        const lid = chip.getAttribute("data-clf");
+        clFilter = clFilter.indexOf(lid) === -1 ? clFilter.concat([lid]) : clFilter.filter(function (x) { return x !== lid; });
+        safeSet("sos_cl_filter", clFilter);
+        applyFilter();
+        return;
+      }
+      if (t.closest && t.closest("[data-clf-all]")) { clFilter = []; safeSet("sos_cl_filter", clFilter); applyFilter(); return; }
       const clLink = t.closest && t.closest("a[data-cl]");
       if (clLink) pendingChecklist = clLink.getAttribute("data-cl");
       if (t.id === "addContact") {
