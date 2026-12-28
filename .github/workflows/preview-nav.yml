@@ -28,7 +28,8 @@ jobs:
         with:
           node-version: 24
       - name: Assemble the test copy (published files only, noindex, test banner)
-        run: bash tools/preview/build-preview.sh _preview "Test copy of SOS for PR #56 (navigation and layout revisions)"
+        run: |
+          bash tools/preview/build-preview.sh _preview "Test copy of SOS for PR #56 (navigation and layout revisions)"
       - name: Install cloudflared from Cloudflare's signed package repository
         run: |
           sudo mkdir -p --mode=0755 /usr/share/keyrings
