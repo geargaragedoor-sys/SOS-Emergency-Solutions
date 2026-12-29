@@ -83,3 +83,23 @@ The Standing AI Directive is saved as `docs/SOS-STANDING-AI-DIRECTIVE.md`; `CLAU
 | 8 | Testing | Full suite, upgrade from live v26 and rollback pass. Not done: real Safari, VoiceOver, TalkBack, physical phones, Pat's content review. |
 
 Owner to confirm: the source of the home banner (`assets/pat-home.webp`), which has no entry in `docs/ASSET-REGISTER.md`.
+
+---
+
+## Corrections round 4 (29 Dec): the Babies & Littles treatment on the other pages
+
+Christopher approved Babies & Littles as the model on 29 Dec. Applied to the other guide pages (`js/sections.js`):
+- Yellow callouts are two sentences at most. Every warning and number was compared with the old wording by hand.
+- Paragraphs became short bullets. Three show first; the rest are under "More about…".
+- Repeated reminders and "See SOS-…" pointers were removed. "Warm the body, not the whole unit" stays in the Warmth & Shelter introduction and was taken out of most other tips.
+- Not changed: checklist items, saved data, product lists, retailer links, Trusted Resources, the family story, the "why" page and policy pages.
+
+### For Pat to read closely
+- **Emergency Pantry**: the callout keeps the 4/48/24-hour, 40°F/2-hour and 90°F/1-hour limits. Thermometer settings, refreezing and moving food to a cooler are now bullets under "Accessibility and food safety"; the cooler tip is under "More about…".
+- **Extreme Heat**: the heat stroke callout now opens with the symptoms.
+- **Adults 55+**: the hypothermia callout uses the wording that was repeated lower on the page; the definition sentence was dropped.
+- **Medical**: "Move to a powered location before backup power runs out" is now its own bullet, so it covers all powered equipment, not only oxygen.
+
+### Verified (round 4)
+Build, safety register, SEO, static security 17/17, browser security 12/12, functional 75/75, Dec 17 review 56/56, launch 30/30, checklist 35/35 (adds: callouts two sentences at most; no tip repeated on a page), axe 4/4, accessibility tree 12/12, coverage 7/7, devices, header overlap, no-flash, offline 8/8, upgrade v26 to v27 9/9, rollback 8/8, retailer links live vs branch 632 = 632.
+Not done: real Safari, VoiceOver, TalkBack, physical phones, Pat's content review.

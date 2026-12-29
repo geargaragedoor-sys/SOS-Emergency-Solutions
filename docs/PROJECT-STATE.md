@@ -7,6 +7,9 @@ _Last updated: 28 Dec 2026 (site-wide simplification v27 ready for review in dra
 ## 28 Dec 2026: site-wide simplification (v27), for review
 Draft PR #58 (`design/site-simplification`). Topic layout with products and store links beside the tips; Master Preparedness Checklist 383 → 152 items (all old ids mapped, `tools/master-checklist.py`); distinct Be Prepared / Guides / Resources / About; pages 29% shorter at phone width. `run-all` all passed, upgrade v26→v27 9/9, 578/578 retailer links kept. Report: `docs/reviews/SITE-SIMPLIFICATION-2026-12-28.md`. Not merged or deployed; awaiting Christopher's approval.
 
+### Round 4 (29 Dec)
+Christopher approved Babies & Littles as the model. The same wording treatment is now on the other guide pages, all automated checks pass, and PR #58 stays an unpublished draft. Outstanding: Pat's content review, physical phones and screen readers, pictures for 123 products, the home banner's source. Details: `docs/reviews/SITE-SIMPLIFICATION-2026-12-28.md`.
+
 ### Round 3 (same day)
 Products hand-placed beside their topics on every page; introductions two sentences at most; internal notes removed from product lines; 15 products show pictures cropped from the home banner (`photo` in `js/products.js`, files in `assets/products/`). Open: pictures for the other 123 products, approval of Babies & Littles before the text pass on other pages, banner source for the asset register. Details in the review report.
 
