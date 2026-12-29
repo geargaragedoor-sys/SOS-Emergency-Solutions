@@ -38,7 +38,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
   {
     const { ctx, p, st } = await open();
     for (const r of ["home", "sos01", "sos02", "students", "sos04", "contacts", "medical", "why", "sos12"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(250); }
-    await p.goto(BASE + "index.html#sos01"); await p.waitForSelector(".product-card", { state: "attached" });
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".product-card", { state: "attached" });
     const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel]));
     check("default: shopping links carry no affiliate code", links.length > 0 && links.every(([h, r]) => !/[?&]tag=/.test(h) && !/sponsored/.test(r)), links.length + " links");
     check("default: no affiliate disclosure shown", (await p.$$(".aff-note")).length === 0);
@@ -54,7 +54,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
   // 3. Affiliate switched on (test codes only): codes added, rel=sponsored, disclosure shown, held products still have no links
   {
     const { ctx, p } = await open({}, withCfg({ affiliate: { enabled: true, amazonTag: "test-20", walmartTemplate: "https://goto.walmart.com/c/1/2/3?u={url}", disclosure: "TEST DISCLOSURE" } }));
-    await p.goto(BASE + "index.html#sos01"); await p.waitForSelector(".product-card", { state: "attached" });
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".product-card", { state: "attached" });
     const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel, a.textContent]));
     const amz = links.filter((l) => /amazon\.com/.test(l[0])), wm = links.filter((l) => /walmart/.test(l[0]));
     check("affiliate on: Amazon links get the tag and rel=sponsored", amz.length > 0 && amz.every((l) => /[?&]tag=test-20/.test(l[0]) && /sponsored/.test(l[1])));
@@ -62,7 +62,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     check("affiliate on: disclosure shown next to links", (await p.$$eval(".aff-note", (n) => n.filter((x) => x.textContent.includes("TEST DISCLOSURE")).length)) > 0);
     // Dec 17 review: held fuel products appear on Lighting (fuel lamps) and Vehicle (road flares).
     const held = [];
-    for (const r of ["sos01", "sos12"]) {
+    for (const r of ["supplies"]) {
       await p.goto(BASE + "index.html#" + r); await p.waitForSelector(".product-card", { state: "attached" });
       held.push(...await p.$$eval('.product-card[data-hold="true"]', (cs) => cs.map((c) => c.querySelectorAll(".links a, a[href*='amazon'], a[href*='walmart']").length)));
     }

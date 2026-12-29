@@ -145,7 +145,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
 
   // Amazon and official guidance links.
   const linkBad = []; let amazon = 0, official = 0;
-  for (const id of ["sos01", "sos02", "sos03", "sos05", "babies", "apartments", "extreme-heat", "help"]) {
+  for (const id of ["sos01", "sos02", "sos03", "sos05", "babies", "apartments", "extreme-heat", "help", "supplies"]) {
     await p.goto(BASE + "#" + id); await p.waitForTimeout(150); await openAll(p);
     const hrefs = await p.$$eval("#app a[href^='http']", (as) => as.map((a) => [a.href, a.target, a.rel]));
     for (const [h, t, r] of hrefs) {
