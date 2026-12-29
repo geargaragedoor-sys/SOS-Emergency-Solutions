@@ -234,7 +234,7 @@ ${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511"
 }
 // Old bookmarked pages stay reachable without exposing retired content or duplicate directory routes.
 for (const [id, route] of [["checklist","guides"],["skills","guides"],["sos16","guides"],["help","resources"]]) {
-  write(`guides/${id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>SOS Emergency Solutions</title><link rel="stylesheet" href="../css/site.css"></head><body><main class="static-main"><h1>SOS Emergency Solutions</h1><p><a href="../index.html#${route}">Open ${route==="resources"?"the emergency directory":"emergency guides"}</a></p></main></body></html>
+  write(`guides/${id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${staticCsp}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>SOS Emergency Solutions</title><link rel="stylesheet" href="../css/site.css"></head><body><main class="static-main"><h1>SOS Emergency Solutions</h1><p><a href="../index.html#${route}">Open ${route==="resources"?"the emergency directory":"emergency guides"}</a></p></main></body></html>
 `);
 }
 const groups = {};
