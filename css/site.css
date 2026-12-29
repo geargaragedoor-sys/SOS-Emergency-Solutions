@@ -1084,3 +1084,9 @@ html.contrast .pilot-row .prow-links a { border-color: #000; }
 .guide .trusted > summary { padding-left: 0; padding-right: 0; }
 .guide .pilot-head + .warning { margin-top: 1rem; }
 @media (min-width: 932px) { .pilot { max-width: 900px; margin: 0 auto; } }
+
+/* Information-first: products live on their own page; the guide link stays unobtrusive. */
+.catalog-group > summary { min-height: 48px; padding: 0.35rem 0; }
+.catalog-group > summary h3 { min-width: 0; overflow-wrap: anywhere; }
+.catalog .product-card.prow { scroll-margin-top: 8rem; }
+.catalog .prow-photo { object-fit: contain; }
