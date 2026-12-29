@@ -792,26 +792,35 @@
     const items = [].concat.apply([], pilot.topics.map(function (t) { return t.products; }));
     const used = items.map(function (i) { return i.id; });
     const safety = function (list) { return list.map(function (t) { return '<p class="pilot-safety">' + escapeHtml(t) + "</p>"; }).join(""); };
-    // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
-    const details = '<section class="topic">' + items.map(function (i) {
-      const p = MAP[i.id];
-      const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
-      return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [p.why, String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, p.safety]
-        .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
-        (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
-    }).join("") + "</section>";
-    const rest = placeProducts(topicsOf(section.blocks), section).map(function (t) {
-      return Object.assign({}, t, { groups: t.groups.map(function (g) {
-        return Object.assign({}, g, { productIds: (g.productIds || []).filter(function (id) { return used.indexOf(id) === -1; }) });
-      }) });
-    });
+    // Everything else on the page, each topic closed until it is wanted: tips first, optional shopping after.
+    const sub = function (title, html) {
+      return '<details class="pilot-sub"><summary><h3>' + escapeHtml(title) + "</h3></summary>" + html + "</details>";
+    };
+    const rest = placeProducts(topicsOf(section.blocks), section);
+    const tipsFirst = rest.filter(function (t) { return t.blocks.length; }).concat(rest.filter(function (t) { return !t.blocks.length; }));
+    const more = tipsFirst.map(function (t) {
+      const blocks = t.blocks.filter(function (x) { return x.type !== "xref"; });
+      return sub(t.title, renderBlocks(blocks) + t.groups.map(function (g) {
+        const ids = (g.productIds || []).filter(function (id) { return used.indexOf(id) === -1; });
+        return (g.title !== t.title ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
+          (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + '<div class="prows">' + ids.map(productRow).join("") + "</div>";
+      }).join(""));
+    }).join("") +
+      // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
+      sub("Supply details", items.map(function (i) {
+        const p = MAP[i.id];
+        const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
+        return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [p.why, String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, p.safety]
+          .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
+          (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
+      }).join(""));
     return '<div class="pilot"><div class="pilot-head"><h2>' + escapeHtml(pilot.title) + "</h2><p>" + escapeHtml(pilot.intro) + "</p></div>" +
       pilot.topics.map(function (t) {
         return '<section class="pilot-topic"><h3>' + escapeHtml(t.title) + "</h3><ul><li>" + escapeHtml(t.tip) + "</li></ul>" +
           t.products.map(pilotRow).join("") + safety(t.safety) + "</section>";
       }).join("") +
       '<p class="pilot-note">' + escapeHtml(pilot.note) + "</p>" +
-      '<details class="pilot-more"><summary>More detailed guidance</summary><div class="topics">' + rest.map(renderTopic).join("") + details + "</div></details>" +
+      '<details class="pilot-more"><summary>More detailed guidance</summary><div class="pilot-subs">' + more + "</div></details>" +
       checklistLink(section) + "</div>";
   }
   function renderSection(section) {
