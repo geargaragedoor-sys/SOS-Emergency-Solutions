@@ -1,0 +1,67 @@
+# Temporary branch-only test site. Never deploys to production.
+name: SOS project reset review (temporary)
+on:
+  push:
+    branches: [design/information-first-catalog]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+concurrency:
+  group: sos-reset-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/design/information-first-catalog'
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build isolated test copy using only public assets
+        run: |
+          mkdir _preview
+          cp -a index.html privacy.html manifest.json icon.svg sw.js sitemap.xml css js assets guides _preview/
+          printf 'User-agent: *\nDisallow: /\n' > _preview/robots.txt
+          find _preview -name '*.html' -print0 | xargs -0 perl -0pi -e 's#<head>#<head><meta name="robots" content="noindex, nofollow">#; s#(<body[^>]*>)#$1<div role="note" style="background:rgb(85,43,134);color:white;text-align:center;padding:8px">Draft SOS test copy. Use fictional information only. Not the official site.</div>#'
+      - name: Install cloudflared from signed official package repository
+        run: |
+          sudo mkdir -p --mode=0755 /usr/share/keyrings
+          curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | sudo tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null
+          echo 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list
+          sudo apt-get update -q
+          sudo apt-get install -y -q cloudflared
+      - name: Start isolated HTTPS preview
+        run: |
+          nohup python3 -m http.server 8080 --bind 127.0.0.1 --directory _preview > server.log 2>&1 &
+          nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > tunnel.log 2>&1 &
+          URL=""
+          for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1 || true); [ -n "$URL" ] && break; sleep 2; done
+          test -n "$URL"
+          for i in $(seq 1 60); do curl -fsS -o /dev/null "$URL/index.html" && break; sleep 5; done
+          curl -fsS -o /dev/null "$URL/index.html"
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          echo "Review site: $URL/index.html"
+      - name: Post verified reachable draft preview on PR 59
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          UNTIL=$(date -u -d '+220 minutes' '+%H:%M UTC on %-d %b %Y')
+          BODY="**SOS Project Reset — temporary test site**: $URL/index.html . Separate origin, no production changes. Use fictional data only. Available until approximately $UNTIL. Browser and release checks are separate; do not treat reachability as release approval."
+          gh api "repos/${{ github.repository }}/issues/59/comments" -f body="$BODY" --jq .html_url
+          printf '## Review site\n%s/index.html\nUntil about %s\n' "$URL" "$UNTIL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Test preview navigation and offline behavior
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          BASE="$URL/" node tools/qa/information-first-test.cjs
+      - name: Keep temporary preview available
+        run: |
+          end=$((SECONDS+220*60))
+          while [ "$SECONDS" -lt "$end" ]; do sleep 60; pgrep -x cloudflared >/dev/null || exit 1; done
