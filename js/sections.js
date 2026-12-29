@@ -500,6 +500,26 @@
 
   add({
     id: "sos01",
+    // Design pilot (29 Dec 2026), this page only: the owner's approved compact mobile layout. Prices and store links
+    // still come from js/products.js. Everything else on the page sits under "More detailed guidance".
+    pilot: {
+      title: "Lighting & Power",
+      intro: "Prepare for power outages.",
+      topics: [
+        { title: "Safe lighting", tip: "Keep a battery-powered light within reach.", products: [
+          { id: "LP-01", name: "LED Headlamp", line: "Hands-free light for stairs and tasks.", image: "headlamp.webp" },
+          { id: "LP-02", name: "LED Lantern", line: "Light a room without holding a flashlight.", image: "lantern.webp" },
+          { id: "LP-03", name: "LED Flashlight", line: "Keep a backup light within easy reach.", image: "flashlight.webp" }
+        ], safety: ["Use battery lights rather than candles."] },
+        { title: "Stay connected", tip: "Charge devices before a storm.", products: [
+          { id: "LP-07", name: "Phone Power Bank", line: "Keep your phone charged during outages.", image: "power-bank.webp" }
+        ], safety: [
+          "Stop using packs that are unusually hot, smell odd, swell, or look damaged.",
+          "Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away, and never in garages or on balconies."
+        ] }
+      ],
+      note: "Pictures are illustrations. Prices are estimates and may vary by retailer, location, and model."
+    },
     nav: "SOS-01 Lighting",
     menu: "Modules",
     title: "Lighting and Power",

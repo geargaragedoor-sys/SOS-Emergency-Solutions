@@ -92,6 +92,29 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   check("product pictures load", expected > 0 && pics.length === expected && pics.every((w) => w === 160), pics.join());
   const cached = await p.evaluate(async () => { const sw = await (await fetch("sw.js")).text(); return window.SOS_PRODUCTS.filter((x) => x.photo && !sw.includes("./assets/products/" + x.photo)).map((x) => x.photo); });
   check("every product picture is saved for offline use", cached.length === 0, cached.join(", "));
+  // Design pilot: Lighting & Power in the approved compact layout, and no other page.
+  await open("sos01");
+  const pilot = await p.evaluate(async () => {
+    const s = window.SOS_SECTIONS.find((x) => x.id === "sos01"), $ = (q) => [...document.querySelectorAll("#app " + q)];
+    const imgs = $(".pilot-photo"); for (const i of imgs) await i.decode().catch(() => {});
+    const want = [...new Set(s.blocks.flatMap((b) => b.productIds || []))].sort();
+    const seen = $("[data-product]").map((r) => r.dataset.product).sort();
+    const stores = (id) => window.SOS_PRODUCT_MAP[id].where.map((w) => w.url);
+    const hrefs = $("a").map((a) => a.getAttribute("href"));
+    const text = (el) => el.innerText.replace(/\s+/g, " ");
+    const visible = text(document.querySelector("#app .pilot"));
+    const warn = s.blocks.find((b) => b.type === "warn").text;
+    const sw = await (await fetch("sw.js")).text();
+    return { only: window.SOS_SECTIONS.filter((x) => x.pilot).map((x) => x.id).join(), rows: $(".pilot-row").length, pics: imgs.every((i) => i.naturalWidth === 320 && /^Illustration/.test(i.alt)),
+      lost: want.join() === seen.join() ? "" : want + " / " + seen, links: want.flatMap(stores).filter((u) => !hrefs.includes(u)),
+      closed: !document.querySelector("#app .pilot-more").open, generators: visible.includes(warn.slice(warn.indexOf("Keep fuel-burning"))), candles: visible.includes("Use battery lights rather than candles."),
+      packs: visible.includes("Stop using packs that are unusually hot"), label: visible.includes("Pictures are illustrations. Prices are estimates"),
+      offline: s.pilot.topics.flatMap((t) => t.products).every((i) => sw.includes("./assets/products/pilot/" + i.image)) };
+  });
+  check("pilot: Lighting & Power only, four picture rows, pictures labelled as illustrations", pilot.only === "sos01" && pilot.rows === 4 && pilot.pics && pilot.label, JSON.stringify(pilot));
+  check("pilot: every product still on the page once, every store link kept", !pilot.lost && !pilot.links.length, JSON.stringify(pilot));
+  check("pilot: candle, generator and battery-pack warnings show without opening anything", pilot.closed && pilot.generators && pilot.candles && pilot.packs, JSON.stringify(pilot));
+  check("pilot: pictures saved for offline use", pilot.offline);
   check("no page errors", errors.length === 0, errors.join(" | "));
 
   await b.close();
