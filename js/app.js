@@ -3,12 +3,44 @@
   const PRODUCTS = window.SOS_PRODUCTS || [];
   const MAP = window.SOS_PRODUCT_MAP || {};
   const allSections = window.SOS_SECTIONS || [];
-  const SECTIONS = allSections.filter(function (section) { return !section.hidden; });
+  const SECTIONS = allSections.filter(function (section) { return !section.hidden; }).concat([
+    { id: "supplies", kind: "catalog", nav: "Supplies & Products", title: "Supplies & Products", lede: "Start with what you already own. Shop only if you need to." }
+  ]);
   const hiddenRoutes = new Set(allSections.filter(function (section) { return section.hidden; })
     .flatMap(function (section) { return [section.id].concat(section.routeAliases || []); }));
   const CONFIG = window.SOS_CONFIG || {};
   const AFF = CONFIG.affiliate || {};
   const AFF_ON = !!AFF.enabled && !!(AFF.amazonTag || AFF.walmartTemplate);
+
+  function isRetailer(url) {
+    try { return /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new URL(url).hostname); }
+    catch (e) { return false; }
+  }
+  function sectionProductIds(section) {
+    return Array.from(new Set((section.lead || []).concat(section.blocks || []).flatMap(function (b) {
+      return (b.productIds || []).concat(b.productId ? [b.productId] : []);
+    }).concat((section.pilot?.topics || []).flatMap(function (t) {
+      return t.products.map(function (p) { return p.id; });
+    })))).filter(function (id) { return !!MAP[id]; });
+  }
+  function sectionRetailerLinks(section) {
+    return (section.lead || []).concat(section.blocks || []).filter(function (b) { return b.type === "links"; })
+      .flatMap(function (b) { return b.items.filter(function (l) { return isRetailer(l.url); }); });
+  }
+  // Expose only records already referenced by a public guide; the hidden source catalog remains hidden.
+  const CATALOG_IDS = new Set(SECTIONS.flatMap(sectionProductIds));
+  const CATALOG_EXTRAS = Array.from(new Map(SECTIONS.flatMap(sectionRetailerLinks).map(function (l) { return [l.url, l]; })).values());
+  const CATALOG_GROUPS = [
+    ["Lighting & power", ["LP"]], ["Water", ["WS"]], ["Food", ["EF"]],
+    ["Cooking", ["EC"]], ["Warmth & extreme heat", ["WM", "SF", "HEAT"]],
+    ["Weatherproofing & winter", ["WP", "OW"]], ["Sanitation & hygiene", ["SH"]],
+    ["Independent living", ["SN"]], ["Medical & first aid", ["MD"]],
+    ["Communication", ["CM"]], ["Vehicle & go bag", ["VH"]], ["Pets", ["PT"]]
+  ];
+  function supplyCatalogLink(section) {
+    if (!sectionProductIds(section).length && !sectionRetailerLinks(section).length) return "";
+    return '<p class="cl-link supply-catalog-link"><a href="#supplies" data-supply-from="' + escapeHtml(section.id) + '"><span class="cl-link-text"><span>View recommended supplies</span><small>Optional shopping · separate product catalog</small></span><span class="cl-go" aria-hidden="true">›</span></a></p>';
+  }
 
   // Affiliate codes are added only when switched on in js/config.js. Held products never have links.
   function retailerUrl(url) {
@@ -243,7 +275,7 @@
     if (p.hold) links = '<span class="hold-label">Purchase links withheld for safety.</span>' + (String(p.safety).indexOf(p.whereText) === -1 ? " " + escapeHtml(p.whereText) : "");
     else if (!p.where.length) links = escapeHtml(p.whereText || "Pending verification.");
     else links = p.where.map(function (link) {
-      return '<a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(link.label.startsWith("Dollar Tree") ? "Dollar Tree" : link.label) + "</a>";
+      return '<a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '" aria-label="' + escapeHtml(link.label + " — " + p.name) + '">' + escapeHtml(link.label.startsWith("Dollar Tree") ? "Dollar Tree" : link.label) + "</a>";
     }).join("");
     const showWarning = p.hold || productWarnings.has(p.id);
     const desc = String(p.what || "").replace(/^[^—]*—\s*/, "");
@@ -261,7 +293,7 @@
     // Product photographs: set "photo" on a product (file name in assets/products/, 160 x 160 WebP) and it replaces
     // the drawn icon. Until then the icon shows.
     const picture = p.photo
-      ? '<img class="prow-photo" src="assets/products/' + escapeHtml(p.photo) + '" width="160" height="160" alt="Example of ' + escapeHtml(p.name) + '. Not a specific brand or an endorsement." loading="lazy" decoding="async">'
+      ? '<img class="prow-photo" src="assets/products/' + escapeHtml(p.photo) + '" width="' + (p.photo.indexOf("pilot/") === 0 ? '320" height="224' : '160" height="160') + '" alt="Example of ' + escapeHtml(p.name) + '. Not a specific brand or an endorsement." loading="lazy" decoding="async">'
       : icon(p.visual, p.name);
     return '<article class="product-card prow" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
       picture +
@@ -297,6 +329,7 @@
   }
   // Standing directive: government and trusted references sit in one collapsed Trusted Resources section per page.
   function trustedResources(section, sources) {
+    sources = sources.filter(function (l) { return !isRetailer(l.url); });
     if (!sources.length) return "";
     const t = section.trusted || {};
     return '<details class="trusted card"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.5v13" stroke="currentColor" stroke-width="1.8"/></svg>' +
@@ -342,11 +375,26 @@
     });
     return topics.filter(function (t) { return t.blocks.length || t.groups.length; });
   }
-  function renderTopic(t) {
+  // Product cautions formerly shown on cards remain on the guide as information, without shopping controls.
+  function supplyCautions(ids, seen) {
+    return ids.map(function (id) {
+      const p = MAP[id];
+      if (!p || !safetyVisible(p) || seen.has(p.safety)) return "";
+      seen.add(p.safety);
+      return '<p class="pilot-safety">' + escapeHtml(p.safety) + "</p>";
+    }).join("");
+  }
+  function groupInfo(g, topicTitle, seen) {
+    const content = (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") +
+      (g.items || []).map(checkItem).join("") + supplyCautions(g.productIds || [], seen);
+    if (!content) return "";
+    return (g.title && g.title !== topicTitle ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") + content;
+  }
+  function renderTopic(t, seen) {
     const shown = [], detail = [];
     let listShown = false;
     t.blocks.forEach(function (b) {
-      if (b.type === "xref") return; // standing directive: no repeated cross-references
+      if (b.type === "xref" || b.type === "productLink") return;
       if (b.type === "list" && !listShown) {
         listShown = true;
         shown.push({ type: "list", items: b.items.slice(0, 3) });
@@ -354,29 +402,16 @@
         return;
       }
       if (b.type === "p" && !shown.length && wordCount(b.text) <= 45) { shown.push(b); return; }
-      // A fold is already "open on demand": show it as is, never inside another expandable section.
-      if (b.type === "tip" || b.type === "productLink" || b.type === "fold") { shown.push(b); return; }
+      if (b.type === "tip" || b.type === "fold") { shown.push(b); return; }
       detail.push(b);
     });
     if (!shown.length && detail.length && detail[0].type === "p") shown.push(detail.shift());
-    // Up to three supplies show in each group. Further tips, the other supplies and the full notes share one
-    // expandable section, so shopping stays optional.
-    const rest = [], notes = [];
-    const productHtml = t.groups.map(function (g) {
-      const ids = g.productIds || [];
-      ids.slice(0, 3).forEach(function (id) { if (MAP[id]) notes.push(supplyNotes(MAP[id], safetyVisible(MAP[id]))); });
-      if (ids.length > 3) rest.push((g.title && g.title !== t.title ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") + ids.slice(3).map(productRow).join(""));
-      return (g.title && (t.groups.length > 1 || g.title !== t.title) ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
-        (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + (g.items || []).map(checkItem).join("") +
-        ids.slice(0, 3).map(guideRow).join("");
-    }).join("");
+    const information = renderBlocks(shown) + t.groups.map(function (g) { return groupInfo(g, t.title, seen); }).join("");
+    const more = renderBlocks(detail);
+    if (!information && !more) return "";
     const label = t.title ? "More about " + t.title.replace(/[:.]$/, "").toLowerCase() : "More detail";
-    const more = renderBlocks(detail) + (rest.length ? '<div class="prows">' + rest.join("") + "</div>" : "") +
-      (notes.length ? '<details class="pilot-sub"><summary><span class="sub-title">Supply details</span></summary>' + notes.join("") + "</details>" : "");
-    if (!shown.length && !productHtml && !more) return ""; // a heading with nothing under it
     return '<section class="topic pilot-topic">' + (t.title ? '<h3 class="topic-title">' + escapeHtml(t.title) + "</h3>" : "") +
-      renderBlocks(shown) + productHtml +
-      (more ? '<details class="topic-more"><summary>' + escapeHtml(label) + '</summary><div class="topic-more-body">' + more + "</div></details>" : "") + "</section>";
+      information + (more ? '<details class="topic-more"><summary>' + escapeHtml(label) + '</summary><div class="topic-more-body">' + more + "</div></details>" : "") + "</section>";
   }
 
   function checkItem(item) {
@@ -399,16 +434,11 @@
           return "<li>" + escapeHtml(item) + "</li>";
         }).join("") + "</ul>";
       }
-      if (block.type === "productLink") {
-        const product = MAP[block.productId];
-        const link = product?.where.find(function (entry) { return entry.label === block.retailer; });
-        if (!link) return "";
-        return '<div class="links"><a href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' +
-          retailerRel(link.url) + '">' + escapeHtml(block.label) + '</a>' +
-          (AFF_ON ? '<span class="aff-note">' + escapeHtml(AFF.disclosure) + '</span>' : '') + '</div>';
-      }
+      if (block.type === "productLink") return "";
       if (block.type === "links") {
-        return '<div class="links">' + block.items.map(function (link) {
+        const links = block.items.filter(function (link) { return !isRetailer(link.url); });
+        if (!links.length) return "";
+        return '<div class="links">' + links.map(function (link) {
           return '<a href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(link.label) + "</a>";
         }).join("") + "</div>";
       }
@@ -461,17 +491,8 @@
           }).join("") + "</tbody></table></div>";
       }
       if (block.type === "group") {
-        // Final navigation revision: recommended supplies are shown directly, with a plain heading.
-        // No folded box and no nested "Product options" box. Product cards keep their own Details link.
-        const products = (block.productIds || []).map(function (id) { return productCard(id, block.compact); }).join("");
-        const items = (block.items || []).map(checkItem).join("");
-        const lead = block.lead ? "<p>" + escapeHtml(block.lead) + "</p>" : "";
-        return (
-          '<section class="supply-group">' +
-          '<h3 class="block-title">' + escapeHtml(block.title) + "</h3>" +
-          lead + items + products +
-          "</section>"
-        );
+        const info = groupInfo(block, block.title, new Set());
+        return info ? '<section class="supply-group"><h3 class="block-title">' + escapeHtml(block.title) + "</h3>" + info + "</section>" : "";
       }
       return "";
     }).join("");
@@ -677,7 +698,8 @@
     return (
       '<div class="page hub-page">' + householdTiles() + "</div>" +
       linkGrid("More households and situations", [["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]]) +
-      linkGrid("Supplies by category", SUPPLY_TOPICS) +
+      linkGrid("Preparedness topics", SUPPLY_TOPICS) +
+      hubLinks("Optional shopping", [["supplies", "Supplies & Products"]]) +
       hubLinks("Kits", [["firstbin", "First Response Bin", "Your first five minutes"], ["sos15", "Budget Kits ($25 to $200)", "Start with what you already own"]])
     );
   }
@@ -765,91 +787,47 @@
     );
   }
 
-  // Design pilot: a section with "pilot" uses the owner's approved compact layout (Lighting & Power only, for review).
-  function storeLinks(p) {
-    return p.where.map(function (link) {
-      const label = link.label.startsWith("Dollar Tree") ? "Dollar Tree" : link.label;
-      return { label: label, html: '<a class="store-' + label.toLowerCase().replace(/\s+/g, "-") + '" href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(label) + "</a>" };
-    });
-  }
-  function pilotRow(item) {
-    const p = MAP[item.id];
-    const price = String(p.cost).replace(/\s*\(estimate\)/, "").replace(/–(?=\d)/, "–$");
-    const links = storeLinks(p).filter(function (l) { return l.label !== "Dollar Tree"; });
-    return '<article class="product-card prow pilot-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
-      '<img class="pilot-photo" src="assets/products/pilot/' + escapeHtml(item.image) + '" width="320" height="224" alt="Illustration of a typical ' + escapeHtml(item.name) + '" decoding="async">' +
-      '<div class="pilot-main"><h4>' + escapeHtml(item.name) + "</h4>" +
-      '<p class="pilot-price">' + escapeHtml(price) + "</p>" +
-      '<p class="pilot-line">' + escapeHtml(item.line) + "</p>" +
-      '<div class="links prow-links">' + links.map(function (l) { return l.html; }).join("") + "</div>" +
-      (AFF_ON && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + "</div></article>";
-  }
-  // The full notes for a product shown as a compact row, plus any third store.
-  function supplyNotes(p, safetyShown) {
-    const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
-    const line = firstSentence(p.why);
-    return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [safetyShown === null ? p.why : String(p.why || "").slice(line.length).trim(), String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, safetyShown ? "" : p.safety]
-      .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
-      (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
-  }
-  function firstSentence(text) {
-    const m = String(text || "").match(/^(.+?[.!?])\s+(?=[A-Z0-9“"])/);
-    return m ? m[1] : String(text || "");
-  }
   function safetyVisible(p) { return !!p.safety && (p.hold || productWarnings.has(p.id)); }
-  // Guide pages: the approved compact row, using each product's own name, price, first sentence and links.
-  function guideRow(id) {
-    const p = MAP[id];
-    if (!p) return '<div class="warning">Missing product record ' + escapeHtml(id) + ".</div>";
-    const price = String(p.cost).replace(/\s*\(estimate\)/, "").replace(/^(\$[\d.,]+)–(?=\d)/, "$1–$");
-    const links = storeLinks(p).filter(function (l) { return l.label !== "Dollar Tree"; });
-    const picture = p.photo
-      ? '<img class="pilot-photo' + (p.photo.indexOf("pilot/") === 0 ? "" : " small") + '" src="assets/products/' + escapeHtml(p.photo) + '" width="' + (p.photo.indexOf("pilot/") === 0 ? '320" height="224' : '160" height="160') + '" alt="Example of ' + escapeHtml(p.name) + '. Not a specific brand or an endorsement." loading="lazy" decoding="async">'
-      : icon(p.visual, p.name);
-    const held = p.hold ? '<p class="held"><span class="hold-label">Purchase links withheld for safety.</span>' + (String(p.safety).indexOf(p.whereText) === -1 ? " " + escapeHtml(p.whereText) : "") + "</p>"
-      : !p.where.length ? '<p class="held">' + escapeHtml(p.whereText || "Pending verification.") + "</p>" : "";
-    return '<article class="product-card prow pilot-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
-      picture + '<div class="pilot-main"><h4>' + escapeHtml(p.name) + "</h4>" +
-      '<p class="pilot-price">' + escapeHtml(price) + "</p>" +
-      '<p class="pilot-line">' + escapeHtml(firstSentence(p.why)) + "</p>" +
-      (safetyVisible(p) ? '<div class="safety">' + escapeHtml(p.safety) + "</div>" : "") +
-      (/Pending verification/i.test(p.cost) || p.links === "pending" ? '<p class="unfinished">Price or retailer verification pending.</p>' : "") +
-      (held || '<div class="links prow-links">' + links.map(function (l) { return l.html; }).join("") + "</div>") +
-      (AFF_ON && !p.hold && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + "</div></article>";
+
+  function renderCatalog(section, from) {
+    const source = SECTIONS.find(function (s) { return s.id === from && s.id !== "supplies"; });
+    const ids = source ? new Set(sectionProductIds(source)) : CATALOG_IDS;
+    const extras = source ? sectionRetailerLinks(source) : CATALOG_EXTRAS;
+    const groups = CATALOG_GROUPS.map(function (g) {
+      const records = PRODUCTS.filter(function (p) { return ids.has(p.id) && g[1].includes(p.id.split("-")[0]); });
+      return records.length ? '<details class="pilot-sub catalog-group"' + (source ? " open" : "") + '><summary><h3>' +
+        escapeHtml(g[0]) + ' <span class="muted">(' + records.length + ')</span></h3></summary><div class="prows">' +
+        records.map(function (p) { return productRow(p.id); }).join("") + "</div></details>" : "";
+    }).join("");
+    const extra = extras.length ? '<details class="pilot-sub catalog-group"' + (source ? " open" : "") +
+      '><summary><h3>Other supply links</h3></summary><ul class="plain">' + extras.map(function (l) {
+        return '<li><a href="' + escapeHtml(retailerUrl(l.url)) + '" target="_blank" rel="' + retailerRel(l.url) + '">' + escapeHtml(l.label) + "</a></li>";
+      }).join("") + "</ul></details>" : "";
+    return sectionHead(section) + '<div class="card catalog">' +
+      (source ? '<p>Recommended supplies for <strong>' + escapeHtml(source.title) + '</strong>.</p><p><button type="button" class="secondary" data-supply-all>Show all supplies</button></p>' : "") +
+      '<p class="pilot-note">Pictures are illustrations. Prices are estimates and may vary by retailer, location, and model.</p>' +
+      (AFF_ON ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + groups + extra + "</div>";
   }
+
   function renderPilot(section) {
     const pilot = section.pilot;
-    const items = [].concat.apply([], pilot.topics.map(function (t) { return t.products; }));
-    const used = items.map(function (i) { return i.id; });
-    const safety = function (list) { return list.map(function (t) { return '<p class="pilot-safety">' + escapeHtml(t) + "</p>"; }).join(""); };
-    // Everything else on the page, each topic closed until it is wanted: tips first, optional shopping after.
-    const sub = function (title, html) {
-      return '<details class="pilot-sub"><summary><h3>' + escapeHtml(title) + "</h3></summary>" + html + "</details>";
-    };
+    const seen = new Set();
+    const safety = function (list) { return list.map(function (t) {
+      if (seen.has(t)) return "";
+      seen.add(t); return '<p class="pilot-safety">' + escapeHtml(t) + "</p>";
+    }).join(""); };
+    const top = pilot.topics.map(function (t) {
+      return '<section class="pilot-topic"><h3>' + escapeHtml(t.title) + "</h3><ul><li>" + escapeHtml(t.tip) + "</li></ul>" +
+        safety(t.safety) + "</section>";
+    }).join("");
     const rest = placeProducts(topicsOf(section.blocks), section);
-    const tipsFirst = rest.filter(function (t) { return t.blocks.length; }).concat(rest.filter(function (t) { return !t.blocks.length; }));
-    const more = tipsFirst.map(function (t) {
-      const blocks = t.blocks.filter(function (x) { return x.type !== "xref"; });
-      return sub(t.title, renderBlocks(blocks) + t.groups.map(function (g) {
-        const ids = (g.productIds || []).filter(function (id) { return used.indexOf(id) === -1; });
-        return (g.title !== t.title ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
-          (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + '<div class="prows">' + ids.map(productRow).join("") + "</div>";
-      }).join(""));
-    }).join("") +
-      // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
-      sub("Supply details", items.map(function (i) {
-        return supplyNotes(MAP[i.id], null);
-      }).join(""));
+    const more = rest.map(function (t) { return renderTopic(t, seen); }).join("");
     return '<div class="pilot"><div class="pilot-head"><h2>' + escapeHtml(pilot.title) + "</h2><p>" + escapeHtml(pilot.intro) + "</p></div>" +
-      pilot.topics.map(function (t) {
-        return '<section class="pilot-topic"><h3>' + escapeHtml(t.title) + "</h3><ul><li>" + escapeHtml(t.tip) + "</li></ul>" +
-          t.products.map(pilotRow).join("") + safety(t.safety) + "</section>";
-      }).join("") +
-      '<p class="pilot-note">' + escapeHtml(pilot.note) + "</p>" +
-      '<details class="pilot-more"><summary>More detailed guidance</summary><div class="pilot-subs">' + more + "</div></details>" +
-      checklistLink(section) + "</div>";
+      top + (more ? '<details class="pilot-more"><summary>More detailed guidance</summary><div class="pilot-subs">' + more + "</div></details>" : "") +
+      supplyCautions(sectionProductIds(section), seen) + checklistLink(section) + supplyCatalogLink(section) + "</div>";
   }
-  function renderSection(section) {
+  function renderSection(section, catalogFrom) {
+    if (section.kind === "catalog") return renderCatalog(section, catalogFrom);
     if (section.kind === "home") return renderHome();
     if (section.pilot) return renderPilot(section);
     let body = sectionHead(section);
@@ -869,18 +847,17 @@
     const blocks = (section.lead || []).concat(section.blocks || []);
     const warnings = renderBlocks(blocks.filter(function (block) { return block.type === "warn"; }));
     const topics = placeProducts(topicsOf(blocks), section);
+    const seenSafety = new Set(blocks.filter(function (b) { return b.type === "warn"; }).map(function (b) { return b.text; }));
     const sources = [];
     blocks.forEach(function (block) { if (block.type === "links") sources.push.apply(sources, block.items); });
     const trusted = trustedResources(section, sources);
     // Approved compact layout (29 Dec 2026) on every guide. Policy pages keep the plain page style.
     if (section.kind === "policy") {
-      return body + warnings + '<div class="card topics">' + topics.map(renderTopic).join("") + "</div>" + checklistLink(section) + trusted;
+      return body + warnings + '<div class="card topics">' + topics.map(function (t) { return renderTopic(t, seenSafety); }).join("") + supplyCautions(sectionProductIds(section), seenSafety) + "</div>" + checklistLink(section) + trusted + supplyCatalogLink(section);
     }
-    const hasProducts = topics.some(function (t) { return t.groups.some(function (g) { return (g.productIds || []).length; }); });
     return '<div class="pilot guide"><div class="pilot-head"><h2>' + escapeHtml(section.title) + "</h2>" + (shortLede(section) ? "<p>" + escapeHtml(shortLede(section)) + "</p>" : "") + "</div>" +
-      warnings + topics.map(renderTopic).join("") +
-      (hasProducts ? '<p class="pilot-note">Pictures are illustrations. Prices are estimates and may vary by retailer, location, and model.</p>' : "") +
-      checklistLink(section) + trusted + "</div>";
+      warnings + topics.map(function (t) { return renderTopic(t, seenSafety); }).join("") + supplyCautions(sectionProductIds(section), seenSafety) +
+      checklistLink(section) + trusted + supplyCatalogLink(section) + "</div>";
   }
 
   // Revision 8: five main destinations, in this order, on the desktop bar and the phone bottom bar.
@@ -905,7 +882,8 @@
   // The full menu (menu button): every page that the earlier drop-down menus offered, plus the new ones.
   const MENU_GROUPS = [
     { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["homeowners", "Homeowners"], ["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
-    { label: "Supplies by category", items: SUPPLY_TOPICS.concat([["firstbin", "First Response Bin"], ["sos15", "Budget Kits ($25 to $200)"]]) },
+    { label: "Preparedness topics", items: SUPPLY_TOPICS.concat([["firstbin", "First Response Bin"], ["sos15", "Budget Kits ($25 to $200)"]]) },
+    { label: "Optional shopping", items: [["supplies", "Supplies & Products"]] },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]].concat(GUIDE_LIST.map(function (g) { return [g[0], g[1]]; })) },
     { label: "Resources", items: [["resources", "All resources"]].concat(RESOURCE_LIST, PRINT_TOOLS).map(function (g) { return [g[0], g[1]]; }) },
     { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["review-standards", "Content Review & Safety Standards"], ["contact", "Contact Us"]] }
@@ -983,19 +961,14 @@
 
   let searchIndex = null;
   function buildSearchIndex() {
-    const where = {};
-    SECTIONS.forEach(function (s) {
-      (s.checklist || []).forEach(function (c) { if (c.productId && !where[c.productId]) where[c.productId] = s.id; });
-      (s.blocks || []).forEach(function (b) { (b.productIds || []).forEach(function (id) { if (!where[id]) where[id] = s.id; }); });
-    });
     const out = SECTIONS.filter(function (s) { return s.id !== "home"; }).map(function (s) {
       const text = [s.title, s.nav, s.lede, s.purpose, s.buying].concat((s.checklist || []).map(function (c) { return c.text; }))
         .concat((s.blocks || []).map(function (b) { return [b.text, b.title, b.lead].concat(b.items && typeof b.items[0] === "string" ? b.items : []).join(" "); })).join(" ");
       return { kind: "section", id: s.id, title: s.title, sub: s.lede || s.purpose || "", text: text.toLowerCase() };
     });
     PRODUCTS.forEach(function (p) {
-      if (!where[p.id]) return;
-      out.push({ kind: "product", id: where[p.id], product: p.id, title: p.name, sub: "Supply card in " + (SECTIONS.filter(function (s) { return s.id === where[p.id]; })[0] || {}).title, text: (p.name + " " + p.what + " " + p.id).toLowerCase() });
+      if (!CATALOG_IDS.has(p.id)) return;
+      out.push({ kind: "product", id: "supplies", product: p.id, title: p.name, sub: "Supplies & Products", text: (p.name + " " + p.what + " " + p.id).toLowerCase() });
     });
     out.push({ kind: "section", id: "guides", title: "Emergency Guides", sub: "Every preparedness module", text: "emergency guides modules storms outages weather" });
     return out;
@@ -1020,7 +993,7 @@
   }
 
   let pendingChecklist = "";
-  function show(id, productTarget, fromLocation) {
+  function show(id, productTarget, fromLocation, catalogFrom) {
     if (hiddenRoutes.has(id)) {
       id = "home";
       productTarget = null;
@@ -1042,7 +1015,7 @@
     const emergencyLinks = section.id === "checklist" ? "" : '<aside class="emergency-footer" aria-label="Emergency and community assistance">' +
       callLines([["911", "Emergency assistance"], ["211", "Warming centers & community assistance"]].concat(extraDial),
         '<li class="call-more"><a href="https://www.211.org/about-us/your-local-211" target="_blank" rel="noopener noreferrer">Find your local 211 online</a></li>') + "</aside>";
-    const html = (section.id === "guides" ? renderGuides() : renderSection(section)) + emergencyLinks;
+    const html = (section.id === "guides" ? renderGuides() : renderSection(section, catalogFrom)) + emergencyLinks;
     const cls = section.kind === "home" ? "section active home-wrap" : "section active";
     // On the first home visit, keep the hero that index.html drew before the scripts ran (same markup)
     // and add the rest of the page after it, so the photo is not painted a second time.
@@ -1113,6 +1086,8 @@
           group.open = true;
         }
         card.scrollIntoView({ block: "start" });
+        card.setAttribute("tabindex", "-1");
+        card.focus({ preventScroll: true });
       }
     } else if (section.id !== "home" && heading && document.activeElement && document.activeElement !== document.body) {
       heading.focus({ preventScroll: true });
@@ -1137,7 +1112,7 @@
       const route = link.hash.slice(1);
       if (route !== "guides" && !SECTIONS.some(function (s) { return s.id === route; })) return;
       event.preventDefault();
-      show(route);
+      show(route, null, false, link.getAttribute("data-supply-from"));
     });
     document.getElementById("pageBack").addEventListener("click", function () {
       if (history.state?.sosDepth > 0) history.back();
@@ -1208,6 +1183,7 @@
     });
     document.getElementById("app").addEventListener("click", function (event) {
       const t = event.target;
+      if (t.closest && t.closest("[data-supply-all]")) { show("supplies"); return; }
       const chip = t.closest && t.closest("[data-clf]");
       if (chip) {
         const lid = chip.getAttribute("data-clf");
