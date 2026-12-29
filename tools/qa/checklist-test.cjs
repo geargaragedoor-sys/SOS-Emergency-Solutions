@@ -109,11 +109,13 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
       lost: want.join() === seen.join() ? "" : want + " / " + seen, links: want.flatMap(stores).filter((u) => !hrefs.includes(u)),
       closed: !document.querySelector("#app .pilot-more").open, generators: visible.includes(warn.slice(warn.indexOf("Keep fuel-burning"))), candles: visible.includes("Use battery lights rather than candles."),
       packs: visible.includes("Stop using packs that are unusually hot"), label: visible.includes("Pictures are illustrations. Prices are estimates"),
+      subs: $(".pilot-more .pilot-sub").length, open: $(".pilot-sub[open]").length, tips: s.blocks.flatMap((b) => ["list", "fold"].includes(b.type) ? b.items : []).filter((t) => !document.querySelector("#app .pilot-more").textContent.includes(t)),
       offline: s.pilot.topics.flatMap((t) => t.products).every((i) => sw.includes("./assets/products/pilot/" + i.image)) };
   });
   check("pilot: Lighting & Power only, four picture rows, pictures labelled as illustrations", pilot.only === "sos01" && pilot.rows === 4 && pilot.pics && pilot.label, JSON.stringify(pilot));
   check("pilot: every product still on the page once, every store link kept", !pilot.lost && !pilot.links.length, JSON.stringify(pilot));
   check("pilot: candle, generator and battery-pack warnings show without opening anything", pilot.closed && pilot.generators && pilot.candles && pilot.packs, JSON.stringify(pilot));
+  check("pilot: extra guidance sits in closed sections, every tip kept", pilot.subs === 7 && pilot.open === 0 && !pilot.tips.length, JSON.stringify(pilot));
   check("pilot: pictures saved for offline use", pilot.offline);
   check("no page errors", errors.length === 0, errors.join(" | "));
 
