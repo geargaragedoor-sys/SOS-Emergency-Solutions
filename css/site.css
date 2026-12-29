@@ -1084,3 +1084,38 @@ html.contrast .pilot-row .prow-links a { border-color: #000; }
 .guide .trusted > summary { padding-left: 0; padding-right: 0; }
 .guide .pilot-head + .warning { margin-top: 1rem; }
 @media (min-width: 932px) { .pilot { max-width: 900px; margin: 0 auto; } }
+
+/* Information-first: products live on their own page; the guide link stays unobtrusive. */
+.catalog-group > summary { min-height: 48px; padding: 0.35rem 0; }
+.catalog-group > summary h3 { min-width: 0; overflow-wrap: anywhere; }
+.catalog .product-card.prow { scroll-margin-top: 8rem; }
+.catalog .prow-photo { object-fit: contain; }
+
+/* Pat's information-first reset: approved imagery, compact reading and separate shopping. */
+.catalog .product-card.prow.pilot-row {grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:.65rem;align-items:start;padding:.75rem 0;}
+.catalog .product-card.no-product-photo {grid-template-columns:minmax(0,1fr);}
+.catalog .prow-photo {width:100%;height:auto;max-width:180px;object-fit:contain;}
+.catalog .prow-main {min-width:0;}
+.catalog .prow-links {display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0;}
+.catalog .prow-links a {flex:1 1 44%;min-height:44px;max-width:12rem;padding:.25rem .35rem;white-space:normal;}
+.catalog .prow-links a.store-amazon {border-color:#b85b00;}
+.catalog .prow-links a.store-walmart {border-color:#0058d6;}
+.catalog .safety {margin:.35rem 0 0;padding:.4rem .55rem;}
+.guide-content .block-title {margin:.7rem 0 .25rem;font-size:1.22rem;line-height:1.25;}
+.guide-content ul.plain {margin:.3rem 0 .75rem;}
+.guide-content ul.plain li {margin:.3rem 0;}
+.guide .warning {margin:.65rem 0;}
+.resource-directory .resource-rows {list-style:none;margin:0;padding:0;}
+.resource-directory .resource-rows li {border-top:1px solid #ccd5e2;padding:.6rem 0;}
+.resource-directory .resource-rows a {display:inline-block;min-height:44px;padding:.55rem .1rem;}
+.resource-directory .dial a {min-height:44px;display:inline-flex;align-items:center;}
+.hero2-text {padding:.65rem 0 .7rem;}
+.hero2 .brand-lines {margin:.2rem 0;}
+.hero2-text>.lead {order:0;margin:.25rem 0;}
+.hero2-text>.cta-row {order:1;margin:.35rem 0 0;}
+@media(max-width: 930px){.mainnav>li.catalog-nav{display:none;}.mainnav{grid-template-columns:repeat(5,minmax(0,1fr));}}
+@media(min-width:931px){.mainnav>li.catalog-nav .top{white-space:normal;line-height:1.2;}}
+@media(max-width:380px){.catalog .product-card.prow.pilot-row:not(.no-product-photo){grid-template-columns:minmax(0,26%) minmax(0,1fr);gap:.4rem;}}
+.prepared-list {max-width:680px;margin:auto;}
+.prepared-list .link-grid {grid-template-columns:1fr;gap:.3rem;}
+.prepared-list .link-grid a {min-height:44px;}

@@ -55,7 +55,7 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   }
   // In-app sections
   await p.goto(BASE + "index.html#home"); await p.waitForTimeout(300);
-  const ids = await p.evaluate(() => (window.SOS_SECTIONS || []).map((s) => s.id));
+  const ids = await p.evaluate(() => window.SOS_META.sectionIds);
   for (const id of ids) {
     await p.goto(BASE + "index.html#" + id); await p.waitForTimeout(120);
     await p.evaluate(() => document.querySelectorAll("#app details").forEach((d) => (d.open = true)));

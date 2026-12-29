@@ -151,6 +151,7 @@ const col = Object.fromEntries(head.map((h, i) => [h, i]));
 const out = []; const problems = [];
 ENTRIES.forEach((e, i) => {
   const hits = inv.filter((r) => r[col.text] && r[col.text].includes(e.match));
+  if (!hits.length && e.topic === "Emergency toilets") { out.push({id:"VR-"+String(i+1).padStart(3,"0"),inventory_ids:"",locations:"Removed from public content in project reset",recommendation:e.match,topic:e.topic,risk:e.risk,sources:e.src.map(k=>S[k][0]).join(" | "),source_urls:e.src.map(k=>S[k][1]).join(" "),verified:DATE,method:"Historical record",status:"Removed from public content; not approved",discrepancy_notes:e.note,correction_status:"Removed; retain review history",professional_review:e.review.map(k=>R[k]).join("; ")}); return; }
   if (!hits.length) { problems.push(`VR-${String(i + 1).padStart(3, "0")} "${e.match}" not found in current site text`); return; }
   out.push({
     id: "VR-" + String(i + 1).padStart(3, "0"),

@@ -36,7 +36,7 @@ const analyticsOn = CONFIG.analytics && CONFIG.analytics.provider === "cloudflar
 // JSON-LD inside <script>: escape "<" so text can never close the element.
 const jsonLd = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const guides = SECTIONS.filter((s) => !NOT_GUIDES.has(s.id));
+const guides = SECTIONS.filter((s) => !s.hidden && s.id !== "help" && !NOT_GUIDES.has(s.id));
 const plainTitle = (s) => s.title.replace(/\s*·\s*/g, ": ");
 const describe = (s) => {
   if (DESCRIPTIONS[s.id]) return DESCRIPTIONS[s.id];
@@ -150,11 +150,15 @@ ${body}
 `;
 }
 
-function productHtml(id) {
-  const p = PMAP[id];
-  if (!p) return "";
-  return `<li><strong>${esc(p.name)}</strong>${p.what ? " — " + esc(p.what.replace(/^[^—]*—\s*/, "")) : ""}${p.cost ? ` <span class="cost">${esc(p.cost)}</span>` : ""}${p.hold ? ` <em class="hold">Held pending safety verification.</em>` : ""}${p.safety ? `<br><span class="safety-line">${esc(p.safety)}</span>` : ""}</li>`;
+function isRetailer(url) {
+  try { return /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new URL(url).hostname); }
+  catch { return false; }
 }
+function productSafetyHtml(id) {
+  const p = PMAP[id];
+  return p?.safety ? `<li><strong>${esc(p.name)}:</strong> ${esc(p.safety)}</li>` : "";
+}
+function hasSupplies(section) { return !!(section.catalogIds?.length || section.catalogLinks?.length); }
 function blocksHtml(blocks) {
   return (blocks || []).map((b) => {
     if (b.type === "p") return `<p>${esc(b.text)}</p>`;
@@ -162,7 +166,7 @@ function blocksHtml(blocks) {
     if (b.type === "warn") return `<div class="warning">${esc(b.text)}</div>`;
     if (b.type === "tip") return `<div class="tip">${esc(b.text)}</div>`;
     if (b.type === "list") return (b.title ? `<h3>${esc(b.title)}</h3>` : "") + `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-    if (b.type === "links") return `<ul>${b.items.map((l) => `<li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("")}</ul>`;
+    if (b.type === "links") { const links = b.items.filter((l) => !isRetailer(l.url)); return links.length ? `<ul>${links.map((l) => `<li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("")}</ul>` : ""; }
     if (b.type === "fold") return `<h3>${esc(b.title)}</h3><ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     if (b.type === "table") return `<table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
     if (b.type === "xref") return `<ul>${b.items.map((x) => `<li><a href="${NOT_GUIDES.has(x[0]) ? "../index.html#" + x[0] : x[0] + ".html"}">${esc(x[1])}</a></li>`).join("")}</ul>`;
@@ -173,8 +177,8 @@ function blocksHtml(blocks) {
     if (b.type === "calc") return `<p class="tip">The interactive version of this guide includes a drinking-water calculator.</p>`;
     if (b.type === "group") {
       const items = (b.items || []).map((i) => `<li>${esc(i.text)}</li>`).join("");
-      const prods = (b.productIds || []).map(productHtml).join("");
-      return `<section class="group"><h3>${esc(b.title)}</h3>${b.lead ? `<p>${esc(b.lead)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}${prods ? `<ul class="products">${prods}</ul>` : ""}</section>`;
+      const cautions = Array.from(new Set(b.productIds || [])).map(productSafetyHtml).join("");
+      return items || b.lead || cautions ? `<section class="group"><h3>${esc(b.title)}</h3>${b.lead ? `<p>${esc(b.lead)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}${cautions ? `<ul class="supply-cautions">${cautions}</ul>` : ""}</section>` : "";
     }
     return "";
   }).join("\n");
@@ -217,24 +221,21 @@ function masterStatic() {
 
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
-  // Final navigation revision: every checklist is on the Master Preparedness Checklist (guides/checklist.html).
-  // Other guides link to their part of it, as the app does.
-  const cl = listFor(s.id);
-  const checklist = s.id === "checklist" ? masterStatic()
-    : ((s.printable && (s.printable.before || []).length ? `<h2>${esc(s.printable.title)}</h2>` + blocksHtml(s.printable.before).replace(/<(\/?)h2>/g, "<$1h3>") : "") +
-      (cl ? `<p class="open-app"><a href="checklist.html#${cl.id}">${esc(cl.id.startsWith("core-") ? "Household essentials: " + cl.title.toLowerCase() : cl.title + " checklist")}: ${listCount(cl)} items on the Master Preparedness Checklist</a></p>` : ""));
   const body = `<p class="crumb"><a href="./">All guides</a></p>
 <h1>${esc(plainTitle(s))}</h1>
 ${s.lede ? `<p class="lede">${esc(s.lede)}</p>` : ""}
-${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
-${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
-${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
-${checklist}
-${s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}
+<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive guide</a></p>
+${fixHeadings(blocksHtml(s.blocks), false)}${hasSupplies(s) ? `
+<p class="open-app"><a href="../index.html#supplies/${s.id}">Product Recommendations: ${esc(s.title)}</a></p>` : ""}
 ${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511","Road & travel information where available"]]}]) : ["seniors","athomecare"].includes(s.id) ? blocksHtml([{type:"dial",items:[["711","Telephone relay services"]]}]) : ""}`;
   const description = describe(s) || "Practical emergency preparedness guide.";
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
     ld: [articleLd(canonical, plainTitle(s), description), crumbsLd([["Home", SITE], ["All guides", `${SITE}guides/`], [plainTitle(s), canonical]])] }));
+}
+// Old bookmarked pages stay reachable without exposing retired content or duplicate directory routes.
+for (const [id, route] of [["checklist","guides"],["skills","guides"],["sos16","guides"],["help","resources"]]) {
+  write(`guides/${id}.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${staticCsp}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>SOS Emergency Solutions</title><link rel="stylesheet" href="../css/site.css"></head><body><main class="static-main"><h1>SOS Emergency Solutions</h1><p><a href="../index.html#${route}">Open ${route==="resources"?"the emergency directory":"emergency guides"}</a></p></main></body></html>
+`);
 }
 const groups = {};
 for (const s of guides) (groups[s.menu || "Guides"] = groups[s.menu || "Guides"] || []).push(s);
@@ -256,7 +257,7 @@ const privacyBody = `<h1>Privacy</h1>
 <h2>The short version</h2>
 <p>SOS Emergency Solutions does not ask you to sign up, does not use cookies and does not collect your personal information. What you type stays on your device.</p>
 <h2>Information you enter</h2>
-<p>Checklist ticks, emergency contacts, the medical information form, your inventory, the water calculator and your display settings are saved only in your browser's storage on your own device (or inside the app on your phone or tablet). They are not sent to SOS Emergency Solutions or anyone else, and we cannot see them.</p>
+<p>Previously saved checklist ticks, emergency contacts, the medical information form, your inventory, water calculator settings and display settings are stored only in your browser's storage on your own device (or inside the app on your phone or tablet). They are not sent to SOS Emergency Solutions or anyone else, and we cannot see them.</p>
 <ul><li>Anyone who can open your device and browser can read them. Avoid shared computers for medical details.</li>
 <li>Clearing your browser data, or uninstalling the app, deletes them. Print a copy if you need one. The medical form also has an Erase button.</li>
 <li>The Android app turns off Google backup and device-to-device transfer for this information. On iPhone and iPad, your own iCloud or computer backup may include it if you have backups turned on.</li>

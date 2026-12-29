@@ -15,21 +15,18 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   // Homepage: welcome copy, How It Works, Start My Emergency Plan, five cards in one row on desktop.
   await p.goto(BASE + "#home"); await p.waitForTimeout(300);
   const home = await p.textContent("#app");
-  check("homepage: How It Works section", /How It Works/i.test(home));
+  check("homepage: no duplicated How It Works section", !/How It Works/i.test(home));
   check("homepage: Start My Emergency Plan opens First Response Bin", (await p.getAttribute(".hero2 .cta-row a", "href")) === "#firstbin");
   const tiles = await p.$$eval(".hh-card", (cs) => cs.map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top)]));
   check("homepage: six household cards in one row at 1440 px", tiles.length === 6 && new Set(tiles.map((t) => t[1])).size === 1, JSON.stringify(tiles));
   check("homepage tile still says Babies & Kids", tiles.some((t) => t[0].includes("Babies & Kids")));
   check("homepage photos load", await p.evaluate(() => [...document.querySelectorAll(".hh-card img")].every((i) => i.complete && i.naturalWidth > 0)));
 
-  // Babies & Littles naming.
+  // Babies & Kids naming.
   await p.goto(BASE + "#babies"); await p.waitForTimeout(300);
-  check("guide title says Babies & Littles", (await p.textContent("#app h2")).includes("Babies & Littles"));
-  check("menu entry says Babies & Littles", await p.evaluate(() => [...document.querySelectorAll("#menuList button[data-s='babies']")].some((x) => x.textContent.includes("Babies & Littles"))));
-  check("checklist line says Babies & Littles", (await p.textContent("#app .cl-link")).includes("Babies & Littles"));
-  await p.goto(BASE + "#checklist"); await p.waitForTimeout(200);
-  check("master checklist topic says Babies & Littles", (await p.textContent("#cl-babies > summary")).includes("Babies & Littles"));
-
+  check("guide title says Babies & Kids", (await p.textContent("#app h2")).includes("Babies & Kids"));
+  check("menu entry says Babies & Kids", await p.evaluate(() => [...document.querySelectorAll("#menuList button[data-s='babies']")].some((x) => x.textContent.includes("Babies & Kids"))));
+  check("one optional Product Recommendations reference", (await p.$$("#app a[data-supply-from]")).length===1);
   // 2-1-1 and local contact options on four guides.
   for (const id of ["sos05", "babies", "seniors", "athomecare"]) {
     await p.goto(BASE + "#" + id); await p.waitForTimeout(200);
@@ -102,50 +99,17 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   check("Back from a directly opened guide goes Home", (await d.evaluate(() => location.hash)) === "#home" || (await d.isVisible(".hero2")));
   await d.close();
 
-  // Saved checkmarks on the Master Preparedness Checklist (final navigation revision: one list for every page).
-  await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-  const ff = "m-core-home-1"; // the five free steps' first step, merged into the household essentials
-  if (!(await p.isChecked(`[data-check="${ff}"]`))) await p.check(`[data-check="${ff}"]`);
-  await p.reload(); await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-  check("household essentials checkmark saved on the master checklist after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
-  const rc = await p.$eval("#cl-skills [data-check]", (e) => e.dataset.check).catch(() => null);
-  if (rc) { await p.check(`[data-check="${rc}"]`); await p.reload(); await p.waitForTimeout(200); await openAll(p); }
-  check("Practice skills checkmark saved after a refresh", rc && await p.isChecked(`[data-check="${rc}"]`));
-  // Duplicates are merged: Warmth s05-6 and Living Independently 55+ s09-10 are one alarm item, shown once.
-  await p.check('[data-check="m-core-home-2"]'); await p.reload(); await p.waitForTimeout(200); await openAll(p);
-  const dup = await p.evaluate(() => JSON.parse(localStorage.getItem("sos_check") || "{}"));
-  check("a duplicated item appears once and its tick is stored under both original ids, after a refresh", (await p.$$('[data-check="m-core-home-2"]')).length === 1 && await p.isChecked('[data-check="m-core-home-2"]') && !!dup["s05-6"] && !!dup["s09-10"]);
-  await p.uncheck('[data-check="m-core-home-2"]'); await p.waitForTimeout(100);
-  check("…and unticks under both", await p.evaluate(() => { const c = JSON.parse(localStorage.getItem("sos_check") || "{}"); return !c["s05-6"] && !c["s09-10"]; }));
-  await p.goto(BASE + "#skills"); await p.waitForTimeout(200);
-  check("Practical Skills page shows its checklist line with the saved tick", /[1-9]\d* of \d+ done/.test(await p.textContent("#app .cl-link")));
-
-  // "Print this list" on the master checklist prints only that topic.
-  for (const id of ["babies", "seniors", "students", "athomecare", "apartments", "sos05", "sos17", "sos03", "core-home", "core-go"]) {
-    await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-    const btn = await p.$(`#cl-${id} .print-btn[data-print="checklist"]`);
-    let ok = false, detail = "no print button for this topic";
-    if (btn) {
-      await p.evaluate(() => { window.__printed = 0; });
-      await p.emulateMedia({ media: "print" });
-      const r = await p.evaluate((id) => {
-        const target = document.getElementById("cl-" + id);
-        target.classList.add("print-now"); document.documentElement.classList.add("print-only");
-        const shown = (el) => getComputedStyle(el).display !== "none";
-        const visible = target.getBoundingClientRect().height > 0 && shown(target);
-        const others = [...document.querySelectorAll("#panel > *, .cl-all > *")].filter((el) => el !== target && !el.contains(target) && shown(el));
-        document.documentElement.classList.remove("print-only"); target.classList.remove("print-now");
-        return { visible, others: others.length, items: target.querySelectorAll(".checklist-item").length };
-      }, id);
-      await p.emulateMedia({ media: "screen" });
-      await btn.click(); ok = r.visible && r.others === 0 && r.items > 0 && (await p.evaluate(() => window.__printed)) === 1; detail = JSON.stringify(r);
-    }
-    check(id + ": \"Print this list\" prints just that checklist", ok, detail);
-  }
-
+  // The public checklist is retired; legacy saved data remains on this device.
+  await p.evaluate(()=>localStorage.setItem("sos_check",JSON.stringify({"m-core-home-1":true,"fr-3":true})));
+  await p.goto(BASE+"#checklist"); await p.reload();
+  check("old link resolves safely to Guides and saved data remains", await p.evaluate(()=>location.hash==="#guides"&&JSON.parse(localStorage.getItem("sos_check"))["fr-3"]===true));
+  await p.goto(BASE+"#resources");
+  check("Resources shows directory directly", (await p.$$(".resource-directory")).length===1);
+  await p.evaluate(()=>{window.__printed=0}); await p.click(".resource-directory .print-btn");
+  check("directory print button invokes print", await p.evaluate(()=>window.__printed===1));
   // Amazon and official guidance links.
   const linkBad = []; let amazon = 0, official = 0;
-  for (const id of ["sos01", "sos02", "sos03", "sos05", "babies", "apartments", "extreme-heat", "help"]) {
+  for (const id of ["sos01", "sos02", "sos03", "sos05", "babies", "apartments", "extreme-heat", "help", "supplies"]) {
     await p.goto(BASE + "#" + id); await p.waitForTimeout(150); await openAll(p);
     const hrefs = await p.$$eval("#app a[href^='http']", (as) => as.map((a) => [a.href, a.target, a.rel]));
     for (const [h, t, r] of hrefs) {
@@ -215,7 +179,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     return { shown: !pn.hidden && r.height > 0, overlap: bottom ? !(r.bottom <= bottom.getBoundingClientRect().top || r.top >= bottom.getBoundingClientRect().bottom) : false };
   });
   check("phone: Back and Top shown and clear of the bottom navigation", nav.shown && !nav.overlap, JSON.stringify(nav));
-  check("phone: no sideways scroll on Babies & Littles", await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  check("phone: no sideways scroll on Babies & Kids", await m.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await mctx.close();
 
   check("no page errors or console errors", errors.length === 0, errors.slice(0, 3).join(" | "));
