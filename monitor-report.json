@@ -1,0 +1,120 @@
+{
+ "site": "https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/",
+ "checked": "2026-12-28T03:17:53.466Z",
+ "results": [
+  {
+   "group": "uptime",
+   "name": "home page answers 200",
+   "status": "ok",
+   "detail": "HTTP 200, 238 ms"
+  },
+  {
+   "group": "uptime",
+   "name": "home page is the SOS guide",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "uptime",
+   "name": "response time under 5 seconds",
+   "status": "ok",
+   "detail": "238 ms"
+  },
+  {
+   "group": "uptime",
+   "name": "offline cache file is served",
+   "status": "ok",
+   "detail": "sos-content-v26"
+  },
+  {
+   "group": "uptime",
+   "name": "live site serves the latest published version (deploy not stuck)",
+   "status": "ok",
+   "detail": "sos-content-v26"
+  },
+  {
+   "group": "security",
+   "name": "plain HTTP redirects to HTTPS",
+   "status": "ok",
+   "detail": "301 https://geargaragedoor-sys.github.io/SOS-Emergency-Solutions/"
+  },
+  {
+   "group": "security",
+   "name": "HSTS sent for at least 6 months",
+   "status": "ok",
+   "detail": "max-age=31556952"
+  },
+  {
+   "group": "security",
+   "name": "security policy present with default-src 'self' and object-src 'none'",
+   "status": "ok",
+   "detail": "default-src 'self'; script-src 'self' 'sha256-Ccfl9B/4DBhe7Dh1EkYrxejXQOkxblLyHl"
+  },
+  {
+   "group": "security",
+   "name": "security policy matches the repository",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "security",
+   "name": "no outside scripts in the page",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "security",
+   "name": "internal files are not published",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "pages",
+   "name": "sitemap lists pages",
+   "status": "ok",
+   "detail": "38 URLs"
+  },
+  {
+   "group": "pages",
+   "name": "every sitemap page answers 200",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "pages",
+   "name": "privacy.html answers 200",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "group": "pages",
+   "name": "robots.txt answers 200",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "group": "pages",
+   "name": "manifest.json answers 200",
+   "status": "ok",
+   "detail": "HTTP 200"
+  },
+  {
+   "group": "links",
+   "name": "internal links and files on published pages (51)",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "emergency",
+   "name": "Emergency Help lists 911, 2-1-1, 988, Poison Help and Eldercare as plain call/text links",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "group": "emergency",
+   "name": "Poison Help says when to call 911 instead (collapse, seizure, trouble breathing, can't be awakened)",
+   "status": "ok",
+   "detail": ""
+  }
+ ]
+}

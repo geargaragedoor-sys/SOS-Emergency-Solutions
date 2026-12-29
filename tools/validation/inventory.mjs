@@ -52,7 +52,7 @@ for (const s of S) {
     if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) walk(loc, `${field}.${k}`, x);
   };
   (s.blocks || []).forEach((b, i) => walk(`section:${s.id}`, `block[${i}]`, b));
-  for (const k of Object.keys(s)) if (!["id", "kind", "nav", "menu", "title", "lede", "purpose", "buying", "checklist", "blocks", "routeAliases", "hidden", "printable"].includes(k)) walk(`section:${s.id}`, k, s[k]);
+  for (const k of Object.keys(s)) if (!["id", "kind", "nav", "menu", "title", "lede", "purpose", "buying", "checklist", "blocks", "routeAliases", "hidden", "printable", "placement"].includes(k)) walk(`section:${s.id}`, k, s[k]);
 }
 for (const p of P) for (const k of ["name", "what", "cost", "costNote", "why", "safety", "prep"]) add(`product:${p.id}${p.hold ? " (held)" : ""}`, k, p[k]);
 (F5 || []).forEach((f, i) => add("first-five", `item[${i}]`, f.text));

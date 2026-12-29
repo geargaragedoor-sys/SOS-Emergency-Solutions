@@ -104,23 +104,24 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
 
   // Saved checkmarks on the Master Preparedness Checklist (final navigation revision: one list for every page).
   await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-  const ff = await p.$eval("#app [data-check^='ff-']", (e) => e.dataset.check);
+  const ff = "m-core-home-1"; // the five free steps' first step, merged into the household essentials
   if (!(await p.isChecked(`[data-check="${ff}"]`))) await p.check(`[data-check="${ff}"]`);
   await p.reload(); await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
-  check("five free steps checkmark saved on the master checklist after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
-  const rc = await p.$eval("#cl-resources [data-check]", (e) => e.dataset.check).catch(() => null);
+  check("household essentials checkmark saved on the master checklist after a refresh", await p.isChecked(`[data-check="${ff}"]`).catch(() => false));
+  const rc = await p.$eval("#cl-skills [data-check]", (e) => e.dataset.check).catch(() => null);
   if (rc) { await p.check(`[data-check="${rc}"]`); await p.reload(); await p.waitForTimeout(200); await openAll(p); }
-  check("Resources checkmark saved after a refresh", rc && await p.isChecked(`[data-check="${rc}"]`));
-  // The same item under two topics is one item: Warmth s05-6 and Living Independently 55+ s09-10.
-  await p.check('[data-check="s05-6"]'); await p.reload(); await p.waitForTimeout(200); await openAll(p);
-  check("an item listed under two topics ticks in both, after a refresh", await p.isChecked('[data-check="s09-10"]') && await p.isChecked('[data-check="s05-6"]'));
-  await p.uncheck('[data-check="s09-10"]'); await p.waitForTimeout(100);
-  check("…and unticks in both", !(await p.isChecked('[data-check="s05-6"]')));
-  await p.goto(BASE + "#resources"); await p.waitForTimeout(200);
-  check("Resources page shows its checklist line with the saved tick", /[1-9]\d* of \d+ done/.test(await p.textContent("#app .cl-link")));
+  check("Practice skills checkmark saved after a refresh", rc && await p.isChecked(`[data-check="${rc}"]`));
+  // Duplicates are merged: Warmth s05-6 and Living Independently 55+ s09-10 are one alarm item, shown once.
+  await p.check('[data-check="m-core-home-2"]'); await p.reload(); await p.waitForTimeout(200); await openAll(p);
+  const dup = await p.evaluate(() => JSON.parse(localStorage.getItem("sos_check") || "{}"));
+  check("a duplicated item appears once and its tick is stored under both original ids, after a refresh", (await p.$$('[data-check="m-core-home-2"]')).length === 1 && await p.isChecked('[data-check="m-core-home-2"]') && !!dup["s05-6"] && !!dup["s09-10"]);
+  await p.uncheck('[data-check="m-core-home-2"]'); await p.waitForTimeout(100);
+  check("…and unticks under both", await p.evaluate(() => { const c = JSON.parse(localStorage.getItem("sos_check") || "{}"); return !c["s05-6"] && !c["s09-10"]; }));
+  await p.goto(BASE + "#skills"); await p.waitForTimeout(200);
+  check("Practical Skills page shows its checklist line with the saved tick", /[1-9]\d* of \d+ done/.test(await p.textContent("#app .cl-link")));
 
   // "Print this list" on the master checklist prints only that topic.
-  for (const id of ["babies", "seniors", "students", "athomecare", "apartments", "sos05", "sos17", "sos03", "sos04"]) {
+  for (const id of ["babies", "seniors", "students", "athomecare", "apartments", "sos05", "sos17", "sos03", "core-home", "core-go"]) {
     await p.goto(BASE + "#checklist"); await p.waitForTimeout(200); await openAll(p);
     const btn = await p.$(`#cl-${id} .print-btn[data-print="checklist"]`);
     let ok = false, detail = "no print button for this topic";

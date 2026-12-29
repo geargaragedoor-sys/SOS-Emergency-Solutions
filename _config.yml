@@ -8,6 +8,7 @@ exclude:
   - app
   - store
   - README.md
+  - CLAUDE.md
   - UPGRADE-NOTES.md
   - SECURITY.md
   - package.json

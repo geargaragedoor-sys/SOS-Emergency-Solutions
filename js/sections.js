@@ -429,12 +429,7 @@
       { id: "frg-5", text: "Personal light, whistle, and charged power bank" }
     ],
     blocks: [
-      { type: "list", title: "How to Use This Bin", items: [
-        "Keep light, alerts, and a few comfort items together for the first five minutes. Use a separate go bag for evacuation and keep longer-term supplies at home.",
-        "Start with flashlights, spare batteries, and a charging cord you already have. Fill the gaps as your budget allows.",
-        "Keep the bin near the front of the closet, under the bed, or on a waist-height shelf. Keep a separate light within arm’s reach of the bed and keep the exit route clear.",
-        "Check batteries and power bank charge every few months. Restock the bin after each use."
-      ] },
+      { type: "list", title: "How to Use This Bin", items: ["Keep light, alerts, and a few comfort items together. Evacuation gear goes in a separate go bag.", "Start with flashlights, spare batteries, and a charging cord you already have.", "Store the bin near the front of the closet, under the bed, or on a waist-height shelf, with the exit route clear.", "Keep a separate light within arm’s reach of the bed.", "Check batteries and power bank charge every few months, and restock after each use."] },
       { type: "h", text: "Bin Supplies" },
       { type: "group", title: "Light & Spare Batteries", compact: true, productIds: ["LP-01", "LP-03", "LP-02", "LP-04", "LP-05"] },
       { type: "group", title: "Phone Power & Weather Alerts", compact: true, productIds: ["LP-07", "LP-08", "CM-NOAA", "CM-AMFM"] },
@@ -460,7 +455,7 @@
     nav: "Master Checklist",
     menu: "Start",
     title: "Master Preparedness Checklist",
-    lede: "Simple Prepping. Own Pace. Safer Home. Every checklist from across the guide in one place: start with the core steps, then open the lists for your household and situation.",
+    lede: "Simple Prepping. Own Pace. Safer Home. One list for every household. Each item appears once.",
     printable: {
       title: "Printable Master Checklist",
       intro: "Print this sheet or check off items on this device as you go.",
@@ -505,6 +500,26 @@
 
   add({
     id: "sos01",
+    // Design pilot (29 Dec 2026), this page only: the owner's approved compact mobile layout. Prices and store links
+    // still come from js/products.js. Everything else on the page sits under "More detailed guidance".
+    pilot: {
+      title: "Lighting & Power",
+      intro: "Prepare for power outages.",
+      topics: [
+        { title: "Safe lighting", tip: "Keep a battery-powered light within reach.", products: [
+          { id: "LP-01", name: "LED Headlamp", line: "Hands-free light for stairs and tasks.", image: "headlamp.webp" },
+          { id: "LP-02", name: "LED Lantern", line: "Light a room without holding a flashlight.", image: "lantern.webp" },
+          { id: "LP-03", name: "LED Flashlight", line: "Keep a backup light within easy reach.", image: "flashlight.webp" }
+        ], safety: ["Use battery lights rather than candles."] },
+        { title: "Stay connected", tip: "Charge devices before a storm.", products: [
+          { id: "LP-07", name: "Phone Power Bank", line: "Keep your phone charged during outages.", image: "power-bank.webp" }
+        ], safety: [
+          "Stop using packs that are unusually hot, smell odd, swell, or look damaged.",
+          "Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away, and never in garages or on balconies."
+        ] }
+      ],
+      note: "Pictures are illustrations. Prices are estimates and may vary by retailer, location, and model."
+    },
     nav: "SOS-01 Lighting",
     menu: "Modules",
     title: "Lighting and Power",
@@ -532,16 +547,13 @@
       { id: "s01g-4", text: "Spare batteries in their packaging or a battery case, away from loose coins and metal" }
     ],
     blocks: [
-      { type: "warn", text: "Use battery LED lights during outages. Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away. Keep generators out of garages and off balconies." },
-      { type: "list", title: "Start with safe battery lighting", items: [
-        "Choose battery LEDs for routine outage lighting to reduce fire and burn risks.",
-        "Keep a hands-free headlamp beside the bed. Use a lantern for a shared room and keep a backup flashlight in the same easy-to-find spot."
-      ] },
+      { type: "warn", text: "Use battery LED lights during outages. Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away, and never in garages or on balconies." },
+      { type: "list", title: "Start with safe battery lighting", items: ["Choose battery LEDs for routine outage lighting to reduce fire and burn risks.", "Keep a hands-free headlamp beside the bed.", "Use a lantern for a shared room, and keep a backup flashlight in the same easy-to-find spot."] },
       { type: "group", title: "Essential lights and charging", compact: true, productIds: ["LP-01", "LP-02", "LP-03", "LP-04", "LP-05", "LP-07", "LP-08"] },
       { type: "group", title: "Additional lights and charging", compact: true, productIds: ["LP-06", "LP-09", "LP-10", "LP-11", "LP-12", "LP-13", "LP-14", "CM-NOAA"] },
       { type: "group", title: "Advanced power", compact: true, lead: "Check device wattage and runtime. For medical equipment, confirm backup power with the supplier.", productIds: ["LP-15", "LP-16"] },
       { type: "h", text: "Track your batteries before a storm" },
-      { type: "p", text: "Check each device for battery type, quantity, or charging cable. Keep a working set and one matching spare set where the device uses replaceable batteries." },
+      { type: "list", items: ["Note each device’s battery type, quantity, or charging cable.", "Keep a working set and one matching spare set.", "Store spares cool and dry, in packaging or a battery case, away from loose metal.", "Keep battery types, and old and new sets, separate.", "Check dates and charge levels before storms."] },
       { type: "fold", title: "Battery inventory example (sample household)", items: [
         "Headlamp — 3 AAA",
         "Room lantern — 4 AA",
@@ -551,11 +563,7 @@
         "Carbon monoxide alarm — 2 AA",
         "Sample spare total: 11 AA and 5 AAA."
       ] },
-      { type: "p", text: "Store spare batteries in their packaging or a battery case in a cool, dry place away from loose metal. Keep battery types and old and new sets separate. Check dates and charge levels before storms." },
-      { type: "list", title: "Charging & power safety", items: [
-        "Recharge power banks as directed and use compatible, undamaged cables. Stop using packs that are unusually hot, smell odd, swell, or look damaged. Charge away from bedding and exits.",
-        "Keep solar-panel cords clear of walking paths and doorways."
-      ] },
+      { type: "list", title: "Charging & power safety", items: ["Stop using packs that are unusually hot, smell odd, swell, or look damaged.", "Charge away from bedding and exits, with compatible, undamaged cables.", "Recharge power banks as directed.", "Keep solar-panel cords clear of walking paths and doorways."] },
       { type: "group", title: "Safety equipment, including fuel lamps with links held", compact: true, productIds: ["LP-19", "LP-20", "LP-21", "LP-17", "LP-18"] },
       { type: "xref", items: [["sos17", "Safety First"], ["sos15", "Budget Kits"], ["contacts", "Emergency Contacts"]] }
     ]
@@ -589,26 +597,12 @@
       { id: "s02g-3", text: "Printed emergency contacts, including the local water utility and 2-1-1" }
     ],
     blocks: [
-      { type: "list", title: "Start with three days of safe water", items: [
-        "Set aside at least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene. Build gradually toward two weeks.",
-        "Add extra for pets, hot weather, breastfeeding, infant formula if used, or illness.",
-        "Keep sealed water for outages without warning. Choose bottles or gallon jugs you can lift. Store them in a cool, dark place with exits clear. A full five-gallon container weighs about 42 pounds."
-      ] },
+      { type: "list", title: "Start with three days of safe water", items: ["Set aside at least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene.", "Start with three days and build toward two weeks.", "Choose bottles or gallon jugs you can lift. A full five-gallon container weighs about 42 pounds.", "Add extra for pets, hot weather, breastfeeding, infant formula if used, or illness.", "Store sealed water in a cool, dark place with exits clear."] },
       { type: "group", title: "Bottled water and gallon jugs", compact: true, productIds: ["WS-01", "WS-02"] },
-      { type: "list", title: "Bathtub water (when a storm is coming)", items: [
-        "Fill a clean, food-grade drinking-water bladder with safe cold tap water before the storm. A suitable tub and model can hold 50 gallons or more. Dispense with the spigot or hand pump.",
-        "Plain tub water can pick up soap, shampoo, or cleaning residue. Use it only for flushing when your sewer is working and local guidance allows it."
-      ] },
+      { type: "list", title: "Bathtub water (when a storm is coming)", items: ["Before the storm, fill a clean, food-grade drinking-water bladder with safe cold tap water. Some hold 50 gallons or more.", "Dispense with the spigot or hand pump.", "Plain tub water can pick up soap or cleaning residue. Use it only for flushing, when your sewer is working and local guidance allows it."] },
       { type: "productLink", productId: "WS-09", retailer: "Amazon", label: "Find bathtub drinking-water bladders on Amazon" },
-      { type: "list", title: "Water heater backup (if you have your own tank)", items: [
-        "An accessible household water heater tank that supplies your taps can provide backup water. A 40-gallon tank is one example. Use your heater’s manual for shutoff and draining instructions. Shut off power or gas as directed and let the water cool completely before opening the drain valve.",
-        "Discard the first draw if it contains sediment. Follow local drinking-water advisories before drinking."
-      ] },
-      { type: "list", title: "Treating questionable water", items: [
-        "If the concern is germs and boiling is unavailable, use drinking-water purification tablets as directed. Read the label for which germs they treat, how much water to treat, and how long to wait.",
-        "Plain, unscented household bleach can disinfect clear water. Use the CDC dosing chart for the right bleach concentration, dose, and wait time.",
-        "Tablets and bleach cannot remove soap, shampoo, heavy metals, or other chemicals. Use another source if floodwater or chemicals may be present. Call 2-1-1 for help locating local resources such as emergency water distribution. Text options vary by area."
-      ] },
+      { type: "list", title: "Water heater backup (if you have your own tank)", items: ["An accessible tank that supplies your taps can provide backup water, such as 40 gallons.", "Follow your heater’s manual. Shut off power or gas as directed and let the water cool completely before opening the drain valve.", "Follow local drinking-water advisories before drinking, and discard the first draw if it contains sediment."] },
+      { type: "list", title: "Treating questionable water", items: ["If germs are the concern and you can’t boil, use purification tablets. Follow the label for which germs they treat, how much water, and how long to wait.", "Plain, unscented household bleach can disinfect clear water. Use the CDC dosing chart for concentration, dose, and wait time.", "Tablets and bleach cannot remove soap, shampoo, heavy metals, or other chemicals. Use another source if floodwater or chemicals may be present.", "Call 2-1-1 for help finding emergency water distribution."] },
       { type: "productLink", productId: "WS-10", retailer: "Amazon", label: "Find drinking-water purification tablets on Amazon" },
       { type: "links", items: [{ label: "CDC water disinfection and bleach dosing chart", url: "https://www.cdc.gov/water-emergency/about/index.html" }, { label: "Find local 2-1-1 contact options", url: "https://www.211.org/about-us/your-local-211" }] }
     ]
@@ -643,7 +637,7 @@
       { id: "s03g-4", text: "Allergy or medical diet notes and printed emergency contacts, including 2-1-1" }
     ],
     blocks: [
-      { type: "warn", text: "Keep the fridge and freezer closed. A closed fridge stays cold for about 4 hours. Discard perishables that have been above 40°F for 2 hours or more. Never taste food to check if it’s safe." },
+      { type: "warn", text: "Keep the fridge and freezer closed; a closed fridge stays cold for about 4 hours. Discard perishables that have been above 40°F for 2 hours or more, and never taste food to check if it’s safe." },
       { type: "h", text: "How this guide is organized" },
       { type: "p", text: "Start with familiar foods that need no heat or refrigeration before opening. Choose single portions and easy-open packages." },
       { type: "list", items: [
@@ -696,12 +690,7 @@
         "Dinner — ready-to-eat seasoned beans, canned vegetables, and crackers.",
         "Snacks — nut butter packet, nutrition shake, or protein bar."
       ] },
-      { type: "list", title: "Outage food safety", items: [
-        "Keep doors closed. An unopened fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.",
-        "Discard refrigerated perishables after 4 hours without power unless they stayed at 40°F or below. Discard perishables exposed to temperatures above 40°F for 2 hours or more. Never taste food to test its safety.",
-        "Eat safe refrigerated items first. Choose single portions, discard leaking, bulging, or badly dented cans, and rotate stock by package dates.",
-        "Use charcoal grills and propane camp stoves outdoors. Keep gas ovens off for room heating."
-      ] },
+      { type: "list", title: "Outage food safety", items: ["Keep doors closed. An unopened fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.", "Discard refrigerated perishables after 4 hours without power unless they stayed at 40°F or below.", "Use charcoal grills and propane camp stoves outdoors. Keep gas ovens off for room heating.", "Discard perishables exposed to temperatures above 40°F for 2 hours or more. Never taste food to test its safety.", "Discard leaking, bulging, or badly dented cans, and rotate stock by package dates.", "Eat safe refrigerated items first, in single portions."] },
       { type: "links", items: [{ label: "Food safety during a power outage (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" }] },
       { type: "xref", items: [["sos17", "Safety First"], ["sos04", "Emergency Cooking"]] },
       { type: "group", title: "Cold-storage thermometer", compact: true, productIds: ["EF-19"] }
@@ -710,6 +699,7 @@
 
   add({
     id: "sos04",
+    placement: {"Safety equipment first": ["LP-19", "EC-MON", "LP-21", "LP-20", "EC-EXT"]},
     nav: "SOS-04 Cooking",
     menu: "Modules",
     title: "Emergency Cooking and Food Preparation",
@@ -740,7 +730,7 @@
       { id: "s04g-4", text: "Printed emergency contacts, including 911 and 2-1-1" }
     ],
     blocks: [
-      { type: "warn", text: "Keep grills, charcoal, and camp stoves outdoors, away from enclosed balconies, garages, and tents. Use only cooking equipment and fuel approved for the intended indoor use and permitted by housing rules. If a CO alarm sounds, get everyone outside and call 911." },
+      { type: "warn", text: "Keep grills, charcoal, and camp stoves outdoors, away from enclosed balconies, garages, and tents, and use only cooking equipment and fuel approved for the intended indoor use and permitted by housing rules. If a CO alarm sounds, get everyone outside and call 911." },
       { type: "p", text: "Carbon monoxide (CO) is a poisonous gas you can’t see, smell, or taste. It can build up indoors when fuel burns. A CO alarm does not make outdoor cooking equipment safe indoors." },
       { type: "p", text: "The CDC reports that accidental carbon monoxide poisoning from causes other than fires kills more than 400 people in the U.S. each year." },
       { type: "list", title: "What to eat first", items: [
@@ -753,21 +743,10 @@
       { type: "p", text: "Shopping links are held for Sterno gel, wick canned heat, stands, fondue sets, and liquid fuels until the exact setup and approved fuel are verified for residential use. Check housing rules and stay with any open flame." },
       { type: "h", text: "Portable stoves" },
       { type: "p", text: "Keep propane, butane, and alcohol camp stoves, Vesta cookers, and charcoal grills outdoors. Fuel-burning stove links are held pending exact-model safety verification." },
-      { type: "list", title: "Electric and no-cook alternatives", items: [
-        "Try canned proteins, beans, nut butter, crackers, or ready-to-eat pouches when cooking is unavailable.",
-        "If your housing allows it, an auto-shutoff electric kettle can run on a power station rated for that kettle’s wattage. Check what you already have, including a manual can opener or a percolator you can use with an approved heat source."
-      ] },
+      { type: "list", title: "Electric and no-cook alternatives", items: ["Try canned proteins, beans, nut butter, crackers, or ready-to-eat pouches.", "If your housing allows it, an auto-shutoff electric kettle can run on a power station rated for that kettle’s wattage.", "Check what you already have, such as a manual can opener or a percolator for an approved heat source."] },
       { type: "group", title: "Electric and no-cook supplies", compact: true, productIds: ["EC-KETTLE", "EC-PLATE", "EC-THERMOS", "EF-18"] },
-      { type: "list", title: "Make the most of hot water", items: [
-        "Fill a thermos with safe hot water before the outage, or use a permitted electric kettle if power is available.",
-        "Try instant coffee, tea, cocoa, powdered cider, oatmeal, grits, instant potatoes, bouillon, or cup soups.",
-        "Check the package. Some instant foods need to simmer. Use safe drinking water."
-      ] },
-      { type: "list", title: "Conserve water and protect food", items: [
-        "Disposable plates, cups, utensils, napkins, paper towels, pans, and heavy-duty bags can save wash water. Look for packs at Dollar Tree, Walmart, or Amazon.",
-        "Keep the fridge and freezer closed. A closed fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.",
-        "Use a cooler with ice and a thermometer to keep perishables at 40°F or below. Never taste food to test its safety."
-      ] },
+      { type: "list", title: "Make the most of hot water", items: ["Fill a thermos with safe hot water before the outage, or use a permitted electric kettle if power is available.", "Try instant drinks, oatmeal, grits, instant potatoes, bouillon, or cup soups.", "Check the package; some instant foods need to simmer. Use safe drinking water."] },
+      { type: "list", title: "Conserve water and protect food", items: ["Keep the fridge and freezer closed. A closed fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.", "Use a cooler with ice and a thermometer to keep perishables at 40°F or below. Never taste food to test its safety.", "Disposable plates, cups, utensils, pans, and heavy-duty bags save wash water."] },
       { type: "productLink", productId: "EF-19", retailer: "Amazon", label: "Find a refrigerator thermometer on Amazon" },
       { type: "group", title: "Cooler supplies", compact: true, productIds: ["EC-COOLER", "EC-ICE", "EF-19"] },
       { type: "xref", items: [["sos03", "Emergency Food and food safety"], ["sos05", "Warmth & Shelter"], ["sos17", "Read Safety First before purchasing or using fuel-burning equipment"]] }
@@ -776,10 +755,11 @@
 
   add({
     id: "sos05",
+    placement: {"Create one small warm room": ["WM-DRAFT"], "Winterize your sleeping space": ["WM-BLANKET", "WM-BAG", "WM-BED"], "Localized warmth & warming from within": ["WM-BOTTLE", "EC-THERMOS"], "Safe heat & carbon monoxide protection": ["WM-EHEAT"], "Alarms & knowing when to leave": ["WM-THERM"]},
     nav: "SOS-05 Warmth",
     menu: "Modules",
     title: "Warmth & Shelter",
-    lede: "Warm the body, not the whole unit. Practical, indoor-safe ways to hold in heat and know when to head somewhere warm. See Emergency Cooking for food preparation and Safety First for fire and carbon monoxide.",
+    lede: "Warm the body, not the whole unit. Practical, indoor-safe ways to hold in heat and know when to head somewhere warm.",
     purpose: "Keep everyone warm in one accessible room using layers, insulated bedding, and safe indoor habits—with a clear backup plan before indoor temperatures drop too low.",
     warmingCenterHelp: true,
     foldChecklist: true,
@@ -805,39 +785,22 @@
       { id: "s05g-4", text: "Printed emergency contacts, including your heated backup spot and 2-1-1" }
     ],
     blocks: [
-      { type: "warn", text: "Fire and carbon monoxide: Keep generators, grills, camp stoves, and outdoor heaters outside. Use battery lights and keep ovens off for heating. Keep fuel-burning equipment out of tents and turn it off before sleeping. If a CO alarm sounds, get outside and call 911." },
+      { type: "warn", text: "Fire and carbon monoxide: Keep generators, grills, camp stoves, and outdoor heaters outside, keep fuel-burning equipment out of tents and turn it off before sleeping, and never heat with an oven. If a CO alarm sounds, get outside and call 911." },
       { type: "warn", text: "Hypothermia: Babies, older adults, and people with some medical conditions are especially vulnerable. Call 911 for suspected hypothermia, including confusion, slurred speech, unusual drowsiness, or loss of coordination." },
       { type: "p", text: "Carbon monoxide (CO) is a poisonous gas you can’t see, smell, or taste. It can build up indoors when fuel burns." },
-      { type: "list", title: "Dress for warmth first", items: [
-        "Start with loose, dry thermal layers, socks, slippers, a hat, and gloves. Change damp or sweaty layers promptly.",
-        "Use hand and toe warmers according to their labels. Reduced sensation or poor circulation can make burns harder to notice. Keep packets off bare skin and avoid using them while asleep."
-      ] },
+      { type: "list", title: "Dress for warmth first", items: ["Layer loose, dry thermals, socks, slippers, a hat, and gloves.", "Change damp or sweaty layers promptly.", "Follow hand and toe warmer labels, keep packets off bare skin, and avoid using them while asleep. Reduced sensation or poor circulation can make burns harder to notice."] },
       { type: "group", title: "Clothing and warmers", compact: true, productIds: ["WM-BASE", "WM-SOCKS", "WM-HAT", "OW-GLOVE", "WM-HAND", "WM-TOE"] },
-      { type: "list", title: "Create one small warm room", items: [
-        "Pick a small room with few windows. Close off unused rooms and bring bedding, safe water, battery lights, medications, and a phone.",
-        "Block drafts with rolled towels or removable window film. Keep exits, vents, sprinklers, and detectors clear."
-      ] },
-      { type: "list", title: "Winterize your sleeping space", items: [
-        "Insulate below. Put dry wool, fleece, or a quilt under the fitted sheet. If you sleep on the floor, add an insulated pad under your bedding.",
-        "Layer above. Use quilts, blankets, or a sleeping bag. Keep reflective blankets clear of your face and away from heat sources.",
-        "Shelter around. A small, ventilated indoor tent can help retain body heat. Use a bed-height model made for your mattress only if it’s easy to exit. Keep tent vents open and heaters and flames outside."
-      ] },
-      { type: "list", title: "Localized warmth & warming from within", items: [
-        "Use a covered hot water bottle or air-activated hand warmers according to the package directions.",
-        "Warm tea, broth, cocoa, or a safely prepared meal can be comforting. Stay hydrated and skip alcohol as a way to warm up."
-      ] },
+      { type: "list", title: "Create one small warm room", items: ["Pick a small room with few windows and close off unused rooms.", "Bring bedding, safe water, battery lights, medications, and a phone.", "Block drafts with rolled towels or removable window film. Keep exits, vents, sprinklers, and detectors clear."] },
+      { type: "list", title: "Winterize your sleeping space", items: ["Below: dry wool, fleece, or a quilt under the fitted sheet, plus an insulated pad if you sleep on the floor.", "Above: quilts, blankets, or a sleeping bag. Keep reflective blankets clear of your face and away from heat sources.", "Around: a small indoor tent can help retain body heat. Keep vents open, heaters and flames outside, and the exit easy to use.", "Use a bed-height tent only if it is made for your mattress and easy to exit."] },
+      { type: "list", title: "Localized warmth & warming from within", items: ["Use a covered hot water bottle or air-activated hand warmers according to the package directions.", "Try warm tea, broth, cocoa, or a safely prepared meal.", "Stay hydrated and skip alcohol as a way to warm up."] },
       { type: "list", title: "Safe heat & carbon monoxide protection", items: [
         "Choose blankets, clothing, and battery lights for indoor warmth and lighting. Read Safety First before using fuel-burning equipment."
       ] },
-      { type: "list", title: "Alarms & knowing when to leave", items: [
-        "Keep smoke and CO alarms working with backup batteries. Check the room thermometer and arrange a heated place, a ride, a pet plan, and a check-in buddy before roads get icy.",
-        "Keep one printed contact list at home and one in your go bag. Include 911 for emergencies and 2-1-1 for help finding a warming center or local transportation. Text options vary by area.",
-        "Call 911 if you suspect hypothermia. Act on symptoms such as confusion, slurred speech, unusual sleepiness, or loss of coordination."
-      ] },
+      { type: "list", title: "Alarms & knowing when to leave", items: ["Keep smoke and CO alarms working with backup batteries, and check the room thermometer.", "Before roads get icy, arrange a heated place, a ride, a pet plan, and a check-in buddy.", "Keep printed contacts at home and in your go bag, including 2-1-1 for warming centers and local transportation."] },
       { type: "h", text: "Senior & mobility notes" },
-      { type: "p", text: "If getting up from the floor is difficult, use your own bed or recliner. Choose lightweight layers, easy zippers, reachable storage, and a large-display thermometer. Arrange a check-in and accessible ride early." },
+      { type: "list", items: ["If getting up from the floor is difficult, use your own bed or recliner.", "Choose lightweight layers, easy zippers, reachable storage, and a large-display thermometer.", "Arrange a check-in and accessible ride early."] },
       { type: "h", text: "Babies & Littles" },
-      { type: "p", text: "Babies lose heat quickly. Watch the room temperature and move to a heated place while travel is safe. For babies under one, use dry, fitted layers and an unweighted sleep sack in their own firm, flat, clear sleep space, separate from tents and loose blankets." },
+      { type: "list", items: ["Babies lose heat quickly. Watch the room temperature and move to a heated place while travel is safe.", "Under one: use dry, fitted layers and an unweighted sleep sack.", "Give babies their own firm, flat, clear sleep space, separate from tents and loose blankets."] },
       { type: "group", title: "Warm-room and bedding supplies", compact: true, productIds: ["WM-THERM", "WM-DRAFT", "WM-BAG", "WM-BLANKET", "WM-BED", "WM-BOTTLE", "WM-EHEAT", "EC-THERMOS"] },
       { type: "xref", items: [["babies", "Babies & Littles"], ["seniors", "Living Independently 55+"], ["sos06", "Weatherproofing"], ["sos04", "Emergency Cooking"], ["sos17", "Safety First"], ["contacts", "Emergency Contacts"]] }
     ]
@@ -871,27 +834,16 @@
       { id: "s06-7", text: "Help or a ride arranged if parking lots or walkways ice over" }
     ],
     blocks: [
-      { type: "warn", text: "Keep exits, escape windows, vents, combustion-air openings, radiators, sprinklers, and detectors clear. Secure rugs and cords. Ask for help reaching high windows." },
+      { type: "warn", text: "Keep exits, escape windows, vents, combustion-air openings, radiators, sprinklers, and detectors clear. Secure rugs and cords, and ask for help reaching high windows." },
       { type: "h", text: "Start with what you already own" },
-      { type: "p", text: "Warm the body, not the whole unit. Close curtains at night, use rugs on cold floors, and block drafts with rolled towels or spare blankets. Keep exits clear. Buy only what fixes a draft in the room you use." },
-      { type: "list", title: "Windows, doors, and floors", items: [
-        "Windows: Open curtains during sunny hours and close them after sundown. Use removable film or weatherstripping if permitted. Keep escape windows easy to open.",
-        "Doors: Use a fabric draft stopper or rolled towel at a drafty closed door. Keep your main exit unobstructed. Check building rules before adding weatherstripping.",
-        "Cold closets and walls: Close closet doors along exterior walls. Report persistent cold spots, leaks, heavy condensation, or mold. Keep salvaged packing foam and exposed combustible insulation off apartment walls.",
-        "Floors: Use secured rugs or mats at sitting and sleeping spots. Wear dry socks and nonslip slippers or shoes."
-      ] },
+      { type: "list", items: ["Close curtains at night and use rugs on cold floors.", "Block drafts with rolled towels or spare blankets, keeping exits clear.", "Buy only what fixes a draft in the room you use."] },
+      { type: "list", title: "Windows, doors, and floors", items: ["Windows: open curtains during sunny hours and close them after sundown. Keep escape windows easy to open.", "Doors: use a fabric draft stopper or rolled towel, and keep your main exit unobstructed.", "Walls: keep salvaged packing foam and exposed combustible insulation off apartment walls.", "Floors: use secured rugs or mats, dry socks, and nonslip slippers or shoes.", "Check building rules before adding window film or weatherstripping.", "Close closet doors along exterior walls, and report persistent cold spots, leaks, heavy condensation, or mold."] },
       { type: "h", text: "Temporary draft barriers" },
-      { type: "p", text: "Use a lightweight shower liner, plastic tablecloth, or fleece blanket on an existing rod or suitable removable hooks. Keep it clear of radiators, vents, sprinklers, detectors, and exits. Keep heavy blankets off overhead fixtures. Dollar Tree may carry liners, tablecloths, and clips." },
+      { type: "list", items: ["Hang a lightweight shower liner, plastic tablecloth, or fleece blanket on an existing rod or suitable removable hooks.", "Keep it clear of radiators, vents, sprinklers, detectors, and exits.", "Keep heavy blankets off overhead fixtures."] },
       { type: "group", title: "Multipurpose supplies", compact: true, productIds: ["WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "WP-ROD", "WP-CLIP", "WP-FILM", "WP-STRIP", "WM-DRAFT", "WP-SHOWER"] },
-      { type: "list", title: "Outdoor winter access", items: [
-        "Avoid unnecessary trips on ice. Wear slip-resistant boots and remove ice cleats before stepping onto smooth indoor floors.",
-        "Follow building notices and ice-melt directions. Choose a product suitable for areas where pets walk. Skip strenuous shoveling and keep away from moving vehicles and shared drive lanes. Report hazardous walkways to management."
-      ] },
+      { type: "list", title: "Outdoor winter access", items: ["Avoid unnecessary trips on ice. Wear slip-resistant boots, and remove ice cleats before stepping onto smooth indoor floors.", "Skip strenuous shoveling, and keep away from moving vehicles and shared drive lanes.", "Report hazardous walkways to management.", "Follow building notices and ice-melt directions, and choose a product suitable for areas where pets walk."] },
       { type: "group", title: "Ice and traction supplies", compact: true, productIds: ["OW-CLEAT", "OW-MELT", "OW-SAND", "OW-BOOT", "OW-GLOVE"] },
-      { type: "list", title: "Vehicle glass before the storm", items: [
-        "Use a fitted windshield cover or clean, lightweight waterproof tarp. If using a tarp, latch only the thin edges in the front doors and keep grommets off the paint. Skip it in high winds and remove it fully before driving.",
-        "Keep a scraper or brush handy and lock de-icer at home or in your pocket. Keep hot water off frozen glass. Leave while roads are safe or wait until they’re treated."
-      ] },
+      { type: "list", title: "Vehicle glass before the storm", items: ["Use a fitted windshield cover or clean, lightweight waterproof tarp. Skip it in high winds and remove it fully before driving.", "Keep hot water off frozen glass.", "Leave while roads are safe or wait until they’re treated.", "With a tarp, latch only the thin edges in the front doors and keep grommets off the paint.", "Keep a scraper or brush handy, and lock de-icer at home or in your pocket."] },
       { type: "group", title: "Windshield and de-icing supplies", compact: true, productIds: ["OW-COVER", "OW-TARP", "OW-DEICE", "OW-LOCK", "OW-SCRAPE"] },
       { type: "xref", items: [["sos05", "Warmth & Shelter"], ["sos17", "Safety First"], ["sos12", "Vehicle Preparedness"]] }
     ]
@@ -940,7 +892,7 @@
     ],
     blocks: [
       { type: "warn", text: "Follow evacuation orders immediately. Leave supplies behind if stopping to gather them would delay you." },
-      { type: "fold", title: "1. Ice Storms", intro: "Stay off icy roads and away from downed wires. Warm the body, not the whole unit. Use dry layers and leave for a heated location before the indoor cold becomes dangerous. Keep outdoor cooking gear and generators outdoors.", action: "Before and after", items: ["Before. Charge devices, stock safe water and no-cook food, and arrange a heated backup spot. Set out boots, gloves, and removable ice cleats.", "After. Watch for falling limbs and ice. Report downed lines from a safe distance. Check the refrigerator thermometer and use the outage food-safety chart."] },
+      { type: "fold", title: "1. Ice Storms", intro: "Stay off icy roads and away from downed wires. Use dry layers and leave for a heated location before the indoor cold becomes dangerous. Keep outdoor cooking gear and generators outdoors.", action: "Before and after", items: ["Before. Charge devices, stock safe water and no-cook food, and arrange a heated backup spot. Set out boots, gloves, and removable ice cleats.", "After. Watch for falling limbs and ice. Report downed lines from a safe distance. Check the refrigerator thermometer and use the outage food-safety chart."] },
       { type: "xref", items: [["sos01", "Lighting and Power"], ["sos02", "Water and Storage"], ["sos03", "Emergency Food"], ["sos05", "Warmth & Shelter"], ["sos06", "Winter Weatherproofing"], ["sos17", "Safety First"]] },
       { type: "group", title: "Ice traction supplies", compact: true, productIds: ["OW-CLEAT", "OW-BOOT", "OW-SAND"] },
       { type: "fold", title: "2. Snowstorms", intro: "Stay warm and dry and keep the exit usable. Arrange help if clearing snow would put you at risk.", action: "Before and after", items: ["Before. Refill prescriptions, gather three days of food and water, and make a plan for delayed rides or blocked exits.", "After. If paths are still icy or uncleared, use appropriate traction or ask for a ride or escort."] },
@@ -963,6 +915,7 @@
 
   add({
     id: "extreme-heat",
+    placement: {"Body Cooling & Hydration": ["SF-FAN", "VH-CTOWEL", "WS-01", "WS-02", "VH-ELEC"], "Food & Medicine During an Outage": ["EF-19", "HEAT-COOLER"], "Temperature Checks & Light": ["WM-THERM", "LP-01", "LP-07"]},
     routeAliases: ["extreme-heat-and-summer-outages"],
     nav: "Extreme Heat & Summer Outages",
     menu: "Modules",
@@ -970,11 +923,7 @@
     lede: "Simple Prepping. Own Pace. Safer Home. Stay cool and hydrated when the power goes out in your apartment, condo, dorm, or home.",
     purpose: "Cool the body, not the whole unit. Plan where to go if your home gets too hot.",
     lead: [
-      { type: "list", title: "How to Plan", items: [
-        "Cool your skin with a damp cloth or cool shower. Wear loose, lightweight clothes and sip water regularly. Follow your clinician’s advice if you limit fluids.",
-        "Close blinds or curtains on sun-facing windows early. Use no-cook meals to keep extra heat out of the kitchen.",
-        "Use a fan only below 90°F indoors. Move early to an air-conditioned library, community center, or other cool place. Call 2-1-1 to ask what’s open and about ride options."
-      ] },
+      { type: "list", title: "How to Plan", items: ["Cool your skin with a damp cloth or cool shower, and wear loose, lightweight clothes.", "Sip water regularly. Follow your clinician’s advice if you limit fluids.", "Use a fan only below 90°F indoors, and move early to an air-conditioned library, community center, or other cool place. Call 2-1-1 to ask what’s open and about rides.", "Close blinds or curtains on sun-facing windows early, and choose no-cook meals."] },
       { type: "links", items: [{ label: "Call 2-1-1 for local cooling options", url: "tel:211" }] }
     ],
     printable: {
@@ -1008,24 +957,11 @@
       { id: "heat-g5", text: "Charged power bank, labeled cable, and personal light" }
     ],
     blocks: [
-      { type: "warn", text: "Suspect heat stroke? Call 911 immediately for confusion, slurred speech, collapse, or very high body temperature in the heat. Move the person somewhere cooler and start cooling them with cool water or wet cloths while help is on the way. Stay with them and follow the dispatcher’s instructions." },
-      { type: "list", title: "Apartments, Condos & Dorms", items: [
-        "If an upper floor gets hot, head to a cooler lower floor if accessible, or go to an air-conditioned location.",
-        "Keep fire-rated doors closed and exit routes clear. Use battery lights and keep grills, camp stoves, and generators outdoors, away from doors, windows, and vents. Keep generators at least 20 feet from buildings and off balconies."
-      ] },
-      { type: "list", title: "Adults 55+ & Medication Safety", items: [
-        "Set up twice-daily check-ins during a heat advisory. Ask your clinician how much to drink if you take medicines that affect fluid balance or have a fluid restriction.",
-        "Ask your pharmacist how to store your specific medicines during an outage, including how to keep them cool without freezing them. Keep a backup location for powered medical equipment."
-      ] },
-      { type: "list", title: "Babies, Littles & Pets", items: [
-        "Dress babies in light layers. Choose shade and keep air moving around strollers and cribs. Keep blankets off stroller openings and out of infant sleep spaces.",
-        "Offer breast milk or correctly prepared formula more often as needed. For babies under six months, give plain water only if their pediatrician directs it.",
-        "Give pets access to shade and fresh water and avoid hot pavement. Take children and pets with you when leaving a parked car."
-      ] },
-      { type: "list", title: "Food & Medicine During an Outage", items: [
-        "Keep the refrigerator closed. Discard refrigerated perishables after four hours without power unless you can verify they stayed at 40°F or colder, or if they were above 40°F for more than two hours.",
-        "Use the storage limits for each prescription. Ask your pharmacist about medicines that got too warm."
-      ] },
+      { type: "warn", text: "Confusion, slurred speech, collapse, or very high body temperature in the heat can mean heat stroke: call 911 immediately. Move the person somewhere cooler, cool them with cool water or wet cloths while help is on the way, and stay with them, following the dispatcher’s instructions." },
+      { type: "list", title: "Apartments, Condos & Dorms", items: ["If an upper floor gets hot, move to a cooler lower floor if accessible, or an air-conditioned location.", "Keep grills, camp stoves, and generators outdoors, away from doors, windows, and vents. Keep generators at least 20 feet from buildings and off balconies.", "Use battery lights, and keep fire-rated doors closed and exit routes clear."] },
+      { type: "list", title: "Adults 55+ & Medication Safety", items: ["Set up twice-daily check-ins during a heat advisory.", "Ask your clinician how much to drink if you have a fluid restriction or take medicines that affect fluid balance.", "Ask your pharmacist how to store your medicines during an outage, and how to keep them cool without freezing them.", "Keep a backup location for powered medical equipment."] },
+      { type: "list", title: "Babies, Littles & Pets", items: ["Take children and pets with you when leaving a parked car.", "Dress babies in light layers, choose shade, and keep air moving around strollers and cribs. Keep blankets off stroller openings and out of infant sleep spaces.", "Offer breast milk or correctly prepared formula more often as needed. For babies under six months, give plain water only if their pediatrician directs it.", "Give pets shade and fresh water, and avoid hot pavement."] },
+      { type: "list", title: "Food & Medicine During an Outage", items: ["Keep the refrigerator closed. Discard refrigerated perishables after four hours without power unless you can verify they stayed at 40°F or colder.", "Discard perishables that were above 40°F for more than two hours.", "Use the storage limits for each prescription. Ask your pharmacist about medicines that got too warm."] },
       { type: "group", title: "Helpful Gear · Body Cooling & Hydration", compact: true, productIds: ["SF-FAN", "VH-CTOWEL", "WS-01", "WS-02", "VH-ELEC"] },
       { type: "group", title: "Helpful Gear · Temperature Checks, Light & Medication Cooling", compact: true, productIds: ["WM-THERM", "EF-19", "HEAT-COOLER", "LP-01", "LP-07"] },
       { type: "links", items: [
@@ -1076,28 +1012,17 @@
     blocks: [
       { type: "warn", text: "If the sewer fails or flushing is prohibited, stop flushing. If sewage backs up, stop using affected toilets or drains, avoid contact, notify building management, and follow local public-health instructions." },
       { type: "h", text: "Emergency toilet options" },
-      { type: "p", text: "Use a liner in an otherwise usable toilet, a bedside commode, or a stable bucket with a fitted seat. Keep liners out of the plumbing. Skip a lined toilet if sewage is backing up into it." },
+      { type: "list", items: ["Line an otherwise usable toilet, a bedside commode, or a stable bucket with a fitted seat.", "Keep liners out of the plumbing.", "Skip a lined toilet if sewage is backing up into it."] },
       { type: "group", title: "Toilet liners, commode, bucket, and seat", compact: true, productIds: ["SH-LINER", "SH-COMMODE", "SH-BUCKET", "SH-SEAT"] },
-      { type: "tip", text: "If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter. Both still need safe handling and disposal." },
-      { type: "list", title: "Waste containment and absorbents", items: [
-        "Use unscented cat litter or waste gel for moisture. Change liners before they get heavy.",
-        "Wear disposable gloves, tie bags closed without squeezing them, and double-bag if needed. Keep sealed bags in a dedicated covered container away from food, children, and pets.",
-        "Check local public-health or building instructions before putting bags out. Call 2-1-1 if you need help finding the right local office."
-      ] },
-      { type: "list", title: "Personal hygiene & handwashing", items: [
-        "Keep liquid soap, toilet paper, dental supplies, clean towels, deodorant, paper towels, and menstrual supplies together. Add diapers, wipes, diaper cream, disposal bags, and spare outfits if needed.",
-        "Wash with soap and safe water for at least 20 seconds after using the toilet or handling waste, and before eating. Rinse and dry with a clean towel.",
-        "Use hand sanitizer or hand wipes with at least 60% alcohol as a backup until you can wash. Wash visibly dirty or greasy hands with soap and water. Use surface wipes on surfaces and keep all wipes out of the toilet."
-      ] },
-      { type: "list", title: "Two-bottle handwashing station", items: [
-        "Label two bottles SOAP and RINSE. Mix safe water and a small drop of mild liquid soap in the first, and fill the second with plain safe water. Mix the soap fresh.",
-        "Wet hands, apply soap, scrub for 20 seconds, rinse, and dry. Use a spigot jug and basin if bottles don’t provide enough rinse water. Catch wastewater if drains are unusable and follow local disposal guidance."
-      ] },
+      { type: "tip", text: "If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter; both still need safe handling and disposal." },
+      { type: "list", title: "Waste containment and absorbents", items: ["Use unscented cat litter or waste gel for moisture, and change liners before they get heavy.", "Wear disposable gloves, tie bags closed without squeezing them, and double-bag if needed.", "Keep sealed bags in a dedicated covered container away from food, children, and pets.", "Check local public-health or building instructions before putting bags out. Call 2-1-1 to find the right local office."] },
+      { type: "list", title: "Personal hygiene & handwashing", items: ["Wash with soap and safe water for at least 20 seconds after using the toilet or handling waste, and before eating.", "Use hand sanitizer or hand wipes with at least 60% alcohol as a backup until you can wash. Wash visibly dirty or greasy hands with soap and water.", "Use surface wipes on surfaces, and keep all wipes out of the toilet.", "Keep soap, toilet paper, paper towels, clean towels, dental supplies, deodorant, and menstrual supplies together.", "Add diapers, wipes, diaper cream, disposal bags, and spare outfits if needed."] },
+      { type: "list", title: "Two-bottle handwashing station", items: ["Label two bottles SOAP and RINSE. Mix safe water and a small drop of mild liquid soap in the first, and fill the second with plain safe water.", "Wet hands, apply soap, scrub for 20 seconds, rinse, and dry with a clean towel.", "Mix the soap fresh.", "Use a spigot jug and basin if you need more rinse water.", "Catch wastewater if drains are unusable, and follow local disposal guidance."] },
       { type: "group", title: "Handwashing bottles", compact: true, productIds: ["SH-SPRAY"] },
       { type: "h", text: "Senior & mobility care" },
-      { type: "p", text: "Keep a headlamp or motion light within reach of the bed. Clear the path to the bathroom or commode and arrange caregiver help if needed." },
+      { type: "list", items: ["Keep a headlamp or motion light within reach of the bed.", "Clear the path to the bathroom or commode.", "Arrange caregiver help if needed."] },
       { type: "h", text: "Cleaning and disinfection" },
-      { type: "p", text: "Use household cleaners separately and keep them away from food and drinking water. Never mix bleach with ammonia or other cleaners. Follow public-health guidance if sewage backs up." },
+      { type: "list", items: ["Never mix bleach with ammonia or other cleaners.", "Use household cleaners separately, away from food and drinking water.", "Follow public-health guidance if sewage backs up."] },
       { type: "links", items: [{ label: "Emergency hygiene guidance (CDC)", url: "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html" }] },
       { type: "xref", items: [["seniors", "Living Independently 55+"], ["contacts", "Emergency Contacts"]] }
     ]
@@ -1105,6 +1030,7 @@
 
   add({
     id: "seniors",
+    placement: {"Mobility & fall prevention": ["LP-11", "SN-SHOE", "SN-TIP"], "Hands, food & bathroom access": ["EF-18", "SN-JAR", "SN-REACH", "SH-COMMODE", "SN-RAISE", "SN-FRAME"], "Check-ins & building evacuation": ["SN-ALERT", "CM-ALARM"], "Staying warm at home in winter": ["WM-THERM"], "Outdoor winter & shared walkways": ["OW-CLEAT"]},
     nav: "Living Independently 55+",
     menu: "Who it's for",
     title: "Living Independently 55+",
@@ -1140,41 +1066,18 @@
       { id: "s09g-5", text: "Walking aid, personal alarm or whistle, and essential medical gear" }
     ],
     blocks: [
-      { type: "warn", text: "Hypothermia happens when your body loses heat faster than it can make it. Watch for new confusion, slurred speech, unusual drowsiness, or loss of coordination. Call 911 if you suspect it." },
-      { type: "warn", text: "Carbon monoxide is a poisonous gas you can’t see, smell, or taste. Keep grills and generators outdoors. If a CO alarm sounds, get outside and call 911." },
-      { type: "list", title: "Mobility & fall prevention", items: [
-        "Keep glasses, hearing aids, a flashlight, and your usual cane, walker, or rollator beside the bed. Check tips, brakes, and wheels ahead of time.",
-        "Place battery motion lights along the route to the bathroom and exit. Secure loose rugs or cords and wear nonslip footwear.",
-        "Use a familiar, properly fitted walking aid. If getting up from the floor is difficult, layer up in your bed or recliner.",
-        "For a power chair or scooter, confirm manufacturer-approved backup charging and a manual way to get around."
-      ] },
-      { type: "list", title: "Hands, food & bathroom access", items: [
-        "Test cans, jars, and packaging ahead of time. Keep an ergonomic manual opener handy. Choose smaller bottles or gallon jugs you can lift easily. Five gallons of water weighs about 42 pounds.",
-        "Keep daily supplies between waist and shoulder height. Ask for help moving heavy items.",
-        "Use properly mounted grab bars and keep a bedside commode, liners, or hygiene supplies within reach if bathroom access is limited."
-      ] },
+      { type: "warn", text: "Call 911 for suspected hypothermia, including new confusion, slurred speech, unusual drowsiness, or loss of coordination. Act as soon as you notice symptoms." },
+      { type: "warn", text: "Carbon monoxide is a poisonous gas you can’t see, smell, or taste, so keep grills and generators outdoors. If a CO alarm sounds, get outside and call 911." },
+      { type: "list", title: "Mobility & fall prevention", items: ["Keep glasses, hearing aids, a flashlight, and your usual cane, walker, or rollator beside the bed.", "Light the route to the bathroom and exit with battery motion lights, secure loose rugs or cords, and wear nonslip footwear.", "If getting up from the floor is difficult, layer up in your bed or recliner.", "Use a familiar, properly fitted walking aid, and check tips, brakes, and wheels ahead of time.", "For a power chair or scooter, confirm manufacturer-approved backup charging and a manual way to get around."] },
+      { type: "list", title: "Hands, food & bathroom access", items: ["Test cans, jars, and packaging ahead of time, and keep an ergonomic manual opener handy.", "Choose smaller bottles or gallon jugs you can lift easily. Five gallons of water weighs about 42 pounds.", "If bathroom access is limited, keep a bedside commode, liners, or hygiene supplies within reach.", "Keep daily supplies between waist and shoulder height.", "Use properly mounted grab bars, and ask for help moving heavy items."] },
       { type: "xref", items: [["sos08", "Sanitation and Hygiene"]] },
       { type: "h", text: "Medications & powered equipment" },
-      { type: "p", text: "Keep a current medication list, a refill plan, spare glasses, and extra hearing-aid batteries. For CPAP, oxygen, or other powered medical gear, confirm supplier-approved backup power, battery runtime, and an alternate powered location. Keep oxygen away from flames and ignition sources. Follow your prescribed treatment plan." },
-      { type: "list", title: "Check-ins & building evacuation", items: [
-        "Keep a charged phone, power bank, whistle, and medical alert device handy. Confirm with your provider that the alert works during an outage. Agree on a daily check-in and what your buddy should do if you don’t answer.",
-        "Ask building management about accessible evacuation routes. Plan a route you can use if elevators are out, and make a plan for your walking aid, medications, pets, and essential gear. Call 911 if you need immediate help."
-      ] },
-      { type: "list", title: "Paper contacts that work offline", items: [
-        "Keep a large-print contact sheet in an obvious place at home, a copy in your go bag, and a wallet card. Include family, neighbors, caregivers, doctors, pharmacy, equipment suppliers, building management, accessible transit, and your vet. Add 911 for emergencies and 2-1-1 for local assistance.",
-        "Save contacts on your phone and keep a screenshot or PDF on the device. Test it in airplane mode with Wi-Fi off, then reconnect. The app’s Contacts and Medical Information entries stay on this device."
-      ] },
+      { type: "list", items: ["Keep a current medication list, a refill plan, spare glasses, and extra hearing-aid batteries.", "For CPAP, oxygen, or other powered medical gear, confirm supplier-approved backup power, battery runtime, and an alternate powered location.", "Keep oxygen away from flames and ignition sources.", "Follow your prescribed treatment plan."] },
+      { type: "list", title: "Check-ins & building evacuation", items: ["Agree on a daily check-in and what your buddy should do if you don’t answer.", "Keep a charged phone, power bank, whistle, and medical alert device handy. Confirm with your provider that the alert works during an outage.", "Plan a route for when elevators are out, with your walking aid, medications, pets, and essential gear. Call 911 if you need immediate help.", "Ask building management about accessible evacuation routes."] },
+      { type: "list", title: "Paper contacts that work offline", items: ["Keep a large-print contact sheet at home, a copy in your go bag, and a wallet card.", "Include family, neighbors, caregivers, doctors, pharmacy, equipment suppliers, building management, accessible transit, your vet, 911, and 2-1-1.", "Save an offline copy on your phone, and test it in airplane mode with Wi-Fi off.", "The app’s Contacts and Medical Information entries stay on this device."] },
       { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"]] },
-      { type: "list", title: "Staying warm at home in winter", items: [
-        "Warm the body, not the whole unit. Use thermal layers and warm blankets. Choose battery lights and keep gas ovens and unvented heaters out of your heating plan.",
-        "Watch the room temperature. Aim for 68–70°F. Even 60–65°F indoors can put older adults at risk for hypothermia.",
-        "If the heat fails and the room is getting colder, arrange an accessible ride to a heated place while roads are safe. Call 2-1-1 for help finding local warming centers or transportation. Text options vary by area.",
-        "Call 911 for suspected hypothermia, including new confusion, slurred speech, unusual drowsiness, or loss of coordination. Act as soon as you notice symptoms."
-      ] },
-      { type: "list", title: "Outdoor winter & shared walkways", items: [
-        "Wear slip-resistant boots outdoors. Take ice cleats off before stepping onto smooth indoor floors.",
-        "Skip strenuous shoveling, report icy steps or walkways to building management, and ask someone to walk with you across an uncleared parking lot."
-      ] },
+      { type: "list", title: "Staying warm at home in winter", items: ["Use thermal layers, warm blankets, and battery lights, and keep gas ovens and unvented heaters out of your heating plan.", "Aim for 68–70°F. Even 60–65°F indoors can put older adults at risk for hypothermia.", "If the room is getting colder, arrange an accessible ride to a heated place while roads are safe. Call 2-1-1 for local warming centers or transportation."] },
+      { type: "list", title: "Outdoor winter & shared walkways", items: ["Wear slip-resistant boots outdoors, and take ice cleats off before stepping onto smooth indoor floors.", "Skip strenuous shoveling, and report icy steps or walkways to building management.", "Ask someone to walk with you across an uncleared parking lot."] },
       { type: "xref", items: [["sos06", "Weatherproofing"], ["sos12", "Vehicle Preparedness"]] },
       { type: "group", title: "Mobility and outage supplies", productIds: ["SN-TIP", "SN-REACH", "SN-SHOE", "LP-11", "EF-18", "SN-JAR", "SH-COMMODE", "SN-RAISE", "SN-FRAME", "CM-ALARM", "SN-ALERT", "OW-CLEAT", "WM-THERM"] },
       { type: "links", items: [{ label: "Indoor temperatures and older adults (NIH)", url: "https://wellnessatnih.ors.od.nih.gov/news/Pages/Hypothermia-Staying-Safe-in-Cold-Weather.aspx" }, { label: "Recognizing hypothermia (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html" }] }
@@ -1212,34 +1115,30 @@
     ],
     blocks: [
       { type: "warn", text: "Call 911 immediately for trouble breathing, chest pain, stroke symptoms, severe bleeding, or suspected hypothermia or heat stroke. Seek help right away during an outage." },
-      { type: "list", title: "Basic first aid", items: [
-        "Gather supplies you already use, such as bandages, sterile gauze, medical tape, gloves, saline wound wash, and scissors.",
-        "Babies & littles: Keep a thermometer, each child’s current medicines, a properly marked dosing syringe, and written allergy and dosing instructions together at home and in the go bag."
-      ] },
+      { type: "list", title: "Basic first aid", items: ["Gather bandages, sterile gauze, medical tape, gloves, saline wound wash, and scissors.", "Babies & littles: keep a thermometer, current medicines, a properly marked dosing syringe, and written allergy and dosing instructions at home and in the go bag."] },
       { type: "group", title: "Basic first aid kit", compact: true, productIds: ["MD-KIT"] },
       { type: "h", text: "Everyday medications" },
-      { type: "p", text: "Keep a current prescription and dose list. Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits. Rotate stock by expiration date, keep original labels, and follow the prescribed doses." },
+      { type: "list", items: ["Keep a current prescription and dose list.", "Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits.", "Follow the prescribed doses, keep original labels, and rotate stock by expiration date."] },
       { type: "group", title: "Medication organizer", compact: true, productIds: ["MD-PILL"] },
       { type: "h", text: "Over-the-counter medicines" },
-      { type: "p", text: "Keep familiar pain relievers, allergy medicines, digestive aids, or oral rehydration packets if appropriate for you. Ask a pharmacist about interactions, allergies, and duplicate ingredients. Follow package directions." },
+      { type: "list", items: ["Keep familiar pain relievers, allergy medicines, digestive aids, or oral rehydration packets if appropriate for you.", "Ask a pharmacist about interactions, allergies, and duplicate ingredients.", "Follow package directions."] },
       { type: "h", text: "Refrigerated medications" },
-      { type: "p", text: "Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range. CDC advises discarding medicines that require refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it only until a replacement is available and contact a pharmacist right away." },
+      { type: "list", items: ["Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range.", "CDC advises discarding medicines that require refrigeration after a day or more without power unless the label says otherwise.", "If a life depends on the medicine, use it only until a replacement is available and contact a pharmacist right away."] },
       { type: "links", items: [{ label: "Refrigerated medicines during an outage (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/refrigerated-drugs.html" }] },
       { type: "h", text: "Monitoring devices" },
-      { type: "p", text: "Keep matching spare batteries for the thermometers, blood pressure cuffs, glucose meters, or pulse oximeters you use. Store test strips according to package directions, away from temperature extremes." },
+      { type: "list", items: ["Keep matching spare batteries for the thermometers, blood pressure cuffs, glucose meters, or pulse oximeters you use.", "Store test strips according to package directions, away from temperature extremes."] },
       { type: "h", text: "Essential powered equipment" },
-      { type: "p", text: "Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier. Keep spare glasses and hearing-aid batteries near your bed." },
-      { type: "p", text: "Oxygen safety: Make a backup oxygen plan with your supplier. Keep oxygen away from flames and heat, use approved power connections, and move to a powered location before backup power runs out." },
+      { type: "list", items: ["Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier.", "Oxygen: make a backup plan with your supplier, keep it away from flames and heat, and use approved power connections.", "Move to a powered location before backup power runs out.", "Keep spare glasses and hearing-aid batteries near your bed."] },
       { type: "h", text: "Written medical information" },
-      { type: "p", text: "Keep a large-print paper copy at home, a wallet card, and a protected offline copy on your phone. Test the copy in airplane mode with Wi-Fi off. Include medications, doses, allergies, conditions, clinician-directed device settings, doctors, pharmacy, insurance, and emergency contacts. Share only with people you trust. The app’s Medical Information and Emergency Contacts entries stay on this device." },
+      { type: "list", items: ["Keep a large-print paper copy at home, a wallet card, and a protected offline copy on your phone.", "Include medications, doses, allergies, conditions, clinician-directed device settings, doctors, pharmacy, insurance, and emergency contacts.", "Share only with people you trust.", "Test the phone copy in airplane mode with Wi-Fi off.", "The app’s Medical Information and Emergency Contacts entries stay on this device."] },
       { type: "xref", items: [["medical", "Medical Information Form"], ["contacts", "Emergency Contacts"]] },
       { type: "h", text: "Assistance & when to call 911" },
-      { type: "p", text: "Choose a backup pharmacy, accessible ride, caregiver or check-in buddy, and a heated or cooled place to go. Call 2-1-1 for help finding local shelters or rides. Text options vary by area. For immediate medical emergencies, call 911." },
+      { type: "list", items: ["For immediate medical emergencies, call 911.", "Choose a backup pharmacy, accessible ride, caregiver or check-in buddy, and a heated or cooled place to go.", "Call 2-1-1 for help finding local shelters or rides."] },
       { type: "links", items: [{ label: "Find local 2-1-1 contact options", url: "https://www.211.org/about-us/your-local-211" }] },
       { type: "h", text: "Topical supplies" },
       { type: "p", text: "Keep familiar antiseptic wipes, topical products, and barrier ointment in a sealed bag. Follow labels and check expiration dates once a year." },
       { type: "h", text: "Vision and eye care" },
-      { type: "p", text: "Keep spare glasses in a hard case near the bed and in the go bag if possible. Use glasses when clean handwashing is limited. Keep fresh contact-lens solution handy if you wear contacts." },
+      { type: "list", items: ["Keep spare glasses in a hard case near the bed and in the go bag if possible.", "Use glasses when clean handwashing is limited.", "Keep fresh contact-lens solution handy if you wear contacts."] },
       { type: "h", text: "Dental and denture care" },
       { type: "p", text: "Pack a toothbrush, toothpaste, floss, and any denture adhesive, cleanser, and lidded soaking cup you use. Use safe water for rinsing when tap water is disrupted." },
       { type: "xref", items: [["sos08", "Sanitation and Hygiene"], ["athomecare", "At-Home Care"]] }
@@ -1276,20 +1175,14 @@
     blocks: [
       { type: "warn", text: "If a smoke or carbon monoxide alarm sounds, get everyone outside to fresh air and call 911 from outside. Leave belongings behind and stay out until responders say it’s safe." },
       { type: "h", text: "Emergency information & weather alerts" },
-      { type: "p", text: "Turn on Wireless Emergency Alerts on your phone and test a battery or hand-crank radio at home. Charge a rechargeable radio before a storm. Basic AM/FM radios provide local updates, and a NOAA weather radio with an alert feature can sound a warning automatically." },
+      { type: "list", items: ["Turn on Wireless Emergency Alerts on your phone.", "Test a battery or hand-crank radio at home, and charge a rechargeable radio before a storm.", "A NOAA weather radio with an alert feature can sound a warning automatically. Basic AM/FM radios provide local updates."] },
       { type: "group", title: "Weather and local news radios", compact: true, productIds: ["CM-NOAA", "CM-AMFM"] },
-      { type: "list", title: "Phone & offline access", items: [
-        "For routine check-ins, try texting when voice lines are congested. Switch to low-power mode early.",
-        "Download local maps and keep contact screenshots or PDFs on the phone. Test them in airplane mode with Wi-Fi off, then reconnect. Small solar panels built into power banks can charge slowly."
-      ] },
+      { type: "list", title: "Phone & offline access", items: ["For routine check-ins, try texting when voice lines are congested.", "Switch to low-power mode early.", "Save offline maps and contact screenshots or PDFs, and test them in airplane mode with Wi-Fi off.", "Small solar panels built into power banks can charge slowly."] },
       { type: "xref", items: [["sos01", "Lighting and Power"], ["sos12", "Vehicle Preparedness"]] },
-      { type: "list", title: "Contact information on paper", items: [
-        "Keep a large-print contact sheet at home and a copy in your go bag or wallet. Include family, neighbors, medical contacts, management, maintenance, utilities, local non-emergency police and fire, 911, and 2-1-1.",
-        "The app’s Emergency Contacts and Medical Information entries stay on this device. Only display lock-screen details you’re comfortable letting someone else see."
-      ] },
+      { type: "list", title: "Contact information on paper", items: ["Keep a large-print contact sheet at home and a copy in your go bag or wallet.", "Include family, neighbors, medical contacts, management, maintenance, utilities, local non-emergency police and fire, 911, and 2-1-1.", "Only display lock-screen details you’re comfortable letting someone else see.", "The app’s Emergency Contacts and Medical Information entries stay on this device."] },
       { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"]] },
       { type: "h", text: "Signaling & medical alerts" },
-      { type: "p", text: "Keep a whistle or personal alarm by your bed and in your go bag. A whistle can signal people nearby. If you use a medical alert device, keep it charged and ask the provider what happens during a power or cellular outage." },
+      { type: "list", items: ["Keep a whistle or personal alarm by your bed and in your go bag.", "Keep a medical alert device charged, and ask the provider what happens during a power or cellular outage."] },
       { type: "list", title: "Home security during an outage", items: [
         "Use lease-approved hardware. Keep doors easy to open from the inside and keep escape windows clear.",
         "Confirm unexpected utility or repair visits through property management or a trusted number before opening the door."
@@ -1305,6 +1198,7 @@
 
   add({
     id: "sos12",
+    placement: {"Roadside safety": ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"]},
     nav: "Vehicle · SOS-12",
     menu: "Who it's for",
     title: "Vehicle Preparedness",
@@ -1333,38 +1227,24 @@
       { id: "s12w-3", text: "Fuel tank at least half full during winter weather" }
     ],
     blocks: [
-      { type: "warn", text: "If stranded, get out of traffic if you can do so safely, turn on hazard lights, and share your exact location. Call 911 for immediate danger or medical emergencies. Keep the engine off if the exhaust is blocked or you’re in an enclosed space." },
+      { type: "warn", text: "If stranded, get out of traffic if you can do so safely, turn on hazard lights, and share your exact location; call 911 for immediate danger or medical emergencies. Keep the engine off if the exhaust is blocked or you’re in an enclosed space." },
       { type: "h", text: "Why keep supplies in the car year-round?" },
       { type: "p", text: "In January 2022, a winter storm and crashes stranded hundreds of drivers overnight on I-95 near Fredericksburg, Virginia. Some waited 20 hours or more. Ice, flooding, or downed lines can turn a short errand into an overnight wait." },
-      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: ["VH-VEST", "VH-TRI", "VH-FLARE", "VH-LED"] },
+      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"] },
       { type: "group", title: "Vehicle essentials", compact: true, productIds: ["VH-CABLE", "VH-JUMP", "VH-INFL", "VH-GAUGE"] },
       { type: "group", title: "Lighting and communication", compact: true, productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
-      { type: "list", title: "Winter warmth in the vehicle", items: [
-        "Warm the body, not the whole vehicle. Insulate underneath and on top with a coat, blanket, or sleeping bag. Keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.",
-        "Check and clear snow or ice from the tailpipe only when it’s safe to step out. If you can’t confirm the exhaust is clear, keep the engine off. Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.",
-        "Keep a windshield cover or clean lightweight tarp and scraper handy. Keep lock de-icer at home or in your coat pocket."
-      ] },
-      { type: "list", title: "Summer heat & vehicle safety", items: [
-        "A parked car can become dangerous even with windows cracked. Take children, older adults, and pets with you. Seek air conditioning if stranded. Call 911 for immediate danger or signs of heat stroke, or 2-1-1 for help finding a cooling center.",
-        "Carry temperature-sensitive medications with you. Follow the label or ask your pharmacist how to transport them."
-      ] },
+      { type: "list", title: "Winter warmth in the vehicle", items: ["Insulate underneath and on top with a coat, blanket, or sleeping bag, and keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.", "Clear snow or ice from the tailpipe only when it’s safe to step out. If you can’t confirm the exhaust is clear, keep the engine off.", "Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.", "Keep a windshield cover or clean lightweight tarp and scraper handy, and lock de-icer at home or in your coat pocket."] },
+      { type: "list", title: "Summer heat & vehicle safety", items: ["Take children, older adults, and pets with you. A parked car can become dangerous even with windows cracked.", "Seek air conditioning if stranded. Call 911 for immediate danger or signs of heat stroke, or 2-1-1 for a cooling center.", "Carry temperature-sensitive medications with you. Follow the label or ask your pharmacist how to transport them."] },
       { type: "list", title: "Food, hydration & personal basics", items: [
         "Pack sealed water and shelf-stable snacks, and rotate them seasonally. Check packages after extreme heat or freezing.",
         "Keep a first aid kit, tissues, wipes, sanitizer, spare glasses, cash, and printed emergency contacts in the car."
       ] },
-      { type: "list", title: "Traveling with Babies & Littles", items: [
-        "Use a properly installed, age-appropriate car seat for each child. Bring extra water, snacks, feeding supplies and ready-to-feed formula if used, diapers, wipes, and a full change of clothes.",
-        "Pack a favorite comfort item (for babies, awake time only) or small screen-free game if helpful. Leave while roads are safe, or postpone travel."
-      ] },
+      { type: "list", title: "Traveling with Babies & Littles", items: ["Use a properly installed, age-appropriate car seat for each child.", "Bring extra water, snacks, feeding supplies, ready-to-feed formula if used, diapers, wipes, and a full change of clothes.", "Leave while roads are safe, or postpone travel.", "Pack a favorite comfort item (for babies, awake time only) or a small screen-free game."] },
       { type: "fold", title: "Seasonal clothing bag (checklist only)", items: [
         "Winter: Thermals, warm trousers, long-sleeved shirt, fleece, insulated coat, waterproof outer layer, warm hat, gloves, scarf, warm socks, underwear, and waterproof boots.",
         "Summer: Breathable shirt, lightweight pants or shorts, underwear, socks, walking shoes, sun hat, rain jacket or poncho, cooling towel, and sunglasses."
       ] },
-      { type: "list", title: "Before you drive — and if you get stranded", items: [
-        "Check the forecast and road conditions. Postpone unsafe trips. Keep your tank at least half full in winter, charge your phone, download offline maps, and tell someone your route and arrival time.",
-        "Pull as far off the road as you safely can, use hazard lights, and call roadside assistance or 911 if there’s immediate danger. Share your exact location. Stay buckled inside if that’s the safest place, and follow responders’ directions.",
-        "Keep easy-to-eat snacks and water within reach while you wait."
-      ] },
+      { type: "list", title: "Before you drive — and if you get stranded", items: ["If stranded, pull as far off the road as you safely can and use hazard lights. Call roadside assistance, or 911 for immediate danger, and share your exact location.", "Stay buckled inside if that’s the safest place, and follow responders’ directions.", "Before you go, check the forecast and road conditions, and postpone unsafe trips.", "Charge your phone, download offline maps, and tell someone your route and arrival time.", "Keep your tank at least half full in winter, with snacks and water within reach."] },
       { type: "links", items: [
         { label: "Virginia 511 road conditions", url: "https://511.vdot.virginia.gov/" },
         { label: "Winter storm safety (National Weather Service)", url: "https://www.weather.gov/safety/winter-during" },
@@ -1408,11 +1288,7 @@
     ],
     blocks: [
       { type: "warn", text: "Take pets with you when you evacuate if you can do so safely. Keep them away from open flames and heaters, and keep them out of parked vehicles in extreme heat or cold." },
-      { type: "list", title: "How to Plan", items: [
-        "Start with spare bowls, leashes, towels, and familiar food. Build toward two weeks of supplies at your own pace.",
-        "Set aside extra drinking water for pets beyond the household supply. Ask your vet how much each animal needs.",
-        "Buy smaller packages you can lift and store them on low shelves. Test the carrier’s loaded weight on level ground and plan for stairs if elevators stop."
-      ] },
+      { type: "list", title: "How to Plan", items: ["Start with spare bowls, leashes, towels, and familiar food, and build toward two weeks of supplies.", "Set aside extra drinking water for pets. Ask your vet how much each animal needs.", "Test the carrier’s loaded weight on level ground, and plan for stairs if elevators stop.", "Buy smaller packages you can lift, and store them on low shelves."] },
       { type: "h", text: "Key Care & Safety Rules" },
       { type: "list", title: "Warmth & Cooling", items: [
         "Use dry towels, blankets, or familiar bedding for warmth. Keep carrier vents clear and choose a cool place in hot weather."
@@ -1469,22 +1345,14 @@
       { id: "s14-14", text: "14. Travel-size sanitizer, bathing wipes, toothbrush, and tissues", productId: "SH-SANI" }
     ],
     blocks: [
-      { type: "warn", text: "Leave promptly if officials order an evacuation or a smoke or carbon monoxide alarm sounds. If you can’t exit safely, call 911 and give your location. Leave belongings behind during an urgent evacuation." },
-      { type: "list", title: "How to Build Your Bag", items: [
-        "Start with a backpack, duffel, or rolling bag and sturdy clothes you already own.",
-        "Build a few dollars at a time. Sample estimates: whistle $2, reflective blanket $3, waterproof pouch $3, and water and snacks $5.",
-        "Pack it. Lift it. Walk with it. Choose a weight you can manage on your route and assign a helper for anyone who needs one."
-      ] },
+      { type: "warn", text: "Leave promptly if officials order an evacuation or a smoke or carbon monoxide alarm sounds, and leave belongings behind if it is urgent. If you can’t exit safely, call 911 and give your location." },
+      { type: "list", title: "How to Build Your Bag", items: ["Start with a backpack, duffel, or rolling bag and sturdy clothes you already own.", "Pack it, lift it, and walk with it. Choose a weight you can manage on your route.", "Assign a helper for anyone who needs one.", "Build a few dollars at a time. Sample estimates: whistle $2, reflective blanket $3, waterproof pouch $3, and water and snacks $5."] },
       { type: "h", text: "Tailoring Your Bag" },
       { type: "list", title: "Personal & Mobility Needs", items: [
         "Add seasonal layers, closed-toe shoes, glasses or contact supplies, hearing-aid batteries, denture supplies, or incontinence items as needed.",
         "If time and safety allow, take your phone, wallet, keys, medications, mobility aids, and pets."
       ] },
-      { type: "list", title: "Babies & Littles", items: [
-        "Pack water, shelf-stable baby food, ready-to-feed formula if used, feeding supplies, diapers, wipes, medications, and a change of clothes.",
-        "Bring a favorite comfort item for awake time or a small book, game, or coloring supplies if helpful.",
-        "Keep printed contacts, allergy and care instructions, and a recent photo of each child. Bring a carrier if used and a properly fitted car seat."
-      ] },
+      { type: "list", title: "Babies & Littles", items: ["Pack water, shelf-stable baby food, ready-to-feed formula if used, feeding supplies, diapers, wipes, medications, and a change of clothes.", "Keep printed contacts, allergy and care instructions, and a recent photo of each child.", "Bring a properly fitted car seat, and a carrier if used.", "Bring a favorite comfort item for awake time, or a small book, game, or coloring supplies."] },
       { type: "h", text: "Gear That Matches the 14-Item List" },
       { type: "group", title: "Documents, Power & Light", compact: true, productIds: ["PT-POUCH", "LP-01", "LP-04", "LP-07", "LP-08"] },
       { type: "group", title: "Water, Food & Warmth", compact: true, productIds: ["WS-02", "EF-10", "WM-MYLAR"] },
@@ -1500,7 +1368,7 @@
     nav: "Budget Kits · SOS-15",
     menu: "Start",
     title: "Budget Kits",
-    lede: "Choose a spending target. Prices are estimates. Budget separately for food and any additional water your household needs.",
+    lede: "Prices are estimates. Budget separately for food and any additional water your household needs.",
     checklist: [
       { id: "s15-0", text: "I looked at what I already own before using a tier" },
       { id: "s15-25", text: "I am using the $25 tier as a first purchase target" },
@@ -1549,38 +1417,24 @@
   });
 
   const studentBlocks = [
-    { type: "warn", text: "Check Residence Life rules before buying gear. To prevent fire and carbon monoxide poisoning, keep candles, Sterno, camp stoves, and fuel heaters out of dorm rooms and indoor tents. Use battery lights and housing-approved appliances." },
-    { type: "list", title: "Water & no-cook food", items: [
-      "Set aside one gallon of safe water per person per day for three days. Use gallon jugs or fill a drinking-water container before a predicted outage. Store it under the bed if it fits and the exit stays clear.",
-      "Pack a reusable bottle, electrolyte packets, canned meals with pull-tabs or a manual opener, protein bars, cereal, shelf-stable milk, and familiar snacks.",
-      "If your dorm allows an auto-shutoff electric kettle, fill a thermos before the power goes out. Know where campus posts emergency dining and warming-hub locations."
-    ] },
-    { type: "list", title: "Warmth & dorm safety", items: [
-      "Warm the body, not the whole room. Wear thermals, warm socks, a sweatshirt, and a hat. Layer blankets on the bed or use a sleeping bag. Hand and toe warmers or a hot water bottle filled before the outage can add warmth.",
-      "If housing allows a draft barrier or a small indoor tent, keep sprinklers, smoke detectors, air vents, and exits clear. Keep heavy blankets off overhead fixtures and keep heat sources out of tents.",
-      "Check the room thermometer. Head to a campus warming hub or your off-campus backup while travel is safe if the room gets too cold."
-    ] },
-    { type: "list", title: "Hygiene & dorm sanitation", items: [
-      "Pack body wipes, hand wipes, sanitizer with at least 60% alcohol, surface wipes, waterless shampoo, deodorant, menstrual supplies, and dental basics. Use surface wipes on surfaces. Wash visibly dirty hands with safe water and soap for 20 seconds.",
-      "If campus housing approves and restrooms are unavailable, keep a lidded bucket, snap-on toilet seat, heavy-duty leak-resistant bags, unscented absorbent litter, gloves, and toilet paper. Store supplies in the bucket and follow campus waste instructions."
-    ] },
-    { type: "list", title: "Tools & smart storage", items: [
-      "Check campus blade rules before packing a multi-tool. Use paracord, duct tape, spring clamps, or removable hooks for permitted draft barriers. Follow weight ratings and keep heavy items off overhead fixtures.",
-      "Keep a bedside flashlight within reach and a First Response Bin under the bed or on a reachable shelf. Keep your packed go bag near the door and the path clear."
-    ] },
+    { type: "warn", text: "Check Residence Life rules before buying gear, and use battery lights and housing-approved appliances. To prevent fire and carbon monoxide poisoning, keep candles, Sterno, camp stoves, and fuel heaters out of dorm rooms and indoor tents." },
+    { type: "list", title: "Water & no-cook food", items: ["Set aside one gallon of safe water per person per day for three days.", "Store gallon jugs under the bed if the exit stays clear, or fill a drinking-water container before a predicted outage.", "Pack a reusable bottle, electrolyte packets, easy-open or canned meals with a manual opener, protein bars, cereal, shelf-stable milk, and familiar snacks.", "If your dorm allows an auto-shutoff electric kettle, fill a thermos before the power goes out.", "Know where campus posts emergency dining and warming-hub locations."] },
+    { type: "list", title: "Warmth & dorm safety", items: ["Wear thermals, warm socks, a sweatshirt, and a hat, and layer blankets or use a sleeping bag.", "Keep sprinklers, smoke detectors, air vents, and exits clear. Keep heat sources out of tents and heavy blankets off overhead fixtures.", "If the room gets too cold, head to a campus warming hub or your off-campus backup while travel is safe.", "Use a draft barrier or small indoor tent only if housing allows it.", "Hand and toe warmers, or a hot water bottle filled before the outage, can add warmth."] },
+    { type: "list", title: "Hygiene & dorm sanitation", items: ["Pack body wipes, hand wipes, sanitizer with at least 60% alcohol, surface wipes, waterless shampoo, deodorant, menstrual supplies, and dental basics.", "Wash visibly dirty hands with safe water and soap for 20 seconds. Use surface wipes on surfaces.", "If campus housing approves and restrooms are unavailable, use a lidded bucket with a snap-on seat, leak-resistant bags, unscented litter, gloves, and toilet paper.", "Follow campus waste instructions."] },
+    { type: "list", title: "Tools & smart storage", items: ["Keep a flashlight within reach of the bed, and your packed go bag near the door with the path clear.", "Keep a First Response Bin under the bed or on a reachable shelf.", "Check campus blade rules before packing a multi-tool.", "Use paracord, duct tape, spring clamps, or removable hooks for permitted draft barriers. Follow weight ratings and keep heavy items off overhead fixtures."] },
     { type: "h", text: "Keep a printed contact list" },
-    { type: "p", text: "If your phone battery dies or cell service drops, keep a paper copy handy. Store one in your dorm and a second in your go bag or wallet. Include family, neighbors, campus security, Residence Life or building management, doctors and pharmacy, 911, and 2-1-1." },
+    { type: "list", items: ["Keep one paper copy in your dorm and a second in your go bag or wallet.", "Include family, neighbors, campus security, Residence Life or building management, doctors, pharmacy, 911, and 2-1-1."] },
     { type: "xref", items: [["firstbin", "First Response Bin"], ["contacts", "Emergency Contacts"], ["help", "Emergency Help & Resources"]] },
-    { type: "tip", text: "Be prepared. Be responsible. Be campus compliant." },
     { type: "group", title: "Dorm supplies and shopping links", productIds: ["WS-01", "WS-02", "WS-08", "WS-10", "VH-ELEC", "EF-03", "EF-10", "EF-08", "EF-18", "EC-KETTLE", "EC-THERMOS", "LP-15", "WM-BAG", "WM-BLANKET", "WM-BASE", "WM-SOCKS", "WM-HAT", "WM-HAND", "WM-TOE", "WM-BOTTLE", "SH-BWIPE", "SH-HWIPE", "SH-SANI", "SH-SWIPE", "SH-DRYSH", "SH-MENST", "SH-SPRAY", "SH-BUCKET", "SH-SEAT", "SH-BAG", "SH-LITTER", "SH-GLOVE", "LP-01", "LP-04", "LP-02", "LP-07", "MD-KIT", "CM-ALARM", "CM-WHISTLE", "WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "VH-TOOL", "OW-CLEAT", "OW-GLOVE"] }
   ];
 
   add({
     id: "students",
+    placement: {"Water & no-cook food": ["WS-01", "EF-03", "EF-10", "WS-02", "WS-08", "WS-10", "VH-ELEC", "EF-08", "EF-18", "EC-KETTLE", "EC-THERMOS"], "Warmth & dorm safety": ["WM-BLANKET", "WM-BASE", "WM-SOCKS", "WM-BAG", "WM-HAT", "WM-HAND", "WM-TOE", "WM-BOTTLE", "OW-GLOVE", "OW-CLEAT"], "Hygiene & dorm sanitation": ["SH-BWIPE", "SH-HWIPE", "SH-SANI", "SH-SWIPE", "SH-DRYSH", "SH-MENST", "SH-SPRAY", "SH-BUCKET", "SH-SEAT", "SH-BAG", "SH-LITTER", "SH-GLOVE"], "Tools & smart storage": ["LP-01", "MD-KIT", "VH-TOOL", "LP-02", "LP-04", "LP-15", "WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "CM-WHISTLE", "CM-ALARM"], "Keep a printed contact list": ["LP-07"]},
     nav: "Dorms",
     menu: "Who it's for",
     title: "Students and Dorm Rooms",
-    lede: "Small space. Small budget. Smart preparation. Practical outage prep built around residence-hall rules, under-bed storage, and campus resources.",
+    lede: "Practical outage prep built around residence-hall rules, under-bed storage, and campus resources.",
     purpose: "A realistic, dorm-compliant plan to stay warm, hydrated, and connected during a multi-day campus outage—whether sheltering in your room or heading to a campus warming hub.",
     printable: {
       title: "Students and Dorm Rooms | Printable checklist",
@@ -1675,7 +1529,7 @@
       { id: "s17g-4", text: "Essential medications, ID, and keys in a ready pouch near your exit" }
     ],
     blocks: [
-      { type: "warn", text: "CO alarm or suspected poisoning: Dizziness, nausea, or confusion can be warning signs when CO exposure is possible. Get everyone outside to fresh air immediately and call 911. Wait for responders to say it’s safe to go back inside." },
+      { type: "warn", text: "If a CO alarm sounds, or you notice dizziness, nausea, or confusion when CO exposure is possible, get everyone outside to fresh air immediately and call 911. Wait for responders to say it’s safe to go back inside." },
       { type: "warn", text: "Fire: Leave immediately, close doors behind you if safe, call 911 from outside, and stay out. Leave supplies behind." },
       { type: "list", title: "Our Safer Defaults", items: [
         "Start with no-cook food, battery LED lights, and housing-approved electric gear.",
@@ -1724,10 +1578,11 @@
 
   add({
     id: "apartments",
+    placement: {"Light, alarms, and a phone charge": ["LP-01", "LP-02", "LP-03", "LP-07", "LP-08", "LP-19", "LP-20", "EC-EXT"]},
     nav: "Apartments & Condos",
     menu: "Who it's for",
     title: "Apartments and Condos",
-    lede: "Smaller homes. Shared buildings. Renter-friendly steps. Practical outage prep built around storage you can reach, rules you did not write, and exits you share.",
+    lede: "Practical outage prep built around storage you can reach, rules you did not write, and exits you share.",
     purpose: "A realistic starting point for multi-day outages when you don’t have a garage, a yard, or control over the sidewalks and the boiler.",
     printable: {
       title: "Apartments and Condos | Printable checklist",
@@ -1754,22 +1609,20 @@
       { id: "aptg-5", text: "Printed emergency contacts, including management, a trusted neighbor, 911, and 2-1-1" }
     ],
     blocks: [
-      { type: "warn", text: "To protect you and your neighbors from carbon monoxide and fire, skip generators (even on balconies or in garages) and keep grills, charcoal, and camp stoves outdoors. This guide excludes fuel heaters altogether. See Safety First." },
-      { type: "p", text: "Most preparedness advice assumes a house, a generator, and outdoor cooking. This page covers what fits an apartment or condo: storage you can reach, rules you did not write, and exits you share." },
+      { type: "warn", text: "To protect you and your neighbors from carbon monoxide and fire, skip generators (even on balconies or in garages) and keep grills, charcoal, and camp stoves outdoors. This guide excludes fuel heaters altogether." },
       { type: "group", title: "Light, alarms, and a phone charge", compact: true, productIds: ["LP-01", "LP-02", "LP-03", "LP-07", "LP-08", "LP-19", "LP-20", "EC-EXT"] },
       { type: "h", text: "Water you can lift" },
-      { type: "p", text: "Store one gallon of safe water per person per day for three days. Use small bottles or gallon jugs you can lift. Five gallons weighs about 42 pounds. Keep jugs low and within reach." },
+      { type: "list", items: ["Store one gallon of safe water per person per day for three days.", "Use small bottles or gallon jugs you can lift. Five gallons weighs about 42 pounds.", "Keep jugs low and within reach."] },
       { type: "h", text: "No-cook food" },
-      { type: "p", text: "Stock familiar ready-to-eat food, such as canned proteins, beans, crackers, cereal, shelf-stable milk, and dried fruit. Keep a manual can opener and disposable utensils handy." },
+      { type: "list", items: ["Stock familiar canned proteins, beans, crackers, cereal, shelf-stable milk, and dried fruit.", "Keep a manual can opener and disposable utensils handy."] },
       { type: "h", text: "Warmth without combustion" },
-      { type: "p", text: "Warm the body, not the whole unit. Use one small room with few windows, close the door, and block drafts with towels or removable window film. Keep vents and exits clear. Layer thermal clothes and blankets. Keep a pop-up tent ventilated and keep heaters and flames outside it. Check the room temperature and head to a warm backup spot or call 2-1-1 before roads ice over." },
+      { type: "list", items: ["Use one small room with few windows, and block drafts with towels or removable window film. Keep vents and exits clear.", "Layer thermal clothes and blankets. Keep a pop-up tent ventilated, with heaters and flames outside it.", "Check the room temperature, and head to a warm backup spot or call 2-1-1 before roads ice over."] },
       { type: "h", text: "Sanitation" },
-      { type: "p", text: "If toilets can’t be used, keep a lidded five-gallon bucket, leak-resistant liners, unscented absorbent litter, and toilet paper together. Set aside body wipes, hand sanitizer with at least 60% alcohol, and menstrual and hygiene supplies." },
+      { type: "list", items: ["If toilets can’t be used, keep a lidded five-gallon bucket, leak-resistant liners, unscented absorbent litter, and toilet paper together.", "Set aside body wipes, hand sanitizer with at least 60% alcohol, and menstrual and hygiene supplies."] },
       { type: "h", text: "Winter access on the property" },
-      { type: "p", text: "Wear slip-resistant boots outdoors. Slip-on cleats and a flip-up cane ice tip can help on ice. Remove cleats and flip up the cane tip before indoor floors. Report icy stairs, walkways, or parking lots to property management and walk your stairwell exits before an outage." },
+      { type: "list", items: ["Wear slip-resistant boots outdoors. Slip-on cleats and a flip-up cane ice tip can help on ice.", "Remove cleats and flip up the cane tip before indoor floors.", "Report icy stairs, walkways, or parking lots, and walk your stairwell exits before an outage.", "Keep a First Response Bin by the bed and a go bag near the door you use."] },
       { type: "productLink", productId: "OW-CLEAT", retailer: "Amazon", label: "Find slip-on ice cleats on Amazon" },
       { type: "links", items: [{ label: "Find flip-up cane ice tips on Amazon", url: "https://www.amazon.com/s?k=flip-up+cane+ice+tip" }] },
-      { type: "p", text: "Keep a First Response Bin by the bed and a go bag near the door you use." },
       { type: "xref", items: [["firstbin", "First Response Bin"], ["sos01", "Lighting and Power"], ["sos02", "Water and Storage"], ["sos03", "Emergency Food"], ["sos05", "Warmth & Shelter"], ["sos08", "Sanitation and Hygiene"], ["sos14", "Go Bags"], ["sos17", "Safety First"]] }
     ]
   });
@@ -1804,22 +1657,13 @@
       { id: "famg-5", text: "Small flashlight or headlamp and an emergency whistle", productId: "CM-WHISTLE" }
     ],
     blocks: [
-      { type: "list", title: "How to Plan", items: [
-        "Scale water, ready-to-eat food, medications, warm layers, and go-bag supplies to the number of people.",
-        "Share tools such as a manual can opener, weather radio, room thermometer, and sanitation setup. Follow Safety First for alarm placement and fire extinguisher guidance.",
-        "Start with blankets, flashlights, and pantry staples you already have. Add missing items as your budget allows."
-      ] },
+      { type: "list", title: "How to Plan", items: ["Scale water, ready-to-eat food, medications, warm layers, and go-bag supplies to the number of people.", "Share tools such as a manual can opener, weather radio, room thermometer, and sanitation setup.", "Start with blankets, flashlights, and pantry staples you already have."] },
       { type: "h", text: "Household Tips" },
       { type: "list", title: "Living Solo", items: [
         "Keep printed contacts, a whistle, and a headlamp within reach of your bed or mobility aid.",
         "Arrange a daily or emergency check-in with an out-of-area friend, neighbor, or relative."
       ] },
-      { type: "list", title: "Families, Roommates, and Multi-Gen Homes", items: [
-        "Plan at least one gallon of safe water per person per day. Use three simple meals and snacks per person per day as a starting point. Choose familiar foods that fit each person’s dietary needs.",
-        "Give everyone a battery light and dry layers. Warm the body, not the whole unit.",
-        "Keep each go bag light enough for its carrier. Name a helper for babies, littles, and anyone who needs mobility or carrying help.",
-        "Set aside extra water for pets."
-      ] },
+      { type: "list", title: "Families, Roommates, and Multi-Gen Homes", items: ["Plan at least one gallon of safe water per person per day, plus extra for pets.", "Start with three simple meals and snacks per person per day, using foods that fit each person’s dietary needs.", "Give everyone a battery light and dry layers.", "Keep each go bag light enough for its carrier. Name a helper for babies, littles, and anyone who needs mobility or carrying help."] },
       { type: "h", text: "Supplies to Scale" },
       { type: "group", title: "Water & No-Cook Food (Multiply Per Person)", compact: true, productIds: ["WS-01", "WS-02", "EF-01", "EF-02", "EF-03", "EF-05"] },
       { type: "group", title: "Warmth, Light & Power", compact: true, productIds: ["WM-MYLAR", "WM-BLANKET", "LP-01", "LP-07"] },
@@ -1843,11 +1687,11 @@
     ],
     blocks: [
       { type: "h", text: "Water storage basics" },
-      { type: "p", text: "Use clean food-grade containers. Fill them with treated tap water while the supply is safe. Label the date in large print. Store them cool and dark, away from fuel and chemicals. Replace home-filled water every six months. See Water and Storage for details." },
+      { type: "list", items: ["Fill clean food-grade containers with treated tap water while the supply is safe.", "Label the date in large print, and replace home-filled water every six months.", "Store them cool and dark, away from fuel and chemicals."] },
       { type: "h", text: "Manual can opener" },
-      { type: "p", text: "Place the opener on the rim. Turn the handle steadily. Wash it after you practice. If the grip does not work for your hands, find a different opener before an outage, not during one. See SOS-03 and SOS-04." },
+      { type: "list", items: ["Place the opener on the rim and turn the handle steadily.", "Wash it after you practice.", "If the grip does not work for your hands, find a different opener before an outage."] },
       { type: "h", text: "A warmer room" },
-      { type: "p", text: "Close unused rooms. Cover drafts without blocking exits or vents. Bring people and pets into the smallest practical room you can leave quickly. Layer clothing and use blankets you already own. Do not use a fuel heater, an oven, or a candle. See SOS-05 and SOS-17." },
+      { type: "list", items: ["Do not use a fuel heater, an oven, or a candle.", "Close unused rooms, and cover drafts without blocking exits or vents.", "Gather people and pets in the smallest practical room you can leave quickly, with layers and blankets."] },
       { type: "tip", text: "Practice one skill this week. Familiarity lowers the stress later." }
     ]
   });
@@ -2120,15 +1964,15 @@
       { type: "fold", title: "Pantry essentials and accessories", items: ["Manual can opener", "digital food thermometer", "refrigerator/freezer thermometer", "insulated thermos", "food storage bags"] },
       { type: "fold", title: "Babies and children", items: ["Safe drinking water and familiar, age-appropriate foods you can serve without cooking", "Ready-to-feed formula if your baby uses formula. Never add water to it or dilute formula.", "The cup or spoon your child likes, and clean feeding supplies", "Check every food for allergies"] },
       { type: "h", text: "Shopping and safety reminders" },
-      { type: "p", text: "Shop Dollar Tree, Walmart, Aldi, local grocery stores or warehouse clubs; compare unit prices. Choose familiar foods, easy-open packages and single servings. Prioritize no-cook meals; reserve safe water for preparation. Follow cooking and storage labels, rotate supplies and discard unsafe perishables. See Water and Storage for water and Emergency Cooking for safe food preparation." },
+      { type: "list", items: ["Shop Dollar Tree, Walmart, Aldi, local grocery stores or warehouse clubs, and compare unit prices.", "Choose familiar, mostly no-cook foods in easy-open, single-serving packages.", "Follow cooking and storage labels, rotate supplies and discard unsafe perishables.", "Reserve safe water for preparation."] },
       { type: "xref", items: [["babies", "Babies & Littles"], ["sos02", "Water and Storage"], ["sos04", "Emergency Cooking"], ["sos17", "Safety First"], ["sos03", "Emergency Food supply cards"]] },
       { type: "h", text: "A simple 7- or 14-day plan" },
       { type: "p", text: "Example for one adult: plan three meals and snacks per day. This is a shopping framework, not a prescribed diet. Adjust portions for energy, medical and dietary needs." },
       { type: "table", head: ["Food group", "7 days", "14 days"], rows: [["Breakfast portions", "7", "14"], ["Lunch portions", "7", "14"], ["Dinner portions", "7", "14"], ["Fruit/vegetable sides", "14", "28"], ["Snack portions", "14", "28"]] },
       { type: "p", text: "Example no-cook day. Breakfast: shelf-stable milk, cereal and fruit cup. Lunch: tuna pouch, crackers and applesauce. Dinner: ready-to-eat beans, canned vegetables and crackers. Snacks: nut butter, nutrition shake or bars. Adjust amounts to meet individual needs." },
       { type: "h", text: "Accessibility and food safety" },
-      { type: "p", text: "Use easy-open single servings, familiar textures and foods appropriate for allergies or medical diets. Store food within easy reach. Rotate stock and follow package dates and storage instructions. Discard cans that are bulging, leaking, deeply dented or heavily rusted." },
-      { type: "warn", text: "During a power outage, keep the refrigerator and freezer doors closed. An unopened refrigerator keeps food cold for about 4 hours; a full freezer holds its temperature for about 48 hours, a half-full freezer about 24 hours. Keep appliance thermometers in both: the refrigerator should be at 40°F or below and the freezer at 0°F or below. If the power is out longer than 4 hours, move perishables to a cooler with ice. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more (1 hour if it is above 90°F). Frozen food that still has ice crystals or is at 40°F or below can be refrozen or cooked. Never taste food to decide whether it is safe; you cannot rely on appearance or odor. When in doubt, throw it out." },
+      { type: "list", items: ["Keep appliance thermometers in both: the refrigerator at 40°F or below and the freezer at 0°F or below.", "Frozen food that still has ice crystals or is at 40°F or below can be refrozen or cooked. When in doubt, throw it out.", "Discard cans that are bulging, leaking, deeply dented or heavily rusted.", "If the power is out longer than 4 hours, move perishables to a cooler with ice.", "Choose familiar textures and foods appropriate for allergies or medical diets, and store them within easy reach."] },
+      { type: "warn", text: "During a power outage, keep the refrigerator and freezer closed: an unopened refrigerator keeps food cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more (1 hour if it is above 90°F), and never judge safety by taste, appearance or odor." },
       { type: "links", items: [{ label: "Food safety during a power outage (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" }, { label: "Keeping food safe after a disaster or emergency (CDC)", url: "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html" }, { label: "Food and water safety during power outages (FDA)", url: "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods" }] },
       { type: "print", label: "Print the pantry list" }
     ]
@@ -2170,33 +2014,19 @@
       { id: "care-g6", text: "Mobility aids, device chargers or batteries, and supplies for service animals or pets" }
     ],
     blocks: [
-      { type: "warn", text: "For an immediate medical emergency, call 911. Keep generators and camp stoves outdoors, and use battery lights. If a carbon monoxide alarm sounds, get outside and call 911." },
+      { type: "warn", text: "Keep generators and camp stoves outdoors, and use battery lights. Call 911 for an immediate medical emergency; if a carbon monoxide alarm sounds, get outside and call 911." },
       { type: "h", text: "Set up backup caregivers & check-ins" },
-      { type: "p", text: "An outage can interrupt medications, powered equipment, and visits from the usual caregiver. Make a plan with the person you support and keep it where helpers can find it." },
+      { type: "p", text: "Make a plan with the person you support and keep it where helpers can find it." },
       { type: "list", items: [
         "Line up two backup caregivers. Give a trusted backup a spare key and building access instructions.",
         "Print the daily routine, including medication times, meals, mobility help, personal care, and preferences.",
         "Arrange daily check-ins by phone, text, or visit. Agree on who will check in person if nobody can reach the home."
       ] },
-      { type: "list", title: "Keep printed contacts & medical details offline", items: [
-        "Keep one paper contact list at home and another in your go bag or wallet. Include doctors, pharmacy, home health agency, equipment supplier, insurance, family, neighbors, building management, accessible transit, 911, and 2-1-1.",
-        "Keep an updated list of medications, doses, allergies, conditions, and device model and serial numbers. Consider a medical alert ID. The app’s Medical Information and Emergency Contacts entries stay on this device."
-      ] },
+      { type: "list", title: "Keep printed contacts & medical details offline", items: ["Keep one paper contact list at home and another in your go bag or wallet.", "Include doctors, pharmacy, home health agency, equipment supplier, insurance, family, neighbors, building management, accessible transit, 911, and 2-1-1.", "Keep an updated list of medications, doses, allergies, conditions, and device model and serial numbers.", "Consider a medical alert ID.", "The app’s Medical Information and Emergency Contacts entries stay on this device."] },
       { type: "xref", items: [["medical", "Medical Information Form"], ["contacts", "Emergency Contacts"]] },
-      { type: "list", title: "Manage medications & daily supplies", items: [
-        "Ask your doctor or pharmacist about keeping several extra days of prescriptions. Follow the clinician’s advice on any treatment changes.",
-        "Keep a cooler, ice packs, and a thermometer ready for refrigerated medicines. Ask a pharmacist how to store and replace each medicine. CDC advises discarding medicines that need refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it until a replacement is available and replace it as soon as possible.",
-        "Keep several days of wound-care, personal-care, and hygiene supplies. Set aside spare glasses, hearing-aid batteries, easy-to-eat food, and drinking water for both people."
-      ] },
-      { type: "list", title: "Plan ahead for powered equipment & safe warmth", items: [
-        "Ask the doctor and equipment supplier about battery runtime, approved backup power, and an alternate powered location for oxygen, CPAP, powered beds, lifts, or wheelchairs. Plan for backup oxygen, extra chair batteries, or a manual wheelchair as appropriate. Identify two facilities for dialysis or other regular treatments.",
-        "Tell the electric utility about power-dependent medical equipment. Ask about its outage programs and whether local emergency management offers a voluntary medical or disability registry.",
-        "Warm the body, not the whole room. Use blankets, dry layers, and a room thermometer. Keep carbon monoxide alarms working with fresh backup batteries. Keep candles and indoor fuel heat out of the plan, including gas ovens and camp stoves."
-      ] },
-      { type: "list", title: "Plan accessible transport & building exits", items: [
-        "Arrange an accessible ride and a heated or cooled place to stay before travel becomes unsafe. Call 2-1-1 for help finding warming centers or rides. Text options vary by area.",
-        "Ask building management about accessible evacuation routes. Plan for elevator outages and follow firefighters’ directions during a fire. Bring mobility aids, medications, equipment, and supplies for service animals or pets."
-      ] },
+      { type: "list", title: "Manage medications & daily supplies", items: ["Ask your doctor or pharmacist about keeping several extra days of prescriptions. Follow the clinician’s advice on any treatment changes.", "Keep a cooler, ice packs, and a thermometer ready for refrigerated medicines. Ask a pharmacist how to store and replace each one.", "CDC advises discarding medicines that need refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it until a replacement is available and replace it as soon as possible.", "Keep several days of wound-care, personal-care, and hygiene supplies.", "Set aside spare glasses, hearing-aid batteries, easy-to-eat food, and drinking water for both people."] },
+      { type: "list", title: "Plan ahead for powered equipment & safe warmth", items: ["Ask the doctor and equipment supplier about battery runtime, approved backup power, and an alternate powered location for oxygen, CPAP, powered beds, lifts, or wheelchairs.", "Plan for backup oxygen, extra chair batteries, or a manual wheelchair as appropriate. Identify two facilities for dialysis or other regular treatments.", "Keep candles and indoor fuel heat out of the plan, including gas ovens and camp stoves. Keep carbon monoxide alarms working with fresh backup batteries.", "Tell the electric utility about power-dependent medical equipment. Ask about its outage programs, and ask local emergency management about a voluntary medical or disability registry.", "Use blankets, dry layers, and a room thermometer."] },
+      { type: "list", title: "Plan accessible transport & building exits", items: ["Arrange an accessible ride and a heated or cooled place to stay before travel becomes unsafe. Call 2-1-1 for warming centers or rides.", "Ask building management about accessible evacuation routes. Plan for elevator outages and follow firefighters’ directions during a fire.", "Bring mobility aids, medications, equipment, and supplies for service animals or pets."] },
       { type: "xref", items: [["seniors", "Living Independently 55+"], ["sos10", "Medical and First Aid"], ["sos17", "Safety First"], ["help", "Emergency Help & Resources"]] },
       { type: "links", items: [
         { label: "Caregiver preparedness (Ready.gov)", url: "https://www.ready.gov/caregivers" },
@@ -2212,7 +2042,16 @@
     nav: "Babies & Littles",
     menu: "Who it's for",
     title: "Babies & Littles",
-    lede: "Practical ways to keep infants and children warm, fed, and protected when the heat goes out in small spaces.",
+    lede: "Keep babies and little ones warm, fed and sleeping safely during an outage.",
+    // Standing directive (28 Dec 2026): representative page for the editorial standards. References are in one
+    // collapsed Trusted Resources section; products sit beside the topic they serve.
+    trusted: { title: "Trusted Resources for Parents", sub: "Verified guidance from trusted health and child safety organizations." },
+    placement: {
+      "Feeding & formula": ["EF-19", "EF-18"],
+      "Staying warm": ["WM-THERM", "LP-02", "LP-01"],
+      "Medications & first aid": ["MD-KIT", "MD-THERM"],
+      "Evacuation essentials": ["LP-07"]
+    },
     warmingCenterHelp: true,
     purpose: "Practical, indoor-safe steps to keep babies and little ones warm, fed, and sleeping safely during a multi-day outage—at home or on the go.",
     printable: {
@@ -2242,34 +2081,45 @@
       { id: "bk-t5", text: "Phone, charger, light, baby carrier (if used), and appropriate car seat for each child" }
     ],
     blocks: [
-      { type: "warn", text: "Hypothermia happens when the body loses heat too fast. Watch for cold, bright red skin and low energy in babies, or shivering, confusion, or clumsiness in children. Call 911 if you suspect it." },
-      { type: "warn", text: "Carbon monoxide is an invisible, poisonous gas. Never use candles (fire risk) or warm an apartment with gas ovens, camp stoves, grills, or generators. If a CO alarm sounds, get kids outside and call 911." },
-      { type: "list", title: "First, build one small warm zone", items: [
-        "Warm the body, not the whole unit. Choose a small room with few windows. Close the door and block drafts with blankets or rolled towels, keeping vents and exits clear. Use battery lights.",
-        "A ventilated pop-up tent with sleeping bags and blankets can help older children and adults hold body heat. Keep flames and heaters outside it. Babies under one need their own firm, flat sleep surface outside the tent, with a fitted sheet and no loose bedding. Place them on their back for every sleep, with no pillows, blankets, bumpers, stuffed animals, or toys in the sleep space."
+      { type: "warn", text: "Hypothermia signs: cold, bright red skin and low energy in babies; shivering, confusion or clumsiness in children. Call 911 if you suspect it." },
+      { type: "warn", text: "Carbon monoxide is invisible and poisonous: never use candles or warm your home with gas ovens, camp stoves, grills or generators. If a CO alarm sounds, get kids outside and call 911." },
+      { type: "list", title: "Feeding & formula", items: [
+        "For babies who use formula, ready-to-feed is the safest option during an outage. Never add water to it.",
+        "Keep the fridge closed. An unopened fridge stays cold for about four hours; discard perishable food after four hours unless it stayed at 40°F or below.",
+        "Set aside safe water and familiar no-cook foods that fit your child’s allergies, plus a favorite cup or spoon.",
+        "If you pump, keep a manual pump or charged battery backup and clean feeding supplies.",
+        "Follow CDC’s separate storage guidance for breast milk and formula."
       ] },
-      { type: "list", title: "Monitor the temp & know when to go", items: [
-        "Keep a battery thermometer in your warm zone to track the indoor temperature. Plan ahead for a heated friend’s home, hotel, or local warming center. Call 2-1-1 for help finding local options.",
-        "Confirm a ride early if roads may ice over. Babies lose heat fast, so leave while travel is still safe if you can’t keep the room warm."
+      { type: "list", title: "Diapers & hygiene", items: [
+        "Diapers or pull-ups, wipes, diaper cream, soap and disposal bags.",
+        "Pack diapers and wipes in the go bag too."
       ] },
-      { type: "list", title: "Feeding & clean water", items: [
-        "Kids and toddlers: Set aside safe water, familiar no-cook foods that fit their allergies, and their favorite cup or spoon.",
-        "Infants: For babies who use formula, ready-to-feed is the safest formula option during an outage. Never add water to it. If you pump, keep a manual pump or charged battery backup and clean feeding supplies.",
-        "Fridge safety: Keep the door closed. An unopened fridge stays cold for about four hours. Discard perishable food after four hours unless it stayed at 40°F or below. Follow CDC’s separate storage guidance for breast milk and formula."
+      { type: "list", title: "Safe sleep", items: [
+        "Babies under one need their own firm, flat sleep surface with a fitted sheet and no loose bedding, outside any shared tent.",
+        "Place them on their back for every sleep, with no pillows, blankets, bumpers, stuffed animals, or toys in the sleep space.",
+        "Use a fitted, unweighted sleep sack. A favorite comfort item is for awake, supervised time only."
       ] },
-      { type: "h", text: "Comfort & screen-free play" },
-      { type: "p", text: "A favorite stuffed animal, blanket, or “comfy” can come along. For babies under one, these are for awake, supervised time only and never go in the crib, bassinet, or play yard. Pack board books, cards, travel games, puzzles, or coloring supplies. I Spy and a familiar bedtime story work without packing anything." },
-      { type: "list", title: "Keeping children warm", items: [
-        "Use dry layers and replace sweaty or damp clothes promptly.",
-        "Babies under one: Try about one more fitted layer than you’re wearing and a fitted, unweighted sleep sack. Remove a layer if their chest feels hot or they’re sweating.",
-        "Toddlers and older kids: Try dry socks, warm pajamas, and a fleece layer. A quick dance break or game of follow-the-leader can help them warm up."
+      { type: "list", title: "Staying warm", items: [
+        "Warm the body, not the whole unit: pick a small room, close the door and block drafts with blankets or rolled towels, keeping vents and exits clear.",
+        "Babies under one: about one more fitted layer than you’re wearing. Remove a layer if their chest feels hot or they’re sweating.",
+        "Toddlers and older kids: dry socks, warm pajamas and a fleece layer. Replace damp clothes promptly.",
+        "A ventilated pop-up tent with sleeping bags and blankets can help older children and adults hold body heat. Keep flames and heaters outside it.",
+        "Keep a battery thermometer in your warm zone to track the indoor temperature.",
+        "A quick dance break or game of follow-the-leader can help kids warm up."
       ] },
-      { type: "h", text: "When to call 911" },
-      { type: "p", text: "Call 911 if you suspect hypothermia. Watch for cold, bright red skin and low energy in babies, or confusion, clumsiness, unusual sleepiness, or slurred speech in older children. Move them somewhere warm and replace wet clothes with dry layers while waiting." },
-      { type: "h", text: "Grandparents & backup caregivers" },
-      { type: "p", text: "If ice or snow strands you, give your backup caregiver a paper copy of emergency contacts, allergies, feeding routines, medicine doses, and pickup permissions. Agree on a meeting spot and make sure they have the right car seat." },
-      { type: "group", title: "Supplies for a winter outage", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
-      { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"], ["sos05", "Warmth & Shelter"], ["pantry", "Emergency Pantry"], ["sos10", "Medical and First Aid"], ["sos14", "Evacuation and Go Bags"], ["sos12", "Vehicle Preparedness"], ["families", "Singles & Families"]] },
+      { type: "list", title: "Medications & first aid", items: [
+        "First aid kit, medical thermometer, children’s medicines and a marked dosing syringe.",
+        "If you suspect hypothermia, call 911. Move them somewhere warm and replace wet clothes with dry layers while waiting.",
+        "Keep written allergies, medicine doses and care instructions with your paper contacts."
+      ] },
+      { type: "list", title: "Evacuation essentials", items: [
+        "Plan a heated place to go: a friend’s home, hotel or warming center. Call 2-1-1 for local options.",
+        "Babies lose heat fast. If you can’t keep the room warm, leave while roads are still safe.",
+        "Pack water, food, feeding supplies, medicines, diapers, wipes, a comfort item and the right car seat for each child.",
+        "Give a backup caregiver a paper copy of emergency contacts, allergies, feeding routines, medicine doses and pickup permissions. Agree on a meeting spot.",
+        "For the wait: board books, cards, travel games, puzzles or coloring supplies. I Spy and a familiar bedtime story need nothing packed."
+      ] },
+      { type: "group", title: "Supplies", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
       { type: "links", items: [
         { label: "Keeping kids warm during a winter power outage (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/warm-when-the-power-goes-out.aspx" },
         { label: "Safe sleep, wearable blankets and overheating (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx" },

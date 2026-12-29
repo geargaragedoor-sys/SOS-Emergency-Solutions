@@ -18,9 +18,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-002 · Fuel-burning devices indoors · Critical
 
-> Fire and carbon monoxide: Keep generators, grills, camp stoves, and outdoor heaters outside. Use battery lights and keep ovens off for heating. Keep fuel-burning equipment out of tents and turn it off before sleeping. If a CO alarm sounds, get outside and call 911.
+> Fire and carbon monoxide: Keep generators, grills, camp stoves, and outdoor heaters outside, keep fuel-burning equipment out of tents and turn it off before sleeping, and never heat with an oven. If a CO alarm sounds, get outside and call 911.
 
-- Where: section:sos05 (inventory C-9449c0b2)
+- Where: section:sos05 (inventory C-b2718492)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC: never use a gas range or oven to heat a home; never use a charcoal grill, camp stove or generator indoors. EPA notes vented appliances whose vent needs no power can be used to cook; the site is stricter, which is acceptable.
 - Sources: [CDC, Avoiding Carbon Monoxide Poisoning](https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html); [CDC, What to Do to Protect Yourself During a Power Outage](https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-during-a-power-outage.html); [EPA, Power Outages and Indoor Air Quality](https://epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq)
@@ -38,9 +38,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-004 · Combustion in vehicles · Critical
 
-> Warm the body, not the whole vehicle. Insulate underneath and on top with a coat, blanket, or sleeping bag. Keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.
+> Insulate underneath and on top with a coat, blanket, or sleeping bag, and keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.
 
-- Where: section:sos12 (inventory C-dd5af026)
+- Where: section:sos12 (inventory C-472d6baf)
 - Status: **Partially verified**. Correction: Open.
 - Notes: The CDC text retrieved names homes, tents and campers, not cars. The vehicle rule is a reasonable extension; confirm wording with a fire-safety reviewer. Wording on the live site since 17 Dec 2026 (was: never use candles or fuel-burning heaters in a vehicle); same meaning, same CDC basis.
 - Sources: [CDC, Avoiding Carbon Monoxide Poisoning](https://www.cdc.gov/natural-disasters/psa-toolkit/avoiding-carbon-monoxide-poisoning.html)
@@ -128,9 +128,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-013 · Dorm fuel and flame rules · Critical
 
-> Check Residence Life rules before buying gear. To prevent fire and carbon monoxide poisoning, keep candles, Sterno, camp stoves, and fuel heaters out of dorm rooms and indoor tents. Use battery lights and housing-approved appliances.
+> Check Residence Life rules before buying gear, and use battery lights and housing-approved appliances. To prevent fire and carbon monoxide poisoning, keep candles, Sterno, camp stoves, and fuel heaters out of dorm rooms and indoor tents.
 
-- Where: section:students section:sos16 (inventory C-81319ae8 C-f36cd244)
+- Where: section:students section:sos16 (inventory C-4dc07e89 C-324f0d89)
 - Status: **Consistent**. Correction: None needed.
 - Notes: USFA: candles banned at most colleges; cook only where permitted. University policies (e.g., BU, Berkeley) restrict chafing fuel to approved, attended use.
 - Sources: [USFA, Campus fire safety flyers](https://www.usfa.fema.gov/downloads/pdf/publications/campus_fire_safety_flyers.pdf); [USFA, College students](https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/college-students/)
@@ -168,9 +168,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-017 · Water storage · Critical
 
-> Never reuse a container that held chemicals or fuel. Label the fill date and replace home-filled water every six months.
+> Label the date in large print, and replace home-filled water every six months.
 
-- Where: product:WS-03 (inventory C-abdcae6f)
+- Where: section:skills product:WS-03 (inventory C-3279a3bc C-abdcae6f)
 - Status: **Consistent**. Correction: None needed.
 - Notes: Food-grade containers; never containers that held toxic substances; replace every 6 months; follow commercial dates; store cool and dark.
 - Sources: [Ready.gov, Water](https://ready.gov/water); [CDC, How to create and store an emergency water supply](https://cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html)
@@ -208,9 +208,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-021 · Emergency toilets · High
 
-> If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter. Both still need safe handling and disposal.
+> If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter; both still need safe handling and disposal.
 
-- Where: section:sos08 (inventory C-8253b408)
+- Where: section:sos08 (inventory C-13d48656)
 - Status: **Partially verified**. Correction: Open.
 - Notes: State/local health sources support bag-lined toilets, absorbent and bagged disposal. Separating urine and solid waste was not found in retrieved sources; the site already says 'if local guidance allows it'. Public-health review recommended.
 - Sources: [Washington State DOH, If my toilet doesn't work](https://doh.wa.gov/node/5926); [Wayne County (MI) Emergency Management, Sanitation in an emergency](https://www.waynecountymi.gov/Government/Departments/Homeland-Security-Emergency-Management/Homeland-Security/Sanitation-in-an-Emergency)
@@ -260,7 +260,7 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 > Call 911 for suspected hypothermia, including new confusion, slurred speech, unusual drowsiness, or loss of coordination. Act as soon as you notice symptoms.
 
-- Where: section:seniors (inventory C-dea1da72)
+- Where: section:seniors (inventory C-65841e42)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC signs include shivering, exhaustion, confusion, fumbling hands, memory loss, slurred speech, drowsiness; below 95°F needs immediate medical attention.
 - Sources: [CDC, Preventing hypothermia](https://cdc.gov/winter-weather/prevention/index.html); [CDC, Recognizing hypothermia](https://cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html)
@@ -270,7 +270,7 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 > Water, ready-to-eat food, headlamp, batteries, power bank, radio, sleeping bag, wool or fleece blankets, thermals, hat, socks, gloves, a safe hot-water bottle, draft stoppers, thermal curtains, carbon monoxide and smoke alarms, and a place to go if the apartment gets too cold. Warm the body, not the whole apartment. No combustion in a sleeping shelter. Add outdoor access: cleats, boots, a small shovel only if shoveling is safe for you, and a vehicle cover plan.
 
-- Where: section:sos16 (inventory C-8a88e6b9)
+- Where: section:sos16 (inventory C-59ec68ab)
 - Status: **Partially verified**. Correction: Open.
 - Notes: Retrieved guidance: wrap a hot water bottle or chemical pack in a towel before applying. The site does not give burn precautions for hot-water bottles; consider adding them (older adults, reduced sensation).
 - Sources: [CDC, Recognizing hypothermia](https://cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html)
@@ -278,9 +278,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-028 · Stranded vehicle · Critical
 
-> Check and clear snow or ice from the tailpipe only when it’s safe to step out. If you can’t confirm the exhaust is clear, keep the engine off. Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.
+> Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.
 
-- Where: section:sos12 (inventory C-19428a8d)
+- Where: section:sos12 (inventory C-e001e9f8)
 - Status: **Consistent (corrected and published)**. Correction: Corrected and published.
 - Notes: Omission found: NWS advises running the engine about 10 minutes each hour for heat with the exhaust clear and a window cracked. Added on validation/program (SOS-12, two places), now live.
 - Sources: [NWS, Winter safety one-pager](https://www.weather.gov/media/twc/WinterSafety-OnePager-2-27-19.pdf); [NWS, Winter survivor](https://weather.gov/safety/winter-survivor); [Maine Emergency Management Agency, Stranded with car](https://www.maine.gov/mema/hazards/natural-hazards/severe-winter-storms/stranded-with-car)
@@ -288,9 +288,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-029 · Medication supply · Critical
 
-> Keep a current prescription and dose list. Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits. Rotate stock by expiration date, keep original labels, and follow the prescribed doses.
+> Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits.
 
-- Where: section:sos10 (inventory C-feb53be8)
+- Where: section:sos10 (inventory C-e91397e3)
 - Status: **Requires professional review**. Correction: Open.
 - Notes: Consistent in direction with FDA emergency drug guidance; specific supply amounts are not stated on the site. Pharmacist and emergency-medicine review. Live wording since 17 Dec 2026 says to follow the prescribed doses; the earlier 'do not skip, ration, share, or change doses' line is no longer on the site.
 - Sources: [FDA, Safe drug use after a natural disaster](https://www.fda.gov/drugs/emergency-preparedness-drugs/safe-drug-use-after-natural-disaster)
@@ -298,9 +298,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-030 · Refrigerated medicines · Critical
 
-> Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range. CDC advises discarding medicines that require refrigeration after a day or more without power unless the label says otherwise. If a life depends on the medicine, use it only until a replacement is available and contact a pharmacist right away.
+> Set aside a cooler, ice packs, and a thermometer. Ask a pharmacist how to keep each medicine within its labeled temperature range.
 
-- Where: section:sos10 (inventory C-02a8be88)
+- Where: section:sos10 (inventory C-6e29b33e)
 - Status: **Consistent**. Correction: None needed.
 - Notes: CDC/FDA: keep insulin cool, not frozen; after an outage check storage instructions or ask a pharmacist.
 - Sources: [CDC, Managing insulin in an emergency](https://www.cdc.gov/diabetes/articles/managing-insulin-in-emergency.html); [FDA, Insulin storage in an emergency](https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency)
@@ -308,9 +308,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-031 · Powered medical equipment · Critical
 
-> Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier. Keep spare glasses and hearing-aid batteries near your bed.
+> Confirm voltage, wattage, battery runtime, and approved backup power for CPAP, oxygen, powered beds, and mobility devices with your supplier.
 
-- Where: section:sos10 (inventory C-603431eb)
+- Where: section:sos10 (inventory C-5a789072)
 - Status: **Partially verified**. Correction: Open.
 - Notes: Red Cross (page opened 21 Dec 2026): plan backup and non-power alternatives for medical devices with your provider, and evacuate if devices need power. Consistent with disability and local guidance (contact the supplier, backup batteries or tanks). Omission: utility medical-baseline or life-support registries are not mentioned. Ready.gov text was not retrieved directly.
 - Sources: [ADA National Network, Emergency power planning](https://adata.org/factsheet/emergency-power); [Larimer County (CO), Power outage preparedness for energy-dependent medical needs](https://www.larimer.gov/sites/default/files/power-outage-preparedness-individuals-energy-dependent-medical-needs.pdf); [City of Houston, Power-operated medical equipment](https://www.readyhoustontx.gov/wp-content/uploads/POWER-OPERATED-MEDICAL-EQUIPMENT.pdf); [American Red Cross, Power outage safety](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html)
@@ -378,9 +378,9 @@ Status counts: Consistent 27, Partially verified 5, Requires professional review
 
 ## VR-038 · Cross-reference · Low
 
-> The app’s Emergency Contacts and Medical Information entries stay on this device. Only display lock-screen details you’re comfortable letting someone else see.
+> The app’s Emergency Contacts and Medical Information entries stay on this device.
 
-- Where: section:sos11 (inventory C-6227935f)
+- Where: section:sos11 (inventory C-bc619a3e)
 - Status: **Consistent (corrected and published)**. Correction: Corrected and published.
 - Notes: SOS-11 pointed to 'the free contact form (SOS-09)', but SOS-09 is the Seniors page. Corrected to name the Contacts and Medical Form pages.
 - Sources: none retrieved
