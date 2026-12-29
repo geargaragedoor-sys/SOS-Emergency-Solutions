@@ -25,3 +25,17 @@ Both reference sketches, and the four pictures cropped from sketch A, were gener
 
 ## Refinement (29 Dec, second pass)
 The main view is unchanged. "More detailed guidance" now opens to a short list of closed topics, tips first and optional shopping after, instead of one long scroll. Same content, no wording added except the heading "Supply details". Checks rerun.
+
+## Approved and applied to the guide pages (29 Dec)
+Christopher approved the pilot. The same layout is now on the other guide pages, in draft PR #58 only.
+- Layout only. Tips, warnings, checklist items, saved data, products and store links are the same. Each product keeps its own name, price and first sentence.
+- Page warnings, and product cautions about fire, carbon monoxide and drinking water, show without opening anything. Restricted products still have no links.
+- Up to three supplies show in each group. Other supplies, further tips and full notes are under "More about…". Dollar Tree links moved into "Supply details", as on the pilot.
+- The four ChatGPT illustrations are used wherever those products appear. Products without a picture keep their icon.
+- An empty "Next Steps in Your App" heading on the Weather page no longer shows.
+- Not changed: home, menus, master checklist, forms, About, Why, Help, policy pages and the printable pages in `guides/`.
+- Compared with the previous commit at phone width: no sentence, link, product or caution missing on any page; the only text difference is the price format ("$10–$25" instead of "$10–25 (estimate)", with the estimate note at the bottom).
+- On wide screens these pages (the pilot included) now keep to the site's usual 900-pixel column.
+
+Verified after the rollout: every step of the automated suite passes (checklist and layout 41/41, functional 75/75, Dec 17 review 56/56, launch 30/30, axe 4/4 plus 12 pages at 320 px with every section open, accessibility tree 12/12, coverage 7/7, offline 8/8, upgrade 9/9, rollback 8/8, security 17/17 and 12/12, store links 632 = 632). One test changed: the scrolling-table check now runs at 280 px, because the Emergency Food table fits at 320 px in the wider layout.
+Not done: physical phones, real Safari, VoiceOver, TalkBack, Pat's content review.

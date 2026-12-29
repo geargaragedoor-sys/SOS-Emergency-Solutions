@@ -359,27 +359,24 @@
       detail.push(b);
     });
     if (!shown.length && detail.length && detail[0].type === "p") shown.push(detail.shift());
-    const products = [];
-    t.groups.forEach(function (g) { (g.productIds || []).forEach(function (id) { products.push(id); }); });
-    const groupItems = t.groups.map(function (g) {
+    // Up to three supplies show in each group. Further tips, the other supplies and the full notes share one
+    // expandable section, so shopping stays optional.
+    const rest = [], notes = [];
+    const productHtml = t.groups.map(function (g) {
+      const ids = g.productIds || [];
+      ids.slice(0, 3).forEach(function (id) { if (MAP[id]) notes.push(supplyNotes(MAP[id], safetyVisible(MAP[id]))); });
+      if (ids.length > 3) rest.push((g.title && g.title !== t.title ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") + ids.slice(3).map(productRow).join(""));
       return (g.title && (t.groups.length > 1 || g.title !== t.title) ? '<h4 class="pgroup">' + escapeHtml(g.title) + "</h4>" : "") +
-        (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + (g.items || []).map(checkItem).join("");
-    });
-    let productHtml = "";
-    if (t.groups.length) {
-      // Up to three products show at once in each group; the rest are one tap away.
-      productHtml = '<div class="prows">' + t.groups.map(function (g, i) {
-        const ids = g.productIds || [];
-        const first = ids.slice(0, 3).map(productRow).join("");
-        const rest = ids.length > 3 ? '<details class="more-products"><summary>More ' + escapeHtml(g.title || ("for " + (t.title || "this topic").toLowerCase())) + " (" + (ids.length - 3) + ")</summary>" + ids.slice(3).map(productRow).join("") + "</details>" : "";
-        return groupItems[i] + first + rest;
-      }).join("") + "</div>";
-    }
+        (g.lead ? '<p class="pgroup-lead">' + escapeHtml(g.lead) + "</p>" : "") + (g.items || []).map(checkItem).join("") +
+        ids.slice(0, 3).map(guideRow).join("");
+    }).join("");
     const label = t.title ? "More about " + t.title.replace(/[:.]$/, "").toLowerCase() : "More detail";
-    return '<section class="topic">' + (t.title ? '<h3 class="topic-title">' + escapeHtml(t.title) + "</h3>" : "") +
-      renderBlocks(shown) +
-      (detail.length ? '<details class="topic-more"><summary>' + escapeHtml(label) + '</summary><div class="topic-more-body">' + renderBlocks(detail) + "</div></details>" : "") +
-      productHtml + "</section>";
+    const more = renderBlocks(detail) + (rest.length ? '<div class="prows">' + rest.join("") + "</div>" : "") +
+      (notes.length ? '<details class="pilot-sub"><summary><span class="sub-title">Supply details</span></summary>' + notes.join("") + "</details>" : "");
+    if (!shown.length && !productHtml && !more) return ""; // a heading with nothing under it
+    return '<section class="topic pilot-topic">' + (t.title ? '<h3 class="topic-title">' + escapeHtml(t.title) + "</h3>" : "") +
+      renderBlocks(shown) + productHtml +
+      (more ? '<details class="topic-more"><summary>' + escapeHtml(label) + '</summary><div class="topic-more-body">' + more + "</div></details>" : "") + "</section>";
   }
 
   function checkItem(item) {
@@ -787,6 +784,39 @@
       '<div class="links prow-links">' + links.map(function (l) { return l.html; }).join("") + "</div>" +
       (AFF_ON && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + "</div></article>";
   }
+  // The full notes for a product shown as a compact row, plus any third store.
+  function supplyNotes(p, safetyShown) {
+    const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
+    const line = firstSentence(p.why);
+    return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [safetyShown === null ? p.why : String(p.why || "").slice(line.length).trim(), String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, safetyShown ? "" : p.safety]
+      .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
+      (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
+  }
+  function firstSentence(text) {
+    const m = String(text || "").match(/^(.+?[.!?])\s+(?=[A-Z0-9“"])/);
+    return m ? m[1] : String(text || "");
+  }
+  function safetyVisible(p) { return !!p.safety && (p.hold || productWarnings.has(p.id)); }
+  // Guide pages: the approved compact row, using each product's own name, price, first sentence and links.
+  function guideRow(id) {
+    const p = MAP[id];
+    if (!p) return '<div class="warning">Missing product record ' + escapeHtml(id) + ".</div>";
+    const price = String(p.cost).replace(/\s*\(estimate\)/, "").replace(/^(\$[\d.,]+)–(?=\d)/, "$1–$");
+    const links = storeLinks(p).filter(function (l) { return l.label !== "Dollar Tree"; });
+    const picture = p.photo
+      ? '<img class="pilot-photo' + (p.photo.indexOf("pilot/") === 0 ? "" : " small") + '" src="assets/products/' + escapeHtml(p.photo) + '" width="' + (p.photo.indexOf("pilot/") === 0 ? '320" height="224' : '160" height="160') + '" alt="Example of ' + escapeHtml(p.name) + '. Not a specific brand or an endorsement." loading="lazy" decoding="async">'
+      : icon(p.visual, p.name);
+    const held = p.hold ? '<p class="held"><span class="hold-label">Purchase links withheld for safety.</span>' + (String(p.safety).indexOf(p.whereText) === -1 ? " " + escapeHtml(p.whereText) : "") + "</p>"
+      : !p.where.length ? '<p class="held">' + escapeHtml(p.whereText || "Pending verification.") + "</p>" : "";
+    return '<article class="product-card prow pilot-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
+      picture + '<div class="pilot-main"><h4>' + escapeHtml(p.name) + "</h4>" +
+      '<p class="pilot-price">' + escapeHtml(price) + "</p>" +
+      '<p class="pilot-line">' + escapeHtml(firstSentence(p.why)) + "</p>" +
+      (safetyVisible(p) ? '<div class="safety">' + escapeHtml(p.safety) + "</div>" : "") +
+      (/Pending verification/i.test(p.cost) || p.links === "pending" ? '<p class="unfinished">Price or retailer verification pending.</p>' : "") +
+      (held || '<div class="links prow-links">' + links.map(function (l) { return l.html; }).join("") + "</div>") +
+      (AFF_ON && !p.hold && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + "</div></article>";
+  }
   function renderPilot(section) {
     const pilot = section.pilot;
     const items = [].concat.apply([], pilot.topics.map(function (t) { return t.products; }));
@@ -808,11 +838,7 @@
     }).join("") +
       // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
       sub("Supply details", items.map(function (i) {
-        const p = MAP[i.id];
-        const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
-        return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [p.why, String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, p.safety]
-          .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
-          (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
+        return supplyNotes(MAP[i.id], null);
       }).join(""));
     return '<div class="pilot"><div class="pilot-head"><h2>' + escapeHtml(pilot.title) + "</h2><p>" + escapeHtml(pilot.intro) + "</p></div>" +
       pilot.topics.map(function (t) {
@@ -841,14 +867,20 @@
     // Site-wide simplification: safety warnings first and always visible, then topics (tips with their own
     // products beside them, detail on demand), the checklist line, and the official sources in one short line.
     const blocks = (section.lead || []).concat(section.blocks || []);
-    body += renderBlocks(blocks.filter(function (block) { return block.type === "warn"; }));
+    const warnings = renderBlocks(blocks.filter(function (block) { return block.type === "warn"; }));
     const topics = placeProducts(topicsOf(blocks), section);
-    if (topics.length) body += '<div class="card topics">' + topics.map(renderTopic).join("") + "</div>";
-    body += checklistLink(section);
     const sources = [];
     blocks.forEach(function (block) { if (block.type === "links") sources.push.apply(sources, block.items); });
-    body += trustedResources(section, sources);
-    return body;
+    const trusted = trustedResources(section, sources);
+    // Approved compact layout (29 Dec 2026) on every guide. Policy pages keep the plain page style.
+    if (section.kind === "policy") {
+      return body + warnings + '<div class="card topics">' + topics.map(renderTopic).join("") + "</div>" + checklistLink(section) + trusted;
+    }
+    const hasProducts = topics.some(function (t) { return t.groups.some(function (g) { return (g.productIds || []).length; }); });
+    return '<div class="pilot guide"><div class="pilot-head"><h2>' + escapeHtml(section.title) + "</h2>" + (shortLede(section) ? "<p>" + escapeHtml(shortLede(section)) + "</p>" : "") + "</div>" +
+      warnings + topics.map(renderTopic).join("") +
+      (hasProducts ? '<p class="pilot-note">Pictures are illustrations. Prices are estimates and may vary by retailer, location, and model.</p>' : "") +
+      checklistLink(section) + trusted + "</div>";
   }
 
   // Revision 8: five main destinations, in this order, on the desktop bar and the phone bottom bar.
