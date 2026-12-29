@@ -150,10 +150,17 @@ ${body}
 `;
 }
 
-function productHtml(id) {
+function isRetailer(url) {
+  try { return /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new URL(url).hostname); }
+  catch { return false; }
+}
+function productSafetyHtml(id) {
   const p = PMAP[id];
-  if (!p) return "";
-  return `<li><strong>${esc(p.name)}</strong>${p.what ? " — " + esc(p.what.replace(/^[^—]*—\s*/, "")) : ""}${p.cost ? ` <span class="cost">${esc(p.cost)}</span>` : ""}${p.hold ? ` <em class="hold">Held pending safety verification.</em>` : ""}${p.safety ? `<br><span class="safety-line">${esc(p.safety)}</span>` : ""}</li>`;
+  return p?.safety ? `<li><strong>${esc(p.name)}:</strong> ${esc(p.safety)}</li>` : "";
+}
+function hasSupplies(section) {
+  return (section.lead || []).concat(section.blocks || []).some((b) =>
+    (b.productIds || []).length || b.productId || (b.type === "links" && b.items.some((l) => isRetailer(l.url))));
 }
 function blocksHtml(blocks) {
   return (blocks || []).map((b) => {
@@ -162,7 +169,7 @@ function blocksHtml(blocks) {
     if (b.type === "warn") return `<div class="warning">${esc(b.text)}</div>`;
     if (b.type === "tip") return `<div class="tip">${esc(b.text)}</div>`;
     if (b.type === "list") return (b.title ? `<h3>${esc(b.title)}</h3>` : "") + `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-    if (b.type === "links") return `<ul>${b.items.map((l) => `<li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("")}</ul>`;
+    if (b.type === "links") { const links = b.items.filter((l) => !isRetailer(l.url)); return links.length ? `<ul>${links.map((l) => `<li><a href="${esc(l.url)}" rel="noopener noreferrer">${esc(l.label)}</a></li>`).join("")}</ul>` : ""; }
     if (b.type === "fold") return `<h3>${esc(b.title)}</h3><ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
     if (b.type === "table") return `<table><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join("")}</tr>`).join("")}</tbody></table>`;
     if (b.type === "xref") return `<ul>${b.items.map((x) => `<li><a href="${NOT_GUIDES.has(x[0]) ? "../index.html#" + x[0] : x[0] + ".html"}">${esc(x[1])}</a></li>`).join("")}</ul>`;
@@ -173,8 +180,8 @@ function blocksHtml(blocks) {
     if (b.type === "calc") return `<p class="tip">The interactive version of this guide includes a drinking-water calculator.</p>`;
     if (b.type === "group") {
       const items = (b.items || []).map((i) => `<li>${esc(i.text)}</li>`).join("");
-      const prods = (b.productIds || []).map(productHtml).join("");
-      return `<section class="group"><h3>${esc(b.title)}</h3>${b.lead ? `<p>${esc(b.lead)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}${prods ? `<ul class="products">${prods}</ul>` : ""}</section>`;
+      const cautions = Array.from(new Set(b.productIds || [])).map(productSafetyHtml).join("");
+      return items || b.lead || cautions ? `<section class="group"><h3>${esc(b.title)}</h3>${b.lead ? `<p>${esc(b.lead)}</p>` : ""}${items ? `<ul>${items}</ul>` : ""}${cautions ? `<ul class="supply-cautions">${cautions}</ul>` : ""}</section>` : "";
     }
     return "";
   }).join("\n");
@@ -230,7 +237,7 @@ ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 ${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
 ${checklist}
-${s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}
+${s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}${!s.hidden && s.id !== "checklist" && hasSupplies(s) ? `\n<p class="open-app"><a href="../index.html#supplies">View recommended supplies</a></p>` : ""}
 ${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511","Road & travel information where available"]]}]) : ["seniors","athomecare"].includes(s.id) ? blocksHtml([{type:"dial",items:[["711","Telephone relay services"]]}]) : ""}`;
   const description = describe(s) || "Practical emergency preparedness guide.";
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
