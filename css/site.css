@@ -1025,7 +1025,7 @@ html.contrast .prow-links a { border-width: 2px; }
 .product-card.prow { grid-template-columns: 64px minmax(0, 1fr) auto; }
 .prow .visual { width: 64px; height: 64px; }
 @media (max-width: 560px) { .product-card.prow { grid-template-columns: 56px minmax(0, 1fr); } .prow .visual { width: 56px; height: 56px; } }
-/* Design pilot (29 Dec 2026): the owner's approved compact layout, Lighting & Power only. Remove with "pilot" in js/. */
+/* Design pilot (29 Dec 2026): the owner's approved compact layout, approved and used on every guide page. */
 .pilot { margin: 0; background: #fff; padding: 0.9rem 1rem 0.2rem; }
 .pilot-head { border-left: 6px solid var(--red); padding-left: 0.8rem; }
 .pilot-head h2 { font-size: 1.8rem; line-height: 1.15; color: var(--navy); margin: 0; }
@@ -1067,3 +1067,20 @@ html.contrast .pilot-row .prow-links a { border-color: #000; }
 .pilot-sub ul { margin: 0 0 0.6rem; padding-left: 1.3rem; }
 .pilot-sub > p { margin: 0 0 0.4rem; }
 .pilot-sub > .prows { margin: 0 0 0.6rem; }
+.pilot .topic.pilot-topic { padding: 0.5rem 0 0.2rem; }
+.pilot-topic .topic-title { margin: 0; }
+.guide .pilot-topic > p { margin: 0.2rem 0 0.3rem; }
+.guide .warning { background: none; border-left: 6px solid var(--red); border-radius: 0; padding: 0 0 0 0.8rem; margin: 0.6rem 0; font-size: 1rem; line-height: 1.35; font-weight: 600; color: var(--navy); }
+.pilot-photo.small { max-width: 88px; }
+.pilot-row .visual { width: 64px; height: 64px; justify-self: center; margin: 0; }
+.pilot-row .safety { margin: 0 0 0.4rem; padding: 0 0 0 0.55rem; background: none; border: 0; border-left: 3px solid var(--red); border-radius: 0; font-size: 0.9375rem; line-height: 1.3; }
+.pilot-row .held { font-size: 0.9375rem; line-height: 1.3; margin: 0; }
+.pilot-row .unfinished { margin: 0 0 0.3rem; }
+.guide h4.pgroup { margin: 0.5rem 0 0.1rem; }
+.guide h4.pgroup + .product-card.prow.pilot-row { border-top: 0; }
+.guide .topic-more { margin: 0; }
+.sub-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+.guide .trusted { border: 0; border-top: 1px solid #aab6c8; border-radius: 0; box-shadow: none; margin: 0; }
+.guide .trusted > summary { padding-left: 0; padding-right: 0; }
+.guide .pilot-head + .warning { margin-top: 1rem; }
+@media (min-width: 932px) { .pilot { max-width: 900px; margin: 0 auto; } }

@@ -80,8 +80,8 @@ const digits = (s) => (s || "").replace(/\D/g, "");
 
   // A table wider than the screen (largest text on a phone) becomes a named region that the keyboard can reach
   // and scroll; a table that fits stays out of the tab order.
-  // 320 px (WCAG reflow width): since the final navigation revision the table fits at 390 px.
-  const c2 = await b.newContext({ viewport: { width: 320, height: 844 } }); const p2 = await c2.newPage();
+  // 280 px (small folding phone): since the compact layout the table fits at 320 px, even at the largest text.
+  const c2 = await b.newContext({ viewport: { width: 280, height: 844 } }); const p2 = await c2.newPage();
   await p2.goto(BASE + "index.html#home"); await p2.evaluate(() => localStorage.setItem("sos_textsize", "2")); await p2.reload();
   await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
   for (const sm of await p2.$$("#app details:not([open]) > summary")) await sm.click(); // open folded lists, as a user would

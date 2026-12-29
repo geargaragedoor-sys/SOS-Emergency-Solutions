@@ -87,9 +87,9 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   check("no internal editing notes in the product descriptions people see", notes.length === 0, notes.join(", "));
   await open("firstbin");
   await p.$$eval("#app details", (d) => d.forEach((x) => { x.open = true; }));
-  const pics = await p.$$eval("#app .prow-photo", async (im) => { for (const i of im) { i.loading = "eager"; await i.decode().catch(() => {}); } return im.map((i) => i.naturalWidth); });
+  const pics = await p.$$eval("#app .pilot-photo, #app .prow-photo", async (im) => { for (const i of im) { i.loading = "eager"; await i.decode().catch(() => {}); } return im.map((i) => i.naturalWidth); });
   const expected = await p.evaluate(() => window.SOS_SECTIONS.find((s) => s.id === "firstbin").blocks.flatMap((x) => x.productIds || []).filter((id) => window.SOS_PRODUCT_MAP[id].photo).length);
-  check("product pictures load", expected > 0 && pics.length === expected && pics.every((w) => w === 160), pics.join());
+  check("product pictures load", expected > 0 && pics.length === expected && pics.every((w) => w === 160 || w === 320), pics.join());
   const cached = await p.evaluate(async () => { const sw = await (await fetch("sw.js")).text(); return window.SOS_PRODUCTS.filter((x) => x.photo && !sw.includes("./assets/products/" + x.photo)).map((x) => x.photo); });
   check("every product picture is saved for offline use", cached.length === 0, cached.join(", "));
   // Design pilot: Lighting & Power in the approved compact layout, and no other page.
@@ -117,6 +117,23 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   check("pilot: candle, generator and battery-pack warnings show without opening anything", pilot.closed && pilot.generators && pilot.candles && pilot.packs, JSON.stringify(pilot));
   check("pilot: extra guidance sits in closed sections, every tip kept", pilot.subs === 7 && pilot.open === 0 && !pilot.tips.length, JSON.stringify(pilot));
   check("pilot: pictures saved for offline use", pilot.offline);
+  // The approved layout on every guide page: warnings and product cautions visible, extra detail closed.
+  const guides = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => !s.hidden && !s.kind && !["sos01", "why"].includes(s.id)).map((s) => ({ id: s.id, warns: s.blocks.filter((b) => b.type === "warn").map((b) => b.text) })));
+  const badGuides = [];
+  for (const g of guides) {
+    await open(g.id);
+    const why = await p.evaluate((warns) => {
+      const root = document.querySelector("#app .pilot.guide"); if (!root) return "old layout";
+      const t = root.innerText.replace(/\s+/g, " ");
+      if (warns.some((w) => !t.includes(w))) return "warning not visible";
+      if (root.querySelector("details[open]")) return "detail open on arrival";
+      if ([...root.querySelectorAll(".pilot-row")].some((r) => { const x = window.SOS_PRODUCT_MAP[r.dataset.product]; return x.hold && (r.querySelector(".prow-links a") || !r.querySelector(".safety")); })) return "held product shows a link or hides its caution";
+      if ([...root.querySelectorAll(".topic")].some((x) => x.children.length < 2 && x.querySelector(".topic-title"))) return "empty heading";
+      return "";
+    }, g.warns);
+    if (why) badGuides.push(g.id + ": " + why);
+  }
+  check(`approved layout on all ${guides.length} other guide pages; warnings visible, detail closed`, guides.length > 20 && !badGuides.length, badGuides.join("; "));
   check("no page errors", errors.length === 0, errors.join(" | "));
 
   await b.close();
