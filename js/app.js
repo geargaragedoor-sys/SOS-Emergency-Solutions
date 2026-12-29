@@ -768,8 +768,55 @@
     );
   }
 
+  // Design pilot: a section with "pilot" uses the owner's approved compact layout (Lighting & Power only, for review).
+  function storeLinks(p) {
+    return p.where.map(function (link) {
+      const label = link.label.startsWith("Dollar Tree") ? "Dollar Tree" : link.label;
+      return { label: label, html: '<a class="store-' + label.toLowerCase().replace(/\s+/g, "-") + '" href="' + escapeHtml(retailerUrl(link.url)) + '" target="_blank" rel="' + retailerRel(link.url) + '">' + escapeHtml(label) + "</a>" };
+    });
+  }
+  function pilotRow(item) {
+    const p = MAP[item.id];
+    const price = String(p.cost).replace(/\s*\(estimate\)/, "").replace(/–(?=\d)/, "–$");
+    const links = storeLinks(p).filter(function (l) { return l.label !== "Dollar Tree"; });
+    return '<article class="product-card prow pilot-row" id="product-' + escapeHtml(p.id) + '" data-product="' + escapeHtml(p.id) + '" data-hold="' + (p.hold ? "true" : "false") + '">' +
+      '<img class="pilot-photo" src="assets/products/pilot/' + escapeHtml(item.image) + '" width="320" height="224" alt="Illustration of a typical ' + escapeHtml(item.name) + '" decoding="async">' +
+      '<div class="pilot-main"><h4>' + escapeHtml(item.name) + "</h4>" +
+      '<p class="pilot-price">' + escapeHtml(price) + "</p>" +
+      '<p class="pilot-line">' + escapeHtml(item.line) + "</p>" +
+      '<div class="links prow-links">' + links.map(function (l) { return l.html; }).join("") + "</div>" +
+      (AFF_ON && p.where.length ? '<p class="aff-note">' + escapeHtml(AFF.disclosure) + "</p>" : "") + "</div></article>";
+  }
+  function renderPilot(section) {
+    const pilot = section.pilot;
+    const items = [].concat.apply([], pilot.topics.map(function (t) { return t.products; }));
+    const used = items.map(function (i) { return i.id; });
+    const safety = function (list) { return list.map(function (t) { return '<p class="pilot-safety">' + escapeHtml(t) + "</p>"; }).join(""); };
+    // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
+    const details = '<section class="topic">' + items.map(function (i) {
+      const p = MAP[i.id];
+      const extra = storeLinks(p).filter(function (l) { return l.label === "Dollar Tree"; });
+      return '<h4 class="pgroup">' + escapeHtml(p.name) + "</h4>" + [p.why, String(p.what || "").replace(/^[^—]*—\s*/, ""), p.prep, p.costNote, p.safety]
+        .filter(Boolean).map(function (t) { return "<p>" + escapeHtml(t) + "</p>"; }).join("") +
+        (extra.length ? '<div class="links prow-links">' + extra.map(function (l) { return l.html; }).join("") + "</div>" : "");
+    }).join("") + "</section>";
+    const rest = placeProducts(topicsOf(section.blocks), section).map(function (t) {
+      return Object.assign({}, t, { groups: t.groups.map(function (g) {
+        return Object.assign({}, g, { productIds: (g.productIds || []).filter(function (id) { return used.indexOf(id) === -1; }) });
+      }) });
+    });
+    return '<div class="pilot"><div class="pilot-head"><h2>' + escapeHtml(pilot.title) + "</h2><p>" + escapeHtml(pilot.intro) + "</p></div>" +
+      pilot.topics.map(function (t) {
+        return '<section class="pilot-topic"><h3>' + escapeHtml(t.title) + "</h3><ul><li>" + escapeHtml(t.tip) + "</li></ul>" +
+          t.products.map(pilotRow).join("") + safety(t.safety) + "</section>";
+      }).join("") +
+      '<p class="pilot-note">' + escapeHtml(pilot.note) + "</p>" +
+      '<details class="pilot-more"><summary>More detailed guidance</summary><div class="topics">' + rest.map(renderTopic).join("") + details + "</div></details>" +
+      checklistLink(section) + "</div>";
+  }
   function renderSection(section) {
     if (section.kind === "home") return renderHome();
+    if (section.pilot) return renderPilot(section);
     let body = sectionHead(section);
     if (section.kind === "checklist" || section.kind === "help") return body + renderChecklistPage(section);
     if (section.kind === "prepared") return body + renderPrepared();
