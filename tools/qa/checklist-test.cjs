@@ -79,6 +79,10 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   }
   const longIntro = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => ((s.lede || "").replace(/^Simple Prepping\. Own Pace\. Safer Home\.\s*/, "").match(/[.!?](\s|$)/g) || []).length > 2).map((s) => s.id));
   check("page introductions are two sentences at most", longIntro.length === 0, longIntro.join(", "));
+  const longCallouts = await p.evaluate(() => window.SOS_SECTIONS.flatMap((s) => (s.blocks || []).filter((x) => (x.type === "warn" || x.type === "tip") && (x.text.match(/[.!?](\s|$)/g) || []).length > 2).map(() => s.id)));
+  check("callouts are two sentences at most", longCallouts.length === 0, longCallouts.join(", "));
+  const repeated = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => { const tips = (s.blocks || []).filter((x) => x.type === "list" || x.type === "fold").flatMap((x) => (x.items || []).map((i) => (typeof i === "string" ? i : i.text))); return new Set(tips).size !== tips.length; }).map((s) => s.id));
+  check("no tip is repeated on the same page", repeated.length === 0, repeated.join(", "));
   const notes = await p.evaluate(() => { const used = new Set(window.SOS_SECTIONS.filter((s) => !s.hidden).flatMap((s) => (s.blocks || []).flatMap((x) => x.productIds || []))); return window.SOS_PRODUCTS.filter((x) => used.has(x.id) && /\b(split from|one record|the pack|pack lists|content pack)\b/i.test(x.why)).map((x) => x.id); });
   check("no internal editing notes in the product descriptions people see", notes.length === 0, notes.join(", "));
   await open("firstbin");
