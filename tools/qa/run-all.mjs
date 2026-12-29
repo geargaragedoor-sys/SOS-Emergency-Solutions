@@ -25,7 +25,7 @@ const steps = [
   ["build is up to date", ["tools/build.mjs", "--check"]],
   ["functional suite", ["tools/qa/site-test.cjs"]],
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
-  ["master checklist: carry-over, filters, safety guidance", ["tools/qa/checklist-test.cjs"]],
+  ["retired checklist: saved-data preservation and navigation", ["tools/qa/checklist-test.cjs"]],
   ["information-first renderer", ["tools/qa/information-first-render-test.cjs"]],
   ["information-first browser", ["tools/qa/information-first-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],

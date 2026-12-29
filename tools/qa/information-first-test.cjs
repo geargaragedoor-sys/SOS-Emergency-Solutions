@@ -13,8 +13,8 @@ const retail = u => /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new
    const by={}; const extra={};
    for (const s of ss) {
      const bs=[...(s.lead||[]),...(s.blocks||[])];
-     by[s.id]=[...new Set(bs.flatMap(b=>[...(b.productIds||[]),...(b.productId?[b.productId]:[])]).concat((s.pilot?.topics||[]).flatMap(t=>t.products.map(p=>p.id))))].filter(id=>window.SOS_PRODUCT_MAP[id]);
-     extra[s.id]=bs.filter(b=>b.type==="links").flatMap(b=>b.items).filter(l=>/(amazon\.com|walmart\.com|dollartree\.com)/.test(l.url));
+     by[s.id]=(s.catalogIds||[]).filter(id=>window.SOS_PRODUCT_MAP[id]);
+     extra[s.id]=s.catalogLinks||[];
    }
    return {by,extra,products:window.SOS_PRODUCTS,ids:window.SOS_META.sectionIds};
  });
@@ -46,7 +46,7 @@ const retail = u => /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new
  const actualLinks=(await page.locator(".catalog a[href]").evaluateAll(as=>as.map(a=>a.href))).filter(retail);
  assert.deepEqual(actualLinks.sort(),expectedLinks.sort(),"all existing retailer destinations preserved");
  assert(await page.locator(".catalog-group:not([open])").count()>0);
- await page.goto(BASE+"#sos01"); await page.locator("a[data-supply-from]").click();
+ await page.goto(BASE+"#sos01"); await page.locator("a[data-supply-from]").click();await page.waitForSelector(".catalog");await page.reload();await page.waitForSelector(".catalog");
  assert.equal(await page.locator(".catalog .product-card").count(),data.by.sos01.length,"guide-specific catalog");
  assert(await page.locator(".catalog-group[open]").count()>0);
  await page.locator("[data-supply-all]").click();
@@ -55,12 +55,10 @@ const retail = u => /(^|\.)(amazon\.com|walmart\.com|dollartree\.com)$/.test(new
  const result=page.locator("#searchResults button[data-product-target]").first(); const target=await result.getAttribute("data-product-target"); await result.click();
  assert(await page.locator("#product-"+target).isVisible(),"product search opens target");
  assert.equal(new URL(page.url()).hash,"#supplies");
- await page.goto(BASE+"#checklist"); await page.waitForSelector("#app [data-check]",{state:"attached"});
- assert.equal(await page.locator("#app input[data-check]").count(),156,"master checklist unchanged");
- const checkbox=page.locator("#app input[data-check]").first(); const key=await checkbox.getAttribute("data-check");
- await checkbox.evaluate(e=>{let d=e.closest("details");while(d){d.open=true;d=d.parentElement.closest("details");}});
- await checkbox.check(); await page.reload();
- assert(await page.locator('[data-check="'+key+'"]').isChecked(),"saved checklist retained after refresh");
+ await page.evaluate(()=>localStorage.setItem("sos_check",JSON.stringify({"fr-3":true,"m-core-home-2":false})));
+ await page.goto(BASE+"#checklist");await page.reload();
+ assert.equal(await page.locator("#app input[data-check]").count(),0,"no public checklist");
+ assert.equal(await page.evaluate(()=>localStorage.getItem("sos_check")),JSON.stringify({"fr-3":true,"m-core-home-2":false}),"saved checklist retained");
  await page.evaluate(()=>navigator.serviceWorker.ready); await page.reload(); await page.waitForFunction(()=>!!navigator.serviceWorker.controller);
  await context.setOffline(true); await page.goto(BASE+"#supplies"); await page.waitForSelector(".catalog");
  assert.equal(await page.locator(".catalog .product-card").count(),activeIds.size,"catalog offline");
