@@ -14,7 +14,7 @@ Branch `feature/product-catalog`. Not published. Live is v27 (`c001482`).
 | 1, 32 | IDEAPLAY Portable Power Station; Liquid I.V. Hydration Mix | Short links; destination and tracking ID not verified |
 | 77, 78, 79, 80, 81, 82, 83, 124, 125, 164 | Heaters, camping stoves, fuels, oil lantern, lamp fuel | Standing rule: fuel-burning links stay off until the exact product is verified |
 
-The approved preview showed the ten fuel-burning links switched on. Christopher decides.
+Christopher decided on 30 Dec 2026: the ten fuel-burning links stay off.
 
 ## Spreadsheet notes that ask for a check before publication
 161, 162, 163 (flameless lunch box and heat packs); 104, 105 (carbon monoxide alarms); 106 (smoke alarms); 148 (fire-resistant document bag).
