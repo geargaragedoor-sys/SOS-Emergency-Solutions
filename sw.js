@@ -1,4 +1,4 @@
-const CACHE = "sos-content-v27";
+const CACHE = "sos-content-v28";
 // Only this site's own caches are ever removed. Other apps on the same github.io origin keep theirs.
 const OWN = /^sos-content-v\d+$/;
 const FILES = [
@@ -32,20 +32,6 @@ const FILES = [
   "./assets/photos/cat-babies-960.webp",
   "./assets/photos/cat-homeowners-480.webp",
   "./assets/photos/cat-homeowners-960.webp",
-  "./assets/products/aa-batteries.webp",
-  "./assets/products/blankets.webp",
-  "./assets/products/bottled-water.webp",
-  "./assets/products/canned-food.webp",
-  "./assets/products/emergency-blanket.webp",
-  "./assets/products/first-aid-kit.webp",
-  "./assets/products/flashlight.webp",
-  "./assets/products/lantern.webp",
-  "./assets/products/multi-tool.webp",
-  "./assets/products/radio.webp",
-  "./assets/products/pilot/flashlight.webp",
-  "./assets/products/pilot/headlamp.webp",
-  "./assets/products/pilot/lantern.webp",
-  "./assets/products/pilot/power-bank.webp",
   "./assets/fonts/fira-sans-latin-400-normal.woff2",
   "./assets/fonts/fira-sans-latin-500-normal.woff2",
   "./assets/fonts/fira-sans-latin-600-normal.woff2",

@@ -14,7 +14,7 @@ import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
-const PRIVACY_UPDATED = "December 13, 2026";
+const PRIVACY_UPDATED = "December 30, 2026";
 const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
 const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepared", "resources"]);
 
@@ -268,7 +268,7 @@ ${analyticsOn
 <h2>Hosting</h2>
 <p>The website is delivered by GitHub Pages (GitHub, Inc.). Like any web host, GitHub may record technical information such as IP addresses to keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
 <h2>Links to other websites</h2>
-<p>Shopping links open retailer search pages, and some guides link to government sources. Those websites have their own privacy policies.${aff.enabled ? " " + esc(aff.disclosure) : " We do not earn commission from these links."}</p>
+<p>The guides link to government and other official sources. Our product page links to Amazon. Those websites have their own privacy policies. As an Amazon Associate I earn from qualifying purchases.</p>
 <h2>Children</h2>
 <p>The guide is for a general audience and does not knowingly collect information from anyone, including children under 13.</p>
 <h2>Changes</h2>

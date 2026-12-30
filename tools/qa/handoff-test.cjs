@@ -155,7 +155,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
       if (/\.gov\/|healthychildren\.org|211\.org|redcross\.org/.test(h)) official++;
     }
   }
-  check("Amazon and official links are HTTPS and open safely in a new tab", linkBad.length === 0 && amazon > 0 && official > 0, linkBad.slice(0, 3).join(" | ") + " amazon " + amazon + " official " + official);
+  check("no store links on the guides; official links are HTTPS and open safely in a new tab", linkBad.length === 0 && amazon === 0 && official > 0, linkBad.slice(0, 3).join(" | ") + " amazon " + amazon + " official " + official);
 
   // The pantry guide must expose the same verified federal outage guidance online and in print/static form.
   {

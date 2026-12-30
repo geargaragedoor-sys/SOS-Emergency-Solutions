@@ -63,9 +63,7 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
 
   // 3. Products beside their topics; Trusted Resources collapsed.
   await open("babies");
-  const placed = await p.$$eval("#app .topic", (ts) => Object.fromEntries(ts.map((t) => [(t.querySelector(".topic-title") || {}).textContent, [...t.querySelectorAll(".prow")].map((r) => r.dataset.product)])));
-  check("Babies & Littles: products sit beside their topics", placed["Feeding & formula"].includes("EF-19") && placed["Staying warm"].includes("WM-THERM") && placed["Medications & first aid"].includes("MD-KIT") && placed["Evacuation essentials"].includes("LP-07"), JSON.stringify(placed));
-  check("…all eight products still shown, each once", Object.values(placed).flat().length === 8);
+  check("Babies & Littles: topics kept, no old products", (await p.$$("#app .topic")).length >= 5 && !(await p.$$("#app [data-product]")).length);
   check("Trusted Resources for Parents is one collapsed section", (await p.$$("#app details.trusted")).length === 1 && !(await p.$eval("#app details.trusted", (d) => d.open)) && (await p.textContent("#app details.trusted summary")).includes("Trusted Resources for Parents"));
   check("safety warnings stay visible above the topics", (await p.$$eval("#app > .warning, #app .warning", (w) => w.filter((x) => x.offsetParent !== null).length)) >= 2);
   // Every page with hand-placed products: each one sits under its topic, none lost, none repeated; introductions stay short.
@@ -79,19 +77,17 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
   }
   const longIntro = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => ((s.lede || "").replace(/^Simple Prepping\. Own Pace\. Safer Home\.\s*/, "").match(/[.!?](\s|$)/g) || []).length > 2).map((s) => s.id));
   check("page introductions are two sentences at most", longIntro.length === 0, longIntro.join(", "));
-  const longCallouts = await p.evaluate(() => window.SOS_SECTIONS.flatMap((s) => (s.blocks || []).filter((x) => (x.type === "warn" || x.type === "tip") && (x.text.match(/[.!?](\s|$)/g) || []).length > 2).map(() => s.id)));
+  // Cautions carried over whole from the retired product records may be longer: safety comes before brevity.
+  const kept = /^(For electric space heaters|For rechargeable power banks|An unopened refrigerator|Open windows only|Hydrogen peroxide:|Never use tap water)/;
+  const longCallouts = (await p.evaluate(() => window.SOS_SECTIONS.flatMap((s) => (s.blocks || []).filter((x) => (x.type === "warn" || x.type === "tip") && (x.text.match(/[.!?](\s|$)/g) || []).length > 2).map((x) => [s.id, x.text])))).filter((x) => !kept.test(x[1])).map((x) => x[0]);
   check("callouts are two sentences at most", longCallouts.length === 0, longCallouts.join(", "));
   const repeated = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => { const tips = (s.blocks || []).filter((x) => x.type === "list" || x.type === "fold").flatMap((x) => (x.items || []).map((i) => (typeof i === "string" ? i : i.text))); return new Set(tips).size !== tips.length; }).map((s) => s.id));
   check("no tip is repeated on the same page", repeated.length === 0, repeated.join(", "));
   const notes = await p.evaluate(() => { const used = new Set(window.SOS_SECTIONS.filter((s) => !s.hidden).flatMap((s) => (s.blocks || []).flatMap((x) => x.productIds || []))); return window.SOS_PRODUCTS.filter((x) => used.has(x.id) && /\b(split from|one record|the pack|pack lists|content pack)\b/i.test(x.why)).map((x) => x.id); });
   check("no internal editing notes in the product descriptions people see", notes.length === 0, notes.join(", "));
-  await open("firstbin");
-  await p.$$eval("#app details", (d) => d.forEach((x) => { x.open = true; }));
-  const pics = await p.$$eval("#app .pilot-photo, #app .prow-photo", async (im) => { for (const i of im) { i.loading = "eager"; await i.decode().catch(() => {}); } return im.map((i) => i.naturalWidth); });
-  const expected = await p.evaluate(() => window.SOS_SECTIONS.find((s) => s.id === "firstbin").blocks.flatMap((x) => x.productIds || []).filter((id) => window.SOS_PRODUCT_MAP[id].photo).length);
-  check("product pictures load", expected > 0 && pics.length === expected && pics.every((w) => w === 160 || w === 320), pics.join());
-  const cached = await p.evaluate(async () => { const sw = await (await fetch("sw.js")).text(); return window.SOS_PRODUCTS.filter((x) => x.photo && !sw.includes("./assets/products/" + x.photo)).map((x) => x.photo); });
-  check("every product picture is saved for offline use", cached.length === 0, cached.join(", "));
+  // The 261 old products are gone everywhere: no record, card, picture or store link.
+  const old = await p.evaluate(async () => ({ records: window.SOS_PRODUCTS.length, refs: window.SOS_SECTIONS.flatMap((s) => (s.blocks || []).flatMap((x) => x.productIds || [])).length, cached: (await (await fetch("sw.js")).text()).includes("assets/products/") }));
+  check("no old product records, references or cached pictures", !old.records && !old.refs && !old.cached, JSON.stringify(old));
   // Design pilot: Lighting & Power in the approved compact layout, and no other page.
   await open("sos01");
   const pilot = await p.evaluate(async () => {
@@ -112,11 +108,9 @@ const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
       subs: $(".pilot-more .pilot-sub").length, open: $(".pilot-sub[open]").length, tips: s.blocks.flatMap((b) => ["list", "fold"].includes(b.type) ? b.items : []).filter((t) => !document.querySelector("#app .pilot-more").textContent.includes(t)),
       offline: s.pilot.topics.flatMap((t) => t.products).every((i) => sw.includes("./assets/products/pilot/" + i.image)) };
   });
-  check("pilot: Lighting & Power only, four picture rows, pictures labelled as illustrations", pilot.only === "sos01" && pilot.rows === 4 && pilot.pics && pilot.label, JSON.stringify(pilot));
-  check("pilot: every product still on the page once, every store link kept", !pilot.lost && !pilot.links.length, JSON.stringify(pilot));
+  check("pilot: Lighting & Power only, no product rows or picture note", pilot.only === "sos01" && pilot.rows === 0 && !pilot.label, JSON.stringify(pilot));
   check("pilot: candle, generator and battery-pack warnings show without opening anything", pilot.closed && pilot.generators && pilot.candles && pilot.packs, JSON.stringify(pilot));
-  check("pilot: extra guidance sits in closed sections, every tip kept", pilot.subs === 7 && pilot.open === 0 && !pilot.tips.length, JSON.stringify(pilot));
-  check("pilot: pictures saved for offline use", pilot.offline);
+  check("pilot: extra guidance sits in closed sections, every tip kept", pilot.subs >= 4 && pilot.open === 0 && !pilot.tips.length, JSON.stringify(pilot));
   // The approved layout on every guide page: warnings and product cautions visible, extra detail closed.
   const guides = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => !s.hidden && !s.kind && !["sos01", "why"].includes(s.id)).map((s) => ({ id: s.id, warns: s.blocks.filter((b) => b.type === "warn").map((b) => b.text) })));
   const badGuides = [];

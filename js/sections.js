@@ -412,18 +412,18 @@
       savedNote: "Your checkmarks stay saved on this device."
     },
     checklist: [
-      { id: "fr-1", text: "Hands-free headlamp in the bin and a separate light within reach of the bed", productId: "LP-01" },
-      { id: "fr-2", text: "Backup flashlight or battery LED lantern", productId: "LP-03" },
-      { id: "fr-3", text: "Matching spare AA or AAA batteries in their original packaging", productId: "LP-04" },
-      { id: "fr-4", text: "Charged USB power bank and labeled cable for your phone", productId: "LP-07" },
-      { id: "fr-5", text: "Battery AM/FM or NOAA weather radio for local information", productId: "CM-NOAA" },
-      { id: "fr-6", text: "Emergency whistle to signal someone nearby", productId: "CM-WHISTLE" },
+      { id: "fr-1", text: "Hands-free headlamp in the bin and a separate light within reach of the bed" },
+      { id: "fr-2", text: "Backup flashlight or battery LED lantern" },
+      { id: "fr-3", text: "Matching spare AA or AAA batteries in their original packaging" },
+      { id: "fr-4", text: "Charged USB power bank and labeled cable for your phone" },
+      { id: "fr-5", text: "Battery AM/FM or NOAA weather radio for local information" },
+      { id: "fr-6", text: "Emergency whistle to signal someone nearby" },
       { id: "fr-7", text: "Printed emergency contacts inside the lid" },
-      { id: "fr-8", text: "Two or three easy-to-open bottles of drinking water", productId: "WS-02" },
-      { id: "fr-9", text: "Ready-to-eat snacks, such as soft protein or granola bars", productId: "EF-10" },
-      { id: "fr-10", text: "Reflective emergency blanket for quick body warmth", productId: "WM-MYLAR" },
+      { id: "fr-8", text: "Two or three easy-to-open bottles of drinking water" },
+      { id: "fr-9", text: "Ready-to-eat snacks, such as soft protein or granola bars" },
+      { id: "fr-10", text: "Reflective emergency blanket for quick body warmth" },
       { id: "frg-1", text: "Lightweight backpack or duffel you can carry on your exit route" },
-      { id: "frg-2", text: "ID, cash, and spare keys in a waterproof pouch", productId: "PT-POUCH" },
+      { id: "frg-2", text: "ID, cash, and spare keys in a waterproof pouch" },
       { id: "frg-3", text: "Three to seven days of medications if approved by your pharmacist, plus a medical list and any glasses, hearing-aid batteries, or mobility items you need" },
       { id: "frg-4", text: "Bottled water, snacks, a change of clothes, warm layers, and a rain poncho" },
       { id: "frg-5", text: "Personal light, whistle, and charged power bank" }
@@ -431,9 +431,9 @@
     blocks: [
       { type: "list", title: "How to Use This Bin", items: ["Keep light, alerts, and a few comfort items together. Evacuation gear goes in a separate go bag.", "Start with flashlights, spare batteries, and a charging cord you already have.", "Store the bin near the front of the closet, under the bed, or on a waist-height shelf, with the exit route clear.", "Keep a separate light within arm’s reach of the bed.", "Check batteries and power bank charge every few months, and restock after each use."] },
       { type: "h", text: "Bin Supplies" },
-      { type: "group", title: "Light & Spare Batteries", compact: true, productIds: ["LP-01", "LP-03", "LP-02", "LP-04", "LP-05"] },
-      { type: "group", title: "Phone Power & Weather Alerts", compact: true, productIds: ["LP-07", "LP-08", "CM-NOAA", "CM-AMFM"] },
-      { type: "group", title: "Signal, Water, Snacks & Body Warmth", compact: true, productIds: ["CM-WHISTLE", "WS-02", "EF-10", "WM-MYLAR"] },
+      { type: "group", title: "Light & Spare Batteries", compact: true, productIds: [] },
+      { type: "group", title: "Phone Power & Weather Alerts", compact: true, productIds: [] },
+      { type: "group", title: "Signal, Water, Snacks & Body Warmth", compact: true, productIds: [] },
       { type: "p", text: "Use a whistle as a backup signal. For a life-threatening emergency, call 911 if you can. Text only if calling isn’t possible and text-to-911 is available locally." },
       { type: "h", text: "Next Steps in Your App" },
       { type: "p", text: "Fill out your Emergency Contacts and Medical Information on this device. Tape a printed copy of emergency contacts inside the bin lid." },
@@ -506,14 +506,8 @@
       title: "Lighting & Power",
       intro: "Prepare for power outages.",
       topics: [
-        { title: "Safe lighting", tip: "Keep a battery-powered light within reach.", products: [
-          { id: "LP-01", name: "LED Headlamp", line: "Hands-free light for stairs and tasks.", image: "headlamp.webp" },
-          { id: "LP-02", name: "LED Lantern", line: "Light a room without holding a flashlight.", image: "lantern.webp" },
-          { id: "LP-03", name: "LED Flashlight", line: "Keep a backup light within easy reach.", image: "flashlight.webp" }
-        ], safety: ["Use battery lights rather than candles."] },
-        { title: "Stay connected", tip: "Charge devices before a storm.", products: [
-          { id: "LP-07", name: "Phone Power Bank", line: "Keep your phone charged during outages.", image: "power-bank.webp" }
-        ], safety: [
+        { title: "Safe lighting", tip: "Keep a battery-powered light within reach.", products: [], safety: ["Use battery lights rather than candles."] },
+        { title: "Stay connected", tip: "Charge devices before a storm.", products: [], safety: [
           "Stop using packs that are unusually hot, smell odd, swell, or look damaged.",
           "Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away, and never in garages or on balconies."
         ] }
@@ -533,25 +527,25 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your power plan."
     },
     checklist: [
-      { id: "s01-1", text: "Hands-free LED headlamp within arm’s reach of the bed", productId: "LP-01" },
-      { id: "s01-2", text: "Battery-operated room lantern and a backup LED flashlight in a fixed, easy-to-find spot", productId: "LP-02" },
-      { id: "s01-3", text: "Spare batteries matched to each light, thermometer, radio, and alarm", productId: "LP-04" },
-      { id: "s01-4", text: "Charged USB phone power bank, labeled charging cables, and a wall adapter", productId: "LP-07" },
-      { id: "s01-5", text: "Working smoke alarms and carbon monoxide alarms with fresh battery backup", productId: "LP-19" },
-      { id: "s01-7", text: "Battery motion lights or nightlights along the path to the bathroom and exit", productId: "LP-11" },
-      { id: "s01-8", text: "Battery-operated or hand-crank NOAA weather radio for alerts if cell service drops", productId: "CM-NOAA" },
+      { id: "s01-1", text: "Hands-free LED headlamp within arm’s reach of the bed" },
+      { id: "s01-2", text: "Battery-operated room lantern and a backup LED flashlight in a fixed, easy-to-find spot" },
+      { id: "s01-3", text: "Spare batteries matched to each light, thermometer, radio, and alarm" },
+      { id: "s01-4", text: "Charged USB phone power bank, labeled charging cables, and a wall adapter" },
+      { id: "s01-5", text: "Working smoke alarms and carbon monoxide alarms with fresh battery backup" },
+      { id: "s01-7", text: "Battery motion lights or nightlights along the path to the bathroom and exit" },
+      { id: "s01-8", text: "Battery-operated or hand-crank NOAA weather radio for alerts if cell service drops" },
       { id: "s01-9", text: "Printed emergency contacts at home and in the go bag, including family, utility outage line, building management, 911, and 2-1-1" },
-      { id: "s01g-1", text: "Small LED flashlight or headlamp with fresh batteries", productId: "LP-03" },
-      { id: "s01g-2", text: "Fully charged phone power bank and the cable that fits your phone", productId: "LP-07" },
+      { id: "s01g-1", text: "Small LED flashlight or headlamp with fresh batteries" },
+      { id: "s01g-2", text: "Fully charged phone power bank and the cable that fits your phone" },
       { id: "s01g-3", text: "Printed emergency contacts, including family, utility outage line, 911, and 2-1-1" },
       { id: "s01g-4", text: "Spare batteries in their packaging or a battery case, away from loose coins and metal" }
     ],
     blocks: [
       { type: "warn", text: "Use battery LED lights during outages. Keep fuel-burning generators outdoors at least 20 feet from buildings, doors, windows, and vents, with exhaust pointed away, and never in garages or on balconies." },
       { type: "list", title: "Start with safe battery lighting", items: ["Choose battery LEDs for routine outage lighting to reduce fire and burn risks.", "Keep a hands-free headlamp beside the bed.", "Use a lantern for a shared room, and keep a backup flashlight in the same easy-to-find spot."] },
-      { type: "group", title: "Essential lights and charging", compact: true, productIds: ["LP-01", "LP-02", "LP-03", "LP-04", "LP-05", "LP-07", "LP-08"] },
-      { type: "group", title: "Additional lights and charging", compact: true, productIds: ["LP-06", "LP-09", "LP-10", "LP-11", "LP-12", "LP-13", "LP-14", "CM-NOAA"] },
-      { type: "group", title: "Advanced power", compact: true, lead: "Check device wattage and runtime. For medical equipment, confirm backup power with the supplier.", productIds: ["LP-15", "LP-16"] },
+      { type: "group", title: "Essential lights and charging", compact: true, productIds: [] },
+      { type: "group", title: "Additional lights and charging", compact: true, productIds: [] },
+      { type: "group", title: "Advanced power", compact: true, lead: "Check device wattage and runtime. For medical equipment, confirm backup power with the supplier.", productIds: [] },
       { type: "h", text: "Track your batteries before a storm" },
       { type: "list", items: ["Note each device’s battery type, quantity, or charging cable.", "Keep a working set and one matching spare set.", "Store spares cool and dry, in packaging or a battery case, away from loose metal.", "Keep battery types, and old and new sets, separate.", "Check dates and charge levels before storms."] },
       { type: "fold", title: "Battery inventory example (sample household)", items: [
@@ -564,7 +558,7 @@
         "Sample spare total: 11 AA and 5 AAA."
       ] },
       { type: "list", title: "Charging & power safety", items: ["Stop using packs that are unusually hot, smell odd, swell, or look damaged.", "Charge away from bedding and exits, with compatible, undamaged cables.", "Recharge power banks as directed.", "Keep solar-panel cords clear of walking paths and doorways."] },
-      { type: "group", title: "Safety equipment, including fuel lamps with links held", compact: true, productIds: ["LP-19", "LP-20", "LP-21", "LP-17", "LP-18"] },
+      { type: "group", title: "Safety equipment, including fuel lamps with links held", compact: true, productIds: [] },
       { type: "xref", items: [["sos17", "Safety First"], ["sos15", "Budget Kits"], ["contacts", "Emergency Contacts"]] }
     ]
   });
@@ -585,12 +579,12 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your water plan."
     },
     checklist: [
-      { id: "s02-1", text: "Three days of sealed, store-bought water, at least 1 gallon per person per day, in a cool, dark spot", productId: "WS-01" },
-      { id: "s02-4", text: "Manageable gallon jugs or individual water bottles you can lift and store", productId: "WS-02" },
+      { id: "s02-1", text: "Three days of sealed, store-bought water, at least 1 gallon per person per day, in a cool, dark spot" },
+      { id: "s02-4", text: "Manageable gallon jugs or individual water bottles you can lift and store" },
       { id: "s02-5", text: "Extra water for infant formula if used, pets, hot weather, or medical needs" },
       { id: "s02-6", text: "Reusable water bottles, a clean pitcher, and electrolyte packets" },
-      { id: "s02-7", text: "Food-grade drinking-water bladder to fill before a predicted storm", productId: "WS-09" },
-      { id: "s02-8", text: "Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing chart", productId: "WS-10" },
+      { id: "s02-7", text: "Food-grade drinking-water bladder to fill before a predicted storm" },
+      { id: "s02-8", text: "Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing chart" },
       { id: "s02-9", text: "Printed emergency contacts at home and in your go bag, including water utility, building management, family, 911, and 2-1-1" },
       { id: "s02g-1", text: "Full reusable water bottle or sealed water bottles or pouches" },
       { id: "s02g-2", text: "Electrolyte packets and drinking-water purification tablets" },
@@ -598,12 +592,10 @@
     ],
     blocks: [
       { type: "list", title: "Start with three days of safe water", items: ["Set aside at least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene.", "Start with three days and build toward two weeks.", "Choose bottles or gallon jugs you can lift. A full five-gallon container weighs about 42 pounds.", "Add extra for pets, hot weather, breastfeeding, infant formula if used, or illness.", "Store sealed water in a cool, dark place with exits clear."] },
-      { type: "group", title: "Bottled water and gallon jugs", compact: true, productIds: ["WS-01", "WS-02"] },
+      { type: "group", title: "Bottled water and gallon jugs", compact: true, productIds: [] },
       { type: "list", title: "Bathtub water (when a storm is coming)", items: ["Before the storm, fill a clean, food-grade drinking-water bladder with safe cold tap water. Some hold 50 gallons or more.", "Dispense with the spigot or hand pump.", "Plain tub water can pick up soap or cleaning residue. Use it only for flushing, when your sewer is working and local guidance allows it."] },
-      { type: "productLink", productId: "WS-09", retailer: "Amazon", label: "Find bathtub drinking-water bladders on Amazon" },
       { type: "list", title: "Water heater backup (if you have your own tank)", items: ["An accessible tank that supplies your taps can provide backup water, such as 40 gallons.", "Follow your heater’s manual. Shut off power or gas as directed and let the water cool completely before opening the drain valve.", "Follow local drinking-water advisories before drinking, and discard the first draw if it contains sediment."] },
       { type: "list", title: "Treating questionable water", items: ["If germs are the concern and you can’t boil, use purification tablets. Follow the label for which germs they treat, how much water, and how long to wait.", "Plain, unscented household bleach can disinfect clear water. Use the CDC dosing chart for concentration, dose, and wait time.", "Tablets and bleach cannot remove soap, shampoo, heavy metals, or other chemicals. Use another source if floodwater or chemicals may be present.", "Call 2-1-1 for help finding emergency water distribution."] },
-      { type: "productLink", productId: "WS-10", retailer: "Amazon", label: "Find drinking-water purification tablets on Amazon" },
       { type: "links", items: [{ label: "CDC water disinfection and bleach dosing chart", url: "https://www.cdc.gov/water-emergency/about/index.html" }, { label: "Find local 2-1-1 contact options", url: "https://www.211.org/about-us/your-local-211" }] }
     ]
   });
@@ -624,10 +616,10 @@
     },
     checklist: [
       { id: "s03-1", text: "Three days of familiar, no-cook food you can eat with the stove and microwave off" },
-      { id: "s03-2", text: "Tested manual can opener, plus pull-tab cans and easy-open pouches where possible", productId: "EF-18" },
+      { id: "s03-2", text: "Tested manual can opener, plus pull-tab cans and easy-open pouches where possible" },
       { id: "s03h-3", text: "Single-serving portions to avoid leftovers that need refrigeration" },
       { id: "s03-5", text: "Allergy, medical, infant (ready-to-feed formula if used), and pet diets accounted for" },
-      { id: "s03-4", text: "Appliance thermometers in the refrigerator and freezer", productId: "EF-19" },
+      { id: "s03-4", text: "Appliance thermometers in the refrigerator and freezer" },
       { id: "s03h-6", text: "Disposable plates, bowls, cups, utensils, and heavy-duty trash bags to save water on dishes" },
       { id: "s03h-7", text: "Food stored within easy reach" },
       { id: "s03h-8", text: "Printed emergency contacts at home and in the go bag, including family, pharmacy, 911, and 2-1-1 for food or shelter assistance" },
@@ -646,25 +638,25 @@
         "Heat and serve / stovetop cooking — save for when power returns or you can cook safely outdoors.",
         "Check the label — verify storage and preparation instructions."
       ] },
-      { type: "group", title: "Protein", lead: "Ready-to-eat protein first.", productIds: ["EF-01", "EF-02", "EF-04", "EF-09", "EF-12"], items: [
+      { type: "group", title: "Protein", lead: "Ready-to-eat protein first.", productIds: [], items: [
         { id: "s03-pro-1", text: "Shelf-stable meats for later sandwiches — ready to eat only if the label says shelf-stable before opening." }
       ] },
-      { type: "group", title: "Breakfast", productIds: ["EF-13", "EF-08", "EF-08P"], items: [
+      { type: "group", title: "Breakfast", productIds: [], items: [
         { id: "s03-br-1", text: "Dry cereal — ready to eat with shelf-stable milk if you have it." }
       ] },
-      { type: "group", title: "Ready meals", productIds: ["EF-03", "EF-03S", "EF-17", "EF-15"], items: [
+      { type: "group", title: "Ready meals", productIds: [], items: [
         { id: "s03-meal-1", text: "Instant noodle or soup cups — prep varies (add hot water or stovetop). Follow the package. No open flame in a dorm." }
       ] },
-      { type: "group", title: "Produce", productIds: ["EF-06", "EF-07"], items: [
+      { type: "group", title: "Produce", productIds: [], items: [
         { id: "s03-pr-1", text: "Fresh fruit before a predicted storm — ready to eat. Use it first. It will not keep like cans." }
       ] },
-      { type: "group", title: "Milk alternatives", productIds: ["EF-08", "EF-08P"] },
-      { type: "group", title: "Supplements", lead: "Nutrition shakes and electrolyte packets. Not a medical nutrition plan.", productIds: ["EF-09", "VH-ELEC"] },
-      { type: "group", title: "Pantry staples", productIds: ["EF-14", "EF-15", "EF-18"] },
-      { type: "group", title: "Beverages", productIds: ["EF-16"], items: [
+      { type: "group", title: "Milk alternatives", productIds: [] },
+      { type: "group", title: "Supplements", lead: "Nutrition shakes and electrolyte packets. Not a medical nutrition plan.", productIds: [] },
+      { type: "group", title: "Pantry staples", productIds: [] },
+      { type: "group", title: "Beverages", productIds: [], items: [
         { id: "s03-bev-1", text: "Cocoa and powdered cider — add hot water, only with safe water and a safe way to heat it." }
       ] },
-      { type: "group", title: "Snacks", productIds: ["EF-05", "EF-10", "EF-11", "EF-12"], items: [
+      { type: "group", title: "Snacks", productIds: [], items: [
         { id: "s03-sn-1", text: "Sweets and salty snacks you already like, ready to eat: milk or dark chocolate, candy, cookies, mints, shelf-stable gelatin or pudding cups, chips, pretzels, popcorn, savory crackers, snack mixes." }
       ] },
       { type: "group", title: "Seasonings", lead: "Common household items. No individual prices or retailer cards.", items: [
@@ -675,7 +667,7 @@
         { id: "s03-se-5", text: "Condiment packets — ready to use." },
         { id: "s03-se-6", text: "Instant flavored coffee, powdered creamer, tea, and cocoa — add hot water." }
       ] },
-      { type: "group", title: "No-cook sandwich supplies", productIds: ["EF-04", "EF-02", "EF-05"], items: [
+      { type: "group", title: "No-cook sandwich supplies", productIds: [], items: [
         { id: "s03-sw-1", text: "Bread — ready to eat. Buy fresh before a storm and use it first." },
         { id: "s03-sw-2", text: "Tortillas — ready to eat if they are still good at room temperature per the package." },
         { id: "s03-sw-3", text: "Jam — ready to eat." },
@@ -693,13 +685,12 @@
       { type: "list", title: "Outage food safety", items: ["Keep doors closed. An unopened fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.", "Discard refrigerated perishables after 4 hours without power unless they stayed at 40°F or below.", "Use charcoal grills and propane camp stoves outdoors. Keep gas ovens off for room heating.", "Discard perishables exposed to temperatures above 40°F for 2 hours or more. Never taste food to test its safety.", "Discard leaking, bulging, or badly dented cans, and rotate stock by package dates.", "Eat safe refrigerated items first, in single portions."] },
       { type: "links", items: [{ label: "Food safety during a power outage (FoodSafety.gov)", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" }] },
       { type: "xref", items: [["sos17", "Safety First"], ["sos04", "Emergency Cooking"]] },
-      { type: "group", title: "Cold-storage thermometer", compact: true, productIds: ["EF-19"] }
+      { type: "group", title: "Cold-storage thermometer", compact: true, productIds: [] }
     ]
   });
 
   add({
     id: "sos04",
-    placement: {"Safety equipment first": ["LP-19", "EC-MON", "LP-21", "LP-20", "EC-EXT"]},
     nav: "SOS-04 Cooking",
     menu: "Modules",
     title: "Emergency Cooking and Food Preparation",
@@ -714,15 +705,15 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "s04-1", text: "Battery-backed carbon monoxide alarm installed and tested", productId: "LP-19" },
-      { id: "s04-2", text: "Smoke alarm tested", productId: "LP-20" },
-      { id: "s04-3", text: "Household fire extinguisher kept near an exit", productId: "EC-EXT" },
-      { id: "s04-4", text: "Ready-to-eat meals set aside", productId: "EF-03" },
-      { id: "s04-5", text: "Tested manual can opener, plus pull-tab cans or pouches", productId: "EF-18" },
-      { id: "s04-6", text: "Insulated thermos to fill with hot water before a predicted outage", productId: "EC-THERMOS" },
-      { id: "s04-7", text: "Safe drinking water in manageable jugs or bottles", productId: "WS-01" },
+      { id: "s04-1", text: "Battery-backed carbon monoxide alarm installed and tested" },
+      { id: "s04-2", text: "Smoke alarm tested" },
+      { id: "s04-3", text: "Household fire extinguisher kept near an exit" },
+      { id: "s04-4", text: "Ready-to-eat meals set aside" },
+      { id: "s04-5", text: "Tested manual can opener, plus pull-tab cans or pouches" },
+      { id: "s04-6", text: "Insulated thermos to fill with hot water before a predicted outage" },
+      { id: "s04-7", text: "Safe drinking water in manageable jugs or bottles" },
       { id: "s04-8", text: "Disposable plates, bowls, cups, utensils, napkins, and heavy-duty trash bags" },
-      { id: "s04-9", text: "Cooler, ice packs, and appliance thermometers for the refrigerator and freezer", productId: "EF-19" },
+      { id: "s04-9", text: "Cooler, ice packs, and appliance thermometers for the refrigerator and freezer" },
       { id: "s04-10", text: "Printed emergency contacts at home and in the go bag, including family, poison control, building management, 911, and 2-1-1" },
       { id: "s04g-1", text: "Ready-to-eat snacks and single-serving meals" },
       { id: "s04g-2", text: "Reusable water bottle and electrolyte packets" },
@@ -738,24 +729,22 @@
         "Freezer next. Use food that still has ice crystals or is 40°F or below.",
         "Save canned goods and other shelf-stable food for last."
       ] },
-      { type: "group", title: "Safety equipment first", compact: true, productIds: ["LP-19", "EC-MON", "LP-21", "LP-20", "EC-EXT"] },
+      { type: "group", title: "Safety equipment first", compact: true, productIds: [] },
       { type: "h", text: "Canned heat and related equipment" },
       { type: "p", text: "Shopping links are held for Sterno gel, wick canned heat, stands, fondue sets, and liquid fuels until the exact setup and approved fuel are verified for residential use. Check housing rules and stay with any open flame." },
       { type: "h", text: "Portable stoves" },
       { type: "p", text: "Keep propane, butane, and alcohol camp stoves, Vesta cookers, and charcoal grills outdoors. Fuel-burning stove links are held pending exact-model safety verification." },
       { type: "list", title: "Electric and no-cook alternatives", items: ["Try canned proteins, beans, nut butter, crackers, or ready-to-eat pouches.", "If your housing allows it, an auto-shutoff electric kettle can run on a power station rated for that kettle’s wattage.", "Check what you already have, such as a manual can opener or a percolator for an approved heat source."] },
-      { type: "group", title: "Electric and no-cook supplies", compact: true, productIds: ["EC-KETTLE", "EC-PLATE", "EC-THERMOS", "EF-18"] },
+      { type: "group", title: "Electric and no-cook supplies", compact: true, productIds: [] },
       { type: "list", title: "Make the most of hot water", items: ["Fill a thermos with safe hot water before the outage, or use a permitted electric kettle if power is available.", "Try instant drinks, oatmeal, grits, instant potatoes, bouillon, or cup soups.", "Check the package; some instant foods need to simmer. Use safe drinking water."] },
       { type: "list", title: "Conserve water and protect food", items: ["Keep the fridge and freezer closed. A closed fridge stays cold for about 4 hours, a full freezer about 48 hours, and a half-full freezer about 24 hours.", "Use a cooler with ice and a thermometer to keep perishables at 40°F or below. Never taste food to test its safety.", "Disposable plates, cups, utensils, pans, and heavy-duty bags save wash water."] },
-      { type: "productLink", productId: "EF-19", retailer: "Amazon", label: "Find a refrigerator thermometer on Amazon" },
-      { type: "group", title: "Cooler supplies", compact: true, productIds: ["EC-COOLER", "EC-ICE", "EF-19"] },
+      { type: "group", title: "Cooler supplies", compact: true, productIds: [] },
       { type: "xref", items: [["sos03", "Emergency Food and food safety"], ["sos05", "Warmth & Shelter"], ["sos17", "Read Safety First before purchasing or using fuel-burning equipment"]] }
     ]
   });
 
   add({
     id: "sos05",
-    placement: {"Create one small warm room": ["WM-DRAFT"], "Winterize your sleeping space": ["WM-BLANKET", "WM-BAG", "WM-BED"], "Localized warmth & warming from within": ["WM-BOTTLE", "EC-THERMOS"], "Safe heat & carbon monoxide protection": ["WM-EHEAT"], "Alarms & knowing when to leave": ["WM-THERM"]},
     nav: "SOS-05 Warmth",
     menu: "Modules",
     title: "Warmth & Shelter",
@@ -771,13 +760,13 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "s05-6", text: "Working smoke and carbon monoxide alarms with fresh backup batteries", productId: "LP-19" },
+      { id: "s05-6", text: "Working smoke and carbon monoxide alarms with fresh backup batteries" },
       { id: "s05-1", text: "One small, accessible room with a clear path to the bathroom and exit" },
-      { id: "s05-4", text: "Thermal base layers, dry socks, warm hat, gloves, and nonslip footwear", productId: "WM-BASE" },
-      { id: "s05-2", text: "Extra blankets, quilts, sleeping bag, or pop-up tent for body warmth", productId: "WM-BLANKET" },
-      { id: "s05-3", text: "Easy-to-read battery room thermometer and spare batteries", productId: "WM-THERM" },
-      { id: "s05-8", text: "Headlamp, battery lantern, and charged power bank within reach", productId: "LP-01" },
-      { id: "s05-9", text: "Insulated thermos to fill with a hot drink before the power goes out", productId: "EC-THERMOS" },
+      { id: "s05-4", text: "Thermal base layers, dry socks, warm hat, gloves, and nonslip footwear" },
+      { id: "s05-2", text: "Extra blankets, quilts, sleeping bag, or pop-up tent for body warmth" },
+      { id: "s05-3", text: "Easy-to-read battery room thermometer and spare batteries" },
+      { id: "s05-8", text: "Headlamp, battery lantern, and charged power bank within reach" },
+      { id: "s05-9", text: "Insulated thermos to fill with a hot drink before the power goes out" },
       { id: "s05-10", text: "Printed emergency contacts at home and in your go bag, including family, your ride, building management, 911, and 2-1-1" },
       { id: "s05g-1", text: "Warm outerwear, slip-resistant boots, dry socks, gloves, and a hat" },
       { id: "s05g-2", text: "Water, easy-open snacks, and a multi-day supply of medications" },
@@ -789,10 +778,10 @@
       { type: "warn", text: "Hypothermia: Babies, older adults, and people with some medical conditions are especially vulnerable. Call 911 for suspected hypothermia, including confusion, slurred speech, unusual drowsiness, or loss of coordination." },
       { type: "p", text: "Carbon monoxide (CO) is a poisonous gas you can’t see, smell, or taste. It can build up indoors when fuel burns." },
       { type: "list", title: "Dress for warmth first", items: ["Layer loose, dry thermals, socks, slippers, a hat, and gloves.", "Change damp or sweaty layers promptly.", "Follow hand and toe warmer labels, keep packets off bare skin, and avoid using them while asleep. Reduced sensation or poor circulation can make burns harder to notice."] },
-      { type: "group", title: "Clothing and warmers", compact: true, productIds: ["WM-BASE", "WM-SOCKS", "WM-HAT", "OW-GLOVE", "WM-HAND", "WM-TOE"] },
+      { type: "group", title: "Clothing and warmers", compact: true, productIds: [] },
       { type: "list", title: "Create one small warm room", items: ["Pick a small room with few windows and close off unused rooms.", "Bring bedding, safe water, battery lights, medications, and a phone.", "Block drafts with rolled towels or removable window film. Keep exits, vents, sprinklers, and detectors clear."] },
       { type: "list", title: "Winterize your sleeping space", items: ["Below: dry wool, fleece, or a quilt under the fitted sheet, plus an insulated pad if you sleep on the floor.", "Above: quilts, blankets, or a sleeping bag. Keep reflective blankets clear of your face and away from heat sources.", "Around: a small indoor tent can help retain body heat. Keep vents open, heaters and flames outside, and the exit easy to use.", "Use a bed-height tent only if it is made for your mattress and easy to exit."] },
-      { type: "list", title: "Localized warmth & warming from within", items: ["Use a covered hot water bottle or air-activated hand warmers according to the package directions.", "Try warm tea, broth, cocoa, or a safely prepared meal.", "Stay hydrated and skip alcohol as a way to warm up."] },
+      { type: "list", title: "Localized warmth & warming from within", items: ["Use a covered hot water bottle or air-activated hand warmers according to the package directions.", "For hot water bottles: Inspect for leaks. Do not put it directly on skin. Remove it before sleep. Do not use it if sensation is impaired.", "Try warm tea, broth, cocoa, or a safely prepared meal.", "Stay hydrated and skip alcohol as a way to warm up."] },
       { type: "list", title: "Safe heat & carbon monoxide protection", items: [
         "Choose blankets, clothing, and battery lights for indoor warmth and lighting. Read Safety First before using fuel-burning equipment."
       ] },
@@ -801,7 +790,7 @@
       { type: "list", items: ["If getting up from the floor is difficult, use your own bed or recliner.", "Choose lightweight layers, easy zippers, reachable storage, and a large-display thermometer.", "Arrange a check-in and accessible ride early."] },
       { type: "h", text: "Babies & Littles" },
       { type: "list", items: ["Babies lose heat quickly. Watch the room temperature and move to a heated place while travel is safe.", "Under one: use dry, fitted layers and an unweighted sleep sack.", "Give babies their own firm, flat, clear sleep space, separate from tents and loose blankets."] },
-      { type: "group", title: "Warm-room and bedding supplies", compact: true, productIds: ["WM-THERM", "WM-DRAFT", "WM-BAG", "WM-BLANKET", "WM-BED", "WM-BOTTLE", "WM-EHEAT", "EC-THERMOS"] },
+      { type: "group", title: "Warm-room and bedding supplies", compact: true, productIds: [] },
       { type: "xref", items: [["babies", "Babies & Littles"], ["seniors", "Living Independently 55+"], ["sos06", "Weatherproofing"], ["sos04", "Emergency Cooking"], ["sos17", "Safety First"], ["contacts", "Emergency Contacts"]] }
     ]
   });
@@ -822,15 +811,15 @@
     checklist: [
       { id: "s06-1", text: "One main living or sleeping room chosen to seal first" },
       { id: "s06-i1", text: "Rolled towels, draft stoppers, or spare blankets for drafty doors and windows" },
-      { id: "s06-i2", text: "Removable window film, weatherstripping, or a tension rod and curtain if needed", productId: "WP-FILM" },
+      { id: "s06-i2", text: "Removable window film, weatherstripping, or a tension rod and curtain if needed" },
       { id: "s06-2", text: "Escape windows, air vents, radiators, and sprinklers clear and usable" },
-      { id: "s06-3", text: "Working smoke and carbon monoxide alarms with fresh battery backup", productId: "LP-19" },
-      { id: "s06-i3", text: "Battery room thermometer in your main room", productId: "WM-THERM" },
+      { id: "s06-3", text: "Working smoke and carbon monoxide alarms with fresh battery backup" },
+      { id: "s06-i3", text: "Battery room thermometer in your main room" },
       { id: "s06-i4", text: "Printed contacts at home and in the go bag, including management, emergency maintenance, family, 911, and 2-1-1" },
-      { id: "s06-4", text: "Slip-resistant boots, warm gloves, and removable ice cleats for outdoor use", productId: "OW-CLEAT" },
-      { id: "s06-6", text: "Windshield cover or clean tarp and a scraper or brush", productId: "OW-COVER" },
-      { id: "s06-5", text: "Traction sand or pet-safe ice melt for small personal areas if building rules allow it", productId: "OW-SAND" },
-      { id: "s06-o1", text: "Lock de-icer kept at home or in a coat pocket", productId: "OW-LOCK" },
+      { id: "s06-4", text: "Slip-resistant boots, warm gloves, and removable ice cleats for outdoor use" },
+      { id: "s06-6", text: "Windshield cover or clean tarp and a scraper or brush" },
+      { id: "s06-5", text: "Traction sand or pet-safe ice melt for small personal areas if building rules allow it" },
+      { id: "s06-o1", text: "Lock de-icer kept at home or in a coat pocket" },
       { id: "s06-7", text: "Help or a ride arranged if parking lots or walkways ice over" }
     ],
     blocks: [
@@ -840,11 +829,11 @@
       { type: "list", title: "Windows, doors, and floors", items: ["Windows: open curtains during sunny hours and close them after sundown. Keep escape windows easy to open.", "Doors: use a fabric draft stopper or rolled towel, and keep your main exit unobstructed.", "Walls: keep salvaged packing foam and exposed combustible insulation off apartment walls.", "Floors: use secured rugs or mats, dry socks, and nonslip slippers or shoes.", "Check building rules before adding window film or weatherstripping.", "Close closet doors along exterior walls, and report persistent cold spots, leaks, heavy condensation, or mold."] },
       { type: "h", text: "Temporary draft barriers" },
       { type: "list", items: ["Hang a lightweight shower liner, plastic tablecloth, or fleece blanket on an existing rod or suitable removable hooks.", "Keep it clear of radiators, vents, sprinklers, detectors, and exits.", "Keep heavy blankets off overhead fixtures."] },
-      { type: "group", title: "Multipurpose supplies", compact: true, productIds: ["WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "WP-ROD", "WP-CLIP", "WP-FILM", "WP-STRIP", "WM-DRAFT", "WP-SHOWER"] },
+      { type: "group", title: "Multipurpose supplies", compact: true, productIds: [] },
       { type: "list", title: "Outdoor winter access", items: ["Avoid unnecessary trips on ice. Wear slip-resistant boots, and remove ice cleats before stepping onto smooth indoor floors.", "Skip strenuous shoveling, and keep away from moving vehicles and shared drive lanes.", "Report hazardous walkways to management.", "Follow building notices and ice-melt directions, and choose a product suitable for areas where pets walk."] },
-      { type: "group", title: "Ice and traction supplies", compact: true, productIds: ["OW-CLEAT", "OW-MELT", "OW-SAND", "OW-BOOT", "OW-GLOVE"] },
+      { type: "group", title: "Ice and traction supplies", compact: true, productIds: [] },
       { type: "list", title: "Vehicle glass before the storm", items: ["Use a fitted windshield cover or clean, lightweight waterproof tarp. Skip it in high winds and remove it fully before driving.", "Keep hot water off frozen glass.", "Leave while roads are safe or wait until they’re treated.", "With a tarp, latch only the thin edges in the front doors and keep grommets off the paint.", "Keep a scraper or brush handy, and lock de-icer at home or in your pocket."] },
-      { type: "group", title: "Windshield and de-icing supplies", compact: true, productIds: ["OW-COVER", "OW-TARP", "OW-DEICE", "OW-LOCK", "OW-SCRAPE"] },
+      { type: "group", title: "Windshield and de-icing supplies", compact: true, productIds: [] },
       { type: "xref", items: [["sos05", "Warmth & Shelter"], ["sos17", "Safety First"], ["sos12", "Vehicle Preparedness"]] }
     ]
   });
@@ -894,7 +883,7 @@
       { type: "warn", text: "Follow evacuation orders immediately. Leave supplies behind if stopping to gather them would delay you." },
       { type: "fold", title: "1. Ice Storms", intro: "Stay off icy roads and away from downed wires. Use dry layers and leave for a heated location before the indoor cold becomes dangerous. Keep outdoor cooking gear and generators outdoors.", action: "Before and after", items: ["Before. Charge devices, stock safe water and no-cook food, and arrange a heated backup spot. Set out boots, gloves, and removable ice cleats.", "After. Watch for falling limbs and ice. Report downed lines from a safe distance. Check the refrigerator thermometer and use the outage food-safety chart."] },
       { type: "xref", items: [["sos01", "Lighting and Power"], ["sos02", "Water and Storage"], ["sos03", "Emergency Food"], ["sos05", "Warmth & Shelter"], ["sos06", "Winter Weatherproofing"], ["sos17", "Safety First"]] },
-      { type: "group", title: "Ice traction supplies", compact: true, productIds: ["OW-CLEAT", "OW-BOOT", "OW-SAND"] },
+      { type: "group", title: "Ice traction supplies", compact: true, productIds: [] },
       { type: "fold", title: "2. Snowstorms", intro: "Stay warm and dry and keep the exit usable. Arrange help if clearing snow would put you at risk.", action: "Before and after", items: ["Before. Refill prescriptions, gather three days of food and water, and make a plan for delayed rides or blocked exits.", "After. If paths are still icy or uncleared, use appropriate traction or ask for a ride or escort."] },
       { type: "xref", items: [["sos05", "Warmth & Shelter"], ["sos06", "Winter Weatherproofing"], ["seniors", "Living Independently 55+"], ["sos12", "Vehicle Preparedness"]] },
       { type: "fold", title: "3. Extreme Heat", intro: "Cool your skin with damp cloths or a cool shower. Use fans only below 90°F indoors and move to air conditioning early. For suspected heat stroke, call 911 and start cooling right away.", action: "Before and after", items: ["Before. Choose an air-conditioned place and plan your ride. Call 2-1-1 to ask about local cooling centers.", "After. Check on neighbors and pets, refill water bottles, and restock cooling supplies."] },
@@ -915,7 +904,6 @@
 
   add({
     id: "extreme-heat",
-    placement: {"Body Cooling & Hydration": ["SF-FAN", "VH-CTOWEL", "WS-01", "WS-02", "VH-ELEC"], "Food & Medicine During an Outage": ["EF-19", "HEAT-COOLER"], "Temperature Checks & Light": ["WM-THERM", "LP-01", "LP-07"]},
     routeAliases: ["extreme-heat-and-summer-outages"],
     nav: "Extreme Heat & Summer Outages",
     menu: "Modules",
@@ -962,8 +950,8 @@
       { type: "list", title: "Adults 55+ & Medication Safety", items: ["Set up twice-daily check-ins during a heat advisory.", "Ask your clinician how much to drink if you have a fluid restriction or take medicines that affect fluid balance.", "Ask your pharmacist how to store your medicines during an outage, and how to keep them cool without freezing them.", "Keep a backup location for powered medical equipment."] },
       { type: "list", title: "Babies, Littles & Pets", items: ["Take children and pets with you when leaving a parked car.", "Dress babies in light layers, choose shade, and keep air moving around strollers and cribs. Keep blankets off stroller openings and out of infant sleep spaces.", "Offer breast milk or correctly prepared formula more often as needed. For babies under six months, give plain water only if their pediatrician directs it.", "Give pets shade and fresh water, and avoid hot pavement."] },
       { type: "list", title: "Food & Medicine During an Outage", items: ["Keep the refrigerator closed. Discard refrigerated perishables after four hours without power unless you can verify they stayed at 40°F or colder.", "Discard perishables that were above 40°F for more than two hours.", "Use the storage limits for each prescription. Ask your pharmacist about medicines that got too warm."] },
-      { type: "group", title: "Helpful Gear · Body Cooling & Hydration", compact: true, productIds: ["SF-FAN", "VH-CTOWEL", "WS-01", "WS-02", "VH-ELEC"] },
-      { type: "group", title: "Helpful Gear · Temperature Checks, Light & Medication Cooling", compact: true, productIds: ["WM-THERM", "EF-19", "HEAT-COOLER", "LP-01", "LP-07"] },
+      { type: "group", title: "Helpful Gear · Body Cooling & Hydration", compact: true, productIds: [] },
+      { type: "group", title: "Helpful Gear · Temperature Checks, Light & Medication Cooling", compact: true, productIds: [] },
       { type: "links", items: [
         { label: "CDC heat safety", url: "https://www.cdc.gov/extreme-heat/about/index.html" },
         { label: "FoodSafety.gov outage chart", url: "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage" }
@@ -993,15 +981,15 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "s08-1", text: "Plan for a toilet outage or loss of sewer service", productId: "SH-LINER" },
-      { id: "s08-2", text: "Heavy-duty liners or contractor bags, disposable gloves, and unscented absorbent", productId: "SH-BAG" },
-      { id: "s08-7", text: "Lidded five-gallon bucket with snap-on seat or an adjustable bedside commode", productId: "SH-COMMODE" },
+      { id: "s08-1", text: "Plan for a toilet outage or loss of sewer service" },
+      { id: "s08-2", text: "Heavy-duty liners or contractor bags, disposable gloves, and unscented absorbent" },
+      { id: "s08-7", text: "Lidded five-gallon bucket with snap-on seat or an adjustable bedside commode" },
       { id: "s08-5", text: "Dedicated covered container for sealed waste bags, away from food, children, and pets" },
-      { id: "s08-3", text: "Liquid hand soap, safe water, and two spray bottles or a spigot jug for 20-second handwashing", productId: "SH-SPRAY" },
-      { id: "s08-4", text: "Hand sanitizer with at least 60% alcohol and alcohol-based hand wipes as backups", productId: "SH-SANI" },
+      { id: "s08-3", text: "Liquid hand soap, safe water, and two spray bottles or a spigot jug for 20-second handwashing" },
+      { id: "s08-4", text: "Hand sanitizer with at least 60% alcohol and alcohol-based hand wipes as backups" },
       { id: "s08-8", text: "Toilet paper, paper towels, clean towels, body wipes, deodorant, and menstrual supplies" },
       { id: "s08-9", text: "Diapers or pull-ups, wipes, diaper cream, and disposal bags if needed" },
-      { id: "s08-10", text: "Headlamp or battery motion light along the bathroom path", productId: "LP-01" },
+      { id: "s08-10", text: "Headlamp or battery motion light along the bathroom path" },
       { id: "s08-11", text: "Printed contacts at home and in your go bag, including building management, emergency maintenance, local public health or water utility, 911, and 2-1-1" },
       { id: "s08g-1", text: "Travel sanitizer with at least 60% alcohol, alcohol-based hand wipes, and a small bar or bottle of soap" },
       { id: "s08g-2", text: "Body wipes, tissues or toilet paper, toothbrush, toothpaste, and deodorant" },
@@ -1013,12 +1001,12 @@
       { type: "warn", text: "If the sewer fails or flushing is prohibited, stop flushing. If sewage backs up, stop using affected toilets or drains, avoid contact, notify building management, and follow local public-health instructions." },
       { type: "h", text: "Emergency toilet options" },
       { type: "list", items: ["Line an otherwise usable toilet, a bedside commode, or a stable bucket with a fitted seat.", "Keep liners out of the plumbing.", "Skip a lined toilet if sewage is backing up into it."] },
-      { type: "group", title: "Toilet liners, commode, bucket, and seat", compact: true, productIds: ["SH-LINER", "SH-COMMODE", "SH-BUCKET", "SH-SEAT"] },
+      { type: "group", title: "Toilet liners, commode, bucket, and seat", compact: true, productIds: [] },
       { type: "tip", text: "If local guidance allows, use one labeled lined toilet for urine and another lined toilet, commode, or bucket for solid waste. This helps keep bags lighter; both still need safe handling and disposal." },
       { type: "list", title: "Waste containment and absorbents", items: ["Use unscented cat litter or waste gel for moisture, and change liners before they get heavy.", "Wear disposable gloves, tie bags closed without squeezing them, and double-bag if needed.", "Keep sealed bags in a dedicated covered container away from food, children, and pets.", "Check local public-health or building instructions before putting bags out. Call 2-1-1 to find the right local office."] },
       { type: "list", title: "Personal hygiene & handwashing", items: ["Wash with soap and safe water for at least 20 seconds after using the toilet or handling waste, and before eating.", "Use hand sanitizer or hand wipes with at least 60% alcohol as a backup until you can wash. Wash visibly dirty or greasy hands with soap and water.", "Use surface wipes on surfaces, and keep all wipes out of the toilet.", "Keep soap, toilet paper, paper towels, clean towels, dental supplies, deodorant, and menstrual supplies together.", "Add diapers, wipes, diaper cream, disposal bags, and spare outfits if needed."] },
       { type: "list", title: "Two-bottle handwashing station", items: ["Label two bottles SOAP and RINSE. Mix safe water and a small drop of mild liquid soap in the first, and fill the second with plain safe water.", "Wet hands, apply soap, scrub for 20 seconds, rinse, and dry with a clean towel.", "Mix the soap fresh.", "Use a spigot jug and basin if you need more rinse water.", "Catch wastewater if drains are unusable, and follow local disposal guidance."] },
-      { type: "group", title: "Handwashing bottles", compact: true, productIds: ["SH-SPRAY"] },
+      { type: "group", title: "Handwashing bottles", compact: true, productIds: [] },
       { type: "h", text: "Senior & mobility care" },
       { type: "list", items: ["Keep a headlamp or motion light within reach of the bed.", "Clear the path to the bathroom or commode.", "Arrange caregiver help if needed."] },
       { type: "h", text: "Cleaning and disinfection" },
@@ -1030,7 +1018,6 @@
 
   add({
     id: "seniors",
-    placement: {"Mobility & fall prevention": ["LP-11", "SN-SHOE", "SN-TIP"], "Hands, food & bathroom access": ["EF-18", "SN-JAR", "SN-REACH", "SH-COMMODE", "SN-RAISE", "SN-FRAME"], "Check-ins & building evacuation": ["SN-ALERT", "CM-ALARM"], "Staying warm at home in winter": ["WM-THERM"], "Outdoor winter & shared walkways": ["OW-CLEAT"]},
     nav: "Living Independently 55+",
     menu: "Who it's for",
     title: "Living Independently 55+",
@@ -1045,19 +1032,19 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "s09-10", text: "Working smoke and carbon monoxide alarms with fresh backup batteries", productId: "LP-19" },
-      { id: "s09-1", text: "Usual cane, walker, or rollator within reach, with spare tips if used", productId: "SN-TIP" },
-      { id: "s09-11", text: "Battery motion lights or easy-grip flashlights along the path to the bathroom and exit", productId: "LP-11" },
-      { id: "s09-2", text: "Nonslip footwear beside the bed, with rugs and cords clear of walkways", productId: "SN-SHOE" },
-      { id: "s09-12", text: "Water in manageable gallon jugs or smaller bottles, plus easy-open, no-cook food", productId: "WS-01" },
-      { id: "s09-13", text: "Ergonomic manual can and jar openers, plus lightweight cookware", productId: "EF-18" },
-      { id: "s09-14", text: "Thermal layers, warm bedding, and towels for blocking window or door drafts", productId: "WM-BASE" },
-      { id: "s09-9", text: "Easy-to-read battery room thermometer and refrigerator thermometer", productId: "WM-THERM" },
+      { id: "s09-10", text: "Working smoke and carbon monoxide alarms with fresh backup batteries" },
+      { id: "s09-1", text: "Usual cane, walker, or rollator within reach, with spare tips if used" },
+      { id: "s09-11", text: "Battery motion lights or easy-grip flashlights along the path to the bathroom and exit" },
+      { id: "s09-2", text: "Nonslip footwear beside the bed, with rugs and cords clear of walkways" },
+      { id: "s09-12", text: "Water in manageable gallon jugs or smaller bottles, plus easy-open, no-cook food" },
+      { id: "s09-13", text: "Ergonomic manual can and jar openers, plus lightweight cookware" },
+      { id: "s09-14", text: "Thermal layers, warm bedding, and towels for blocking window or door drafts" },
+      { id: "s09-9", text: "Easy-to-read battery room thermometer and refrigerator thermometer" },
       { id: "s09-3", text: "Large-print list of medications, dosages, pharmacy, and doctor numbers" },
       { id: "s09-4", text: "Emergency medication supply and cold-storage plan confirmed with your pharmacist" },
       { id: "s09-5", text: "Supplier-approved backup power plan for powered medical or mobility equipment" },
-      { id: "s09-15", text: "Spare glasses, hearing-aid batteries, and a personal whistle or medical alert device", productId: "CM-WHISTLE" },
-      { id: "s09-16", text: "Bedside commode if needed, liners, hygiene, and incontinence supplies", productId: "SH-COMMODE" },
+      { id: "s09-15", text: "Spare glasses, hearing-aid batteries, and a personal whistle or medical alert device" },
+      { id: "s09-16", text: "Bedside commode if needed, liners, hygiene, and incontinence supplies" },
       { id: "s09-6", text: "Large-print emergency contacts, check-in buddy, and 2-1-1 written down for help finding local rides or shelters" },
       { id: "s09g-1", text: "Water, easy-open snacks, and a multi-day supply of medications" },
       { id: "s09g-2", text: "Warm clothing, outerwear, slip-resistant boots, socks, gloves, and hat" },
@@ -1079,7 +1066,7 @@
       { type: "list", title: "Staying warm at home in winter", items: ["Use thermal layers, warm blankets, and battery lights, and keep gas ovens and unvented heaters out of your heating plan.", "Aim for 68–70°F. Even 60–65°F indoors can put older adults at risk for hypothermia.", "If the room is getting colder, arrange an accessible ride to a heated place while roads are safe. Call 2-1-1 for local warming centers or transportation."] },
       { type: "list", title: "Outdoor winter & shared walkways", items: ["Wear slip-resistant boots outdoors, and take ice cleats off before stepping onto smooth indoor floors.", "Skip strenuous shoveling, and report icy steps or walkways to building management.", "Ask someone to walk with you across an uncleared parking lot."] },
       { type: "xref", items: [["sos06", "Weatherproofing"], ["sos12", "Vehicle Preparedness"]] },
-      { type: "group", title: "Mobility and outage supplies", productIds: ["SN-TIP", "SN-REACH", "SN-SHOE", "LP-11", "EF-18", "SN-JAR", "SH-COMMODE", "SN-RAISE", "SN-FRAME", "CM-ALARM", "SN-ALERT", "OW-CLEAT", "WM-THERM"] },
+      { type: "group", title: "Mobility and outage supplies", productIds: [] },
       { type: "links", items: [{ label: "Indoor temperatures and older adults (NIH)", url: "https://wellnessatnih.ors.od.nih.gov/news/Pages/Hypothermia-Staying-Safe-in-Cold-Weather.aspx" }, { label: "Recognizing hypothermia (CDC)", url: "https://www.cdc.gov/natural-disasters/psa-toolkit/recognizing-hypothermia.html" }] }
     ]
   });
@@ -1099,14 +1086,14 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your medical backup plan."
     },
     checklist: [
-      { id: "s10-1", text: "Basic first aid supplies in date and stored in one easy-to-reach spot", productId: "MD-KIT" },
+      { id: "s10-1", text: "Basic first aid supplies in date and stored in one easy-to-reach spot" },
       { id: "s10-2", text: "Current medication list with doses, allergies, conditions, and medical device model and serial numbers" },
       { id: "s10-7", text: "Emergency medication supply and refill timing confirmed with your pharmacist" },
-      { id: "s10-3", text: "Cooler, ice packs, and appliance thermometer for refrigerated medications", productId: "MD-CARRIER" },
+      { id: "s10-3", text: "Cooler, ice packs, and appliance thermometer for refrigerated medications" },
       { id: "s10-8", text: "Supplier-approved backup power plan for CPAP, oxygen, or powered mobility devices" },
       { id: "s10-9", text: "Familiar over-the-counter medicines checked for expiration dates and interactions" },
       { id: "s10-10", text: "Spare glasses, contact-lens solution, denture supplies, and extra hearing-aid batteries" },
-      { id: "s10-11", text: "Medical thermometer, children’s medicines, a marked dosing syringe, and written allergy and care instructions if needed", productId: "MD-THERM" },
+      { id: "s10-11", text: "Medical thermometer, children’s medicines, a marked dosing syringe, and written allergy and care instructions if needed" },
       { id: "s10-4", text: "Large-print Medical Information Form and Emergency Contacts at home and in the go bag, including your doctor, pharmacy, equipment supplier, 911, and 2-1-1" },
       { id: "s10g-1", text: "Multi-day supply of prescriptions in labeled containers, plus a cooler pouch if needed" },
       { id: "s10g-2", text: "Printed Medical Information Form, Emergency Contacts with 2-1-1, insurance cards, and ID" },
@@ -1116,10 +1103,10 @@
     blocks: [
       { type: "warn", text: "Call 911 immediately for trouble breathing, chest pain, stroke symptoms, severe bleeding, or suspected hypothermia or heat stroke. Seek help right away during an outage." },
       { type: "list", title: "Basic first aid", items: ["Gather bandages, sterile gauze, medical tape, gloves, saline wound wash, and scissors.", "Babies & littles: keep a thermometer, current medicines, a properly marked dosing syringe, and written allergy and dosing instructions at home and in the go bag."] },
-      { type: "group", title: "Basic first aid kit", compact: true, productIds: ["MD-KIT"] },
+      { type: "group", title: "Basic first aid kit", compact: true, productIds: [] },
       { type: "h", text: "Everyday medications" },
       { type: "list", items: ["Keep a current prescription and dose list.", "Ask your doctor or pharmacist about an emergency supply, refill timing, and insurance limits.", "Follow the prescribed doses, keep original labels, and rotate stock by expiration date."] },
-      { type: "group", title: "Medication organizer", compact: true, productIds: ["MD-PILL"] },
+      { type: "group", title: "Medication organizer", compact: true, productIds: [] },
       { type: "h", text: "Over-the-counter medicines" },
       { type: "list", items: ["Keep familiar pain relievers, allergy medicines, digestive aids, or oral rehydration packets if appropriate for you.", "Ask a pharmacist about interactions, allergies, and duplicate ingredients.", "Follow package directions."] },
       { type: "h", text: "Refrigerated medications" },
@@ -1160,15 +1147,15 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your communication plan."
     },
     checklist: [
-      { id: "s11-1", text: "Tested NOAA weather radio or battery AM/FM radio with spare batteries", productId: "CM-AMFM" },
-      { id: "s11-2", text: "Charged USB phone power bank with labeled cables", productId: "LP-07" },
-      { id: "s11-3", text: "Whistle or personal alarm within reach of the bed", productId: "CM-WHISTLE" },
+      { id: "s11-1", text: "Tested NOAA weather radio or battery AM/FM radio with spare batteries" },
+      { id: "s11-2", text: "Charged USB phone power bank with labeled cables" },
+      { id: "s11-3", text: "Whistle or personal alarm within reach of the bed" },
       { id: "s11-4", text: "Printed contacts at home and in the go bag, including family, an out-of-area contact, a trusted neighbor, management, utilities, doctors or pharmacy, 911, and 2-1-1" },
-      { id: "s11-5", text: "Working smoke and carbon monoxide alarms with fresh battery backup and a reachable fire extinguisher", productId: "LP-20" },
+      { id: "s11-5", text: "Working smoke and carbon monoxide alarms with fresh battery backup and a reachable fire extinguisher" },
       { id: "s11-6", text: "Daily check-in buddy and a plan for a missed check-in" },
       { id: "s11-7", text: "Clear exits that open from inside without a key" },
-      { id: "s11g-1", text: "Fully charged phone power bank and the cable that fits your phone", productId: "LP-07" },
-      { id: "s11g-2", text: "Small LED flashlight and whistle or personal alarm", productId: "LP-03" },
+      { id: "s11g-1", text: "Fully charged phone power bank and the cable that fits your phone" },
+      { id: "s11g-2", text: "Small LED flashlight and whistle or personal alarm" },
       { id: "s11g-3", text: "Printed contact sheet or wallet card with 911, 2-1-1, and your out-of-area contact" },
       { id: "s11g-4", text: "ID, keys, and essential medications" }
     ],
@@ -1176,7 +1163,7 @@
       { type: "warn", text: "If a smoke or carbon monoxide alarm sounds, get everyone outside to fresh air and call 911 from outside. Leave belongings behind and stay out until responders say it’s safe." },
       { type: "h", text: "Emergency information & weather alerts" },
       { type: "list", items: ["Turn on Wireless Emergency Alerts on your phone.", "Test a battery or hand-crank radio at home, and charge a rechargeable radio before a storm.", "A NOAA weather radio with an alert feature can sound a warning automatically. Basic AM/FM radios provide local updates."] },
-      { type: "group", title: "Weather and local news radios", compact: true, productIds: ["CM-NOAA", "CM-AMFM"] },
+      { type: "group", title: "Weather and local news radios", compact: true, productIds: [] },
       { type: "list", title: "Phone & offline access", items: ["For routine check-ins, try texting when voice lines are congested.", "Switch to low-power mode early.", "Save offline maps and contact screenshots or PDFs, and test them in airplane mode with Wi-Fi off.", "Small solar panels built into power banks can charge slowly."] },
       { type: "xref", items: [["sos01", "Lighting and Power"], ["sos12", "Vehicle Preparedness"]] },
       { type: "list", title: "Contact information on paper", items: ["Keep a large-print contact sheet at home and a copy in your go bag or wallet.", "Include family, neighbors, medical contacts, management, maintenance, utilities, local non-emergency police and fire, 911, and 2-1-1.", "Only display lock-screen details you’re comfortable letting someone else see.", "The app’s Emergency Contacts and Medical Information entries stay on this device."] },
@@ -1198,7 +1185,6 @@
 
   add({
     id: "sos12",
-    placement: {"Roadside safety": ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"]},
     nav: "Vehicle · SOS-12",
     menu: "Who it's for",
     title: "Vehicle Preparedness",
@@ -1212,27 +1198,27 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your travel plan."
     },
     checklist: [
-      { id: "s12-1", text: "Reflective vest and warning triangles or rechargeable LED road lights, reachable from the driver’s seat", productId: "VH-VEST" },
-      { id: "s12-2", text: "LED flashlight or headlamp, spare batteries, and a whistle or personal alarm", productId: "LP-03" },
-      { id: "s12-8", text: "Phone cable, car adapter, and charged USB power bank", productId: "LP-07" },
-      { id: "s12-3", text: "Bottled water and shelf-stable snacks, rotated as temperatures change", productId: "WS-02" },
-      { id: "s12-9", text: "Small first aid kit, tissues, hand sanitizer with at least 60% alcohol, body wipes, and zip-top disposal bags", productId: "MD-KIT" },
+      { id: "s12-1", text: "Reflective vest and warning triangles or rechargeable LED road lights, reachable from the driver’s seat" },
+      { id: "s12-2", text: "LED flashlight or headlamp, spare batteries, and a whistle or personal alarm" },
+      { id: "s12-8", text: "Phone cable, car adapter, and charged USB power bank" },
+      { id: "s12-3", text: "Bottled water and shelf-stable snacks, rotated as temperatures change" },
+      { id: "s12-9", text: "Small first aid kit, tissues, hand sanitizer with at least 60% alcohol, body wipes, and zip-top disposal bags" },
       { id: "s12-10", text: "Spare glasses, a little cash, and offline maps downloaded to your phone" },
       { id: "s12-11", text: "Printed contacts in the glovebox: family, roadside assistance, insurance, 911, Virginia 511, and 2-1-1" },
       { id: "s12-7", text: "Seasonal clothing bag checked and rotated each spring and fall" },
-      { id: "s12-4", text: "Wool or fleece blanket or sleeping bag", productId: "WM-BLANKET" },
-      { id: "s12-5", text: "Windshield cover or clean tarp, scraper or brush, folding shovel, and traction sand or cat litter", productId: "OW-SCRAPE" },
-      { id: "s12w-1", text: "Removable ice cleats for outdoor use. Take them off before walking on smooth indoor floors.", productId: "OW-CLEAT" },
-      { id: "s12w-2", text: "Lock de-icer kept at home or in a coat pocket", productId: "OW-LOCK" },
+      { id: "s12-4", text: "Wool or fleece blanket or sleeping bag" },
+      { id: "s12-5", text: "Windshield cover or clean tarp, scraper or brush, folding shovel, and traction sand or cat litter" },
+      { id: "s12w-1", text: "Removable ice cleats for outdoor use. Take them off before walking on smooth indoor floors." },
+      { id: "s12w-2", text: "Lock de-icer kept at home or in a coat pocket" },
       { id: "s12w-3", text: "Fuel tank at least half full during winter weather" }
     ],
     blocks: [
       { type: "warn", text: "If stranded, get out of traffic if you can do so safely, turn on hazard lights, and share your exact location; call 911 for immediate danger or medical emergencies. Keep the engine off if the exhaust is blocked or you’re in an enclosed space." },
       { type: "h", text: "Why keep supplies in the car year-round?" },
       { type: "p", text: "In January 2022, a winter storm and crashes stranded hundreds of drivers overnight on I-95 near Fredericksburg, Virginia. Some waited 20 hours or more. Ice, flooding, or downed lines can turn a short errand into an overnight wait." },
-      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: ["VH-VEST", "VH-TRI", "VH-LED", "VH-FLARE"] },
-      { type: "group", title: "Vehicle essentials", compact: true, productIds: ["VH-CABLE", "VH-JUMP", "VH-INFL", "VH-GAUGE"] },
-      { type: "group", title: "Lighting and communication", compact: true, productIds: ["LP-01", "LP-03", "LP-04", "LP-07", "LP-14", "CM-WHISTLE"] },
+      { type: "group", title: "Roadside safety", compact: true, lead: "Rechargeable LED lights provide a flameless warning. Combustible flares have no purchase links. Stay out of active lanes when placing warning devices.", productIds: [] },
+      { type: "group", title: "Vehicle essentials", compact: true, productIds: [] },
+      { type: "group", title: "Lighting and communication", compact: true, productIds: [] },
       { type: "list", title: "Winter warmth in the vehicle", items: ["Insulate underneath and on top with a coat, blanket, or sleeping bag, and keep your face uncovered. Keep candles, Sterno, and camp stoves out of the car.", "Clear snow or ice from the tailpipe only when it’s safe to step out. If you can’t confirm the exhaust is clear, keep the engine off.", "Outdoors with the exhaust clear, the National Weather Service advises running the engine about 10 minutes each hour for heat with a window slightly open. Turn it off before sleeping.", "Keep a windshield cover or clean lightweight tarp and scraper handy, and lock de-icer at home or in your coat pocket."] },
       { type: "list", title: "Summer heat & vehicle safety", items: ["Take children, older adults, and pets with you. A parked car can become dangerous even with windows cracked.", "Seek air conditioning if stranded. Call 911 for immediate danger or signs of heat stroke, or 2-1-1 for a cooling center.", "Carry temperature-sensitive medications with you. Follow the label or ask your pharmacist how to transport them."] },
       { type: "list", title: "Food, hydration & personal basics", items: [
@@ -1268,19 +1254,19 @@
       savedNote: "Your checkmarks stay saved on this device."
     },
     checklist: [
-      { id: "s13-1", text: "Separate bottled drinking water for pets. Ask your vet how much each animal needs daily.", productId: "WS-01" },
-      { id: "s13h-2", text: "Up to two weeks of familiar dry food or single-serving wet food", productId: "PT-DRY" },
-      { id: "s13h-3", text: "Dedicated manual opener tested on pet food cans", productId: "EF-18" },
-      { id: "s13h-4", text: "Extra litter, pads, waste bags, paper towels, and a dedicated scoop", productId: "PT-WBAG" },
-      { id: "s13h-5", text: "Dry towels and blankets for the crate or carrier", productId: "PT-BLANK" },
-      { id: "s13-2", text: "Carrier within reach that you can move safely", productId: "PT-HARD" },
-      { id: "s13-6", text: "Three to seven days of familiar food and bottled water in manageable portions for the pet go bag", productId: "PT-PBAG" },
-      { id: "s13g-2", text: "Collapsible food and water bowls. Wash them with safe water.", productId: "PT-BOWL" },
-      { id: "s13-3", text: "Leash, fitted collar or harness, and ID tags with current contact information", productId: "PT-LEASH" },
-      { id: "s13g-4", text: "Waste bags, litter, or pads for travel and a temporary stay", productId: "PT-WBAG" },
-      { id: "s13-5", text: "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid", productId: "PT-FAID" },
+      { id: "s13-1", text: "Separate bottled drinking water for pets. Ask your vet how much each animal needs daily." },
+      { id: "s13h-2", text: "Up to two weeks of familiar dry food or single-serving wet food" },
+      { id: "s13h-3", text: "Dedicated manual opener tested on pet food cans" },
+      { id: "s13h-4", text: "Extra litter, pads, waste bags, paper towels, and a dedicated scoop" },
+      { id: "s13h-5", text: "Dry towels and blankets for the crate or carrier" },
+      { id: "s13-2", text: "Carrier within reach that you can move safely" },
+      { id: "s13-6", text: "Three to seven days of familiar food and bottled water in manageable portions for the pet go bag" },
+      { id: "s13g-2", text: "Collapsible food and water bowls. Wash them with safe water." },
+      { id: "s13-3", text: "Leash, fitted collar or harness, and ID tags with current contact information" },
+      { id: "s13g-4", text: "Waste bags, litter, or pads for travel and a temporary stay" },
+      { id: "s13-5", text: "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid" },
       { id: "s13g-6", text: "Familiar toy or small blanket from home" },
-      { id: "s13-4", text: "Printed vet contacts, rabies and vaccine records, and prescription list", productId: "PT-POUCH" },
+      { id: "s13-4", text: "Printed vet contacts, rabies and vaccine records, and prescription list" },
       { id: "s13p-2", text: "Microchip ID, registry contact, and copies of adoption or ownership papers" },
       { id: "s13p-3", text: "Recent printed photos of you with each pet" },
       { id: "s13p-4", text: "Backup caregiver briefed on food, medicines, and access" },
@@ -1302,8 +1288,8 @@
         "Give human medications only if your veterinarian directs it for your pet. Stick to familiar food and ask your vet before offering unfamiliar foods or scraps."
       ] },
       { type: "h", text: "Supplies for Your Pets" },
-      { type: "group", title: "Food, Water & Feeding", compact: true, productIds: ["PT-DRY", "PT-CAN", "WS-01", "PT-BOWL", "PT-BIN", "EF-18", "PT-TREAT"] },
-      { type: "group", title: "Sanitation, Records & Go-Bag Gear", compact: true, productIds: ["SH-LITTER", "PT-TRAY", "PT-PAD", "PT-WBAG", "PT-SCOOP", "PT-POUCH", "PT-FAID", "PT-PBAG"] },
+      { type: "group", title: "Food, Water & Feeding", compact: true, productIds: [] },
+      { type: "group", title: "Sanitation, Records & Go-Bag Gear", compact: true, productIds: [] },
       { type: "h", text: "Next Steps in Your App" },
       { type: "p", text: "Add your vet, microchip information, and backup caregiver to your printed household records. Confirm pet policies with hotels, boarding facilities, or shelters in advance. Call 2-1-1 for local referrals." },
       { type: "links", items: [{ label: "Pet disaster preparedness kit (CDC)", url: "https://www.cdc.gov/healthy-pets/emergency-preparedness/preparedness-kit.html" }] },
@@ -1330,19 +1316,19 @@
       { id: "s14h-3", text: "Keep backup copies of IDs and medical papers safely at home" },
       { id: "s14h-4", text: "Plan your ride or transit route and your outside meeting spot" },
       { id: "s14-1", text: "1. Lightweight backpack or duffel you can carry or roll" },
-      { id: "s14-2", text: "2. Copies of IDs, insurance cards, and housing information in a waterproof pouch", productId: "PT-POUCH" },
+      { id: "s14-2", text: "2. Copies of IDs, insurance cards, and housing information in a waterproof pouch" },
       { id: "s14-3", text: "3. Small bills or coins and spare apartment, dorm, or car keys" },
       { id: "s14-4", text: "4. A 3–7-day supply of prescriptions if approved by your pharmacist, plus a printed dose and allergy list" },
       { id: "s14-5", text: "5. Printed emergency contacts, including 911 and 2-1-1" },
-      { id: "s14-6", text: "6. Bottled water and easy-to-eat protein bars or other snacks", productId: "WS-02" },
-      { id: "s14-7", text: "7. Headlamp and matching spare batteries", productId: "LP-01" },
-      { id: "s14-8", text: "8. Charged power bank and labeled charging cable", productId: "LP-07" },
-      { id: "s14-9", text: "9. Whistle or personal alarm", productId: "CM-WHISTLE" },
-      { id: "s14-10", text: "10. Compact first aid kit with easy-open bandages and basic wound care", productId: "MD-KIT" },
-      { id: "s14-11", text: "11. Reflective emergency blanket", productId: "WM-MYLAR" },
+      { id: "s14-6", text: "6. Bottled water and easy-to-eat protein bars or other snacks" },
+      { id: "s14-7", text: "7. Headlamp and matching spare batteries" },
+      { id: "s14-8", text: "8. Charged power bank and labeled charging cable" },
+      { id: "s14-9", text: "9. Whistle or personal alarm" },
+      { id: "s14-10", text: "10. Compact first aid kit with easy-open bandages and basic wound care" },
+      { id: "s14-11", text: "11. Reflective emergency blanket" },
       { id: "s14-12", text: "12. Rain poncho" },
       { id: "s14-13", text: "13. Change of clothing, underwear, and socks in a zip-top bag" },
-      { id: "s14-14", text: "14. Travel-size sanitizer, bathing wipes, toothbrush, and tissues", productId: "SH-SANI" }
+      { id: "s14-14", text: "14. Travel-size sanitizer, bathing wipes, toothbrush, and tissues" }
     ],
     blocks: [
       { type: "warn", text: "Leave promptly if officials order an evacuation or a smoke or carbon monoxide alarm sounds, and leave belongings behind if it is urgent. If you can’t exit safely, call 911 and give your location." },
@@ -1354,9 +1340,9 @@
       ] },
       { type: "list", title: "Babies & Littles", items: ["Pack water, shelf-stable baby food, ready-to-feed formula if used, feeding supplies, diapers, wipes, medications, and a change of clothes.", "Keep printed contacts, allergy and care instructions, and a recent photo of each child.", "Bring a properly fitted car seat, and a carrier if used.", "Bring a favorite comfort item for awake time, or a small book, game, or coloring supplies."] },
       { type: "h", text: "Gear That Matches the 14-Item List" },
-      { type: "group", title: "Documents, Power & Light", compact: true, productIds: ["PT-POUCH", "LP-01", "LP-04", "LP-07", "LP-08"] },
-      { type: "group", title: "Water, Food & Warmth", compact: true, productIds: ["WS-02", "EF-10", "WM-MYLAR"] },
-      { type: "group", title: "Signals, First Aid & Hygiene", compact: true, productIds: ["CM-WHISTLE", "CM-ALARM", "MD-KIT", "SH-SANI", "SH-BWIPE"] },
+      { type: "group", title: "Documents, Power & Light", compact: true, productIds: [] },
+      { type: "group", title: "Water, Food & Warmth", compact: true, productIds: [] },
+      { type: "group", title: "Signals, First Aid & Hygiene", compact: true, productIds: [] },
       { type: "h", text: "Next Steps in Your App" },
       { type: "p", text: "Fill in your Emergency Contacts and Medical Information on this device, then print copies for the waterproof pouch and bedside." },
       { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"], ["babies", "Babies & Littles"], ["sos13", "Pets"], ["families", "Singles and Families"], ["sos17", "Safety First"]] }
@@ -1377,7 +1363,7 @@
       { id: "s15-200", text: "I am using the $200 tier (includes earlier tiers)" }
     ],
     blocks: [
-      { type: "group", title: "$25 — Everyday essentials", lead: "Estimated subtotal $21.25. Allow $3.75 for tax or price differences.", productIds: ["WS-01", "LP-03", "LP-04", "LP-05", "SH-HWIPE", "SH-BWIPE", "SH-SANI", "SH-BAG", "SH-GLOVE", "WP-TAPE", "WP-CORD", "EF-18", "WP-SHOWER", "WP-HOOK", "MD-KIT"], items: [
+      { type: "group", title: "$25 — Everyday essentials", lead: "Estimated subtotal $21.25. Allow $3.75 for tax or price differences.", productIds: [], items: [
         { id: "b25-1", text: "Water, three gallons — about $3.75" },
         { id: "b25-2", text: "Flashlight — about $1.25" },
         { id: "b25-3", text: "AA batteries — about $1.25" },
@@ -1394,11 +1380,11 @@
         { id: "b25-14", text: "Adhesive hooks — about $1.25" },
         { id: "b25-15", text: "Bandages — about $1.25" }
       ] },
-      { type: "group", title: "$50 — Basic preparedness", lead: "Add these to the $25 tier.", productIds: ["LP-01", "LP-07"], items: [
+      { type: "group", title: "$50 — Basic preparedness", lead: "Add these to the $25 tier.", productIds: [], items: [
         { id: "b50-1", text: "Headlamp — about $10 in this tier" },
         { id: "b50-2", text: "Power bank — about $15 in this tier" }
       ] },
-      { type: "group", title: "$100 — Expanded preparedness", lead: "Add these to the earlier tiers.", productIds: ["LP-02", "MD-KIT", "WM-MYLAR", "WS-01", "WS-08", "LP-04"], items: [
+      { type: "group", title: "$100 — Expanded preparedness", lead: "Add these to the earlier tiers.", productIds: [], items: [
         { id: "b100-1", text: "Lantern — about $12" },
         { id: "b100-2", text: "First aid kit — about $10" },
         { id: "b100-3", text: "Emergency blankets — about $5" },
@@ -1406,7 +1392,7 @@
         { id: "b100-5", text: "Collapsible water container — about $10" },
         { id: "b100-6", text: "Batteries — about $5" }
       ] },
-      { type: "group", title: "$200 — Extended preparedness", lead: "Add these to the earlier tiers.", productIds: ["CM-NOAA", "LP-19", "WM-BAG", "WS-10", "CM-WHISTLE"], items: [
+      { type: "group", title: "$200 — Extended preparedness", lead: "Add these to the earlier tiers.", productIds: [], items: [
         { id: "b200-1", text: "Hand-crank solar radio — about $30" },
         { id: "b200-2", text: "Carbon monoxide alarm — about $25" },
         { id: "b200-3", text: "Cold-weather sleeping bag — about $30" },
@@ -1425,12 +1411,11 @@
     { type: "h", text: "Keep a printed contact list" },
     { type: "list", items: ["Keep one paper copy in your dorm and a second in your go bag or wallet.", "Include family, neighbors, campus security, Residence Life or building management, doctors, pharmacy, 911, and 2-1-1."] },
     { type: "xref", items: [["firstbin", "First Response Bin"], ["contacts", "Emergency Contacts"], ["help", "Emergency Help & Resources"]] },
-    { type: "group", title: "Dorm supplies and shopping links", productIds: ["WS-01", "WS-02", "WS-08", "WS-10", "VH-ELEC", "EF-03", "EF-10", "EF-08", "EF-18", "EC-KETTLE", "EC-THERMOS", "LP-15", "WM-BAG", "WM-BLANKET", "WM-BASE", "WM-SOCKS", "WM-HAT", "WM-HAND", "WM-TOE", "WM-BOTTLE", "SH-BWIPE", "SH-HWIPE", "SH-SANI", "SH-SWIPE", "SH-DRYSH", "SH-MENST", "SH-SPRAY", "SH-BUCKET", "SH-SEAT", "SH-BAG", "SH-LITTER", "SH-GLOVE", "LP-01", "LP-04", "LP-02", "LP-07", "MD-KIT", "CM-ALARM", "CM-WHISTLE", "WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "VH-TOOL", "OW-CLEAT", "OW-GLOVE"] }
+    { type: "group", title: "Dorm supplies and shopping links", productIds: [] }
   ];
 
   add({
     id: "students",
-    placement: {"Water & no-cook food": ["WS-01", "EF-03", "EF-10", "WS-02", "WS-08", "WS-10", "VH-ELEC", "EF-08", "EF-18", "EC-KETTLE", "EC-THERMOS"], "Warmth & dorm safety": ["WM-BLANKET", "WM-BASE", "WM-SOCKS", "WM-BAG", "WM-HAT", "WM-HAND", "WM-TOE", "WM-BOTTLE", "OW-GLOVE", "OW-CLEAT"], "Hygiene & dorm sanitation": ["SH-BWIPE", "SH-HWIPE", "SH-SANI", "SH-SWIPE", "SH-DRYSH", "SH-MENST", "SH-SPRAY", "SH-BUCKET", "SH-SEAT", "SH-BAG", "SH-LITTER", "SH-GLOVE"], "Tools & smart storage": ["LP-01", "MD-KIT", "VH-TOOL", "LP-02", "LP-04", "LP-15", "WP-CORD", "WP-TAPE", "WP-CLAMP", "WP-HOOK", "CM-WHISTLE", "CM-ALARM"], "Keep a printed contact list": ["LP-07"]},
     nav: "Dorms",
     menu: "Who it's for",
     title: "Students and Dorm Rooms",
@@ -1445,14 +1430,14 @@
     },
     checklist: [
       { id: "stu-1", text: "Campus housing rules checked before buying appliances, heaters, or sanitation gear" },
-      { id: "stu-7", text: "Working smoke detector and battery room thermometer, plus a fridge thermometer if you have a mini-fridge", productId: "WM-THERM" },
-      { id: "stu-2", text: "Three days of safe water at one gallon per person per day, stored with a clear path to the exit", productId: "WS-01" },
-      { id: "stu-8", text: "Ready-to-eat meals, snacks, and a manual can opener", productId: "EF-18" },
-      { id: "stu-3", text: "Headlamp, battery lantern, spare batteries, and a charged power bank with cable", productId: "LP-01" },
-      { id: "stu-9", text: "Sleeping bag, fleece or wool blankets, thermal layers, warm socks, and a hat", productId: "WM-BAG" },
-      { id: "stu-10", text: "Body wipes, hand sanitizer with at least 60% alcohol, toothbrush, toothpaste, and other hygiene supplies", productId: "SH-SANI" },
-      { id: "stu-11", text: "Medications, basic first aid kit, and a personal alarm or whistle", productId: "MD-KIT" },
-      { id: "stu-12", text: "Housing-approved pop-up tent or removable hooks or clamps for drafts, clear of sprinklers, detectors, vents, and exits", productId: "WP-HOOK" },
+      { id: "stu-7", text: "Working smoke detector and battery room thermometer, plus a fridge thermometer if you have a mini-fridge" },
+      { id: "stu-2", text: "Three days of safe water at one gallon per person per day, stored with a clear path to the exit" },
+      { id: "stu-8", text: "Ready-to-eat meals, snacks, and a manual can opener" },
+      { id: "stu-3", text: "Headlamp, battery lantern, spare batteries, and a charged power bank with cable" },
+      { id: "stu-9", text: "Sleeping bag, fleece or wool blankets, thermal layers, warm socks, and a hat" },
+      { id: "stu-10", text: "Body wipes, hand sanitizer with at least 60% alcohol, toothbrush, toothpaste, and other hygiene supplies" },
+      { id: "stu-11", text: "Medications, basic first aid kit, and a personal alarm or whistle" },
+      { id: "stu-12", text: "Housing-approved pop-up tent or removable hooks or clamps for drafts, clear of sprinklers, detectors, vents, and exits" },
       { id: "stu-5", text: "Printed emergency contacts, including campus security, Residence Life, family, doctors, 911, and 2-1-1" },
       { id: "stu-6", text: "First Response Bin under the bed or on a reachable shelf, separate from your go bag" },
       { id: "stug-1", text: "Reusable water bottle and easy-open snacks" },
@@ -1483,16 +1468,16 @@
     ].concat(studentBlocks).concat([
       { type: "h", text: "Senior preparedness" },
       { type: "p", text: "The full senior module is SOS-09. This short list is the specialty-kit version: water you can lift, easy-open food, headlamp, motion lights, batteries, power bank, radio, ergonomic openers, lightweight cookware, warm bedding, thermal clothing, a temperature plan, mobility aids, nonslip footwear, clear paths, a commode or accessible toilet option, liners, hygiene and incontinence supplies, medications, medical-equipment backup, glasses, hearing supplies, printed information, a personal alarm, and an evacuation plan." },
-      { type: "group", title: "Senior kit records", productIds: ["WS-01", "EF-03", "LP-01", "LP-11", "LP-07", "CM-NOAA", "EF-18", "SN-JAR", "WM-BAG", "SN-SHOE", "SH-COMMODE", "SH-IPAD", "MD-KIT", "CM-ALARM"] },
+      { type: "group", title: "Senior kit records", productIds: [] },
       { type: "h", text: "Winter preparedness" },
       { type: "p", text: "Water, ready-to-eat food, headlamp, batteries, power bank, radio, sleeping bag, wool or fleece blankets, thermals, hat, socks, gloves, a safe hot-water bottle, draft stoppers, thermal curtains, carbon monoxide and smoke alarms, and a place to go if the apartment gets too cold. Warm the body, not the whole apartment. No combustion in a sleeping shelter. Add outdoor access: cleats, boots, a small shovel only if shoveling is safe for you, and a vehicle cover plan." },
-      { type: "group", title: "Winter kit records", productIds: ["WS-01", "EF-03", "LP-01", "LP-04", "LP-07", "CM-AMFM", "WM-BAG", "WM-BLANKET", "WM-BASE", "WM-HAT", "WM-SOCKS", "OW-GLOVE", "WM-BOTTLE", "WM-DRAFT", "WM-CURTAIN", "LP-19", "LP-20", "OW-CLEAT", "OW-BOOT", "OW-TARP", "OW-SCRAPE"] },
+      { type: "group", title: "Winter kit records", productIds: [] },
       { type: "h", text: "Summer preparedness" },
       { type: "p", text: "Water, electrolytes, ready-to-eat food, a battery fan, cooling towels, breathable clothing, shades, a thermometer, a power bank, medications, and a plan to reach air conditioning. Fans alone may be inadequate in extreme heat." },
-      { type: "group", title: "Summer kit records", productIds: ["WS-01", "VH-ELEC", "EF-03", "SF-FAN", "VH-CTOWEL", "WP-BLACK", "WP-SHADE", "WM-THERM", "LP-07"] },
+      { type: "group", title: "Summer kit records", productIds: [] },
       { type: "h", text: "Emergency sanitation kit" },
       { type: "p", text: "An approved toilet alternative or a commode, compatible liners or heavy-duty bags, absorbent, gloves, toilet paper, soap and safe water, personal wipes, sanitizer, surface disinfectant, a covered waste container, and personal hygiene supplies. Follow local waste guidance. Full instructions are on SOS-08." },
-      { type: "group", title: "Sanitation kit records", productIds: ["SH-LINER", "SH-COMMODE", "SH-BAG", "SH-LITTER", "SH-GLOVE", "SH-HWIPE", "SH-SANI", "SH-DISINF", "SH-BIN"] }
+      { type: "group", title: "Sanitation kit records", productIds: [] }
     ])
   });
 
@@ -1512,18 +1497,18 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your emergency plan."
     },
     checklist: [
-      { id: "s17-1", text: "Listed carbon monoxide alarms with fresh battery backup on each level and outside sleeping areas", productId: "LP-19" },
-      { id: "s17-2", text: "Listed smoke alarms in bedrooms, outside sleeping areas, and on each level, tested monthly", productId: "LP-20" },
-      { id: "s17-3", text: "Household fire extinguisher reachable along your exit path with the doorway clear", productId: "EC-EXT" },
-      { id: "s17-8", text: "Battery LED lights and headlamps ready", productId: "LP-01" },
+      { id: "s17-1", text: "Listed carbon monoxide alarms with fresh battery backup on each level and outside sleeping areas" },
+      { id: "s17-2", text: "Listed smoke alarms in bedrooms, outside sleeping areas, and on each level, tested monthly" },
+      { id: "s17-3", text: "Household fire extinguisher reachable along your exit path with the doorway clear" },
+      { id: "s17-8", text: "Battery LED lights and headlamps ready" },
       { id: "s17-4", text: "Everyone knows to keep outdoor stoves, grills, and charcoal outdoors" },
       { id: "s17-5", text: "Everyone knows to keep fuel-burning heat out of tents and dorms and turn it off before sleeping" },
       { id: "s17-6", text: "Battery-only backup or generator outdoors at least 20 feet from buildings, doors, windows, and vents, clear of garages and balconies" },
       { id: "s17-7", text: "Everyone knows the emergency plan: get outside, call 911, and stay out" },
       { id: "s17-10", text: "Dry blankets and layers within reach. Keep exits and stair routes clear, and keep charging cords away from bedding and walkways." },
       { id: "s17-9", text: "Printed emergency contacts at home and in the go bag, including 911, local non-emergency fire and police, poison control, management, family, and 2-1-1" },
-      { id: "s17g-1", text: "Small LED flashlight or headlamp, matching spare batteries, and a whistle", productId: "LP-01" },
-      { id: "s17g-2", text: "Phone, charging cable, and an undamaged charged power bank", productId: "LP-07" },
+      { id: "s17g-1", text: "Small LED flashlight or headlamp, matching spare batteries, and a whistle" },
+      { id: "s17g-2", text: "Phone, charging cable, and an undamaged charged power bank" },
       { id: "s17g-5", text: "Sturdy shoes and a warm layer near your bed" },
       { id: "s17g-3", text: "Printed emergency contacts, including 911, family, management, and 2-1-1" },
       { id: "s17g-4", text: "Essential medications, ID, and keys in a ready pouch near your exit" }
@@ -1533,19 +1518,20 @@
       { type: "warn", text: "Fire: Leave immediately, close doors behind you if safe, call 911 from outside, and stay out. Leave supplies behind." },
       { type: "list", title: "Our Safer Defaults", items: [
         "Start with no-cook food, battery LED lights, and housing-approved electric gear.",
-        "Fuel-burning retailer links stay paused while exact product suitability is verified. Alarm and extinguisher links remain available.",
+        "Fuel-burning retailer links stay paused while exact product suitability is verified.",
         "Keep outdoor camp stoves, charcoal grills, and generators outside. An open window or a CO alarm cannot make them safe indoors."
       ] },
       { type: "list", title: "Carbon monoxide alarms and monitors", items: [
         "Carbon monoxide is an invisible, odorless, poisonous gas that can build up quickly indoors. Install listed residential CO alarms with battery backup on each level and outside sleeping areas. Follow the manufacturer’s placement instructions, test monthly, and replace at end of life.",
         "A supplemental meter can show low-level changes. Keep listed CO alarms in place and treat outdoor fuel-burning gear as outdoor-only, regardless of the reading."
       ] },
-      { type: "group", title: "Alarms and meters", compact: true, productIds: ["LP-19", "LP-21", "EC-MON"] },
+      { type: "group", title: "Alarms and meters", compact: true, productIds: [] },
       { type: "list", title: "Smoke alarms and fire extinguishers", items: [
+        "Install carbon monoxide alarms on each level and outside sleeping areas, as the manufacturer instructs. Test regularly and replace at end of life. Never use a meter reading to decide that indoor combustion is safe.",
         "Use both smoke alarms and CO alarms. Test smoke alarms monthly. Keep a suitable residential extinguisher near an exit, check its condition and gauge if present, and learn how to operate it ahead of time.",
         "Use an extinguisher only if you know how, the fire is small and contained, and your exit is clear. If you’re unsure, leave and call 911."
       ] },
-      { type: "group", title: "Smoke alarms and extinguishers", compact: true, productIds: ["LP-20", "EC-EXT"] },
+      { type: "group", title: "Smoke alarms and extinguishers", compact: true, productIds: [] },
       { type: "list", title: "Fuel and appliance selection", items: [
         "Use no-cook food, battery lights, and housing-approved electric gear. Keep propane camp stoves, charcoal grills, and outdoor cooking appliances outdoors and off apartment balconies. Keep gas ovens and ranges off for home heating.",
         "Shopping links for fuel-burning products are held until the exact model’s indoor-use listing, approved fuel, and ventilation requirements are verified. This includes fuel lamps, canned heat and stands, fondue sets, butane and alcohol stoves and fuels, Vesta cookers, and combustible road flares. Fuel-burning heaters are excluded."
@@ -1578,7 +1564,6 @@
 
   add({
     id: "apartments",
-    placement: {"Light, alarms, and a phone charge": ["LP-01", "LP-02", "LP-03", "LP-07", "LP-08", "LP-19", "LP-20", "EC-EXT"]},
     nav: "Apartments & Condos",
     menu: "Who it's for",
     title: "Apartments and Condos",
@@ -1592,15 +1577,15 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "apt-8", text: "Working smoke and carbon monoxide alarms with fresh backup batteries, plus a household fire extinguisher", productId: "LP-19" },
+      { id: "apt-8", text: "Working smoke and carbon monoxide alarms with fresh backup batteries, plus a household fire extinguisher" },
       { id: "apt-1", text: "Walk the building exit routes and stairs. Pick an outside meeting point. Use stairs in a fire unless firefighters direct otherwise." },
       { id: "apt-2", text: "Printed emergency contacts at home and in the go bag, including management, emergency maintenance, a trusted neighbor, family, 911, and 2-1-1" },
-      { id: "apt-3", text: "Three days of safe water in bottles or gallon jugs you can lift", productId: "WS-01" },
-      { id: "apt-5", text: "Ready-to-eat food and a manual can opener", productId: "EF-18" },
-      { id: "apt-4", text: "LED headlamp, battery lantern, flashlight, spare batteries, and a charged power bank with labeled cables", productId: "LP-01" },
-      { id: "apt-6", text: "One-room warmth setup with blankets, thermal layers, a sleeping bag or pop-up tent, and removable draft blockers", productId: "WM-THERM" },
-      { id: "apt-10", text: "Battery room thermometer and refrigerator thermometer", productId: "WM-THERM" },
-      { id: "apt-7", text: "Emergency toilet backup with a lidded bucket, heavy-duty liners, and hygiene supplies if plumbing goes offline", productId: "SH-LINER" },
+      { id: "apt-3", text: "Three days of safe water in bottles or gallon jugs you can lift" },
+      { id: "apt-5", text: "Ready-to-eat food and a manual can opener" },
+      { id: "apt-4", text: "LED headlamp, battery lantern, flashlight, spare batteries, and a charged power bank with labeled cables" },
+      { id: "apt-6", text: "One-room warmth setup with blankets, thermal layers, a sleeping bag or pop-up tent, and removable draft blockers" },
+      { id: "apt-10", text: "Battery room thermometer and refrigerator thermometer" },
+      { id: "apt-7", text: "Emergency toilet backup with a lidded bucket, heavy-duty liners, and hygiene supplies if plumbing goes offline" },
       { id: "apt-11", text: "First Response Bin within reach of the bed, separate from the go bag" },
       { id: "aptg-1", text: "Reusable water bottle and easy-open snacks" },
       { id: "aptg-2", text: "Warm clothing, outerwear, slip-resistant boots, gloves, and a hat" },
@@ -1610,7 +1595,7 @@
     ],
     blocks: [
       { type: "warn", text: "To protect you and your neighbors from carbon monoxide and fire, skip generators (even on balconies or in garages) and keep grills, charcoal, and camp stoves outdoors. This guide excludes fuel heaters altogether." },
-      { type: "group", title: "Light, alarms, and a phone charge", compact: true, productIds: ["LP-01", "LP-02", "LP-03", "LP-07", "LP-08", "LP-19", "LP-20", "EC-EXT"] },
+      { type: "group", title: "Light, alarms, and a phone charge", compact: true, productIds: [] },
       { type: "h", text: "Water you can lift" },
       { type: "list", items: ["Store one gallon of safe water per person per day for three days.", "Use small bottles or gallon jugs you can lift. Five gallons weighs about 42 pounds.", "Keep jugs low and within reach."] },
       { type: "h", text: "No-cook food" },
@@ -1621,8 +1606,6 @@
       { type: "list", items: ["If toilets can’t be used, keep a lidded five-gallon bucket, leak-resistant liners, unscented absorbent litter, and toilet paper together.", "Set aside body wipes, hand sanitizer with at least 60% alcohol, and menstrual and hygiene supplies."] },
       { type: "h", text: "Winter access on the property" },
       { type: "list", items: ["Wear slip-resistant boots outdoors. Slip-on cleats and a flip-up cane ice tip can help on ice.", "Remove cleats and flip up the cane tip before indoor floors.", "Report icy stairs, walkways, or parking lots, and walk your stairwell exits before an outage.", "Keep a First Response Bin by the bed and a go bag near the door you use."] },
-      { type: "productLink", productId: "OW-CLEAT", retailer: "Amazon", label: "Find slip-on ice cleats on Amazon" },
-      { type: "links", items: [{ label: "Find flip-up cane ice tips on Amazon", url: "https://www.amazon.com/s?k=flip-up+cane+ice+tip" }] },
       { type: "xref", items: [["firstbin", "First Response Bin"], ["sos01", "Lighting and Power"], ["sos02", "Water and Storage"], ["sos03", "Emergency Food"], ["sos05", "Warmth & Shelter"], ["sos08", "Sanitation and Hygiene"], ["sos14", "Go Bags"], ["sos17", "Safety First"]] }
     ]
   });
@@ -1641,20 +1624,20 @@
       savedNote: "Your checkmarks stay saved on this device."
     },
     checklist: [
-      { id: "fam-1", text: "At least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene. Store jugs low and within reach.", productId: "WS-01" },
-      { id: "fam-2", text: "Three days of ready-to-eat food per person, such as canned meals, beans, pouches, and crackers", productId: "EF-03" },
-      { id: "fam-9", text: "Manual can opener tested on a real can", productId: "EF-18" },
-      { id: "fam-10", text: "Battery LED headlamp or flashlight for each person", productId: "LP-01" },
-      { id: "fam-11", text: "Dry blankets, warm socks, and hats for everyone", productId: "WM-BLANKET" },
-      { id: "fam-12", text: "Charged USB power bank and matching cable", productId: "LP-07" },
-      { id: "fam-13", text: "Basic first aid kit, soap, and hand sanitizer. Use soap and safe water after using the toilet and before eating.", productId: "MD-KIT" },
-      { id: "fam-7", text: "Working smoke and carbon monoxide alarms", productId: "LP-19" },
-      { id: "fam-8", text: "Room and refrigerator thermometers", productId: "WM-THERM" },
-      { id: "famg-1", text: "Easy-to-carry water bottles for each person", productId: "WS-02" },
-      { id: "famg-2", text: "Ready-to-eat snacks, such as tuna or chicken pouches, crackers, or nut butter packets", productId: "EF-02" },
+      { id: "fam-1", text: "At least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene. Store jugs low and within reach." },
+      { id: "fam-2", text: "Three days of ready-to-eat food per person, such as canned meals, beans, pouches, and crackers" },
+      { id: "fam-9", text: "Manual can opener tested on a real can" },
+      { id: "fam-10", text: "Battery LED headlamp or flashlight for each person" },
+      { id: "fam-11", text: "Dry blankets, warm socks, and hats for everyone" },
+      { id: "fam-12", text: "Charged USB power bank and matching cable" },
+      { id: "fam-13", text: "Basic first aid kit, soap, and hand sanitizer. Use soap and safe water after using the toilet and before eating." },
+      { id: "fam-7", text: "Working smoke and carbon monoxide alarms" },
+      { id: "fam-8", text: "Room and refrigerator thermometers" },
+      { id: "famg-1", text: "Easy-to-carry water bottles for each person" },
+      { id: "famg-2", text: "Ready-to-eat snacks, such as tuna or chicken pouches, crackers, or nut butter packets" },
       { id: "fam-3", text: "Prescriptions, as agreed with your pharmacist, copies of photo IDs, and a written medical list" },
-      { id: "famg-4", text: "Reflective emergency blanket and an extra dry layer", productId: "WM-MYLAR" },
-      { id: "famg-5", text: "Small flashlight or headlamp and an emergency whistle", productId: "CM-WHISTLE" }
+      { id: "famg-4", text: "Reflective emergency blanket and an extra dry layer" },
+      { id: "famg-5", text: "Small flashlight or headlamp and an emergency whistle" }
     ],
     blocks: [
       { type: "list", title: "How to Plan", items: ["Scale water, ready-to-eat food, medications, warm layers, and go-bag supplies to the number of people.", "Share tools such as a manual can opener, weather radio, room thermometer, and sanitation setup.", "Start with blankets, flashlights, and pantry staples you already have."] },
@@ -1665,9 +1648,9 @@
       ] },
       { type: "list", title: "Families, Roommates, and Multi-Gen Homes", items: ["Plan at least one gallon of safe water per person per day, plus extra for pets.", "Start with three simple meals and snacks per person per day, using foods that fit each person’s dietary needs.", "Give everyone a battery light and dry layers.", "Keep each go bag light enough for its carrier. Name a helper for babies, littles, and anyone who needs mobility or carrying help."] },
       { type: "h", text: "Supplies to Scale" },
-      { type: "group", title: "Water & No-Cook Food (Multiply Per Person)", compact: true, productIds: ["WS-01", "WS-02", "EF-01", "EF-02", "EF-03", "EF-05"] },
-      { type: "group", title: "Warmth, Light & Power", compact: true, productIds: ["WM-MYLAR", "WM-BLANKET", "LP-01", "LP-07"] },
-      { type: "group", title: "Tools, Hygiene & Safety", compact: true, productIds: ["EF-18", "MD-KIT", "CM-WHISTLE", "SH-SANI", "LP-19", "LP-20"] },
+      { type: "group", title: "Water & No-Cook Food (Multiply Per Person)", compact: true, productIds: [] },
+      { type: "group", title: "Warmth, Light & Power", compact: true, productIds: [] },
+      { type: "group", title: "Tools, Hygiene & Safety", compact: true, productIds: [] },
       { type: "h", text: "Next Steps in Your App" },
       { type: "p", text: "Fill in your Emergency Contacts and Medical Information on this device. Print copies for your bedside and go bags." },
       { type: "xref", items: [["contacts", "Emergency Contacts"], ["medical", "Medical Information Form"], ["sos13", "Pets"], ["babies", "Babies & Littles"], ["sos14", "Go Bags (14-item list)"], ["sos17", "Safety First"]] }
@@ -1681,9 +1664,9 @@
     title: "Practical Skills",
     lede: "Practice once while the lights are on.",
     checklist: [
-      { id: "sk-1", text: "Filled and labeled one drinking-water container", productId: "WS-03" },
-      { id: "sk-2", text: "Opened one can with the manual opener", productId: "EF-18" },
-      { id: "sk-3", text: "Walked the warm-room plan and the exit", productId: "WM-THERM" }
+      { id: "sk-1", text: "Filled and labeled one drinking-water container" },
+      { id: "sk-2", text: "Opened one can with the manual opener" },
+      { id: "sk-3", text: "Walked the warm-room plan and the exit" }
     ],
     blocks: [
       { type: "h", text: "Water storage basics" },
@@ -1920,9 +1903,9 @@
       { id: "help-h2", text: "Sign up for local city or county alerts, or ask 2-1-1 how to find your local program" },
       { id: "help-h3", text: "Print this directory and keep it near the bed or inside your First Response Bin" },
       { id: "help-h4", text: "Write down nearby warming and cooling options and check which ones are open before leaving" },
-      { id: "help-g1", text: "Waterproof pouch with this directory, household contacts, and a medical list", productId: "PT-POUCH" },
-      { id: "help-g2", text: "Charged power bank and labeled cable", productId: "LP-07" },
-      { id: "help-g3", text: "Battery or NOAA weather radio for local updates", productId: "CM-NOAA" },
+      { id: "help-g1", text: "Waterproof pouch with this directory, household contacts, and a medical list" },
+      { id: "help-g2", text: "Charged power bank and labeled cable" },
+      { id: "help-g3", text: "Battery or NOAA weather radio for local updates" },
       { id: "help-g4", text: "Small cash and photo ID" }
     ],
     blocks: [
@@ -1994,17 +1977,17 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "care-h1", text: "Working smoke and carbon monoxide alarms with fresh backup batteries", productId: "LP-19" },
+      { id: "care-h1", text: "Working smoke and carbon monoxide alarms with fresh backup batteries" },
       { id: "care-h2", text: "Printed emergency contacts at home and in the go bag, including doctors, pharmacy, home health agency, equipment supplier, family, neighbors, 911, and 2-1-1" },
       { id: "care-h3", text: "Current medication list with doses, allergies, and conditions, plus device model and serial numbers" },
       { id: "care-h4", text: "Multi-day supply of medications confirmed with the doctor or pharmacist" },
-      { id: "care-h5", text: "Cooler and ice packs for refrigerated medications, refrigerator thermometer, and battery room thermometer", productId: "EF-19" },
+      { id: "care-h5", text: "Cooler and ice packs for refrigerated medications, refrigerator thermometer, and battery room thermometer" },
       { id: "care-h6", text: "Supplier-approved backup power for oxygen, CPAP, powered beds, lifts, or mobility devices, plus a manual backup if used" },
       { id: "care-h7", text: "Utility notified of power-dependent equipment and local voluntary medical or disability registry checked" },
-      { id: "care-h8", text: "Spare glasses, hearing-aid batteries, chargers, and a charged power bank", productId: "LP-07" },
+      { id: "care-h8", text: "Spare glasses, hearing-aid batteries, chargers, and a charged power bank" },
       { id: "care-h9", text: "Multi-day supply of personal-care, wound-care, and hygiene items" },
       { id: "care-h10", text: "Easy-to-eat food and drinking water for the person receiving care and the caregiver" },
-      { id: "care-h11", text: "Extra blankets, thermal layers, and towels for blocking drafts", productId: "WM-BASE" },
+      { id: "care-h11", text: "Extra blankets, thermal layers, and towels for blocking drafts" },
       { id: "care-h12", text: "Spare key and building access instructions shared with a trusted backup caregiver" },
       { id: "care-g1", text: "Multi-day supply of medications, cooler and ice packs for refrigerated medicines, and dosing instructions" },
       { id: "care-g2", text: "Printed Medical Information Form, Emergency Contacts with 2-1-1, insurance cards, and ID" },
@@ -2046,12 +2029,6 @@
     // Standing directive (28 Dec 2026): representative page for the editorial standards. References are in one
     // collapsed Trusted Resources section; products sit beside the topic they serve.
     trusted: { title: "Trusted Resources for Parents", sub: "Verified guidance from trusted health and child safety organizations." },
-    placement: {
-      "Feeding & formula": ["EF-19", "EF-18"],
-      "Staying warm": ["WM-THERM", "LP-02", "LP-01"],
-      "Medications & first aid": ["MD-KIT", "MD-THERM"],
-      "Evacuation essentials": ["LP-07"]
-    },
     warmingCenterHelp: true,
     purpose: "Practical, indoor-safe steps to keep babies and little ones warm, fed, and sleeping safely during a multi-day outage—at home or on the go.",
     printable: {
@@ -2062,17 +2039,17 @@
       savedNote: "Your checkmarks stay saved on this device. When printed, the page includes your checked items and blank lines for your backup plan."
     },
     checklist: [
-      { id: "bk-h10", text: "Working smoke and carbon monoxide alarms with fresh backup batteries", productId: "LP-19" },
-      { id: "bk-h1", text: "Battery room thermometer and spare batteries", productId: "WM-THERM" },
-      { id: "bk-h2", text: "Refrigerator thermometer and a cooler with ice packs", productId: "EF-19" },
-      { id: "bk-h3", text: "Battery lantern, headlamp, charged power bank, and phone cable", productId: "LP-02" },
-      { id: "bk-h11", text: "Small pop-up tent, sleeping bags, extra blankets, and towels for blocking drafts", productId: "WM-BED" },
-      { id: "bk-h4", text: "Safe water, familiar no-cook foods, cups, utensils, and manual can opener", productId: "EF-18" },
+      { id: "bk-h10", text: "Working smoke and carbon monoxide alarms with fresh backup batteries" },
+      { id: "bk-h1", text: "Battery room thermometer and spare batteries" },
+      { id: "bk-h2", text: "Refrigerator thermometer and a cooler with ice packs" },
+      { id: "bk-h3", text: "Battery lantern, headlamp, charged power bank, and phone cable" },
+      { id: "bk-h11", text: "Small pop-up tent, sleeping bags, extra blankets, and towels for blocking drafts" },
+      { id: "bk-h4", text: "Safe water, familiar no-cook foods, cups, utensils, and manual can opener" },
       { id: "bk-h5", text: "Usual feeding supplies, clean bottles and nipples, ready-to-feed formula, and manual pump (if used)" },
       { id: "bk-h6", text: "Diapers or pull-ups, wipes, diaper cream, soap, and disposal bags" },
       { id: "bk-h7", text: "Dry layers, warm pajamas, socks, and spare outfits in current sizes" },
       { id: "bk-h8", text: "For babies: fitted sleep sack, portable crib, and fitted sheet" },
-      { id: "bk-h9", text: "First aid kit, medical thermometer, medicines, and dosing syringe", productId: "MD-KIT" },
+      { id: "bk-h9", text: "First aid kit, medical thermometer, medicines, and dosing syringe" },
       { id: "bk-t1", text: "Water, food, feeding supplies, medicines, diapers, and wipes" },
       { id: "bk-t6", text: "Warm clothing, outerwear, shoes, socks, boots, gloves, and hats" },
       { id: "bk-t2", text: "Favorite stuffed animal, blanket, or “comfy” (for babies, awake time only)" },
@@ -2119,7 +2096,7 @@
         "Give a backup caregiver a paper copy of emergency contacts, allergies, feeding routines, medicine doses and pickup permissions. Agree on a meeting spot.",
         "For the wait: board books, cards, travel games, puzzles or coloring supplies. I Spy and a familiar bedtime story need nothing packed."
       ] },
-      { type: "group", title: "Supplies", productIds: ["WM-THERM", "EF-19", "LP-02", "LP-01", "LP-07", "EF-18", "MD-KIT", "MD-THERM"] },
+      { type: "group", title: "Supplies", productIds: [] },
       { type: "links", items: [
         { label: "Keeping kids warm during a winter power outage (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/warm-when-the-power-goes-out.aspx" },
         { label: "Safe sleep, wearable blankets and overheating (American Academy of Pediatrics)", url: "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Preventing-SIDS.aspx" },
@@ -2157,6 +2134,25 @@
     if (obj && typeof obj === "object") { Object.keys(obj).forEach(function (k) { if (k !== "id" && k !== "productId" && k !== "productIds") obj[k] = plainAll(obj[k]); }); return obj; }
     return plain(obj);
   }
+  // The following existing registered safety cautions were formerly on product cards.
+  // Retain them as guide guidance without any old product records or retail links.
+  S.find(s => s.id === "sos05").blocks.unshift({type:"warn",text:"Do not use a fuel heater or flame inside any tent or bag shelter. Easy zippers matter if hand strength is limited."});
+  S.find(s => s.id === "sos05").blocks.unshift({type:"warn",text:"For electric space heaters: Plug into a wall outlet, not a thin extension cord. Keep at least 3 feet from anything that can burn. Turn it off before sleep and before you leave. Space heaters drain small power stations very quickly."});
+  S.find(s => s.id === "sos01").blocks.unshift({type:"warn",text:"For rechargeable power banks: Recharge on the schedule the maker describes. Stop using a pack that is swollen, damaged, or hot. Keep charging away from bedding and exits."});
+  S.find(s => s.id === "sos03").blocks.unshift({type:"warn",text:"An unopened refrigerator generally stays cold about four hours. A full freezer is about 48 hours, and a half-full freezer about 24 hours. Discard refrigerated perishable food after 4 hours without power, or once it has been above 40°F for 2 hours or more. Never taste food to test it. Source: USDA Food Safety and Inspection Service. Follow local health instructions if they differ."});
+  S.find(s => s.id === "sos03").blocks.unshift({type:"warn",text:"Discard leaking, bulging, or badly damaged cans. If refrigeration is out, do not save leftovers that need to stay cold."});
+  S.find(s => s.id === "extreme-heat").blocks.unshift({type:"warn",text:"Open windows only when the air outside is cooler and it is safe to do so. Curtains do not cool a dangerous heat wave. Fans alone are not enough in dangerous heat."});
+  S.find(s => s.id === "sos10").blocks.unshift({type:"warn",text:"Hydrogen peroxide: Not recommended in this guide for routine open-wound cleaning. Use safe running water or sterile saline instead."});
+  S.find(s => s.id === "sos10").blocks.unshift({type:"warn",text:"Never use tap water, bottled water, or homemade saline on lenses. Sterile saline alone does not disinfect lenses. Prefer glasses when clean water or hygiene is limited."});
+  S.find(s => s.id === "sos13").blocks.unshift({type:"warn",text:"Never give a human medicine to a pet unless a veterinarian tells you to for that animal. Call a vet or emergency clinic for serious injury."});
+  S.find(s => s.id === "sos11").blocks.unshift({type:"warn",text:"A basic radio is not automatically a NOAA alert radio."});
+  // A clean catalog must not leave product-only headings or missing records.
+  S.forEach(function (section) {
+    if (section.blocks) section.blocks = section.blocks.filter(function (block) {
+      return block.type !== "group" || (block.productIds || []).length ||
+        (block.items || []).length || !!block.lead;
+    });
+  });
   S.forEach(plainAll);
   (window.SOS_PRODUCTS || []).forEach(plainAll);
   window.SOS_PLAIN = plain;

@@ -151,14 +151,14 @@ async function ctxOf(b, opts = {}) {
   for (const id of allIds.filter(x => x !== "app")) { await p.goto(BASE + "#" + id); const hrefs = await p.$$eval('a[href^="#"]', as => as.map(a => a.getAttribute("href").slice(1))); badLinks.push(...hrefs.filter(h => !allIds.includes(h))); }
   check("no broken in-page links", badLinks.length === 0, [...new Set(badLinks)].join(","));
   // Fuel-burning holds: no retailer links on held product cards anywhere
-  let heldLinks = 0, heldCards = new Set();
-  for (const id of ids) { await p.goto(BASE + "#" + id); const r = await p.$$eval('.product-card[data-hold="true"]', cs => cs.map(c => [c.dataset.product, c.querySelectorAll("a").length])); r.forEach(([pid, n]) => { heldCards.add(pid); heldLinks += n; }); }
-  check("held fuel products show no retailer links", heldLinks === 0 && heldCards.size > 0, heldCards.size + " held cards seen");
+  let heldLinks = 0; const storeLinks = [];
+  for (const id of ids) { await p.goto(BASE + "#" + id); const r = await p.$$eval('[data-product], a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]', cs => cs.map(c => c.dataset.product || c.href)); storeLinks.push(...r); heldLinks += r.length; }
+  check("no product cards or store links on any page", heldLinks === 0, storeLinks.slice(0, 3).join(" "));
   // Search
   await p.goto(BASE + "#home"); await p.click("#searchBtn"); await p.fill("#searchInput", "dorm");
   check("search 'dorm' finds the dorm module", (await p.textContent("#searchResults")).includes("Students and Dorm Rooms"));
   await p.fill("#searchInput", "radio"); const prodBtn = await p.$("#searchResults button[data-product-target]");
-  check("search 'radio' finds a supply card", !!prodBtn);
+  check("search 'radio' finds a guide and no old product", !prodBtn && (await p.textContent("#searchResults")).trim().length > 0);
   if (prodBtn) { const target = await prodBtn.getAttribute("data-product-target"); await prodBtn.click(); await p.waitForTimeout(200); check("search result opens the card", await p.isVisible("#product-" + target)); }
   // Skip link stays put
   await p.goto(BASE + "#sos03"); await p.evaluate(() => { location.hash = "#app"; }); await p.waitForTimeout(150);

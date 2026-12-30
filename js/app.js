@@ -759,7 +759,7 @@
         '</span><button type="button" class="secondary" data-del-inv="' + item.id + '">Remove</button></div>';
     }).join("") : '<p class="muted">No extra notes yet.</p>';
     return (
-      '<div class="card"><p class="muted">Use product cards for catalog items. Use this list for anything else you want to remember.</p>' +
+      '<div class="card"><p class="muted">Use this list for supplies you want to remember.</p>' +
       '<label>Item <input id="inv-item" type="text"></label>' +
       '<button type="button" class="primary" id="addInv">Add item</button><div id="inv-list">' + rows + "</div></div>"
     );
@@ -837,15 +837,15 @@
       }).join(""));
     }).join("") +
       // The full product notes, and any third store, for the rows above. Nothing from the old rows is lost.
-      sub("Supply details", items.map(function (i) {
+      (items.length ? sub("Supply details", items.map(function (i) {
         return supplyNotes(MAP[i.id], null);
-      }).join(""));
+      }).join("")) : "");
     return '<div class="pilot"><div class="pilot-head"><h2>' + escapeHtml(pilot.title) + "</h2><p>" + escapeHtml(pilot.intro) + "</p></div>" +
       pilot.topics.map(function (t) {
         return '<section class="pilot-topic"><h3>' + escapeHtml(t.title) + "</h3><ul><li>" + escapeHtml(t.tip) + "</li></ul>" +
           t.products.map(pilotRow).join("") + safety(t.safety) + "</section>";
       }).join("") +
-      '<p class="pilot-note">' + escapeHtml(pilot.note) + "</p>" +
+      (items.length ? '<p class="pilot-note">' + escapeHtml(pilot.note) + "</p>" : "") +
       '<details class="pilot-more"><summary>More detailed guidance</summary><div class="pilot-subs">' + more + "</div></details>" +
       checklistLink(section) + "</div>";
   }
