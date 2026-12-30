@@ -42,12 +42,24 @@ jobs:
       - name: Start the local server and the HTTPS tunnel
         run: |
           nohup python3 -m http.server 8080 --bind 127.0.0.1 --directory _preview > server.log 2>&1 &
-          nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > tunnel.log 2>&1 &
-          URL=""
-          for i in $(seq 1 60); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1 || true); [ -n "$URL" ] && break; sleep 2; done
-          if [ -z "$URL" ]; then cat tunnel.log; exit 1; fi
-          for i in $(seq 1 60); do curl -fsS -o /dev/null "$URL/index.html" && break; sleep 5; done
-          curl -fsS -o /dev/null "$URL/index.html"
+          # Ask a public resolver first: looking the name up too early makes the runner remember "not found".
+          OK=""
+          for try in 1 2 3 4; do
+            nohup cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8080 > tunnel.log 2>&1 &
+            TP=$!
+            URL=""
+            for i in $(seq 1 30); do URL=$(grep -o 'https://[a-z0-9-]*\.trycloudflare\.com' tunnel.log | head -1 || true); [ -n "$URL" ] && break; sleep 2; done
+            for i in $(seq 1 20); do
+              if [ -n "$URL" ] && curl -fsS -m 10 -H 'accept: application/dns-json' "https://1.1.1.1/dns-query?name=${URL#https://}&type=A" | grep -q '"Answer"'; then
+                sleep 5
+                if curl -fsS -m 15 -o /dev/null "$URL/index.html"; then OK=1; break; fi
+              fi
+              sleep 4
+            done
+            [ -n "$OK" ] && break
+            echo "try $try did not come up: $URL"; tail -5 tunnel.log; kill $TP || true
+          done
+          [ -n "$OK" ]
           echo "URL=$URL" >> "$GITHUB_ENV"
           echo "Review site: $URL"
       - name: Check the review site end to end over HTTPS (phone emulation)
