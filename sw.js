@@ -40,6 +40,7 @@ const FILES = [
   "./assets/fonts/fira-sans-latin-800-italic.woff2",
   "./js/config.js",
   "./js/products.js",
+  "./js/catalog.js",
   "./js/sections.js",
   "./js/master-checklist.js",
   "./js/app.js",

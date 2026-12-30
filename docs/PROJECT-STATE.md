@@ -2,7 +2,10 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 28 Dec 2026 (site-wide simplification v27 ready for review in draft PR #58; live is v26; PR #39 and PR #43 take the next cache numbers after whichever publishes first)._
+_Last updated: 30 Dec 2026 (v27 is live at `c001482`; the new product page, v28, is ready for review on `feature/product-catalog`)._
+
+## 30 Dec 2026: Preparedness Products page (v28), for review
+The 261 old products are removed and Pat's 180-product list has its own page. Not merged or deployed; awaiting Christopher's approval. Rollback: `recovery/production-2026-12-29-v27`. Report, held links and open decisions: `docs/reviews/PRODUCT-CATALOG-2026-12-30.md`.
 
 ## 28 Dec 2026: site-wide simplification (v27), for review
 Draft PR #58 (`design/site-simplification`). Topic layout with products and store links beside the tips; Master Preparedness Checklist 383 → 152 items (all old ids mapped, `tools/master-checklist.py`); distinct Be Prepared / Guides / Resources / About; pages 29% shorter at phone width. `run-all` all passed, upgrade v26→v27 9/9, 578/578 retailer links kept. Report: `docs/reviews/SITE-SIMPLIFICATION-2026-12-28.md`. Not merged or deployed; awaiting Christopher's approval.

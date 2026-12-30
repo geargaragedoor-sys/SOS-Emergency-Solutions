@@ -1084,3 +1084,40 @@ html.contrast .pilot-row .prow-links a { border-color: #000; }
 .guide .trusted > summary { padding-left: 0; padding-right: 0; }
 .guide .pilot-head + .warning { margin-top: 1rem; }
 @media (min-width: 932px) { .pilot { max-width: 900px; margin: 0 auto; } }
+
+/* Preparedness Products */
+.catalog { max-width: 1200px; margin: 0 auto; }
+.cat-note { margin: 0 0 0.25rem; font-size: 0.9375rem; color: var(--muted); }
+.cat-defs { position: absolute; }
+.cat-tools { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 0.75rem; margin: 1rem 0 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid #aab6c8; }
+.cat-tools label { font-weight: 600; font-size: 0.9375rem; color: var(--navy); min-width: 0; }
+.cat-tools input, .cat-tools select { display: block; width: 100%; min-height: 48px; margin: 0.25rem 0 0; padding: 0.6rem 0.7rem; font: inherit; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #6b7a90; border-radius: 7px; }
+.cat-count { margin: 0.4rem 0; font-weight: 600; }
+.cat-group { margin: 1.4rem 0 2rem; }
+.cat-group > h3 { font-size: 1.4rem; line-height: 1.3; color: var(--navy); margin: 0 0 0.9rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--red); }
+.cat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
+.cat-item { display: flex; flex-direction: column; background: #fff; border: 1px solid #c9d3e0; border-radius: 9px; padding: 0.8rem; min-width: 0; }
+.cat-item[hidden], .cat-group[hidden] { display: none; }
+.cat-art { position: relative; display: grid; place-items: center; height: 112px; background: var(--accent-light); border-radius: 6px; color: var(--navy); }
+.cat-art svg { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cat-art img { max-width: 100%; max-height: 112px; object-fit: contain; }
+.cat-art small { position: absolute; right: 6px; bottom: 3px; font-size: 0.75rem; color: #33445f; }
+.art-red { stroke: var(--red); }
+.cat-item h4 { flex: 1; margin: 0.7rem 0; font-size: 1rem; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+.cat-buy { display: grid; place-content: center; text-align: center; min-height: 48px; padding: 0.4rem; background: var(--navy); color: #fff; border: 2px solid var(--navy); border-radius: 6px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+.cat-buy:hover { background: var(--navy-2); }
+.cat-buy > span:not(.sr-only) { font-weight: 400; font-size: 0.875rem; }
+.cat-pending { margin: 0; font-size: 0.9375rem; line-height: 1.3; color: var(--muted); }
+html.contrast .cat-item, html.contrast .cat-tools input, html.contrast .cat-tools select { border-color: #000; }
+html.contrast .cat-pending, html.contrast .cat-note, html.contrast .cat-art small { color: #000; }
+@media (max-width: 700px) {
+  .cat-tools { grid-template-columns: 1fr 1fr; }
+  .cat-tools label:first-child { grid-column: 1 / -1; }
+  .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  .cat-item { padding: 0.6rem; }
+  .cat-art { height: 92px; }
+}
+@media (max-width: 340px) { .cat-grid, .cat-tools { grid-template-columns: 1fr; } }
+html.largest .cat-grid, html.large .cat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+@media print { .cat-art { display: none; } .cat-item { break-inside: avoid; } }
+.section:has(> .catalog) .detail-header { max-width: 1200px; }

@@ -1579,6 +1579,8 @@ id,location,field,risk_triage,topics,text
 "C-3d31cfac","section:medical","lede","Low","","Save your information on this device. Print a copy for someone you trust."
 "C-cd6c90f6","section:inventory","title","Low","","My Inventory"
 "C-42dd84db","section:inventory","lede","Low","","List the supplies you keep at home."
+"C-f1b564a4","section:products","title","Low","","Preparedness Products"
+"C-8dd63f0a","section:products","lede","Low","","Browse preparedness supplies by category."
 "C-a1d90418","section:prepared","title","Low","","Be Prepared"
 "C-2ebf704f","section:prepared","lede","Low","","Choose the guide that fits your household."
 "C-c68dabbf","section:resources","title","Low","","Resources"

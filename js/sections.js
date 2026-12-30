@@ -1776,6 +1776,17 @@
 
   // ----- Revision 8/9 additions (December 2026) -----
   add({
+    id: "products",
+    kind: "products",
+    nav: "Preparedness Products",
+    menu: "Start",
+    title: "Preparedness Products",
+    lede: "Browse preparedness supplies by category.",
+    checklist: [],
+    blocks: []
+  });
+
+  add({
     id: "prepared",
     kind: "prepared",
     nav: "Be Prepared",

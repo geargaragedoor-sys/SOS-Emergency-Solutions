@@ -152,8 +152,8 @@ async function ctxOf(b, opts = {}) {
   check("no broken in-page links", badLinks.length === 0, [...new Set(badLinks)].join(","));
   // Fuel-burning holds: no retailer links on held product cards anywhere
   let heldLinks = 0; const storeLinks = [];
-  for (const id of ids) { await p.goto(BASE + "#" + id); const r = await p.$$eval('[data-product], a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]', cs => cs.map(c => c.dataset.product || c.href)); storeLinks.push(...r); heldLinks += r.length; }
-  check("no product cards or store links on any page", heldLinks === 0, storeLinks.slice(0, 3).join(" "));
+  for (const id of ids.filter((x) => x !== "products")) { await p.goto(BASE + "#" + id); const r = await p.$$eval('[data-product], a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]', cs => cs.map(c => c.dataset.product || c.href)); storeLinks.push(...r); heldLinks += r.length; }
+  check("no old product cards or store links on any guide", heldLinks === 0, storeLinks.slice(0, 3).join(" "));
   // Search
   await p.goto(BASE + "#home"); await p.click("#searchBtn"); await p.fill("#searchInput", "dorm");
   check("search 'dorm' finds the dorm module", (await p.textContent("#searchResults")).includes("Students and Dorm Rooms"));
@@ -232,7 +232,7 @@ async function ctxOf(b, opts = {}) {
   ctx = await ctxOf(b); p = await ctx.newPage();
   const OLD = process.env.OLD_BASE || "http://127.0.0.1:8078/site/";
   await p.goto(OLD + "#checklist"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
-  await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-3"]');
+  await p.$eval('[data-check="m-core-home-5"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="m-core-home-5"]');
   await p.goto(OLD + "#contacts"); await p.fill("#cname", "TEST Old Contact"); await p.fill("#cphone", "555-0123"); await p.click("#addContact");
   const NEW_CACHE = fs.readFileSync(REPO + "/sw.js", "utf8").match(/const CACHE = "([^"]+)"/)[1];
   fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(REPO, SWAP + "/site");
@@ -241,7 +241,7 @@ async function ctxOf(b, opts = {}) {
   await p.reload(); await p.waitForTimeout(300);
   const upgraded = await p.isVisible("header.site .brand-logo");
   await p.goto(OLD + "#checklist");
-  const kept = await p.isChecked('[data-check="m-core-home-5"]'); // fr-3 is now part of the merged spare-batteries item
+  const kept = await p.isChecked('[data-check="m-core-home-5"]');
   await p.goto(OLD + "#contacts"); const keptC = (await p.textContent("#app")).includes("TEST Old Contact");
   check("upgrade: returning visitors get the new design by the second visit", upgraded);
   check("upgrade: ticks, owned items and contacts from the live version survive", kept && keptC);

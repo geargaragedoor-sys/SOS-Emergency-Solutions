@@ -26,6 +26,8 @@ const steps = [
   ["functional suite", ["tools/qa/site-test.cjs"]],
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
   ["master checklist: carry-over, filters, products by topic", ["tools/qa/checklist-test.cjs"]],
+  ["legacy products are gone", ["tools/qa/catalog-clean-slate.cjs"]],
+  ["Preparedness Products page matches the spreadsheet", ["tools/qa/catalog-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],
   ["launch readiness", ["tools/qa/launch-test.cjs"]],
   ["search engine and AI discovery", ["tools/qa/seo-test.mjs"]],

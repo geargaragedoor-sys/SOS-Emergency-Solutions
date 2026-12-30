@@ -20,7 +20,7 @@ const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepare
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-for (const f of ["js/config.js", "js/products.js", "js/sections.js", "js/master-checklist.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f });
+for (const f of ["js/config.js", "js/products.js", "js/catalog.js", "js/sections.js", "js/master-checklist.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sandbox, { filename: f });
 const CONFIG = sandbox.window.SOS_CONFIG;
 const SECTIONS = sandbox.window.SOS_SECTIONS;
 const PMAP = sandbox.window.SOS_PRODUCT_MAP;
@@ -215,6 +215,12 @@ function masterStatic() {
     }).join("")).join("");
 }
 
+// Pat's product list (js/catalog.js) as plain lists. Links that are on hold or not yet checked are left out here too.
+function catalogStatic() {
+  return `<p>As an Amazon Associate I earn from qualifying purchases.</p>` + sandbox.window.SOS_CATALOG.map((c) => `<h2>${esc(c.title)}</h2><ul>${c.items.map((i) =>
+    `<li>${esc(i.name)} — ${i.status ? (i.status === "hold" ? "link on hold until this fuel-burning product is verified" : "link verification pending") : `<a href="${esc(i.url)}" target="_blank" rel="sponsored noopener noreferrer" aria-label="View on Amazon (paid link): ${esc(i.name)}">View on Amazon (paid link)</a>`}</li>`).join("")}</ul>`).join("");
+}
+
 for (const s of guides) {
   const canonical = `${SITE}guides/${s.id}.html`;
   // Final navigation revision: every checklist is on the Master Preparedness Checklist (guides/checklist.html).
@@ -230,7 +236,7 @@ ${s.purpose ? `<p><strong>Purpose.</strong> ${esc(s.purpose)}</p>` : ""}
 ${s.buying ? `<p><strong>Buying guidance.</strong> ${esc(s.buying)}</p>` : ""}
 ${s.kind === "policy" ? `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open this page in the app</a></p>` : `<p class="open-app"><a class="btn-red" href="../index.html#${s.id}">Open the interactive version</a> <span>Tick items off, save your plan on this device and use it offline.</span></p>`}
 ${checklist}
-${s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}
+${s.kind === "products" ? catalogStatic() : s.id === "checklist" ? "" : fixHeadings(blocksHtml(s.blocks), !!checklist)}
 ${["sos12","winter-ice"].includes(s.id) ? blocksHtml([{type:"dial",items:[["511","Road & travel information where available"]]}]) : ["seniors","athomecare"].includes(s.id) ? blocksHtml([{type:"dial",items:[["711","Telephone relay services"]]}]) : ""}`;
   const description = describe(s) || "Practical emergency preparedness guide.";
   write(`guides/${s.id}.html`, page({ rel: `guides/${s.id}.html`, title: `${plainTitle(s)} | SOS Emergency Solutions`, description, canonical, body, depth: 1,
@@ -284,7 +290,7 @@ const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id
 const fileOf = (u) => { const r = u.slice(SITE.length); return !r ? "index.html" : r.endsWith("/") ? r + "index.html" : r; };
 const fingerprint = (u) => {
   const rel = fileOf(u);
-  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/master-checklist.js", "js/products.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
+  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/master-checklist.js", "js/products.js", "js/catalog.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
   return crypto.createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
 };
 const datesFile = "tools/page-dates.json";

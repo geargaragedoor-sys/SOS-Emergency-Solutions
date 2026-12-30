@@ -673,12 +673,78 @@
       return '<li><a href="#' + escapeHtml(it[0]) + '">' + escapeHtml(it[1]) + ' <span aria-hidden="true">›</span></a></li>';
     }).join("") + "</ul></div>";
   }
+  // Original line drawings, one per category. They stand in for pictures and never depict a particular product.
+  const CATALOG_ART = {
+    "power-charging": '<rect x="10" y="18" width="40" height="28" rx="4"/><path d="M50 27h4v10h-4M20 14v4M40 14v4"/><path class="art-red" d="M32 23l-7 10h9l-5 9"/>',
+    "lighting-communication": '<path d="M22 22h20v28H22zM18 50h28v5H18zM24 22l3-7h10l3 7M26 15a6 6 0 0 1 12 0"/><path class="art-red" d="M32 28v12M27 34h10"/><path d="M10 28l5 2M10 42l5-2M54 28l-5 2M54 42l-5-2"/>',
+    "emergency-heating": '<rect x="12" y="14" width="40" height="34" rx="4"/><path d="M18 48v6M46 48v6M18 22h28"/><path class="art-red" d="M32 43c-6 0-8-4-7-8 1-3 5-4 6-9 5 4 8 7 8 11 0 4-3 6-7 6z"/>',
+    "warmth-shelter": '<path d="M6 50L32 14l26 36zM32 14v-4"/><path class="art-red" d="M32 30l-9 20h18z"/>',
+    "warmth-clothing": '<path d="M18 34a14 16 0 0 1 28 0"/><rect x="13" y="34" width="38" height="12" rx="4"/><circle class="art-red" cx="32" cy="14" r="4"/><path d="M22 34v12M32 34v12M42 34v12"/>',
+    "weatherproofing-home": '<path d="M8 30L32 11l24 19M14 26v27h36V26"/><rect class="art-red" x="24" y="31" width="16" height="14"/><path d="M32 31v14M24 38h16"/>',
+    "water-storage": '<path d="M20 20h24l4 8v26H16V28zM26 20v-7h12v7"/><path class="art-red" d="M32 30c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z"/>',
+    "emergency-cooking": '<path d="M14 28h36v14a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8zM8 32h6M50 32h6M12 28h40"/><path class="art-red" d="M24 21c-3-4 3-5 0-9M32 21c-3-4 3-5 0-9M40 21c-3-4 3-5 0-9"/>',
+    "emergency-food-hydration": '<ellipse cx="25" cy="18" rx="13" ry="4"/><path d="M12 18v30c0 2 6 4 13 4s13-2 13-4V18"/><path class="art-red" d="M12 28c0 2 6 4 13 4s13-2 13-4M12 40c0 2 6 4 13 4s13-2 13-4"/><path d="M44 30h10l-2 22h-6z"/>',
+    "food-temperature-storage": '<rect x="9" y="26" width="46" height="26" rx="3"/><path d="M7 18h50v8H7zM22 18v-6h20v6"/><path class="art-red" d="M32 31v16M25 35l14 8M39 35l-14 8"/>',
+    "sanitation-hygiene": '<path d="M20 28h24v26H20zM26 28v-7h12v7M32 21v-8h10"/><path class="art-red" d="M32 35v12M26 41h12"/><path d="M50 15v1M53 20v1"/>',
+    "mobility-winter-safety": '<path d="M18 10h14v26l18 6v10H14V36z"/><path class="art-red" d="M18 52v5M26 52v5M34 52v5M42 52v5"/><path d="M24 20h8M24 27h8"/>',
+    "first-aid-home-safety": '<rect x="9" y="20" width="46" height="32" rx="4"/><path d="M24 20v-7h16v7"/><path class="art-red" d="M32 28v16M24 36h16"/>',
+    "emergency-tools-repairs": '<path d="M42 11a11 11 0 0 0-13 14L11 43a5 5 0 0 0 8 8l18-18a11 11 0 0 0 14-13l-7 6-7-1-1-7z"/><circle class="art-red" cx="16" cy="47" r="1.5"/>',
+    "vehicles": '<path d="M8 44V33l6-3 6-12h23l7 12 6 3v11z"/><path d="M16 30h33M32 18v12"/><circle class="art-red" cx="19" cy="45" r="6"/><circle class="art-red" cx="45" cy="45" r="6"/>',
+    "emergency-kits-evacuation": '<path d="M16 26a16 14 0 0 1 32 0v28H16zM26 13v-4h12v4"/><rect class="art-red" x="22" y="36" width="20" height="12" rx="2"/><path d="M22 27h20M12 34v14M52 34v14"/>',
+    "pets": '<path d="M8 38h48l-5 14H13z"/><path class="art-red" d="M32 32c-6 0-9-3-7-6 1-2 4-5 7-5s6 3 7 5c2 3-1 6-7 6z"/><path d="M21 18v2M28 12v3M36 12v3M43 18v2"/>'
+  };
+  const CATALOG = window.SOS_CATALOG || [];
+  const LINK_NOTES = { check: "Link verification pending", hold: "Link on hold until this fuel-burning product is verified. See Safety First." };
+  function catalogCard(cat, item) {
+    // An authorized manufacturer or Amazon API picture can replace the drawing: see PHOTOS in tools/import-catalog.py.
+    const art = item.photo
+      ? '<img src="assets/products/' + escapeHtml(item.photo.src) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" decoding="async"><small>' + escapeHtml(item.photo.credit) + "</small>"
+      : '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#art-' + cat.id + '"/></svg><small>Illustration</small>';
+    return '<li class="cat-item" data-entry="' + item.id + '"><div class="cat-art">' + art + "</div><h4>" + escapeHtml(item.name) + "</h4>" +
+      (item.status ? '<p class="cat-pending">' + LINK_NOTES[item.status] + "</p>"
+        : '<a class="cat-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer">View on Amazon <span>(paid link)</span><span class="sr-only">: ' + escapeHtml(item.name) + "</span></a>") + "</li>";
+  }
+  function renderCatalog() {
+    return '<div class="catalog"><p class="cat-note">As an Amazon Associate I earn from qualifying purchases.</p>' +
+      '<p class="cat-note">Pictures are category illustrations, not photos of the products.</p>' +
+      '<svg class="cat-defs" aria-hidden="true" width="0" height="0">' + CATALOG.map(function (c) { return '<symbol id="art-' + c.id + '" viewBox="0 0 64 64">' + CATALOG_ART[c.id] + "</symbol>"; }).join("") + "</svg>" +
+      '<div class="cat-tools no-print" role="search" aria-label="Products"><label>Search products <input id="catSearch" type="search" autocomplete="off"></label>' +
+      '<label>Category <select id="catFilter"><option value="">All Products</option>' + CATALOG.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.title) + "</option>"; }).join("") + "</select></label>" +
+      '<label>Sort <select id="catSort"><option value="">Catalog order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>' +
+      '<p class="cat-count" id="catCount" role="status">' + CATALOG.reduce(function (n, c) { return n + c.items.length; }, 0) + " products</p>" +
+      CATALOG.map(function (c) {
+        return '<section class="cat-group" data-cat="' + c.id + '" aria-labelledby="cat-' + c.id + '"><h3 id="cat-' + c.id + '">' + escapeHtml(c.title) + '</h3><ul class="cat-grid">' +
+          c.items.map(function (i) { return catalogCard(c, i); }).join("") + "</ul></section>";
+      }).join("") + "</div>";
+  }
+  function updateCatalog() {
+    const words = document.getElementById("catSearch").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const only = document.getElementById("catFilter").value, sort = document.getElementById("catSort").value;
+    let shown = 0;
+    CATALOG.forEach(function (c) {
+      const group = document.querySelector('.cat-group[data-cat="' + c.id + '"]'), list = group.querySelector("ul");
+      const items = c.items.slice();
+      if (sort) items.sort(function (a, b) { return (sort === "az" ? 1 : -1) * a.name.localeCompare(b.name, "en", { numeric: true }); });
+      let here = 0;
+      items.forEach(function (i) {
+        const card = list.querySelector('[data-entry="' + i.id + '"]'), name = i.name.toLowerCase();
+        card.hidden = !!(only && only !== c.id) || !words.every(function (w) { return name.indexOf(w) !== -1; });
+        if (!card.hidden) here += 1;
+        list.appendChild(card);
+      });
+      group.hidden = !here;
+      shown += here;
+    });
+    document.getElementById("catCount").textContent = shown ? shown + (shown === 1 ? " product" : " products") : "No products match. Try a simpler word or choose All Products.";
+  }
+
   function renderPrepared() {
     return (
       '<div class="page hub-page">' + householdTiles() + "</div>" +
       linkGrid("More households and situations", [["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]]) +
       linkGrid("Supplies by category", SUPPLY_TOPICS) +
-      hubLinks("Kits", [["firstbin", "First Response Bin", "Your first five minutes"], ["sos15", "Budget Kits ($25 to $200)", "Start with what you already own"]])
+      hubLinks("Kits", [["firstbin", "First Response Bin", "Your first five minutes"], ["sos15", "Budget Kits ($25 to $200)", "Start with what you already own"]]) +
+      hubLinks("Products", [["products", "Preparedness Products", "Optional supplies by category, with paid links"]])
     );
   }
   function renderResources(section) {
@@ -855,6 +921,7 @@
     let body = sectionHead(section);
     if (section.kind === "checklist" || section.kind === "help") return body + renderChecklistPage(section);
     if (section.kind === "prepared") return body + renderPrepared();
+    if (section.kind === "products") return body + renderCatalog();
     if (section.kind === "resources") return body + renderResources(section);
     if (section.kind === "about" || section.id === "why") {
       const nextSteps = section.blocks.slice(-2);
@@ -905,7 +972,7 @@
   // The full menu (menu button): every page that the earlier drop-down menus offered, plus the new ones.
   const MENU_GROUPS = [
     { label: "Be Prepared", items: [["prepared", "Be Prepared"], ["homeowners", "Homeowners"], ["apartments", "Apartments & Condos"], ["students", "Dorms"], ["seniors", "Living Independently 55+"], ["athomecare", "At-Home Care"], ["babies", "Babies & Littles"], ["families", "Singles & Families"], ["sos12", "Vehicle"], ["sos13", "Pets"], ["sos14", "Go Bag"]] },
-    { label: "Supplies by category", items: SUPPLY_TOPICS.concat([["firstbin", "First Response Bin"], ["sos15", "Budget Kits ($25 to $200)"]]) },
+    { label: "Supplies by category", items: SUPPLY_TOPICS.concat([["firstbin", "First Response Bin"], ["sos15", "Budget Kits ($25 to $200)"], ["products", "Preparedness Products"]]) },
     { label: "Emergency Guides", items: [["guides", "All emergency guides"]].concat(GUIDE_LIST.map(function (g) { return [g[0], g[1]]; })) },
     { label: "Resources", items: [["resources", "All resources"]].concat(RESOURCE_LIST, PRINT_TOOLS).map(function (g) { return [g[0], g[1]]; }) },
     { label: "About", items: [["about", "Our story"], ["why", "Why preparedness matters"], ["review-standards", "Content Review & Safety Standards"], ["contact", "Contact Us"]] }
@@ -991,7 +1058,8 @@
     const out = SECTIONS.filter(function (s) { return s.id !== "home"; }).map(function (s) {
       const text = [s.title, s.nav, s.lede, s.purpose, s.buying].concat((s.checklist || []).map(function (c) { return c.text; }))
         .concat((s.blocks || []).map(function (b) { return [b.text, b.title, b.lead].concat(b.items && typeof b.items[0] === "string" ? b.items : []).join(" "); })).join(" ");
-      return { kind: "section", id: s.id, title: s.title, sub: s.lede || s.purpose || "", text: text.toLowerCase() };
+      const names = s.kind === "products" ? " " + CATALOG.map(function (c) { return c.title + " " + c.items.map(function (i) { return i.name; }).join(" "); }).join(" ") : "";
+      return { kind: "section", id: s.id, title: s.title, sub: s.lede || s.purpose || "", text: (text + names).toLowerCase() };
     });
     PRODUCTS.forEach(function (p) {
       if (!where[p.id]) return;
@@ -1120,6 +1188,9 @@
   }
 
   function bind() {
+    document.getElementById("app").addEventListener("input", function (event) {
+      if (["catSearch", "catFilter", "catSort"].includes(event.target.id)) updateCatalog();
+    });
     document.getElementById("nav").addEventListener("click", function (event) {
       const btn = event.target.closest("button[data-s]");
       if (btn) show(btn.getAttribute("data-s"));

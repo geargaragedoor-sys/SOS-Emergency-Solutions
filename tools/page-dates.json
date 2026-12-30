@@ -1,11 +1,11 @@
 {
  "index.html": {
-  "hash": "28ea76b56aed68e2",
+  "hash": "74e20ffd3d5bec7b",
   "date": "2026-12-30"
  },
  "guides/index.html": {
-  "hash": "dddb03af420391ff",
-  "date": "2026-12-28"
+  "hash": "2ba9d2e53b65f7cf",
+  "date": "2026-12-30"
  },
  "guides/homeowners.html": {
   "hash": "9cd07ef0d7ade2e3",
@@ -130,6 +130,10 @@
  "guides/why.html": {
   "hash": "e8a891a6da7b7d9d",
   "date": "2026-12-28"
+ },
+ "guides/products.html": {
+  "hash": "0e6bcd430fa4e0d4",
+  "date": "2026-12-30"
  },
  "guides/help.html": {
   "hash": "5beb77ad1af7b13c",
