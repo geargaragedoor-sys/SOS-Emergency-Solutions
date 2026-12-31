@@ -25,7 +25,21 @@ const results = []; const check = (name, ok, detail) => results.push({ name, ok:
   check("180 links go to amazon.com with the tracking ID unchanged, marked as paid", on.length === 180 && on.every((i) => /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\/ref=nosim\?tag=prepguide010b-20$/.test(i.href) && /sponsored/.test(i.rel) && /noopener/.test(i.rel) && /paid link/.test(i.text)), on.length);
   const page = await p.textContent(".catalog");
   check("affiliate disclosure and illustration note are visible above the products", page.includes("As an Amazon Associate I earn from qualifying purchases.") && page.includes("not photos of the products") && (await p.$eval(".cat-note", (n) => n.getBoundingClientRect().top < innerHeight)));
-  check("each category has its own drawing, labelled as an illustration", (await p.$$eval(".cat-defs symbol", (s) => new Set(s.map((x) => x.innerHTML)).size)) === 17 && items.every((i) => i.text.startsWith("Illustration")));
+  check("each category keeps its own fallback drawing, and every card is labelled as an illustration", (await p.$$eval(".cat-defs symbol", (s) => new Set(s.map((x) => x.innerHTML)).size)) === 17 && items.every((i) => i.text.startsWith("Illustration")));
+  const pics = await p.evaluate(async () => {
+    const out = [];
+    for (const card of document.querySelectorAll(".cat-item")) {
+      const i = card.querySelector(".cat-art img"); i.loading = "eager"; await i.decode().catch(() => {});
+      out.push({ id: +card.dataset.entry, name: card.querySelector("h4").textContent, src: i.getAttribute("src"), alt: i.alt, ok: i.naturalWidth === 384, fit: getComputedStyle(i).objectFit });
+    }
+    return out;
+  });
+  const badPics = pics.filter((x) => !x.ok || x.fit !== "contain" || x.src !== `assets/products/sos-product-${String(x.id).padStart(3, "0")}.webp` || x.alt !== "Generic illustration of " + x.name).map((x) => x.id);
+  check("all 180 illustrations load, match their product number, are described as generic and are not cropped", pics.length === 180 && !badPics.length, badPics.join());
+  const c2 = await b.newContext({ serviceWorkers: "block" }); const q2 = await c2.newPage();
+  await q2.route("**/sos-product-001.webp", (r) => r.abort()); await q2.goto(BASE + "index.html#supplies"); await q2.waitForSelector("#product-1 .cat-art svg");
+  check("a picture that cannot load is replaced by its category drawing", (await q2.$$("#product-1 .cat-art img")).length === 0 && /Illustration/.test(await q2.textContent("#product-1 .cat-art")));
+  await c2.close();
 
   await p.selectOption("#catFilter", "pets"); let v = await shown();
   check("category filter shows only that category", v.length === 1 && v[0].title === "Pets" && v[0].items.length === 2);
@@ -43,7 +57,19 @@ const results = []; const check = (name, ok, detail) => results.push({ name, ok:
     check(`${w} px, text size ${size}: nothing cut off, controls at least 44 px`, r.over <= 0 && !r.clip && !r.small, JSON.stringify(r));
     if (AXE && (w === 390 || w === 1440)) { const a = await b.newContext({ bypassCSP: true, viewport: { width: w, height: 900 } }); const q = await a.newPage(); await q.addInitScript((s) => { localStorage.setItem("sos_textsize", s); if (s === "2") localStorage.setItem("sos_contrast", "1"); }, size); await q.goto(BASE + "index.html#supplies"); await q.waitForSelector(".cat-item"); await q.addScriptTag({ path: AXE }); const x = await q.evaluate(() => axe.run()); check(`${w} px, text size ${size}: no accessibility violations`, !x.violations.length, x.violations.map((y) => y.id + " " + y.nodes[0].target).join("; ")); await a.close(); }
   }
-  await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(800); await ctx.setOffline(true); await p.reload(); await p.waitForSelector(".cat-item");
+  await p.evaluate(() => navigator.serviceWorker.ready); 
+  await p.evaluate(async () => {
+    for (let t = 0; t < 100; t++) {
+      let n = 0; for (const k of await caches.keys()) n += (await (await caches.open(k)).keys()).filter((r) => r.url.includes("/sos-product-")).length;
+      if (n === 180) return; await new Promise((r) => setTimeout(r, 100));
+    }
+  });
+  await (await ctx.newCDPSession(p)).send("Network.clearBrowserCache"); await ctx.setOffline(true); await p.reload(); await p.waitForSelector(".cat-item");
+  check("all 180 illustrations are there offline", await p.evaluate(async () => {
+    const all = [...document.querySelectorAll(".cat-art img")];
+    for (const i of all) { i.loading = "eager"; await i.decode().catch(() => {}); }
+    return all.length === 180 && all.every((i) => i.naturalWidth === 384);
+  }));
   await p.fill("#catSearch", "radio"); check("the page and its search work offline", (await shown()).flatMap((g) => g.items).length === 1); await ctx.setOffline(false);
   const guides = await p.evaluate(() => window.SOS_SECTIONS.filter((s) => s.catalog).map((s) => ({ id: s.id, title: s.title, cats: s.catalog })));
   const wrong = [];

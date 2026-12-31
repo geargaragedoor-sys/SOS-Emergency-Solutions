@@ -19,5 +19,5 @@ for(const s of routes) assert(!prohibited.test(c.window.RENDER_TEST.renderSectio
 assert(!prohibited.test(c.window.RENDER_TEST.renderGuides()));
 const pages = fs.readdirSync(path.join(root, 'guides')).filter(p=>p.endsWith('.html'));
 for(const p of pages) assert(!prohibited.test(read('guides/'+p)), p);
-assert(!read('sw.js').includes('./assets/products/'));
-console.log('PASS: '+(routes.length+1)+' interactive render functions and '+pages.length+' static pages; zero catalog records, retail links, missing records or product-image cache entries.');
+assert(!/assets\/products\/(?!sos-product-)/.test(read('sw.js')));
+console.log('PASS: '+(routes.length+1)+' interactive render functions and '+pages.length+' static pages; zero catalog records, retail links, missing records or old product-image cache entries.');

@@ -762,11 +762,17 @@
   };
   const CATALOG = window.SOS_CATALOG || [];
   const LINK_NOTES = { hold: "Link on hold." };
+  function categoryDrawing(id) { return '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#art-' + id + '"/></svg>'; }
+  // If an illustration cannot load, its card shows the category drawing instead.
+  document.addEventListener("error", function (event) {
+    const id = event.target.getAttribute && event.target.getAttribute("data-art");
+    if (id) event.target.outerHTML = categoryDrawing(id);
+  }, true);
   function catalogCard(cat, item) {
     // An authorized manufacturer or Amazon API picture can replace the drawing: see PHOTOS in tools/import-catalog.py.
     const art = item.photo
       ? '<img src="assets/products/' + escapeHtml(item.photo.src) + '" alt="' + escapeHtml(item.name) + '" loading="lazy" decoding="async"><small>' + escapeHtml(item.photo.credit) + "</small>"
-      : '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#art-' + cat.id + '"/></svg><small>Illustration</small>';
+      : '<img src="assets/products/sos-product-' + String(item.id).padStart(3, "0") + '.webp" data-art="' + cat.id + '" alt="Generic illustration of ' + escapeHtml(item.name) + '" width="384" height="384" loading="lazy" decoding="async"><small>Illustration</small>';
     return '<li class="cat-item" id="product-' + item.id + '" data-entry="' + item.id + '"><div class="cat-art">' + art + "</div><h4>" + escapeHtml(item.name) + "</h4>" +
       (item.status ? '<p class="cat-pending">' + LINK_NOTES[item.status] + "</p>"
         : '<a class="cat-buy" href="' + escapeHtml(item.url) + '" target="_blank" rel="sponsored noopener noreferrer">View on Amazon <span>(paid link)</span><span class="sr-only">: ' + escapeHtml(item.name) + "</span></a>") + "</li>";
@@ -778,7 +784,7 @@
     return sectionHead(section) + '<div class="catalog">' +
       (source ? '<p>Recommended supplies for <strong>' + escapeHtml(source.title) + '</strong>.</p><p><button type="button" class="secondary" data-supply-all>Show all supplies</button></p>' : "") +
       '<p class="cat-note">As an Amazon Associate I earn from qualifying purchases.</p>' +
-      '<p class="cat-note">Pictures are category illustrations, not photos of the products.</p>' +
+      '<p class="cat-note">Pictures are illustrations, not photos of the products.</p>' +
       '<svg class="cat-defs" aria-hidden="true" width="0" height="0">' + cats.map(function (c) { return '<symbol id="art-' + c.id + '" viewBox="0 0 64 64">' + CATALOG_ART[c.id] + "</symbol>"; }).join("") + "</svg>" +
       '<div class="cat-tools no-print" role="search" aria-label="Products"><label>Search products <input id="catSearch" type="search" autocomplete="off"></label>' +
       '<label>Category <select id="catFilter"><option value="">All Products</option>' + cats.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.title) + "</option>"; }).join("") + "</select></label></div>" +

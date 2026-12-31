@@ -1,5 +1,7 @@
 # Product catalog on the approved v36 site (v37), for review
 
+_31 Dec 2026: each product now shows its own generic illustration from the owner's 180-picture package, labelled "Illustration". The category drawings remain as the fallback. This replaces any statement below that cards show category drawings._
+
 Branch `feature/product-catalog`. Not published. Live is v27 (`c001482`).
 
 ## Version correction (31 Dec 2026)
