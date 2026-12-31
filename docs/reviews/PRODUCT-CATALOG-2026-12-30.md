@@ -17,7 +17,7 @@ The first version of this branch was built on live v27. The approved design is v
 Checked: 42 page addresses at 390 and 1280 px have the same page markup, menu, footer, title and height as v36, and the 36 plain guide pages are byte-identical. Only the Products page, one privacy paragraph (Amazon links and commission) and four guide lines about fuel links (see Links) differ.
 
 ## What changed on the Products page
-- The 261 old product records and their store links are gone. Pat's 180 products are under 17 headings, with search, category filter and sorting.
+- The 261 old product records and their store links are gone. Pat's 180 products are under 17 headings, with search and a category filter.
 - Each guide's Product Recommendations link still opens a shorter list for that guide, now by category (`catalog` in `js/sections.js`). These guide-to-category choices are ours; Pat to check.
 - Cautions that v36 showed on its product cards now sit under the matching category heading (`CAUTIONS` in `tools/import-catalog.py`). Cautions for products no longer listed (for example electric space heaters) went with those products.
 - Source: `SOS_Affiliate_Product_Catalog (1).xlsx`, imported by `tools/import-catalog.py` into `js/catalog.js`. `tools/qa/catalog-test.cjs` compares names, categories, order and links with a fingerprint of the spreadsheet (short links resolved as below).

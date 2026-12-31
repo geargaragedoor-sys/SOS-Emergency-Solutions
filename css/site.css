@@ -1181,10 +1181,11 @@ html.contrast .restored-topic[open] > summary { background: #fff; color: #000; b
 .catalog { max-width: 1200px; margin: 0 auto; }
 .cat-note { margin: 0 0 0.25rem; font-size: 0.9375rem; color: var(--muted); }
 .cat-defs { position: absolute; }
-.cat-tools { display: grid; grid-template-columns: 2fr 1.3fr 1fr; gap: 0.75rem; margin: 1rem 0 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid #aab6c8; }
+.cat-tools { display: grid; grid-template-columns: 2fr 1.3fr; gap: 0.75rem; margin: 1rem 0 0.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid #aab6c8; }
 .cat-tools label { font-weight: 600; font-size: 0.9375rem; color: var(--navy); min-width: 0; }
 .cat-tools input, .cat-tools select { display: block; width: 100%; min-height: 48px; margin: 0.25rem 0 0; padding: 0.6rem 0.7rem; font: inherit; font-weight: 400; color: var(--text); background: #fff; border: 1px solid #6b7a90; border-radius: 7px; }
-.cat-count { margin: 0.4rem 0; font-weight: 600; }
+.cat-none { margin: 0.4rem 0; font-weight: 600; }
+.cat-none:empty { margin: 0; }
 .cat-group { margin: 1.4rem 0 2rem; }
 .catalog .cat-group > .safety { margin: 0 0 0.9rem; }
 .catalog > p > .secondary { margin-bottom: 0.6rem; }
@@ -1205,13 +1206,12 @@ html.contrast .restored-topic[open] > summary { background: #fff; color: #000; b
 html.contrast .cat-item, html.contrast .cat-tools input, html.contrast .cat-tools select { border-color: #000; }
 html.contrast .cat-pending, html.contrast .cat-note, html.contrast .cat-art small { color: #000; }
 @media (max-width: 700px) {
-  .cat-tools { grid-template-columns: 1fr 1fr; }
-  .cat-tools label:first-child { grid-column: 1 / -1; }
+  .cat-tools { grid-template-columns: 1fr; }
   .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
   .cat-item { padding: 0.6rem; }
   .cat-art { height: 92px; }
 }
-@media (max-width: 340px) { .cat-grid, .cat-tools { grid-template-columns: 1fr; } }
+@media (max-width: 340px) { .cat-grid { grid-template-columns: 1fr; } }
 html.largest .cat-grid, html.large .cat-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
 @media print { .cat-art { display: none; } .cat-item { break-inside: avoid; } }
 .section:has(> .catalog) .detail-header { max-width: 1200px; }

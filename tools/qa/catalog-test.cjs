@@ -1,4 +1,4 @@
-// Preparedness Products: the page matches Pat's spreadsheet exactly; search, sorting and category filters work;
+// Preparedness Products: the page matches Pat's spreadsheet exactly; search and category filters work;
 // every link is on; layout and accessibility hold at phone, tablet and desktop sizes.
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -28,19 +28,14 @@ const results = []; const check = (name, ok, detail) => results.push({ name, ok:
   check("each category has its own drawing, labelled as an illustration", (await p.$$eval(".cat-defs symbol", (s) => new Set(s.map((x) => x.innerHTML)).size)) === 17 && items.every((i) => i.text.startsWith("Illustration")));
 
   await p.selectOption("#catFilter", "pets"); let v = await shown();
-  check("category filter shows only that category", v.length === 1 && v[0].title === "Pets" && v[0].items.length === 2 && (await p.textContent("#catCount")) === "2 products");
+  check("category filter shows only that category", v.length === 1 && v[0].title === "Pets" && v[0].items.length === 2);
   await p.selectOption("#catFilter", ""); await p.fill("#catSearch", "LANTERN battery"); v = (await shown()).flatMap((g) => g.items);
   const want = rows.filter((r) => /lantern/i.test(r.name) && /battery/i.test(r.name)).map((r) => r.id).join();
   check("search finds products by any words, in any case", want && v.map((x) => x.id).join() === want, v.map((x) => x.name).join(" | "));
-  await p.fill("#catSearch", "zzzz"); check("no match says what to do", (await shown()).length === 0 && /No products match/.test(await p.textContent("#catCount")));
+  await p.fill("#catSearch", "zzzz"); check("no match says what to do", (await shown()).length === 0 && /No products match/.test(await p.textContent("#catNone")));
   await p.fill("#catSearch", "");
-  const cmp = (a, z) => a.localeCompare(z, "en", { numeric: true });
-  for (const [val, dir] of [["az", 1], ["za", -1]]) {
-    await p.selectOption("#catSort", val); v = await shown();
-    check(`sort ${val}: alphabetical inside every category, all 180 kept`, v.length === 17 && v.flatMap((g) => g.items).length === 180 && v.every((g) => g.items.every((x, i) => !i || dir * cmp(g.items[i - 1].name, x.name) <= 0)));
-  }
-  await p.selectOption("#catSort", ""); v = await shown();
-  check("Catalog order restores the spreadsheet order", v.flatMap((g) => g.items.map((x) => x.id)).join() === rows.map((r) => r.id).join());
+  check("clearing the search shows all 180 in the spreadsheet order, with no message", (await shown()).flatMap((g) => g.items.map((x) => x.id)).join() === rows.map((r) => r.id).join() && (await p.textContent("#catNone")) === "");
+  check("introduction reads as approved; no Sort control and no product count", await p.evaluate(() => { const t = document.querySelector("#app").innerText; return t.includes("Practical supplies for emergency preparedness.") && !document.querySelector("#catSort") && !/\bSort\b/.test(t) && !/\b\d+ products?\b/i.test(t); }));
 
   for (const w of [320, 390, 820, 1440]) for (const size of ["0", "2"]) {
     await p.setViewportSize({ width: w, height: 900 }); await p.evaluate((s) => localStorage.setItem("sos_textsize", s), size); await p.reload(); await p.waitForSelector(".cat-item");
@@ -58,8 +53,8 @@ const results = []; const check = (name, ok, detail) => results.push({ name, ok:
     if (got !== [...g.cats].sort().join() || !p.url().endsWith("#supplies/" + g.id)) wrong.push(g.id);
   }
   check("every guide's Product Recommendations link opens that guide's categories", guides.length === 24 && !wrong.length, guides.length + " " + wrong.join());
-  await p.fill("#catSearch", "thermometer"); await p.selectOption("#catSort", "az");
-  check("search and sorting work on a guide's shorter list", (await shown()).flatMap((g) => g.items).every((i) => /thermometer/i.test(i.name)));
+  await p.fill("#catSearch", "thermometer");
+  check("search works on a guide's shorter list", (await shown()).flatMap((g) => g.items).every((i) => /thermometer/i.test(i.name)));
   await p.click("[data-supply-all]"); check("Show all supplies opens all 180", (await p.$$(".cat-item")).length === 180 && p.url().endsWith("#supplies"));
   await p.click("#searchBtn"); await p.fill("#searchInput", "hurricane oil lantern"); await p.click("#searchResults button[data-product-target]");
   check("site search opens the product it found", await p.evaluate(() => /Hurricane Oil Lantern/.test(document.activeElement.textContent) && document.activeElement.matches(".cat-item")));

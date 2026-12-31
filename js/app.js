@@ -4,7 +4,7 @@
   const MAP = window.SOS_PRODUCT_MAP || {};
   const allSections = window.SOS_SECTIONS || [];
   const SECTIONS = allSections.filter(function (section) { return !section.hidden && section.id !== "help"; }).concat([
-    { id: "supplies", kind: "catalog", nav: "Product Recommendations", title: "Product Recommendations", lede: "Optional supplies for emergency preparedness." }
+    { id: "supplies", kind: "catalog", nav: "Product Recommendations", title: "Product Recommendations", lede: "Practical supplies for emergency preparedness." }
   ]);
   const hiddenRoutes = new Set(allSections.filter(function (section) { return section.hidden; })
     .flatMap(function (section) { return [section.id].concat(section.routeAliases || []); }));
@@ -781,9 +781,8 @@
       '<p class="cat-note">Pictures are category illustrations, not photos of the products.</p>' +
       '<svg class="cat-defs" aria-hidden="true" width="0" height="0">' + cats.map(function (c) { return '<symbol id="art-' + c.id + '" viewBox="0 0 64 64">' + CATALOG_ART[c.id] + "</symbol>"; }).join("") + "</svg>" +
       '<div class="cat-tools no-print" role="search" aria-label="Products"><label>Search products <input id="catSearch" type="search" autocomplete="off"></label>' +
-      '<label>Category <select id="catFilter"><option value="">All Products</option>' + cats.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.title) + "</option>"; }).join("") + "</select></label>" +
-      '<label>Sort <select id="catSort"><option value="">Catalog order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></label></div>' +
-      '<p class="cat-count" id="catCount" role="status">' + cats.reduce(function (n, c) { return n + c.items.length; }, 0) + " products</p>" +
+      '<label>Category <select id="catFilter"><option value="">All Products</option>' + cats.map(function (c) { return '<option value="' + c.id + '">' + escapeHtml(c.title) + "</option>"; }).join("") + "</select></label></div>" +
+      '<p class="cat-none" id="catNone" role="status"></p>' +
       cats.map(function (c) {
         return '<section class="cat-group" data-cat="' + c.id + '" aria-labelledby="cat-' + c.id + '"><h3 id="cat-' + c.id + '">' + escapeHtml(c.title) + '</h3>' + (c.caution ? '<p class="safety">' + escapeHtml(c.caution) + "</p>" : "") + '<ul class="cat-grid">' +
           c.items.map(function (i) { return catalogCard(c, i); }).join("") + "</ul></section>";
@@ -791,25 +790,21 @@
   }
   function updateCatalog() {
     const words = document.getElementById("catSearch").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const only = document.getElementById("catFilter").value, sort = document.getElementById("catSort").value;
-    let shown = 0;
+    const only = document.getElementById("catFilter").value;
+    let any = false;
     CATALOG.forEach(function (c) {
       const group = document.querySelector('.cat-group[data-cat="' + c.id + '"]');
       if (!group) return;
-      const list = group.querySelector("ul");
-      const items = c.items.slice();
-      if (sort) items.sort(function (a, b) { return (sort === "az" ? 1 : -1) * a.name.localeCompare(b.name, "en", { numeric: true }); });
-      let here = 0;
-      items.forEach(function (i) {
-        const card = list.querySelector('[data-entry="' + i.id + '"]'), name = i.name.toLowerCase();
+      let here = false;
+      c.items.forEach(function (i) {
+        const card = group.querySelector('[data-entry="' + i.id + '"]'), name = i.name.toLowerCase();
         card.hidden = !!(only && only !== c.id) || !words.every(function (w) { return name.indexOf(w) !== -1; });
-        if (!card.hidden) here += 1;
-        list.appendChild(card);
+        if (!card.hidden) here = true;
       });
       group.hidden = !here;
-      shown += here;
+      any = any || here;
     });
-    document.getElementById("catCount").textContent = shown ? shown + (shown === 1 ? " product" : " products") : "No products match. Try a simpler word or choose All Products.";
+    document.getElementById("catNone").textContent = any ? "" : "No products match. Try a simpler word or choose All Products.";
   }
 
   function renderSection(section, catalogFrom) {
@@ -1143,7 +1138,7 @@
       if (open) document.getElementById("searchInput").focus();
     });
     document.getElementById("app").addEventListener("input", function (event) {
-      if (["catSearch", "catFilter", "catSort"].includes(event.target.id)) updateCatalog();
+      if (["catSearch", "catFilter"].includes(event.target.id)) updateCatalog();
     });
     document.getElementById("searchInput").addEventListener("input", function () { runSearch(this.value); });
     document.getElementById("searchResults").addEventListener("click", function (event) {
