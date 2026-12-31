@@ -8,3 +8,5 @@ The four pictures in `pilot/` are crops of the owner's approved Lighting & Power
 
 `sos-product-001.webp` to `sos-product-180.webp` are generic AI-generated illustrations supplied by the owner on 31 Dec 2026, one per
 catalog product number. They are not photographs of the products and do not show exact models, sizes, counts or features.
+
+`sos-product-078.webp` was replaced on 31 Dec 2026 with a camping-style cylinder illustration supplied by the owner.
