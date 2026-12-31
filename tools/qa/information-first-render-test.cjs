@@ -20,7 +20,7 @@ for(const sec of t.SECTIONS.filter(s=>s.id!=="supplies")){
  if(hasSupply)guideCount++;
 }
 const catalog=t.SECTIONS.find(s=>s.id==="supplies");const html=t.renderSection(catalog);
-assert.equal((html.match(/class="cat-item"/g)||[]).length,180);assert.equal(links(html).length,170);
+assert.equal((html.match(/class="cat-item"/g)||[]).length,180);assert.equal(links(html).length,180);
 const productSearch=t.buildSearchIndex().filter(x=>x.kind==="product");
 assert.equal(productSearch.length,180);assert(productSearch.every(x=>x.id==="supplies"));
 const checkCount=t.MASTER_LISTS.reduce((n,l)=>n+l.items.length,0);assert.equal(checkCount,156);

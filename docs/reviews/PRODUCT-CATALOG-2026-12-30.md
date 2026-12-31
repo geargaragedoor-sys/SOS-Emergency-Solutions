@@ -14,7 +14,7 @@ The first version of this branch was built on live v27. The approved design is v
 | Separate "Preparedness Products" page, menu, Be Prepared and footer links | Removed. The catalog is on v36's own Products page (`#supplies`) |
 | Extra cautions added to guides | Removed from the guides; see below |
 
-Checked: 42 page addresses at 390 and 1280 px have the same page markup, menu, footer, title and height as v36, and the 36 plain guide pages are byte-identical. Only the Products page and one privacy paragraph (Amazon links and commission) differ.
+Checked: 42 page addresses at 390 and 1280 px have the same page markup, menu, footer, title and height as v36, and the 36 plain guide pages are byte-identical. Only the Products page, one privacy paragraph (Amazon links and commission) and four guide lines about fuel links (see Links) differ.
 
 ## What changed on the Products page
 - The 261 old product records and their store links are gone. Pat's 180 products are under 17 headings, with search, category filter and sorting.
@@ -29,7 +29,7 @@ Both open Amazon product pages carrying Pat's tracking ID, `prepguide010b-20`. T
 - Entry 32, Liquid I.V.: the spreadsheet link has two extra letters at the end (`ix`) and is dead. Without them it opens `B0BQ4ZFNZV`, the Sugar-Free White Peach, 14 count. Pat to confirm that is the intended flavor.
 
 ## Links
-All 180 products are listed. 170 links are on. The ten fuel-burning links (77, 78, 79, 80, 81, 82, 83, 124, 125, 164) are off on Christopher's instruction of 30 Dec 2026; the products stay listed. Links 148, 161 and 162 had been switched off without the owners' authorization and were switched back on 31 Dec 2026.
+All 180 products are listed and all 180 links are on. The ten fuel-burning links (77, 78, 79, 80, 81, 82, 83, 124, 125, 164) were off from 30 Dec 2026 and turned on by Christopher on 31 Dec 2026. The guide lines in Food Preparation and Safety First that said such links were on hold now tell people to verify the exact model, fuel and ventilation first; the other safety advice is unchanged.
 
 Concerns for Christopher and Pat to decide: `docs/reviews/PRODUCT-CONCERNS.md`.
 

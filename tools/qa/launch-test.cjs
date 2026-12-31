@@ -57,7 +57,7 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     const { ctx, p } = await open({}, withCfg({ affiliate: { enabled: true, amazonTag: "test-20", walmartTemplate: "https://goto.walmart.com/c/1/2/3?u={url}", disclosure: "TEST DISCLOSURE" } }));
     await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".cat-item");
     const hrefs = await p.$$eval(".cat-buy", (as) => as.map((a) => a.href));
-    check("affiliate switch: catalog links keep Pat's own tracking ID", hrefs.length === 170 && hrefs.every((h) => h.endsWith("?tag=prepguide010b-20")), hrefs.length);
+    check("affiliate switch: catalog links keep Pat's own tracking ID", hrefs.length === 180 && hrefs.every((h) => h.endsWith("?tag=prepguide010b-20")), hrefs.length);
     await p.goto(BASE + "index.html#sos02"); await p.waitForTimeout(300);
     const gov = await p.$$eval('a[href*=".gov"]', (as) => as.map((a) => a.href));
     check("affiliate on: government links unchanged", gov.length > 0 && gov.every((h) => !/tag=|goto\.walmart/.test(h)));

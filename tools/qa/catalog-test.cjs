@@ -1,12 +1,11 @@
 // Preparedness Products: the page matches Pat's spreadsheet exactly; search, sorting and category filters work;
-// links that are on hold or not yet checked stay off; layout and accessibility hold at phone, tablet and desktop sizes.
+// every link is on; layout and accessibility hold at phone, tablet and desktop sizes.
 const fs = require("node:fs"), path = require("node:path"), crypto = require("node:crypto");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 const BASE = process.env.BASE || "http://127.0.0.1:8077/";
 const AXE = process.env.AXE_PATH || (() => { try { return require.resolve("axe-core/axe.min.js"); } catch (e) { return ""; } })();
 // Fingerprint of "entry|category|name|link" for all 180 rows, taken from the spreadsheet itself, with its two short links replaced by the pages they open (31 December 2026).
 const SHEET = "cf88a819e4e2bba9b2f8bd24d8f93e89248a9d3c0997df9dc5c28e5b6ea18336";
-const HOLD = [77, 78, 79, 80, 81, 82, 83, 124, 125, 164];
 const results = []; const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
 (async () => {
   const b = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
@@ -21,10 +20,9 @@ const results = []; const check = (name, ok, detail) => results.push({ name, ok:
   const all = await shown(); const items = all.flatMap((g) => g.items);
   check("every product is on the page under its own category heading", all.length === 17 && all.every((g, i) => g.title === cat[i].title && g.items.map((x) => x.name).join("|") === cat[i].items.map((x) => x.name).join("|")));
   const off = items.filter((i) => !i.href).map((i) => i.id).sort((a, z) => a - z);
-  check("only the 10 fuel-burning links Christopher put on hold are off; all other links are on", off.join() === [...HOLD].sort((a, z) => a - z).join(), off.join());
-  check("…and each says why", items.filter((i) => !i.href).every((i) => /on hold until/.test(i.text)));
+  check("no product link is switched off", !off.length, off.join());
   const on = items.filter((i) => i.href);
-  check("170 links go to amazon.com with the tracking ID unchanged, marked as paid", on.length === 170 && on.every((i) => /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\/ref=nosim\?tag=prepguide010b-20$/.test(i.href) && /sponsored/.test(i.rel) && /noopener/.test(i.rel) && /paid link/.test(i.text)), on.length);
+  check("180 links go to amazon.com with the tracking ID unchanged, marked as paid", on.length === 180 && on.every((i) => /^https:\/\/www\.amazon\.com\/dp\/[A-Z0-9]{10}\/ref=nosim\?tag=prepguide010b-20$/.test(i.href) && /sponsored/.test(i.rel) && /noopener/.test(i.rel) && /paid link/.test(i.text)), on.length);
   const page = await p.textContent(".catalog");
   check("affiliate disclosure and illustration note are visible above the products", page.includes("As an Amazon Associate I earn from qualifying purchases.") && page.includes("not photos of the products") && (await p.$eval(".cat-note", (n) => n.getBoundingClientRect().top < innerHeight)));
   check("each category has its own drawing, labelled as an illustration", (await p.$$eval(".cat-defs symbol", (s) => new Set(s.map((x) => x.innerHTML)).size)) === 17 && items.every((i) => i.text.startsWith("Illustration")));

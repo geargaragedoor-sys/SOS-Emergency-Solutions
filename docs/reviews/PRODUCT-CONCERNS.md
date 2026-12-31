@@ -2,8 +2,8 @@
 
 These notes change nothing on the site. Every product stays listed, and only Christopher or Pat decides what is removed, replaced or switched off. Findings come from listings and spec sheets found by web search in December 2026; Amazon and the makers' sites block automated visits.
 
-## Links off now, on Christopher's instruction (30 Dec 2026)
-Exact model, fuel and indoor-use rating not verified.
+## Fuel-burning links, turned on by Christopher (31 Dec 2026)
+Still open: exact model, fuel and indoor-use rating not verified.
 
 | No. | Product |
 |---|---|
@@ -18,7 +18,7 @@ Exact model, fuel and indoor-use rating not verified.
 | 125 | Oil Lamp Fuel |
 | 164 | Mr. Heater Indoor Propane Heater, Option 2 |
 
-## Links on, with a concern to review
+## Other concerns to review
 | No. | Product | Concern |
 |---|---|---|
 | 148 | Fire-Resistant Document Bag | Fire and water resistance are the seller's claims; no test report found |
@@ -38,3 +38,6 @@ Exact model, fuel and indoor-use rating not verified.
 
 ## Checked, no concern found
 104 and 105 (carbon monoxide alarms), 106 (smoke alarms), 109 (radio), 142 (fire extinguisher, new stock), 163 (heat and water packs for 161). Recall searches were not exhaustive.
+
+## Guide wording that conflicts with the two Mr. Heater products (77, 164)
+Left unchanged for Christopher and Pat to decide: the Apartments guide says "This guide excludes fuel heaters altogether", the Living Independently 55+ guide says to keep unvented heaters out of the heating plan, and Safety First says a window or larger room cannot make unvented combustion safe.

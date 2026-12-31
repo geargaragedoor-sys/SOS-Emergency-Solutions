@@ -126,13 +126,13 @@ Status counts: Consistent 24, Partially verified 3, Requires professional review
 - Sources: [USFA, Campus fire safety flyers](https://www.usfa.fema.gov/downloads/pdf/publications/campus_fire_safety_flyers.pdf); [USFA, College students](https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/college-students/)
 - Professional review: University preparedness; Fire safety
 
-## VR-014 · Canned heat links held · Critical
+## VR-014 · Canned heat · Critical
 
-> Shopping links are held for Sterno gel, wick canned heat, stands, fondue sets, and liquid fuels until the exact setup and approved fuel are verified for residential use. Check housing rules and stay with any open flame.
+> Before using Sterno gel, wick canned heat, stands, fondue sets, or liquid fuels, verify the exact setup and approved fuel for residential use. Check housing rules and stay with any open flame.
 
-- Where: section:sos04 (inventory C-05ab19c6)
+- Where: section:sos04 (inventory C-e0dde3ac)
 - Status: **Consistent**. Correction: None needed.
-- Notes: Manufacturer: use in well-ventilated areas, never blow out the flame; universities restrict use. Holding the links is the conservative choice. No federal source on canned-heat CO was retrieved.
+- Notes: Manufacturer: use in well-ventilated areas, never blow out the flame; universities restrict use. Links turned on by the owner 31 Dec 2026; the guide tells people to verify first. No federal source on canned-heat CO was retrieved.
 - Sources: [Boston University EHS, Sterno safety guidelines](https://www.bu.edu/ehs/ehs-topics/fire-safety/sterno-safety-guidelines); [UC Berkeley EHS, Sterno chafing fuel guidelines](https://ehs.berkeley.edu/sterno-chafing-fuel-guidelines); [Sterno, safety materials (manufacturer)](https://www.sterno.com/media/PDFs/safety_multipg.pdf)
 - Professional review: Fire safety
 

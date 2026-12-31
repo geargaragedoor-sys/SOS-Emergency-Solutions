@@ -1580,8 +1580,8 @@
         "title": "Supplies",
         "items": [
           "Manual can opener, thermos, permitted electric kettle, cooler, ice and appliance thermometer.",
-          "Shopping links are held for Sterno gel, wick canned heat, stands, fondue sets, and liquid fuels until the exact setup and approved fuel are verified for residential use. Check housing rules and stay with any open flame.",
-          "Keep propane, butane, and alcohol camp stoves, Vesta cookers, and charcoal grills outdoors. Fuel-burning stove links are held pending exact-model safety verification."
+          "Before using Sterno gel, wick canned heat, stands, fondue sets, or liquid fuels, verify the exact setup and approved fuel for residential use. Check housing rules and stay with any open flame.",
+          "Keep propane, butane, and alcohol camp stoves, Vesta cookers, and charcoal grills outdoors."
         ]
       }
     ],
@@ -4265,7 +4265,7 @@
         "title": "Our Safer Defaults",
         "items": [
           "Start with no-cook food, battery LED lights, and housing-approved electric gear.",
-          "Fuel-burning retailer links stay paused while exact product suitability is verified. Alarm and extinguisher links remain available.",
+          "Before buying a fuel-burning product, verify that the exact model is suitable for your home.",
           "Keep outdoor camp stoves, charcoal grills, and generators outside. An open window or a CO alarm cannot make them safe indoors."
         ]
       },
@@ -4290,7 +4290,7 @@
         "title": "Fuel and appliance selection",
         "items": [
           "Use no-cook food, battery lights, and housing-approved electric gear. Keep propane camp stoves, charcoal grills, and outdoor cooking appliances outdoors and off apartment balconies. Keep gas ovens and ranges off for home heating.",
-          "Shopping links for fuel-burning products are held until the exact model’s indoor-use listing, approved fuel, and ventilation requirements are verified. This includes fuel lamps, canned heat and stands, fondue sets, butane and alcohol stoves and fuels, Vesta cookers, and combustible road flares. Fuel-burning heaters are excluded."
+          "Before using a fuel-burning product, verify the exact model’s indoor-use listing, approved fuel, and ventilation requirements. This includes fuel-burning heaters, fuel lamps, canned heat and stands, fondue sets, butane and alcohol stoves and fuels, Vesta cookers, and combustible road flares."
         ]
       },
       {
@@ -6364,7 +6364,7 @@
     "href": "sos01",
     "icon": "🏮",
     "title": "Lighting and Power",
-    "text": "Battery light first. Fuel lamps stay link-held.",
+    "text": "Battery light first.",
     "border": "#16a34a",
     "color": "#166534"
   },

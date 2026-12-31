@@ -4,8 +4,8 @@
     python3 tools/import-catalog.py "SOS_Affiliate_Product_Catalog (1).xlsx"
 
 Names, categories, order and links are copied exactly. Nothing is guessed: a row that does not fit stops the import.
-Every product stays listed. A link may be off only when Christopher or Pat has said so: HOLD is the ten fuel-burning
-products Christopher put on hold (30 December 2026). To switch one on, remove its entry number below and re-import.
+Every product stays listed. A link may be off only when Christopher or Pat has said so: add its entry
+number to HOLD and re-import. Christopher turned the ten fuel-burning links on, 31 December 2026.
 Safety concerns go to docs/reviews/PRODUCT-CONCERNS.md for the owners to decide; they never change this list.
 To add an authorized picture later, give the entry in PHOTOS: file in assets/products/, credit and permission source.
 """
@@ -16,7 +16,7 @@ TAG = "prepguide010b-20"
 # The spreadsheet's two link.amazon short links, opened on 31 December 2026. Both led to these product pages with the
 # same tracking ID. Entry 32 was typed with two extra letters at the end ("ix"), so the link as written is dead.
 RESOLVED = {1: "B0HLRMBJT7", 32: "B0BQ4ZFNZV"}
-HOLD = {77, 78, 79, 80, 81, 82, 83, 124, 125, 164}  # fuel-burning: exact model, fuel and indoor rating not verified
+HOLD = set()
 PHOTOS = {}  # entry number -> {"src": "name.webp", "credit": "...", "source": "manufacturer permission or Amazon API"}
 # Cautions that the v36 product cards showed, kept with the category they belong to.
 CAUTIONS = {
