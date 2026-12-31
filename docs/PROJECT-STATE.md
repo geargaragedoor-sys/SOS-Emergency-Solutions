@@ -2,7 +2,10 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: Dec 28, 2026 — live v27; draft PR #59, information-first project reset candidate v29._
+_Last updated: 31 Dec 2026 (v27 is live at `c001482`; approved v36 plus the new catalog, v37, is ready for review on `feature/product-catalog`)._
+
+## 31 Dec 2026: approved v36 plus the new product catalog (v37), for review
+Christopher's approved design is v36, which was hosted outside GitHub until now. `feature/product-catalog` holds it exactly, with the old product records replaced by Pat's 180-product list on the existing Products page. Every other page matches v36. Not merged or deployed; awaiting Christopher's approval. PR #59 (v29) is an earlier step toward v36. Rollback: `recovery/production-2026-12-29-v27`. Report, held links and open decisions: `docs/reviews/PRODUCT-CATALOG-2026-12-30.md`.
 
 ## Dec 28, 2026: Pat's owner-authorized project reset (draft PR #59)
 - Production baseline `c001482` (v27), prior review checkpoint `e421156` (v28), both recoverable Git commits. No publication authorized.

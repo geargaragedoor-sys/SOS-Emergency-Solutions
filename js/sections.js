@@ -93,17 +93,13 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-01",
-      "LP-02",
-      "LP-07",
-      "LP-19",
-      "LP-20",
-      "CM-NOAA",
-      "WM-BLANKET",
-      "WS-01",
-      "EF-18",
-      "PT-POUCH"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "water-storage",
+      "warmth-shelter",
+      "weatherproofing-home",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -426,33 +422,27 @@
     "checklist": [
       {
         "id": "fr-1",
-        "text": "Hands-free headlamp in the bin and a separate light within reach of the bed",
-        "productId": "LP-01"
+        "text": "Hands-free headlamp in the bin and a separate light within reach of the bed"
       },
       {
         "id": "fr-2",
-        "text": "Backup flashlight or battery LED lantern",
-        "productId": "LP-03"
+        "text": "Backup flashlight or battery LED lantern"
       },
       {
         "id": "fr-3",
-        "text": "Matching spare AA or AAA batteries in their original packaging",
-        "productId": "LP-04"
+        "text": "Matching spare AA or AAA batteries in their original packaging"
       },
       {
         "id": "fr-4",
-        "text": "Charged USB power bank and labeled cable for your phone",
-        "productId": "LP-07"
+        "text": "Charged USB power bank and labeled cable for your phone"
       },
       {
         "id": "fr-5",
-        "text": "Battery AM/FM or NOAA weather radio for local information",
-        "productId": "CM-NOAA"
+        "text": "Battery AM/FM or NOAA weather radio for local information"
       },
       {
         "id": "fr-6",
-        "text": "Emergency whistle to signal someone nearby",
-        "productId": "CM-WHISTLE"
+        "text": "Emergency whistle to signal someone nearby"
       },
       {
         "id": "fr-7",
@@ -460,18 +450,15 @@
       },
       {
         "id": "fr-8",
-        "text": "Two or three easy-to-open bottles of drinking water",
-        "productId": "WS-02"
+        "text": "Two or three easy-to-open bottles of drinking water"
       },
       {
         "id": "fr-9",
-        "text": "Ready-to-eat snacks, such as soft protein or granola bars",
-        "productId": "EF-10"
+        "text": "Ready-to-eat snacks, such as soft protein or granola bars"
       },
       {
         "id": "fr-10",
-        "text": "Reflective emergency blanket for quick body warmth",
-        "productId": "WM-MYLAR"
+        "text": "Reflective emergency blanket for quick body warmth"
       },
       {
         "id": "frg-1",
@@ -479,8 +466,7 @@
       },
       {
         "id": "frg-2",
-        "text": "ID, cash, and spare keys in a waterproof pouch",
-        "productId": "PT-POUCH"
+        "text": "ID, cash, and spare keys in a waterproof pouch"
       },
       {
         "id": "frg-3",
@@ -526,20 +512,10 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-01",
-      "LP-03",
-      "LP-02",
-      "LP-04",
-      "LP-05",
-      "LP-07",
-      "LP-08",
-      "CM-NOAA",
-      "CM-AMFM",
-      "CM-WHISTLE",
-      "WS-02",
-      "EF-10",
-      "WM-MYLAR"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "emergency-kits-evacuation"
     ]
   },
   {
@@ -870,38 +846,31 @@
     "checklist": [
       {
         "id": "s01-1",
-        "text": "Hands-free LED headlamp within arm’s reach of the bed",
-        "productId": "LP-01"
+        "text": "Hands-free LED headlamp within arm’s reach of the bed"
       },
       {
         "id": "s01-2",
-        "text": "Battery-operated room lantern and a backup LED flashlight in a fixed, easy-to-find spot",
-        "productId": "LP-02"
+        "text": "Battery-operated room lantern and a backup LED flashlight in a fixed, easy-to-find spot"
       },
       {
         "id": "s01-3",
-        "text": "Spare batteries matched to each light, thermometer, radio, and alarm",
-        "productId": "LP-04"
+        "text": "Spare batteries matched to each light, thermometer, radio, and alarm"
       },
       {
         "id": "s01-4",
-        "text": "Charged USB phone power bank, labeled charging cables, and a wall adapter",
-        "productId": "LP-07"
+        "text": "Charged USB phone power bank, labeled charging cables, and a wall adapter"
       },
       {
         "id": "s01-5",
-        "text": "Working smoke alarms and carbon monoxide alarms with fresh battery backup",
-        "productId": "LP-19"
+        "text": "Working smoke alarms and carbon monoxide alarms with fresh battery backup"
       },
       {
         "id": "s01-7",
-        "text": "Battery motion lights or nightlights along the path to the bathroom and exit",
-        "productId": "LP-11"
+        "text": "Battery motion lights or nightlights along the path to the bathroom and exit"
       },
       {
         "id": "s01-8",
-        "text": "Battery-operated or hand-crank NOAA weather radio for alerts if cell service drops",
-        "productId": "CM-NOAA"
+        "text": "Battery-operated or hand-crank NOAA weather radio for alerts if cell service drops"
       },
       {
         "id": "s01-9",
@@ -909,13 +878,11 @@
       },
       {
         "id": "s01g-1",
-        "text": "Small LED flashlight or headlamp with fresh batteries",
-        "productId": "LP-03"
+        "text": "Small LED flashlight or headlamp with fresh batteries"
       },
       {
         "id": "s01g-2",
-        "text": "Fully charged phone power bank and the cable that fits your phone",
-        "productId": "LP-07"
+        "text": "Fully charged phone power bank and the cable that fits your phone"
       },
       {
         "id": "s01g-3",
@@ -1006,29 +973,10 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-01",
-      "LP-02",
-      "LP-03",
-      "LP-04",
-      "LP-05",
-      "LP-07",
-      "LP-08",
-      "LP-06",
-      "LP-09",
-      "LP-10",
-      "LP-11",
-      "LP-12",
-      "LP-13",
-      "LP-14",
-      "CM-NOAA",
-      "LP-15",
-      "LP-16",
-      "LP-19",
-      "LP-20",
-      "LP-21",
-      "LP-17",
-      "LP-18"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -1071,13 +1019,11 @@
     "checklist": [
       {
         "id": "s02-1",
-        "text": "Three days of sealed, store-bought water, at least 1 gallon per person per day, in a cool, dark spot",
-        "productId": "WS-01"
+        "text": "Three days of sealed, store-bought water, at least 1 gallon per person per day, in a cool, dark spot"
       },
       {
         "id": "s02-4",
-        "text": "Manageable gallon jugs or individual water bottles you can lift and store",
-        "productId": "WS-02"
+        "text": "Manageable gallon jugs or individual water bottles you can lift and store"
       },
       {
         "id": "s02-5",
@@ -1089,13 +1035,11 @@
       },
       {
         "id": "s02-7",
-        "text": "Food-grade drinking-water bladder to fill before a predicted storm",
-        "productId": "WS-09"
+        "text": "Food-grade drinking-water bladder to fill before a predicted storm"
       },
       {
         "id": "s02-8",
-        "text": "Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing chart",
-        "productId": "WS-10"
+        "text": "Drinking-water purification tablets or plain, unscented household bleach with a dropper and printed CDC dosing chart"
       },
       {
         "id": "s02-9",
@@ -1168,11 +1112,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WS-01",
-      "WS-02",
-      "WS-09",
-      "WS-10"
+    "catalog": [
+      "water-storage"
     ]
   },
   {
@@ -1227,8 +1168,7 @@
       },
       {
         "id": "s03-2",
-        "text": "Tested manual can opener, plus pull-tab cans and easy-open pouches where possible",
-        "productId": "EF-18"
+        "text": "Tested manual can opener, plus pull-tab cans and easy-open pouches where possible"
       },
       {
         "id": "s03h-3",
@@ -1240,8 +1180,7 @@
       },
       {
         "id": "s03-4",
-        "text": "Appliance thermometers in the refrigerator and freezer",
-        "productId": "EF-19"
+        "text": "Appliance thermometers in the refrigerator and freezer"
       },
       {
         "id": "s03h-6",
@@ -1490,29 +1429,9 @@
         ]
       }
     ],
-    "catalogIds": [
-      "EF-01",
-      "EF-02",
-      "EF-04",
-      "EF-09",
-      "EF-12",
-      "EF-13",
-      "EF-08",
-      "EF-08P",
-      "EF-03",
-      "EF-03S",
-      "EF-17",
-      "EF-15",
-      "EF-06",
-      "EF-07",
-      "VH-ELEC",
-      "EF-14",
-      "EF-18",
-      "EF-16",
-      "EF-05",
-      "EF-10",
-      "EF-11",
-      "EF-19"
+    "catalog": [
+      "emergency-food-hydration",
+      "food-temperature-storage"
     ]
   },
   {
@@ -1556,38 +1475,31 @@
     "checklist": [
       {
         "id": "s04-1",
-        "text": "Battery-backed carbon monoxide alarm installed and tested",
-        "productId": "LP-19"
+        "text": "Battery-backed carbon monoxide alarm installed and tested"
       },
       {
         "id": "s04-2",
-        "text": "Smoke alarm tested",
-        "productId": "LP-20"
+        "text": "Smoke alarm tested"
       },
       {
         "id": "s04-3",
-        "text": "Household fire extinguisher kept near an exit",
-        "productId": "EC-EXT"
+        "text": "Household fire extinguisher kept near an exit"
       },
       {
         "id": "s04-4",
-        "text": "Ready-to-eat meals set aside",
-        "productId": "EF-03"
+        "text": "Ready-to-eat meals set aside"
       },
       {
         "id": "s04-5",
-        "text": "Tested manual can opener, plus pull-tab cans or pouches",
-        "productId": "EF-18"
+        "text": "Tested manual can opener, plus pull-tab cans or pouches"
       },
       {
         "id": "s04-6",
-        "text": "Insulated thermos to fill with hot water before a predicted outage",
-        "productId": "EC-THERMOS"
+        "text": "Insulated thermos to fill with hot water before a predicted outage"
       },
       {
         "id": "s04-7",
-        "text": "Safe drinking water in manageable jugs or bottles",
-        "productId": "WS-01"
+        "text": "Safe drinking water in manageable jugs or bottles"
       },
       {
         "id": "s04-8",
@@ -1595,8 +1507,7 @@
       },
       {
         "id": "s04-9",
-        "text": "Cooler, ice packs, and appliance thermometers for the refrigerator and freezer",
-        "productId": "EF-19"
+        "text": "Cooler, ice packs, and appliance thermometers for the refrigerator and freezer"
       },
       {
         "id": "s04-10",
@@ -1674,19 +1585,10 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-19",
-      "EC-MON",
-      "LP-21",
-      "LP-20",
-      "EC-EXT",
-      "EC-KETTLE",
-      "EC-PLATE",
-      "EC-THERMOS",
-      "EF-18",
-      "EF-19",
-      "EC-COOLER",
-      "EC-ICE"
+    "catalog": [
+      "emergency-cooking",
+      "food-temperature-storage",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -1732,8 +1634,7 @@
     "checklist": [
       {
         "id": "s05-6",
-        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries"
       },
       {
         "id": "s05-1",
@@ -1741,28 +1642,23 @@
       },
       {
         "id": "s05-4",
-        "text": "Thermal base layers, dry socks, warm hat, gloves, and nonslip footwear",
-        "productId": "WM-BASE"
+        "text": "Thermal base layers, dry socks, warm hat, gloves, and nonslip footwear"
       },
       {
         "id": "s05-2",
-        "text": "Extra blankets, quilts, sleeping bag, or pop-up tent for body warmth",
-        "productId": "WM-BLANKET"
+        "text": "Extra blankets, quilts, sleeping bag, or pop-up tent for body warmth"
       },
       {
         "id": "s05-3",
-        "text": "Easy-to-read battery room thermometer and spare batteries",
-        "productId": "WM-THERM"
+        "text": "Easy-to-read battery room thermometer and spare batteries"
       },
       {
         "id": "s05-8",
-        "text": "Headlamp, battery lantern, and charged power bank within reach",
-        "productId": "LP-01"
+        "text": "Headlamp, battery lantern, and charged power bank within reach"
       },
       {
         "id": "s05-9",
-        "text": "Insulated thermos to fill with a hot drink before the power goes out",
-        "productId": "EC-THERMOS"
+        "text": "Insulated thermos to fill with a hot drink before the power goes out"
       },
       {
         "id": "s05-10",
@@ -1876,21 +1772,9 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WM-BASE",
-      "WM-SOCKS",
-      "WM-HAT",
-      "OW-GLOVE",
-      "WM-HAND",
-      "WM-TOE",
-      "WM-THERM",
-      "WM-DRAFT",
-      "WM-BAG",
-      "WM-BLANKET",
-      "WM-BED",
-      "WM-BOTTLE",
-      "WM-EHEAT",
-      "EC-THERMOS"
+    "catalog": [
+      "warmth-shelter",
+      "warmth-clothing"
     ]
   },
   {
@@ -1939,8 +1823,7 @@
       },
       {
         "id": "s06-i2",
-        "text": "Removable window film, weatherstripping, or a tension rod and curtain if needed",
-        "productId": "WP-FILM"
+        "text": "Removable window film, weatherstripping, or a tension rod and curtain if needed"
       },
       {
         "id": "s06-2",
@@ -1948,13 +1831,11 @@
       },
       {
         "id": "s06-3",
-        "text": "Working smoke and carbon monoxide alarms with fresh battery backup",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh battery backup"
       },
       {
         "id": "s06-i3",
-        "text": "Battery room thermometer in your main room",
-        "productId": "WM-THERM"
+        "text": "Battery room thermometer in your main room"
       },
       {
         "id": "s06-i4",
@@ -1962,23 +1843,19 @@
       },
       {
         "id": "s06-4",
-        "text": "Slip-resistant boots, warm gloves, and removable ice cleats for outdoor use",
-        "productId": "OW-CLEAT"
+        "text": "Slip-resistant boots, warm gloves, and removable ice cleats for outdoor use"
       },
       {
         "id": "s06-6",
-        "text": "Windshield cover or clean tarp and a scraper or brush",
-        "productId": "OW-COVER"
+        "text": "Windshield cover or clean tarp and a scraper or brush"
       },
       {
         "id": "s06-5",
-        "text": "Traction sand or pet-safe ice melt for small personal areas if building rules allow it",
-        "productId": "OW-SAND"
+        "text": "Traction sand or pet-safe ice melt for small personal areas if building rules allow it"
       },
       {
         "id": "s06-o1",
-        "text": "Lock de-icer kept at home or in a coat pocket",
-        "productId": "OW-LOCK"
+        "text": "Lock de-icer kept at home or in a coat pocket"
       },
       {
         "id": "s06-7",
@@ -2048,27 +1925,10 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WP-CORD",
-      "WP-TAPE",
-      "WP-CLAMP",
-      "WP-HOOK",
-      "WP-ROD",
-      "WP-CLIP",
-      "WP-FILM",
-      "WP-STRIP",
-      "WM-DRAFT",
-      "WP-SHOWER",
-      "OW-CLEAT",
-      "OW-MELT",
-      "OW-SAND",
-      "OW-BOOT",
-      "OW-GLOVE",
-      "OW-COVER",
-      "OW-TARP",
-      "OW-DEICE",
-      "OW-LOCK",
-      "OW-SCRAPE"
+    "catalog": [
+      "weatherproofing-home",
+      "mobility-winter-safety",
+      "vehicles"
     ]
   },
   {
@@ -2258,10 +2118,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "OW-CLEAT",
-      "OW-BOOT",
-      "OW-SAND"
+    "catalog": [
+      "mobility-winter-safety"
     ]
   },
   {
@@ -2444,17 +2302,11 @@
         ]
       }
     ],
-    "catalogIds": [
-      "SF-FAN",
-      "VH-CTOWEL",
-      "WS-01",
-      "WS-02",
-      "VH-ELEC",
-      "WM-THERM",
-      "EF-19",
-      "HEAT-COOLER",
-      "LP-01",
-      "LP-07"
+    "catalog": [
+      "power-charging",
+      "water-storage",
+      "emergency-food-hydration",
+      "food-temperature-storage"
     ]
   },
   {
@@ -2496,18 +2348,15 @@
     "checklist": [
       {
         "id": "s08-1",
-        "text": "Plan for a toilet outage or loss of sewer service",
-        "productId": "SH-LINER"
+        "text": "Plan for a toilet outage or loss of sewer service"
       },
       {
         "id": "s08-2",
-        "text": "Heavy-duty liners or contractor bags, disposable gloves, and unscented absorbent",
-        "productId": "SH-BAG"
+        "text": "Heavy-duty liners or contractor bags, disposable gloves, and unscented absorbent"
       },
       {
         "id": "s08-7",
-        "text": "Lidded five-gallon bucket with snap-on seat or an adjustable bedside commode",
-        "productId": "SH-COMMODE"
+        "text": "Lidded five-gallon bucket with snap-on seat or an adjustable bedside commode"
       },
       {
         "id": "s08-5",
@@ -2515,13 +2364,11 @@
       },
       {
         "id": "s08-3",
-        "text": "Liquid hand soap, safe water, and two spray bottles or a spigot jug for 20-second handwashing",
-        "productId": "SH-SPRAY"
+        "text": "Liquid hand soap, safe water, and two spray bottles or a spigot jug for 20-second handwashing"
       },
       {
         "id": "s08-4",
-        "text": "Hand sanitizer with at least 60% alcohol and alcohol-based hand wipes as backups",
-        "productId": "SH-SANI"
+        "text": "Hand sanitizer with at least 60% alcohol and alcohol-based hand wipes as backups"
       },
       {
         "id": "s08-8",
@@ -2533,8 +2380,7 @@
       },
       {
         "id": "s08-10",
-        "text": "Headlamp or battery motion light along the bathroom path",
-        "productId": "LP-01"
+        "text": "Headlamp or battery motion light along the bathroom path"
       },
       {
         "id": "s08-11",
@@ -2634,12 +2480,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "SH-LINER",
-      "SH-COMMODE",
-      "SH-BUCKET",
-      "SH-SEAT",
-      "SH-SPRAY"
+    "catalog": [
+      "sanitation-hygiene"
     ]
   },
   {
@@ -2684,43 +2526,35 @@
     "checklist": [
       {
         "id": "s09-10",
-        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries"
       },
       {
         "id": "s09-1",
-        "text": "Usual cane, walker, or rollator within reach, with spare tips if used",
-        "productId": "SN-TIP"
+        "text": "Usual cane, walker, or rollator within reach, with spare tips if used"
       },
       {
         "id": "s09-11",
-        "text": "Battery motion lights or easy-grip flashlights along the path to the bathroom and exit",
-        "productId": "LP-11"
+        "text": "Battery motion lights or easy-grip flashlights along the path to the bathroom and exit"
       },
       {
         "id": "s09-2",
-        "text": "Nonslip footwear beside the bed, with rugs and cords clear of walkways",
-        "productId": "SN-SHOE"
+        "text": "Nonslip footwear beside the bed, with rugs and cords clear of walkways"
       },
       {
         "id": "s09-12",
-        "text": "Water in manageable gallon jugs or smaller bottles, plus easy-open, no-cook food",
-        "productId": "WS-01"
+        "text": "Water in manageable gallon jugs or smaller bottles, plus easy-open, no-cook food"
       },
       {
         "id": "s09-13",
-        "text": "Ergonomic manual can and jar openers, plus lightweight cookware",
-        "productId": "EF-18"
+        "text": "Ergonomic manual can and jar openers, plus lightweight cookware"
       },
       {
         "id": "s09-14",
-        "text": "Thermal layers, warm bedding, and towels for blocking window or door drafts",
-        "productId": "WM-BASE"
+        "text": "Thermal layers, warm bedding, and towels for blocking window or door drafts"
       },
       {
         "id": "s09-9",
-        "text": "Easy-to-read battery room thermometer and refrigerator thermometer",
-        "productId": "WM-THERM"
+        "text": "Easy-to-read battery room thermometer and refrigerator thermometer"
       },
       {
         "id": "s09-3",
@@ -2736,13 +2570,11 @@
       },
       {
         "id": "s09-15",
-        "text": "Spare glasses, hearing-aid batteries, and a personal whistle or medical alert device",
-        "productId": "CM-WHISTLE"
+        "text": "Spare glasses, hearing-aid batteries, and a personal whistle or medical alert device"
       },
       {
         "id": "s09-16",
-        "text": "Bedside commode if needed, liners, hygiene, and incontinence supplies",
-        "productId": "SH-COMMODE"
+        "text": "Bedside commode if needed, liners, hygiene, and incontinence supplies"
       },
       {
         "id": "s09-6",
@@ -2898,20 +2730,10 @@
         ]
       }
     ],
-    "catalogIds": [
-      "SN-TIP",
-      "SN-REACH",
-      "SN-SHOE",
-      "LP-11",
-      "EF-18",
-      "SN-JAR",
-      "SH-COMMODE",
-      "SN-RAISE",
-      "SN-FRAME",
-      "CM-ALARM",
-      "SN-ALERT",
-      "OW-CLEAT",
-      "WM-THERM"
+    "catalog": [
+      "lighting-communication",
+      "sanitation-hygiene",
+      "mobility-winter-safety"
     ]
   },
   {
@@ -2955,8 +2777,7 @@
     "checklist": [
       {
         "id": "s10-1",
-        "text": "Basic first aid supplies in date and stored in one easy-to-reach spot",
-        "productId": "MD-KIT"
+        "text": "Basic first aid supplies in date and stored in one easy-to-reach spot"
       },
       {
         "id": "s10-2",
@@ -2968,8 +2789,7 @@
       },
       {
         "id": "s10-3",
-        "text": "Cooler, ice packs, and appliance thermometer for refrigerated medications",
-        "productId": "MD-CARRIER"
+        "text": "Cooler, ice packs, and appliance thermometer for refrigerated medications"
       },
       {
         "id": "s10-8",
@@ -2985,8 +2805,7 @@
       },
       {
         "id": "s10-11",
-        "text": "Medical thermometer, children’s medicines, a marked dosing syringe, and written allergy and care instructions if needed",
-        "productId": "MD-THERM"
+        "text": "Medical thermometer, children’s medicines, a marked dosing syringe, and written allergy and care instructions if needed"
       },
       {
         "id": "s10-4",
@@ -3180,9 +2999,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "MD-KIT",
-      "MD-PILL"
+    "catalog": [
+      "first-aid-home-safety"
     ]
   },
   {
@@ -3227,18 +3045,15 @@
     "checklist": [
       {
         "id": "s11-1",
-        "text": "Tested NOAA weather radio or battery AM/FM radio with spare batteries",
-        "productId": "CM-AMFM"
+        "text": "Tested NOAA weather radio or battery AM/FM radio with spare batteries"
       },
       {
         "id": "s11-2",
-        "text": "Charged USB phone power bank with labeled cables",
-        "productId": "LP-07"
+        "text": "Charged USB phone power bank with labeled cables"
       },
       {
         "id": "s11-3",
-        "text": "Whistle or personal alarm within reach of the bed",
-        "productId": "CM-WHISTLE"
+        "text": "Whistle or personal alarm within reach of the bed"
       },
       {
         "id": "s11-4",
@@ -3246,8 +3061,7 @@
       },
       {
         "id": "s11-5",
-        "text": "Working smoke and carbon monoxide alarms with fresh battery backup and a reachable fire extinguisher",
-        "productId": "LP-20"
+        "text": "Working smoke and carbon monoxide alarms with fresh battery backup and a reachable fire extinguisher"
       },
       {
         "id": "s11-6",
@@ -3259,13 +3073,11 @@
       },
       {
         "id": "s11g-1",
-        "text": "Fully charged phone power bank and the cable that fits your phone",
-        "productId": "LP-07"
+        "text": "Fully charged phone power bank and the cable that fits your phone"
       },
       {
         "id": "s11g-2",
-        "text": "Small LED flashlight and whistle or personal alarm",
-        "productId": "LP-03"
+        "text": "Small LED flashlight and whistle or personal alarm"
       },
       {
         "id": "s11g-3",
@@ -3342,9 +3154,9 @@
         ]
       }
     ],
-    "catalogIds": [
-      "CM-NOAA",
-      "CM-AMFM"
+    "catalog": [
+      "lighting-communication",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -3399,28 +3211,23 @@
     "checklist": [
       {
         "id": "s12-1",
-        "text": "Reflective vest and warning triangles or rechargeable LED road lights, reachable from the driver’s seat",
-        "productId": "VH-VEST"
+        "text": "Reflective vest and warning triangles or rechargeable LED road lights, reachable from the driver’s seat"
       },
       {
         "id": "s12-2",
-        "text": "LED flashlight or headlamp, spare batteries, and a whistle or personal alarm",
-        "productId": "LP-03"
+        "text": "LED flashlight or headlamp, spare batteries, and a whistle or personal alarm"
       },
       {
         "id": "s12-8",
-        "text": "Phone cable, car adapter, and charged USB power bank",
-        "productId": "LP-07"
+        "text": "Phone cable, car adapter, and charged USB power bank"
       },
       {
         "id": "s12-3",
-        "text": "Bottled water and shelf-stable snacks, rotated as temperatures change",
-        "productId": "WS-02"
+        "text": "Bottled water and shelf-stable snacks, rotated as temperatures change"
       },
       {
         "id": "s12-9",
-        "text": "Small first aid kit, tissues, hand sanitizer with at least 60% alcohol, body wipes, and zip-top disposal bags",
-        "productId": "MD-KIT"
+        "text": "Small first aid kit, tissues, hand sanitizer with at least 60% alcohol, body wipes, and zip-top disposal bags"
       },
       {
         "id": "s12-10",
@@ -3436,23 +3243,19 @@
       },
       {
         "id": "s12-4",
-        "text": "Wool or fleece blanket or sleeping bag",
-        "productId": "WM-BLANKET"
+        "text": "Wool or fleece blanket or sleeping bag"
       },
       {
         "id": "s12-5",
-        "text": "Windshield cover or clean tarp, scraper or brush, folding shovel, and traction sand or cat litter",
-        "productId": "OW-SCRAPE"
+        "text": "Windshield cover or clean tarp, scraper or brush, folding shovel, and traction sand or cat litter"
       },
       {
         "id": "s12w-1",
-        "text": "Removable ice cleats for outdoor use. Take them off before walking on smooth indoor floors.",
-        "productId": "OW-CLEAT"
+        "text": "Removable ice cleats for outdoor use. Take them off before walking on smooth indoor floors."
       },
       {
         "id": "s12w-2",
-        "text": "Lock de-icer kept at home or in a coat pocket",
-        "productId": "OW-LOCK"
+        "text": "Lock de-icer kept at home or in a coat pocket"
       },
       {
         "id": "s12w-3",
@@ -3550,21 +3353,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "VH-VEST",
-      "VH-TRI",
-      "VH-LED",
-      "VH-FLARE",
-      "VH-CABLE",
-      "VH-JUMP",
-      "VH-INFL",
-      "VH-GAUGE",
-      "LP-01",
-      "LP-03",
-      "LP-04",
-      "LP-07",
-      "LP-14",
-      "CM-WHISTLE"
+    "catalog": [
+      "vehicles"
     ]
   },
   {
@@ -3635,58 +3425,47 @@
     "checklist": [
       {
         "id": "s13-1",
-        "text": "Separate bottled drinking water for pets. Ask your vet how much each animal needs daily.",
-        "productId": "WS-01"
+        "text": "Separate bottled drinking water for pets. Ask your vet how much each animal needs daily."
       },
       {
         "id": "s13h-2",
-        "text": "Up to two weeks of familiar dry food or single-serving wet food",
-        "productId": "PT-DRY"
+        "text": "Up to two weeks of familiar dry food or single-serving wet food"
       },
       {
         "id": "s13h-3",
-        "text": "Dedicated manual opener tested on pet food cans",
-        "productId": "EF-18"
+        "text": "Dedicated manual opener tested on pet food cans"
       },
       {
         "id": "s13h-4",
-        "text": "Extra litter, pads, waste bags, paper towels, and a dedicated scoop",
-        "productId": "PT-WBAG"
+        "text": "Extra litter, pads, waste bags, paper towels, and a dedicated scoop"
       },
       {
         "id": "s13h-5",
-        "text": "Dry towels and blankets for the crate or carrier",
-        "productId": "PT-BLANK"
+        "text": "Dry towels and blankets for the crate or carrier"
       },
       {
         "id": "s13-2",
-        "text": "Carrier within reach that you can move safely",
-        "productId": "PT-HARD"
+        "text": "Carrier within reach that you can move safely"
       },
       {
         "id": "s13-6",
-        "text": "Three to seven days of familiar food and bottled water in manageable portions for the pet go bag",
-        "productId": "PT-PBAG"
+        "text": "Three to seven days of familiar food and bottled water in manageable portions for the pet go bag"
       },
       {
         "id": "s13g-2",
-        "text": "Collapsible food and water bowls. Wash them with safe water.",
-        "productId": "PT-BOWL"
+        "text": "Collapsible food and water bowls. Wash them with safe water."
       },
       {
         "id": "s13-3",
-        "text": "Leash, fitted collar or harness, and ID tags with current contact information",
-        "productId": "PT-LEASH"
+        "text": "Leash, fitted collar or harness, and ID tags with current contact information"
       },
       {
         "id": "s13g-4",
-        "text": "Waste bags, litter, or pads for travel and a temporary stay",
-        "productId": "PT-WBAG"
+        "text": "Waste bags, litter, or pads for travel and a temporary stay"
       },
       {
         "id": "s13-5",
-        "text": "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid",
-        "productId": "PT-FAID"
+        "text": "Vet-approved reserve of prescriptions and preventives, plus basic pet first aid"
       },
       {
         "id": "s13g-6",
@@ -3694,8 +3473,7 @@
       },
       {
         "id": "s13-4",
-        "text": "Printed vet contacts, rabies and vaccine records, and prescription list",
-        "productId": "PT-POUCH"
+        "text": "Printed vet contacts, rabies and vaccine records, and prescription list"
       },
       {
         "id": "s13p-2",
@@ -3777,22 +3555,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "PT-DRY",
-      "PT-CAN",
-      "WS-01",
-      "PT-BOWL",
-      "PT-BIN",
-      "EF-18",
-      "PT-TREAT",
-      "SH-LITTER",
-      "PT-TRAY",
-      "PT-PAD",
-      "PT-WBAG",
-      "PT-SCOOP",
-      "PT-POUCH",
-      "PT-FAID",
-      "PT-PBAG"
+    "catalog": [
+      "pets"
     ]
   },
   {
@@ -3859,8 +3623,7 @@
       },
       {
         "id": "s14-2",
-        "text": "2. Copies of IDs, insurance cards, and housing information in a waterproof pouch",
-        "productId": "PT-POUCH"
+        "text": "2. Copies of IDs, insurance cards, and housing information in a waterproof pouch"
       },
       {
         "id": "s14-3",
@@ -3876,33 +3639,27 @@
       },
       {
         "id": "s14-6",
-        "text": "6. Bottled water and easy-to-eat protein bars or other snacks",
-        "productId": "WS-02"
+        "text": "6. Bottled water and easy-to-eat protein bars or other snacks"
       },
       {
         "id": "s14-7",
-        "text": "7. Headlamp and matching spare batteries",
-        "productId": "LP-01"
+        "text": "7. Headlamp and matching spare batteries"
       },
       {
         "id": "s14-8",
-        "text": "8. Charged power bank and labeled charging cable",
-        "productId": "LP-07"
+        "text": "8. Charged power bank and labeled charging cable"
       },
       {
         "id": "s14-9",
-        "text": "9. Whistle or personal alarm",
-        "productId": "CM-WHISTLE"
+        "text": "9. Whistle or personal alarm"
       },
       {
         "id": "s14-10",
-        "text": "10. Compact first aid kit with easy-open bandages and basic wound care",
-        "productId": "MD-KIT"
+        "text": "10. Compact first aid kit with easy-open bandages and basic wound care"
       },
       {
         "id": "s14-11",
-        "text": "11. Reflective emergency blanket",
-        "productId": "WM-MYLAR"
+        "text": "11. Reflective emergency blanket"
       },
       {
         "id": "s14-12",
@@ -3914,8 +3671,7 @@
       },
       {
         "id": "s14-14",
-        "text": "14. Travel-size sanitizer, bathing wipes, toothbrush, and tissues",
-        "productId": "SH-SANI"
+        "text": "14. Travel-size sanitizer, bathing wipes, toothbrush, and tissues"
       }
     ],
     "blocks": [
@@ -3965,20 +3721,11 @@
         ]
       }
     ],
-    "catalogIds": [
-      "PT-POUCH",
-      "LP-01",
-      "LP-04",
-      "LP-07",
-      "LP-08",
-      "WS-02",
-      "EF-10",
-      "WM-MYLAR",
-      "CM-WHISTLE",
-      "CM-ALARM",
-      "MD-KIT",
-      "SH-SANI",
-      "SH-BWIPE"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "first-aid-home-safety",
+      "emergency-kits-evacuation"
     ]
   },
   {
@@ -4063,32 +3810,12 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WS-01",
-      "LP-03",
-      "LP-04",
-      "LP-05",
-      "SH-HWIPE",
-      "SH-BWIPE",
-      "SH-SANI",
-      "SH-BAG",
-      "SH-GLOVE",
-      "WP-TAPE",
-      "WP-CORD",
-      "EF-18",
-      "WP-SHOWER",
-      "WP-HOOK",
-      "MD-KIT",
-      "LP-01",
-      "LP-07",
-      "LP-02",
-      "WM-MYLAR",
-      "WS-08",
-      "CM-NOAA",
-      "LP-19",
-      "WM-BAG",
-      "WS-10",
-      "CM-WHISTLE"
+    "catalog": [
+      "lighting-communication",
+      "water-storage",
+      "sanitation-hygiene",
+      "first-aid-home-safety",
+      "emergency-tools-repairs"
     ]
   },
   {
@@ -4135,43 +3862,35 @@
       },
       {
         "id": "stu-7",
-        "text": "Working smoke detector and battery room thermometer, plus a fridge thermometer if you have a mini-fridge",
-        "productId": "WM-THERM"
+        "text": "Working smoke detector and battery room thermometer, plus a fridge thermometer if you have a mini-fridge"
       },
       {
         "id": "stu-2",
-        "text": "Three days of safe water at one gallon per person per day, stored with a clear path to the exit",
-        "productId": "WS-01"
+        "text": "Three days of safe water at one gallon per person per day, stored with a clear path to the exit"
       },
       {
         "id": "stu-8",
-        "text": "Ready-to-eat meals, snacks, and a manual can opener",
-        "productId": "EF-18"
+        "text": "Ready-to-eat meals, snacks, and a manual can opener"
       },
       {
         "id": "stu-3",
-        "text": "Headlamp, battery lantern, spare batteries, and a charged power bank with cable",
-        "productId": "LP-01"
+        "text": "Headlamp, battery lantern, spare batteries, and a charged power bank with cable"
       },
       {
         "id": "stu-9",
-        "text": "Sleeping bag, fleece or wool blankets, thermal layers, warm socks, and a hat",
-        "productId": "WM-BAG"
+        "text": "Sleeping bag, fleece or wool blankets, thermal layers, warm socks, and a hat"
       },
       {
         "id": "stu-10",
-        "text": "Body wipes, hand sanitizer with at least 60% alcohol, toothbrush, toothpaste, and other hygiene supplies",
-        "productId": "SH-SANI"
+        "text": "Body wipes, hand sanitizer with at least 60% alcohol, toothbrush, toothpaste, and other hygiene supplies"
       },
       {
         "id": "stu-11",
-        "text": "Medications, basic first aid kit, and a personal alarm or whistle",
-        "productId": "MD-KIT"
+        "text": "Medications, basic first aid kit, and a personal alarm or whistle"
       },
       {
         "id": "stu-12",
-        "text": "Housing-approved pop-up tent or removable hooks or clamps for drafts, clear of sprinklers, detectors, vents, and exits",
-        "productId": "WP-HOOK"
+        "text": "Housing-approved pop-up tent or removable hooks or clamps for drafts, clear of sprinklers, detectors, vents, and exits"
       },
       {
         "id": "stu-5",
@@ -4261,53 +3980,14 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WS-01",
-      "WS-02",
-      "WS-08",
-      "WS-10",
-      "VH-ELEC",
-      "EF-03",
-      "EF-10",
-      "EF-08",
-      "EF-18",
-      "EC-KETTLE",
-      "EC-THERMOS",
-      "LP-15",
-      "WM-BAG",
-      "WM-BLANKET",
-      "WM-BASE",
-      "WM-SOCKS",
-      "WM-HAT",
-      "WM-HAND",
-      "WM-TOE",
-      "WM-BOTTLE",
-      "SH-BWIPE",
-      "SH-HWIPE",
-      "SH-SANI",
-      "SH-SWIPE",
-      "SH-DRYSH",
-      "SH-MENST",
-      "SH-SPRAY",
-      "SH-BUCKET",
-      "SH-SEAT",
-      "SH-BAG",
-      "SH-LITTER",
-      "SH-GLOVE",
-      "LP-01",
-      "LP-04",
-      "LP-02",
-      "LP-07",
-      "MD-KIT",
-      "CM-ALARM",
-      "CM-WHISTLE",
-      "WP-CORD",
-      "WP-TAPE",
-      "WP-CLAMP",
-      "WP-HOOK",
-      "VH-TOOL",
-      "OW-CLEAT",
-      "OW-GLOVE"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "warmth-clothing",
+      "water-storage",
+      "emergency-food-hydration",
+      "sanitation-hygiene",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -4415,55 +4095,7 @@
       },
       {
         "type": "group",
-        "title": "Dorm supplies and shopping links",
-        "productIds": [
-          "WS-01",
-          "WS-02",
-          "WS-08",
-          "WS-10",
-          "VH-ELEC",
-          "EF-03",
-          "EF-10",
-          "EF-08",
-          "EF-18",
-          "EC-KETTLE",
-          "EC-THERMOS",
-          "LP-15",
-          "WM-BAG",
-          "WM-BLANKET",
-          "WM-BASE",
-          "WM-SOCKS",
-          "WM-HAT",
-          "WM-HAND",
-          "WM-TOE",
-          "WM-BOTTLE",
-          "SH-BWIPE",
-          "SH-HWIPE",
-          "SH-SANI",
-          "SH-SWIPE",
-          "SH-DRYSH",
-          "SH-MENST",
-          "SH-SPRAY",
-          "SH-BUCKET",
-          "SH-SEAT",
-          "SH-BAG",
-          "SH-LITTER",
-          "SH-GLOVE",
-          "LP-01",
-          "LP-04",
-          "LP-02",
-          "LP-07",
-          "MD-KIT",
-          "CM-ALARM",
-          "CM-WHISTLE",
-          "WP-CORD",
-          "WP-TAPE",
-          "WP-CLAMP",
-          "WP-HOOK",
-          "VH-TOOL",
-          "OW-CLEAT",
-          "OW-GLOVE"
-        ]
+        "title": "Dorm supplies and shopping links"
       },
       {
         "type": "h",
@@ -4475,23 +4107,7 @@
       },
       {
         "type": "group",
-        "title": "Senior kit records",
-        "productIds": [
-          "WS-01",
-          "EF-03",
-          "LP-01",
-          "LP-11",
-          "LP-07",
-          "CM-NOAA",
-          "EF-18",
-          "SN-JAR",
-          "WM-BAG",
-          "SN-SHOE",
-          "SH-COMMODE",
-          "SH-IPAD",
-          "MD-KIT",
-          "CM-ALARM"
-        ]
+        "title": "Senior kit records"
       },
       {
         "type": "h",
@@ -4503,30 +4119,7 @@
       },
       {
         "type": "group",
-        "title": "Winter kit records",
-        "productIds": [
-          "WS-01",
-          "EF-03",
-          "LP-01",
-          "LP-04",
-          "LP-07",
-          "CM-AMFM",
-          "WM-BAG",
-          "WM-BLANKET",
-          "WM-BASE",
-          "WM-HAT",
-          "WM-SOCKS",
-          "OW-GLOVE",
-          "WM-BOTTLE",
-          "WM-DRAFT",
-          "WM-CURTAIN",
-          "LP-19",
-          "LP-20",
-          "OW-CLEAT",
-          "OW-BOOT",
-          "OW-TARP",
-          "OW-SCRAPE"
-        ]
+        "title": "Winter kit records"
       },
       {
         "type": "h",
@@ -4538,18 +4131,7 @@
       },
       {
         "type": "group",
-        "title": "Summer kit records",
-        "productIds": [
-          "WS-01",
-          "VH-ELEC",
-          "EF-03",
-          "SF-FAN",
-          "VH-CTOWEL",
-          "WP-BLACK",
-          "WP-SHADE",
-          "WM-THERM",
-          "LP-07"
-        ]
+        "title": "Summer kit records"
       },
       {
         "type": "h",
@@ -4561,18 +4143,7 @@
       },
       {
         "type": "group",
-        "title": "Sanitation kit records",
-        "productIds": [
-          "SH-LINER",
-          "SH-COMMODE",
-          "SH-BAG",
-          "SH-LITTER",
-          "SH-GLOVE",
-          "SH-HWIPE",
-          "SH-SANI",
-          "SH-DISINF",
-          "SH-BIN"
-        ]
+        "title": "Sanitation kit records"
       }
     ]
   },
@@ -4621,23 +4192,19 @@
     "checklist": [
       {
         "id": "s17-1",
-        "text": "Listed carbon monoxide alarms with fresh battery backup on each level and outside sleeping areas",
-        "productId": "LP-19"
+        "text": "Listed carbon monoxide alarms with fresh battery backup on each level and outside sleeping areas"
       },
       {
         "id": "s17-2",
-        "text": "Listed smoke alarms in bedrooms, outside sleeping areas, and on each level, tested monthly",
-        "productId": "LP-20"
+        "text": "Listed smoke alarms in bedrooms, outside sleeping areas, and on each level, tested monthly"
       },
       {
         "id": "s17-3",
-        "text": "Household fire extinguisher reachable along your exit path with the doorway clear",
-        "productId": "EC-EXT"
+        "text": "Household fire extinguisher reachable along your exit path with the doorway clear"
       },
       {
         "id": "s17-8",
-        "text": "Battery LED lights and headlamps ready",
-        "productId": "LP-01"
+        "text": "Battery LED lights and headlamps ready"
       },
       {
         "id": "s17-4",
@@ -4665,13 +4232,11 @@
       },
       {
         "id": "s17g-1",
-        "text": "Small LED flashlight or headlamp, matching spare batteries, and a whistle",
-        "productId": "LP-01"
+        "text": "Small LED flashlight or headlamp, matching spare batteries, and a whistle"
       },
       {
         "id": "s17g-2",
-        "text": "Phone, charging cable, and an undamaged charged power bank",
-        "productId": "LP-07"
+        "text": "Phone, charging cable, and an undamaged charged power bank"
       },
       {
         "id": "s17g-5",
@@ -4775,12 +4340,8 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-19",
-      "LP-21",
-      "EC-MON",
-      "LP-20",
-      "EC-EXT"
+    "catalog": [
+      "first-aid-home-safety"
     ]
   },
   {
@@ -4824,8 +4385,7 @@
     "checklist": [
       {
         "id": "apt-8",
-        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries, plus a household fire extinguisher",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries, plus a household fire extinguisher"
       },
       {
         "id": "apt-1",
@@ -4837,33 +4397,27 @@
       },
       {
         "id": "apt-3",
-        "text": "Three days of safe water in bottles or gallon jugs you can lift",
-        "productId": "WS-01"
+        "text": "Three days of safe water in bottles or gallon jugs you can lift"
       },
       {
         "id": "apt-5",
-        "text": "Ready-to-eat food and a manual can opener",
-        "productId": "EF-18"
+        "text": "Ready-to-eat food and a manual can opener"
       },
       {
         "id": "apt-4",
-        "text": "LED headlamp, battery lantern, flashlight, spare batteries, and a charged power bank with labeled cables",
-        "productId": "LP-01"
+        "text": "LED headlamp, battery lantern, flashlight, spare batteries, and a charged power bank with labeled cables"
       },
       {
         "id": "apt-6",
-        "text": "One-room warmth setup with blankets, thermal layers, a sleeping bag or pop-up tent, and removable draft blockers",
-        "productId": "WM-THERM"
+        "text": "One-room warmth setup with blankets, thermal layers, a sleeping bag or pop-up tent, and removable draft blockers"
       },
       {
         "id": "apt-10",
-        "text": "Battery room thermometer and refrigerator thermometer",
-        "productId": "WM-THERM"
+        "text": "Battery room thermometer and refrigerator thermometer"
       },
       {
         "id": "apt-7",
-        "text": "Emergency toilet backup with a lidded bucket, heavy-duty liners, and hygiene supplies if plumbing goes offline",
-        "productId": "SH-LINER"
+        "text": "Emergency toilet backup with a lidded bucket, heavy-duty liners, and hygiene supplies if plumbing goes offline"
       },
       {
         "id": "apt-11",
@@ -4948,22 +4502,11 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-01",
-      "LP-02",
-      "LP-03",
-      "LP-07",
-      "LP-08",
-      "LP-19",
-      "LP-20",
-      "EC-EXT",
-      "OW-CLEAT"
-    ],
-    "catalogLinks": [
-      {
-        "label": "Find flip-up cane ice tips on Amazon",
-        "url": "https://www.amazon.com/s?k=flip-up+cane+ice+tip"
-      }
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "mobility-winter-safety",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -5025,58 +4568,47 @@
     "checklist": [
       {
         "id": "fam-1",
-        "text": "At least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene. Store jugs low and within reach.",
-        "productId": "WS-01"
+        "text": "At least 1 gallon of safe water per person per day for drinking, food prep, and basic hygiene. Store jugs low and within reach."
       },
       {
         "id": "fam-2",
-        "text": "Three days of ready-to-eat food per person, such as canned meals, beans, pouches, and crackers",
-        "productId": "EF-03"
+        "text": "Three days of ready-to-eat food per person, such as canned meals, beans, pouches, and crackers"
       },
       {
         "id": "fam-9",
-        "text": "Manual can opener tested on a real can",
-        "productId": "EF-18"
+        "text": "Manual can opener tested on a real can"
       },
       {
         "id": "fam-10",
-        "text": "Battery LED headlamp or flashlight for each person",
-        "productId": "LP-01"
+        "text": "Battery LED headlamp or flashlight for each person"
       },
       {
         "id": "fam-11",
-        "text": "Dry blankets, warm socks, and hats for everyone",
-        "productId": "WM-BLANKET"
+        "text": "Dry blankets, warm socks, and hats for everyone"
       },
       {
         "id": "fam-12",
-        "text": "Charged USB power bank and matching cable",
-        "productId": "LP-07"
+        "text": "Charged USB power bank and matching cable"
       },
       {
         "id": "fam-13",
-        "text": "Basic first aid kit, soap, and hand sanitizer. Use soap and safe water after using the toilet and before eating.",
-        "productId": "MD-KIT"
+        "text": "Basic first aid kit, soap, and hand sanitizer. Use soap and safe water after using the toilet and before eating."
       },
       {
         "id": "fam-7",
-        "text": "Working smoke and carbon monoxide alarms",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms"
       },
       {
         "id": "fam-8",
-        "text": "Room and refrigerator thermometers",
-        "productId": "WM-THERM"
+        "text": "Room and refrigerator thermometers"
       },
       {
         "id": "famg-1",
-        "text": "Easy-to-carry water bottles for each person",
-        "productId": "WS-02"
+        "text": "Easy-to-carry water bottles for each person"
       },
       {
         "id": "famg-2",
-        "text": "Ready-to-eat snacks, such as tuna or chicken pouches, crackers, or nut butter packets",
-        "productId": "EF-02"
+        "text": "Ready-to-eat snacks, such as tuna or chicken pouches, crackers, or nut butter packets"
       },
       {
         "id": "fam-3",
@@ -5084,13 +4616,11 @@
       },
       {
         "id": "famg-4",
-        "text": "Reflective emergency blanket and an extra dry layer",
-        "productId": "WM-MYLAR"
+        "text": "Reflective emergency blanket and an extra dry layer"
       },
       {
         "id": "famg-5",
-        "text": "Small flashlight or headlamp and an emergency whistle",
-        "productId": "CM-WHISTLE"
+        "text": "Small flashlight or headlamp and an emergency whistle"
       }
     ],
     "blocks": [
@@ -5130,23 +4660,12 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WS-01",
-      "WS-02",
-      "EF-01",
-      "EF-02",
-      "EF-03",
-      "EF-05",
-      "WM-MYLAR",
-      "WM-BLANKET",
-      "LP-01",
-      "LP-07",
-      "EF-18",
-      "MD-KIT",
-      "CM-WHISTLE",
-      "SH-SANI",
-      "LP-19",
-      "LP-20"
+    "catalog": [
+      "lighting-communication",
+      "warmth-shelter",
+      "water-storage",
+      "emergency-food-hydration",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -5158,18 +4677,15 @@
     "checklist": [
       {
         "id": "sk-1",
-        "text": "Filled and labeled one drinking-water container",
-        "productId": "WS-03"
+        "text": "Filled and labeled one drinking-water container"
       },
       {
         "id": "sk-2",
-        "text": "Opened one can with the manual opener",
-        "productId": "EF-18"
+        "text": "Opened one can with the manual opener"
       },
       {
         "id": "sk-3",
-        "text": "Walked the warm-room plan and the exit",
-        "productId": "WM-THERM"
+        "text": "Walked the warm-room plan and the exit"
       }
     ],
     "blocks": [
@@ -5806,18 +5322,15 @@
       },
       {
         "id": "help-g1",
-        "text": "Waterproof pouch with this directory, household contacts, and a medical list",
-        "productId": "PT-POUCH"
+        "text": "Waterproof pouch with this directory, household contacts, and a medical list"
       },
       {
         "id": "help-g2",
-        "text": "Charged power bank and labeled cable",
-        "productId": "LP-07"
+        "text": "Charged power bank and labeled cable"
       },
       {
         "id": "help-g3",
-        "text": "Battery or NOAA weather radio for local updates",
-        "productId": "CM-NOAA"
+        "text": "Battery or NOAA weather radio for local updates"
       },
       {
         "id": "help-g4",
@@ -6325,8 +5838,7 @@
     "checklist": [
       {
         "id": "care-h1",
-        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries"
       },
       {
         "id": "care-h2",
@@ -6342,8 +5854,7 @@
       },
       {
         "id": "care-h5",
-        "text": "Cooler and ice packs for refrigerated medications, refrigerator thermometer, and battery room thermometer",
-        "productId": "EF-19"
+        "text": "Cooler and ice packs for refrigerated medications, refrigerator thermometer, and battery room thermometer"
       },
       {
         "id": "care-h6",
@@ -6355,8 +5866,7 @@
       },
       {
         "id": "care-h8",
-        "text": "Spare glasses, hearing-aid batteries, chargers, and a charged power bank",
-        "productId": "LP-07"
+        "text": "Spare glasses, hearing-aid batteries, chargers, and a charged power bank"
       },
       {
         "id": "care-h9",
@@ -6368,8 +5878,7 @@
       },
       {
         "id": "care-h11",
-        "text": "Extra blankets, thermal layers, and towels for blocking drafts",
-        "productId": "WM-BASE"
+        "text": "Extra blankets, thermal layers, and towels for blocking drafts"
       },
       {
         "id": "care-h12",
@@ -6483,21 +5992,12 @@
         ]
       }
     ],
-    "catalogIds": [
-      "LP-01",
-      "LP-02",
-      "LP-07",
-      "LP-19",
-      "LP-20",
-      "EC-COOLER",
-      "EC-ICE",
-      "EF-19",
-      "WM-THERM",
-      "WM-BLANKET",
-      "MD-KIT",
-      "MD-PILL",
-      "WS-01",
-      "SH-BWIPE"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "food-temperature-storage",
+      "sanitation-hygiene",
+      "first-aid-home-safety"
     ]
   },
   {
@@ -6546,33 +6046,27 @@
     "checklist": [
       {
         "id": "bk-h10",
-        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries",
-        "productId": "LP-19"
+        "text": "Working smoke and carbon monoxide alarms with fresh backup batteries"
       },
       {
         "id": "bk-h1",
-        "text": "Battery room thermometer and spare batteries",
-        "productId": "WM-THERM"
+        "text": "Battery room thermometer and spare batteries"
       },
       {
         "id": "bk-h2",
-        "text": "Refrigerator thermometer and a cooler with ice packs",
-        "productId": "EF-19"
+        "text": "Refrigerator thermometer and a cooler with ice packs"
       },
       {
         "id": "bk-h3",
-        "text": "Battery lantern, headlamp, charged power bank, and phone cable",
-        "productId": "LP-02"
+        "text": "Battery lantern, headlamp, charged power bank, and phone cable"
       },
       {
         "id": "bk-h11",
-        "text": "Small pop-up tent, sleeping bags, extra blankets, and towels for blocking drafts",
-        "productId": "WM-BED"
+        "text": "Small pop-up tent, sleeping bags, extra blankets, and towels for blocking drafts"
       },
       {
         "id": "bk-h4",
-        "text": "Safe water, familiar no-cook foods, cups, utensils, and manual can opener",
-        "productId": "EF-18"
+        "text": "Safe water, familiar no-cook foods, cups, utensils, and manual can opener"
       },
       {
         "id": "bk-h5",
@@ -6592,8 +6086,7 @@
       },
       {
         "id": "bk-h9",
-        "text": "First aid kit, medical thermometer, medicines, and dosing syringe",
-        "productId": "MD-KIT"
+        "text": "First aid kit, medical thermometer, medicines, and dosing syringe"
       },
       {
         "id": "bk-t1",
@@ -6770,15 +6263,11 @@
         ]
       }
     ],
-    "catalogIds": [
-      "WM-THERM",
-      "EF-19",
-      "LP-02",
-      "LP-01",
-      "LP-07",
-      "EF-18",
-      "MD-KIT",
-      "MD-THERM"
+    "catalog": [
+      "power-charging",
+      "lighting-communication",
+      "food-temperature-storage",
+      "first-aid-home-safety"
     ]
   }
 ];

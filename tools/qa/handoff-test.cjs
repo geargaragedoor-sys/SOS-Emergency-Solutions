@@ -15,7 +15,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   // Homepage: welcome copy, How It Works, Start My Emergency Plan, five cards in one row on desktop.
   await p.goto(BASE + "#home"); await p.waitForTimeout(300);
   const home = await p.textContent("#app");
-  check("homepage: no duplicated How It Works section", !/How It Works/i.test(home));
+  check("homepage: one How It Works section, as approved in v36", (home.match(/How It Works/g) || []).length === 1);
   check("homepage: Start My Emergency Plan opens First Response Bin", (await p.getAttribute(".hero2 .cta-row a", "href")) === "#firstbin");
   const tiles = await p.$$eval(".hh-card", (cs) => cs.map((c) => [c.textContent.trim(), Math.round(c.getBoundingClientRect().top)]));
   check("homepage: six household cards in one row at 1440 px", tiles.length === 6 && new Set(tiles.map((t) => t[1])).size === 1, JSON.stringify(tiles));
@@ -27,12 +27,11 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
   check("guide title says Babies & Kids", (await p.textContent("#app h2")).includes("Babies & Kids"));
   check("menu entry says Babies & Kids", await p.evaluate(() => [...document.querySelectorAll("#menuList button[data-s='babies']")].some((x) => x.textContent.includes("Babies & Kids"))));
   check("one optional Product Recommendations reference", (await p.$$("#app a[data-supply-from]")).length===1);
-  // 2-1-1 and local contact options on four guides.
+  // Approved v36: the repeated 911 / 211 block at the foot of every guide is gone; page-specific numbers stay.
   for (const id of ["sos05", "babies", "seniors", "athomecare"]) {
     await p.goto(BASE + "#" + id); await p.waitForTimeout(200);
     const tel = await p.$$eval('#app a[href="tel:211"]', (as) => as.filter((a) => a.offsetParent !== null).length);
-    const local = await p.$$eval('#app a[href*="211.org"]', (as) => as.length);
-    check(id + ": visible tap-to-call 2-1-1 and local contact options", tel > 0 && local > 0, "tel " + tel + ", local " + local);
+    check(id + ": no repeated 911 / 211 footer", tel === 0 && !(await p.$('.emergency-footer a[href="tel:911"], .emergency-footer a[href="tel:211"], .emergency-footer a[href*="211.org"]')));
   }
 
   // Phone and text links are plain numbers (no tracking parameters), on every page.
@@ -76,7 +75,7 @@ async function openAll(p) { await p.evaluate(() => document.querySelectorAll("#a
     await p.goto(BASE + "#home"); await p.goto(BASE + "#" + h); await p.waitForTimeout(300);
     check("#" + h + " returns to Home", (await p.evaluate(() => location.hash)) === "#home" && (await p.isVisible(".hero2")));
   }
-  check("sos16 content kept in the repository with the hidden flag", require("fs").readFileSync(require("path").join(__dirname, "../../js/sections.js"), "utf8").match(/id: "sos16",[\s\S]{0,400}hidden: true/) !== null);
+  check("sos16 content kept in the repository with the hidden flag", require("fs").readFileSync(require("path").join(__dirname, "../../js/sections.js"), "utf8").match(/"id": "sos16",[\s\S]{0,400}"hidden": true/) !== null);
 
   // Back and Top, browser back and forward, direct guide links.
   await p.goto(BASE + "#home"); await p.waitForTimeout(200);

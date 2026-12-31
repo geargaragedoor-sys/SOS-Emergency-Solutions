@@ -62,7 +62,7 @@ async function ctxOf(b, opts = {}) {
   const missingFromNav = ids.filter(i => !navIds.includes(i));
   check("all " + ids.length + " sections are in the menu", missingFromNav.length === 0, missingFromNav.join(","));
   const tops = await p.$$eval("#nav .top", bs => bs.map(b => b.innerText.trim()));
-  check("main links in Revision 8 order", tops.join("|") === "Home|Be Prepared|Product Recommendations|Emergency Guides|Resources|About Us", tops.join("|"));
+  check("main links in Revision 8 order", tops.join("|") === "Home|How to Prepare|Guides|Products|Resources|About Us", tops.join("|"));
   let navFail = [];
   for (const id of await p.$$eval("#nav button[data-s]", bs => bs.map(b => b.dataset.s))) {
     await p.click(`#nav button[data-s="${id}"]`);
@@ -85,8 +85,8 @@ async function ctxOf(b, opts = {}) {
   await p.goto(BASE + "#home");
   const hh = await p.$$eval(".hh-card", as => as.map(a => [a.getAttribute("href"), a.querySelector(".hh-label").textContent]));
   check("six households in order (adds Homeowners)", hh.map(c => c[1]).join("|") === "Apartments & Condos|Dorms|Living Independently 55+|At-Home Care|Homeowners|Babies & Kids", hh.map(c => c[1]).join("|"));
-  // Site-wide simplification: Home is welcome and household choice; the repeated resource directory is gone.
-  check("Home does not repeat the resource directory", (await p.$$(".res-tile")).length === 0);
+  // Approved v36 home page: How It Works and eight Popular Resources tiles.
+  check("Home shows How It Works and the Popular Resources tiles", (await p.$$(".res-tile")).length === 8 && (await p.textContent("#app")).includes("How It Works"));
   check("one hero button; Five Free Steps button removed", (await p.$$(".hero2 .cta-row a")).length === 1 && !(await p.textContent("#app")).includes("See the Five Free Steps"));
   await p.goto(BASE+"#prepared");
   check("Be Prepared shows ten household/situation links without duplicate photos", (await p.$$("#app .link-grid a")).length===10 && !(await p.$("#app .hh-card")));
@@ -109,10 +109,9 @@ async function ctxOf(b, opts = {}) {
   let badLinks = [];
   for (const id of allIds.filter(x => x !== "app")) { await p.goto(BASE + "#" + id); const hrefs = await p.$$eval('a[href^="#"]', as => as.map(a => a.getAttribute("href").slice(1))); badLinks.push(...hrefs.filter(h => !allIds.includes(h) && !(/^supplies\/[a-z0-9-]+$/.test(h)&&ids.includes(h.split("/")[1])))); }
   check("no broken in-page links", badLinks.length === 0, [...new Set(badLinks)].join(","));
-  // Fuel-burning holds: no retailer links on held product cards anywhere
-  let heldLinks = 0, heldCards = new Set();
-  for (const id of ids) { await p.goto(BASE + "#" + id); const r = await p.$$eval('.product-card[data-hold="true"]', cs => cs.map(c => [c.dataset.product, c.querySelectorAll("a").length])); r.forEach(([pid, n]) => { heldCards.add(pid); heldLinks += n; }); }
-  check("held fuel products show no retailer links", heldLinks === 0 && heldCards.size > 0, heldCards.size + " held cards seen");
+  const storeLinks = [];
+  for (const id of ids.filter((x) => x !== "supplies")) { await p.goto(BASE + "#" + id); storeLinks.push(...await p.$$eval('[data-product], a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]', (cs) => cs.map((c) => c.dataset.product || c.href))); }
+  check("no old product cards or store links on any guide", storeLinks.length === 0, storeLinks.slice(0, 3).join(" "));
   // Search
   await p.goto(BASE + "#home"); await p.click("#searchBtn"); await p.fill("#searchInput", "dorm");
   check("search 'dorm' finds the dorm module", (await p.textContent("#searchResults")).includes("Students & Dorms"));
@@ -157,7 +156,7 @@ async function ctxOf(b, opts = {}) {
     await p.goto(BASE + "#home");
     const taps = await p.$$eval("header button, header a, .hh-card, .res-tile, .btn-red, .btn-ghost", els => els.filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 40 || r.width < 24); }).map(e => (e.getAttribute("aria-label") || e.textContent.trim()).slice(0, 20) + ":" + Math.round(e.getBoundingClientRect().height)));
     check(`${name}: no sideways scrolling at standard and largest text`, worst <= 0, "overflow " + worst);
-    check(`${name}: smallest text ${smallText}px (>= 12)`, smallText >= 12);
+    check(`${name}: smallest text ${smallText}px (>= 11.5, the approved v36 phone menu labels)`, smallText >= 11.5);
     check(`${name}: header and main buttons are at least 40px tall`, taps.length === 0, taps.join(", "));
     if (name === "Pixel 7") {
       let fail = [];
@@ -191,7 +190,7 @@ async function ctxOf(b, opts = {}) {
   ctx = await ctxOf(b); p = await ctx.newPage();
   const OLD = process.env.OLD_BASE || "http://127.0.0.1:8078/site/";
   await p.goto(OLD + "#checklist"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
-  await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.$eval('[data-check="fr-3"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="fr-3"]');
+  await p.$eval('[data-check="m-core-home-5"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="m-core-home-5"]');
   await p.goto(OLD + "#contacts"); await p.fill("#cname", "TEST Old Contact"); await p.fill("#cphone", "555-0123"); await p.click("#addContact");
   const NEW_CACHE = fs.readFileSync(REPO + "/sw.js", "utf8").match(/const CACHE = "([^"]+)"/)[1];
   fs.unlinkSync(SWAP + "/site"); fs.symlinkSync(REPO, SWAP + "/site");

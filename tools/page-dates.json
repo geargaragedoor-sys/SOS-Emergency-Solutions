@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "2b66e87e83ea37a4",
+  "hash": "37dfeaa62084daac",
   "date": "2026-12-31"
  },
  "guides/index.html": {
@@ -53,7 +53,7 @@
  },
  "guides/sos05.html": {
   "hash": "03ac878dd9544a63",
-  "date": "2026-12-29"
+  "date": "2026-12-31"
  },
  "guides/sos06.html": {
   "hash": "16fce00c66731c74",
@@ -132,7 +132,7 @@
   "date": "2026-12-31"
  },
  "privacy.html": {
-  "hash": "661ab8a749c4894c",
-  "date": "2026-12-29"
+  "hash": "48fc06dc89c42ee5",
+  "date": "2026-12-31"
  }
 }

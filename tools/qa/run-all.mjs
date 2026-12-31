@@ -26,6 +26,8 @@ const steps = [
   ["functional suite", ["tools/qa/site-test.cjs"]],
   ["December 17 review checks", ["tools/qa/handoff-test.cjs"]],
   ["retired checklist: saved-data preservation and navigation", ["tools/qa/checklist-test.cjs"]],
+  ["legacy products are gone", ["tools/qa/catalog-clean-slate.cjs"]],
+  ["Products page matches the spreadsheet", ["tools/qa/catalog-test.cjs"]],
   ["information-first renderer", ["tools/qa/information-first-render-test.cjs"]],
   ["information-first browser", ["tools/qa/information-first-test.cjs"]],
   ["rollback rehearsal (needs UPGRADE_SWAP_DIR, else skipped)", ["tools/qa/rollback-test.cjs"]],

@@ -14,7 +14,7 @@ import crypto from "node:crypto";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CHECK = process.argv.includes("--check");
-const PRIVACY_UPDATED = "December 13, 2026";
+const PRIVACY_UPDATED = "December 31, 2026";
 const DIAL = [["911", "Life-threatening emergencies"], ["211", "Community assistance"], ["988", "Mental health crisis (call or text)"]];
 const NOT_GUIDES = new Set(["home", "contacts", "medical", "inventory", "prepared", "resources"]);
 
@@ -158,7 +158,7 @@ function productSafetyHtml(id) {
   const p = PMAP[id];
   return p?.safety ? `<li><strong>${esc(p.name)}:</strong> ${esc(p.safety)}</li>` : "";
 }
-function hasSupplies(section) { return !!(section.catalogIds?.length || section.catalogLinks?.length); }
+function hasSupplies(section) { return !!section.catalog; }
 function blocksHtml(blocks) {
   return (blocks || []).map((b) => {
     if (b.type === "topic") return `<details class="restored-topic" open><summary><span>${esc(b.title)}</span></summary><div class="restored-topic-body">${blocksHtml(b.blocks)}</div></details>`;
@@ -270,7 +270,7 @@ ${analyticsOn
 <h2>Hosting</h2>
 <p>The website is delivered by GitHub Pages (GitHub, Inc.). Like any web host, GitHub may record technical information such as IP addresses to keep the service secure. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a>.</p>
 <h2>Links to other websites</h2>
-<p>Shopping links open retailer search pages, and some guides link to government sources. Those websites have their own privacy policies.${aff.enabled ? " " + esc(aff.disclosure) : " We do not earn commission from these links."}</p>
+<p>The guides link to government and other official sources. Our product page links to Amazon. Those websites have their own privacy policies. As an Amazon Associate I earn from qualifying purchases.</p>
 <h2>Children</h2>
 <p>The guide is for a general audience and does not knowingly collect information from anyone, including children under 13.</p>
 <h2>Changes</h2>
@@ -286,7 +286,7 @@ const urls = [SITE, `${SITE}guides/`, ...guides.map((s) => `${SITE}guides/${s.id
 const fileOf = (u) => { const r = u.slice(SITE.length); return !r ? "index.html" : r.endsWith("/") ? r + "index.html" : r; };
 const fingerprint = (u) => {
   const rel = fileOf(u);
-  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/master-checklist.js", "js/products.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
+  const parts = rel === "index.html" ? ["index.html", "js/sections.js", "js/master-checklist.js", "js/products.js", "js/catalog.js", "js/app.js", "css/site.css"].map((f) => built[f] || fs.readFileSync(path.join(ROOT, f), "utf8")) : [built[rel]];
   return crypto.createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
 };
 const datesFile = "tools/page-dates.json";

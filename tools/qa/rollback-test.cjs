@@ -56,7 +56,8 @@ const snapshot = (p) => p.evaluate(() => {
     const legacyOwned = JSON.stringify({ "LP-01": true });
     await p.evaluate(value => localStorage.setItem("sos_own", value), legacyOwned);
     // fr-3 is part of the merged spare-batteries item; ticking it also stores fr-3, which the previous version reads.
-    await p.$eval('[data-check="m-core-home-5"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="m-core-home-5"]');
+    // v36 has no checklist on screen but keeps earlier ticks, so store one the way earlier versions did.
+    await p.evaluate(() => localStorage.setItem("sos_check", JSON.stringify({ "m-core-home-5": true, "fr-3": true }))); await p.reload();
     await p.goto(URL + "#contacts"); await p.fill("#cname", "TEST Rollback Contact"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
     await p.goto(URL + "#medical"); await p.fill("#medName", "TEST Rollback Person"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
     await p.goto(URL + "#inventory"); await p.fill("#inv-item", "TEST rollback item"); await p.click("#addInv");
@@ -69,7 +70,7 @@ const snapshot = (p) => p.evaluate(() => {
     const kOld = await waitCache(p, OLD_CACHE, NEW_CACHE);
     check("rollback: visitors return to the previous version (old offline cache, new one removed)", kOld.includes(OLD_CACHE) && !kOld.includes(NEW_CACHE), kOld.join(","));
     await p.goto(URL + "#checklist");
-    const ticks = await p.$eval('[data-check="fr-3"]', (e) => e.checked);
+    const ticks = await p.$eval('[data-check="m-core-home-5"]', (e) => e.checked);
     await p.goto(URL + "#contacts"); const cont = (await p.textContent("#app")).includes("TEST Rollback Contact");
     await p.goto(URL + "#medical"); const med = (await p.inputValue("#medName")) === "TEST Rollback Person" && (await p.inputValue("#allergies")) === "TEST penicillin";
     await p.goto(URL + "#inventory"); const inv = (await p.textContent("#app")).includes("TEST rollback item");
