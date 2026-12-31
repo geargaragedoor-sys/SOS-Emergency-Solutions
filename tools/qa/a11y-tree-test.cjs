@@ -65,7 +65,7 @@ const digits = (s) => (s || "").replace(/\D/g, "");
   await go("supplies");
   const cat = await tree(cdp);
   check("catalog search, category and sort controls are named", ["Search products", "Category", "Sort"].every((x) => cat.some((n) => /searchbox|combobox/.test(n.role) && n.name === x)));
-  check("every product link names its product and says it is paid", cat.filter((n) => n.role === "link" && /^View on Amazon \(paid link\) ?: .+/.test(n.name)).length === 167);
+  check("every product link names its product and says it is paid", cat.filter((n) => n.role === "link" && /^View on Amazon \(paid link\) ?: .+/.test(n.name)).length === 170);
   await go("resources");
   await p.evaluate(()=>localStorage.setItem("sos_textsize","2"));await p.reload();
   check("directory reflows under largest text setting",await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

@@ -761,7 +761,7 @@
     "pets": '<path d="M8 38h48l-5 14H13z"/><path class="art-red" d="M32 32c-6 0-9-3-7-6 1-2 4-5 7-5s6 3 7 5c2 3-1 6-7 6z"/><path d="M21 18v2M28 12v3M36 12v3M43 18v2"/>'
   };
   const CATALOG = window.SOS_CATALOG || [];
-  const LINK_NOTES = { check: "Link verification pending", hold: "Link on hold until this fuel-burning product is verified. See Safety First." };
+  const LINK_NOTES = { hold: "Link on hold until this fuel-burning product is verified. See Safety First." };
   function catalogCard(cat, item) {
     // An authorized manufacturer or Amazon API picture can replace the drawing: see PHOTOS in tools/import-catalog.py.
     const art = item.photo

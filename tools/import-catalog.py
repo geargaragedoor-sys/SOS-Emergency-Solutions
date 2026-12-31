@@ -4,8 +4,9 @@
     python3 tools/import-catalog.py "SOS_Affiliate_Product_Catalog (1).xlsx"
 
 Names, categories, order and links are copied exactly. Nothing is guessed: a row that does not fit stops the import.
-A link stays off when a check Pat asked for is still open (status "check"), or when the product burns fuel and
-its exact model has not been verified (status "hold"). To switch one on, remove its entry number below and re-import.
+Every product stays listed. A link may be off only when Christopher or Pat has said so: HOLD is the ten fuel-burning
+products Christopher put on hold (30 December 2026). To switch one on, remove its entry number below and re-import.
+Safety concerns go to docs/reviews/PRODUCT-CONCERNS.md for the owners to decide; they never change this list.
 To add an authorized picture later, give the entry in PHOTOS: file in assets/products/, credit and permission source.
 """
 import collections, json, pathlib, re, sys
@@ -15,7 +16,6 @@ TAG = "prepguide010b-20"
 # The spreadsheet's two link.amazon short links, opened on 31 December 2026. Both led to these product pages with the
 # same tracking ID. Entry 32 was typed with two extra letters at the end ("ix"), so the link as written is dead.
 RESOLVED = {1: "B0HLRMBJT7", 32: "B0BQ4ZFNZV"}
-CHECK = {148, 161, 162}  # a check Pat's note asks for before publication is still open (see the review report)
 HOLD = {77, 78, 79, 80, 81, 82, 83, 124, 125, 164}  # fuel-burning: exact model, fuel and indoor rating not verified
 PHOTOS = {}  # entry number -> {"src": "name.webp", "credit": "...", "source": "manufacturer permission or Amazon API"}
 # Cautions that the v36 product cards showed, kept with the category they belong to.
@@ -52,8 +52,8 @@ if sorted(r[0] for r in rows) != list(range(1, 181)):
 cats = collections.OrderedDict()
 for n, cat, name, url in rows:
     item = {"id": n, "name": name, "url": url}
-    if n in CHECK or n in HOLD:
-        item["status"] = "check" if n in CHECK else "hold"
+    if n in HOLD:
+        item["status"] = "hold"
     if n in PHOTOS:
         item["photo"] = PHOTOS[n]
     cats.setdefault(cat, []).append(item)
@@ -70,4 +70,4 @@ out.append("];")
 if CAUTIONS:
     sys.exit(f"unknown categories in CAUTIONS: {list(CAUTIONS)}")
 pathlib.Path(__file__).resolve().parent.parent.joinpath("js/catalog.js").write_text("\n".join(out) + "\n", encoding="utf-8")
-print(f"js/catalog.js: {len(rows)} products, {len(cats)} categories, {len(CHECK)} links to check, {len(HOLD)} on hold")
+print(f"js/catalog.js: {len(rows)} products, {len(cats)} categories, {len(HOLD)} on hold")
