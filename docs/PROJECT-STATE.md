@@ -2,10 +2,14 @@
 
 **Read this first in any new session.** Then read `docs/launch/LAUNCH-ROADMAP.md`. This is Christopher Gear's project; follow his Master AI Operating Directive (respect his time, execute independently, verify before claiming, no production changes without approval). Keep this project separate from StrideHawk.
 
-_Last updated: 30 Dec 2026 (v27 is live at `c001482`; the new product page, v28, is ready for review on `feature/product-catalog`)._
+_Last updated: Dec 28, 2026 — live v27; draft PR #59, information-first project reset candidate v29._
 
-## 30 Dec 2026: Preparedness Products page (v28), for review
-The 261 old products are removed and Pat's 180-product list has its own page. Not merged or deployed; awaiting Christopher's approval. Rollback: `recovery/production-2026-12-29-v27`. Report, held links and open decisions: `docs/reviews/PRODUCT-CATALOG-2026-12-30.md`.
+## Dec 28, 2026: Pat's owner-authorized project reset (draft PR #59)
+- Production baseline `c001482` (v27), prior review checkpoint `e421156` (v28), both recoverable Git commits. No publication authorized.
+- Consolidated Product Recommendations, compact household links, direct emergency directory; retired public checklist and Practical Skills routes, legacy URLs resolve to Guides, legacy data and mappings preserved. No new products or affiliate changes. Existing approved photos retained; missing photos remain text-only.
+- Local renderer: 37 non-catalog routes, 24 filtered product links, 139 eligible product records, 273 retailer link entries, 3 held; 156 checklist records preserved; 36 static files (including noindex legacy stubs). Prior v27 renderer showed 301 cards (138 unique visible) and 632 retailer-link appearances. v29 has one card per 139 referenced records, zero inline retailer cards. Generated build and validation register check passed; browser CI and physical phones still require verification.
+- Product photo coverage: 17 existing approved images, 122 records without an approved photo. No placeholder icons.
+- No scope additions; safety holds and professional review requirements remain open. Use the PR #59 temporary isolated preview, once available, for fictional data only.
 
 ## 28 Dec 2026: site-wide simplification (v27), for review
 Draft PR #58 (`design/site-simplification`). Topic layout with products and store links beside the tips; Master Preparedness Checklist 383 → 152 items (all old ids mapped, `tools/master-checklist.py`); distinct Be Prepared / Guides / Resources / About; pages 29% shorter at phone width. `run-all` all passed, upgrade v26→v27 9/9, 578/578 retailer links kept. Report: `docs/reviews/SITE-SIMPLIFICATION-2026-12-28.md`. Not merged or deployed; awaiting Christopher's approval.

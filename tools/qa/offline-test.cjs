@@ -37,7 +37,7 @@ const snap = (p) => p.evaluate(() => {
     await p.evaluate(() => navigator.serviceWorker.ready);
     await p.waitForTimeout(1500); await go(p, BASE + "index.html");
     await p.waitForFunction(() => !!navigator.serviceWorker.controller);
-    const ids = await p.evaluate(() => (window.SOS_SECTIONS || []).map((s) => s.id).filter((id) => id !== "home"));
+    const ids = await p.evaluate(() => window.SOS_META.sectionIds.filter((id) => id !== "home"));
 
     // Online: record each section, and visit each standalone page once.
     const online = {};

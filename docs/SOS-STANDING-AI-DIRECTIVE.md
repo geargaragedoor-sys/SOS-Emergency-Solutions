@@ -2,6 +2,11 @@
 
 Issued by Christopher Gear, project owner, 28 Dec 2026. Applies to all current and future SOS content, design, development, revisions and testing, by any AI developer. Remains in effect unless the project owner explicitly revises it. Do not remove or weaken it.
 
+## Project reset (owner-authorized, Dec 28, 2026)
+- SOS informs first, recommends second. Be Prepared is household information only; Product Recommendations is the single optional catalog, with one filtered link per relevant guide. Resources opens the compact emergency directory directly.
+- Keep approved Home artwork, navy/red/white branding, and accessibility. Remove unnecessary text rather than hiding it in Details. No routine life-skills teaching, medical treatment protocols, or professional instruction. Keep essential emergency warnings and verified sources; pending professional reviews stay pending. Preserve product records, retailer destinations, holds, disclosures and data.
+- Do not add new products or substitute generic icons for missing approved photos. No unrequested feature work. No production publication without Christopher's explicit approval.
+
 ## Permanent editorial standards
 
 ### 1. Respect our audience
@@ -24,7 +29,7 @@ Do not use extensive paragraphs when a few words or bullets will accomplish the 
 
 ### 3. Eliminate information overload
 - Remove repetitive descriptions, reminders and unnecessary cross-references.
-- Maintain one master checklist with household-specific filters.
+- Remove the Master Preparedness Checklist and all public links or search references. Preserve existing checklist data and recovery points; optional forms remain.
 - Avoid excessive links, buttons and callout boxes.
 - Use recognizable images where they communicate more effectively than text.
 - Do not reduce font sizes to accommodate excessive content.
@@ -39,7 +44,7 @@ Do not use extensive paragraphs when a few words or bullets will accomplish the 
 - Do not introduce unsolicited content, links, features or design changes.
 - Do not expand approved content without authorization.
 - Preserve approved branding, imagery, accessibility, functionality and saved user data.
-- Obtain approval of representative pages before implementing major site-wide changes.
+- For the owner-authorized project reset, complete one controlled sitewide pass without repeated pilot approvals; present one final preview and test report before any merge or publication.
 
 ### 6. Review before implementation
 Before completing any assignment, evaluate:

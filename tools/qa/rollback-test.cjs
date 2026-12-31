@@ -50,10 +50,12 @@ const snapshot = (p) => p.evaluate(() => {
   try {
     // 1. New release is live; a visitor saves data.
     point(REPO);
+    // The new release keeps every checklist on the Master Preparedness Checklist; the previous version shows fr-3 on First Response Bin.
     await p.goto(URL + "#checklist"); await p.evaluate(async () => { await navigator.serviceWorker.ready; }); await p.reload();
     // The December 17 redesign removed the "already own" UI but existing visitors can still have this key.
     const legacyOwned = JSON.stringify({ "LP-01": true });
     await p.evaluate(value => localStorage.setItem("sos_own", value), legacyOwned);
+    // fr-3 is part of the merged spare-batteries item; ticking it also stores fr-3, which the previous version reads.
     await p.$eval('[data-check="m-core-home-5"]', (e) => { for (let d = e.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; }); await p.check('[data-check="m-core-home-5"]');
     await p.goto(URL + "#contacts"); await p.fill("#cname", "TEST Rollback Contact"); await p.fill("#cphone", "555-0199"); await p.click("#addContact");
     await p.goto(URL + "#medical"); await p.fill("#medName", "TEST Rollback Person"); await p.fill("#allergies", "TEST penicillin"); await p.click("#saveMed");
@@ -67,7 +69,7 @@ const snapshot = (p) => p.evaluate(() => {
     const kOld = await waitCache(p, OLD_CACHE, NEW_CACHE);
     check("rollback: visitors return to the previous version (old offline cache, new one removed)", kOld.includes(OLD_CACHE) && !kOld.includes(NEW_CACHE), kOld.join(","));
     await p.goto(URL + "#checklist");
-    const ticks = await p.$eval('[data-check="m-core-home-5"]', (e) => e.checked);
+    const ticks = await p.$eval('[data-check="fr-3"]', (e) => e.checked);
     await p.goto(URL + "#contacts"); const cont = (await p.textContent("#app")).includes("TEST Rollback Contact");
     await p.goto(URL + "#medical"); const med = (await p.inputValue("#medName")) === "TEST Rollback Person" && (await p.inputValue("#allergies")) === "TEST penicillin";
     await p.goto(URL + "#inventory"); const inv = (await p.textContent("#app")).includes("TEST rollback item");

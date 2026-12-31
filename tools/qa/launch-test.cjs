@@ -38,9 +38,9 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
   {
     const { ctx, p, st } = await open();
     for (const r of ["home", "sos01", "sos02", "students", "sos04", "contacts", "medical", "why", "sos12"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(250); }
-    const stores = 'a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]';
-    let links = 0; for (const r of ["sos01", "sos03", "students", "sos12"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(200); links += (await p.$$(stores)).length; }
-    check("default: the guides carry no store links", links === 0, links + " links");
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".product-card", { state: "attached" });
+    const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel]));
+    check("default: shopping links carry no affiliate code", links.length > 0 && links.every(([h, r]) => !/[?&]tag=/.test(h) && !/sponsored/.test(r)), links.length + " links");
     check("default: no affiliate disclosure shown", (await p.$$(".aff-note")).length === 0);
     check("default: no requests to any other website (no analytics, fonts or trackers)", st.foreign.length === 0, st.foreign.slice(0, 3).join(" "));
     check("app: no security-policy violations", !(await p.evaluate(() => (window.__csp || []).length)), JSON.stringify(await p.evaluate(() => window.__csp)));
@@ -51,11 +51,22 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     await ctx.close();
   }
 
-  // 3. Affiliate switched on (test codes only): the guides still show no store links, and official links are untouched
+  // 3. Affiliate switched on (test codes only): codes added, rel=sponsored, disclosure shown, held products still have no links
   {
     const { ctx, p } = await open({}, withCfg({ affiliate: { enabled: true, amazonTag: "test-20", walmartTemplate: "https://goto.walmart.com/c/1/2/3?u={url}", disclosure: "TEST DISCLOSURE" } }));
-    await p.goto(BASE + "index.html#sos01"); await p.waitForTimeout(300);
-    check("affiliate on: no old product or store link comes back", (await p.$$('[data-product], a[href*="amazon."], a[href*="walmart"]')).length === 0);
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".product-card", { state: "attached" });
+    const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel, a.textContent]));
+    const amz = links.filter((l) => /amazon\.com/.test(l[0])), wm = links.filter((l) => /walmart/.test(l[0]));
+    check("affiliate on: Amazon links get the tag and rel=sponsored", amz.length > 0 && amz.every((l) => /[?&]tag=test-20/.test(l[0]) && /sponsored/.test(l[1])));
+    check("affiliate on: Walmart links use the template", wm.length > 0 && wm.every((l) => l[0].startsWith("https://goto.walmart.com/c/1/2/3?u=https%3A%2F%2Fwww.walmart.com")));
+    check("affiliate on: disclosure shown next to links", (await p.$$eval(".aff-note", (n) => n.filter((x) => x.textContent.includes("TEST DISCLOSURE")).length)) > 0);
+    // Dec 17 review: held fuel products appear on Lighting (fuel lamps) and Vehicle (road flares).
+    const held = [];
+    for (const r of ["supplies"]) {
+      await p.goto(BASE + "index.html#" + r); await p.waitForSelector(".product-card", { state: "attached" });
+      held.push(...await p.$$eval('.product-card[data-hold="true"]', (cs) => cs.map((c) => c.querySelectorAll(".links a, a[href*='amazon'], a[href*='walmart']").length)));
+    }
+    check("affiliate on: products held for safety review still have no links", held.length > 0 && held.every((n) => n === 0), held.length + " held");
     await p.goto(BASE + "index.html#sos02"); await p.waitForTimeout(300);
     const gov = await p.$$eval('a[href*=".gov"]', (as) => as.map((a) => a.href));
     check("affiliate on: government links unchanged", gov.length > 0 && gov.every((h) => !/tag=|goto\.walmart/.test(h)));
