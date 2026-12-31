@@ -4,7 +4,7 @@
     python3 tools/import-catalog.py "SOS_Affiliate_Product_Catalog (1).xlsx"
 
 Names, categories, order and links are copied exactly. Nothing is guessed: a row that does not fit stops the import.
-A link stays off when it is a short link nobody has opened yet (status "check"), or when the product burns fuel and
+A link stays off when a check Pat asked for is still open (status "check"), or when the product burns fuel and
 its exact model has not been verified (status "hold"). To switch one on, remove its entry number below and re-import.
 To add an authorized picture later, give the entry in PHOTOS: file in assets/products/, credit and permission source.
 """
@@ -12,7 +12,10 @@ import collections, json, pathlib, re, sys
 import openpyxl
 
 TAG = "prepguide010b-20"
-CHECK = {1, 32}  # link.amazon short links: destination and tracking ID not verified
+# The spreadsheet's two link.amazon short links, opened on 31 December 2026. Both led to these product pages with the
+# same tracking ID. Entry 32 was typed with two extra letters at the end ("ix"), so the link as written is dead.
+RESOLVED = {1: "B0HLRMBJT7", 32: "B0BQ4ZFNZV"}
+CHECK = {148, 161, 162}  # a check Pat's note asks for before publication is still open (see the review report)
 HOLD = {77, 78, 79, 80, 81, 82, 83, 124, 125, 164}  # fuel-burning: exact model, fuel and indoor rating not verified
 PHOTOS = {}  # entry number -> {"src": "name.webp", "credit": "...", "source": "manufacturer permission or Amazon API"}
 
@@ -21,12 +24,14 @@ for r in openpyxl.load_workbook(sys.argv[1]).worksheets[0].iter_rows(min_row=9, 
     if r[0] is None:
         continue
     n, cat, name, asin, url = r
+    if n in RESOLVED:
+        if asin or not url.startswith("https://link.amazon/"):
+            sys.exit(f"entry {n}: the spreadsheet changed; remove it from RESOLVED")
+        asin = RESOLVED[n]
+        url = f"https://www.amazon.com/dp/{asin}/ref=nosim?tag={TAG}"
     direct = f"https://www.amazon.com/dp/{asin}/ref=nosim?tag={TAG}"
-    if asin:
-        if not re.fullmatch(r"[A-Z0-9]{10}", asin) or url != direct:
-            sys.exit(f"entry {n}: link does not match its ASIN and tracking ID")
-    elif n not in CHECK:
-        sys.exit(f"entry {n}: no ASIN and not on the check list")
+    if not asin or not re.fullmatch(r"[A-Z0-9]{10}", asin) or url != direct:
+        sys.exit(f"entry {n}: link does not match its ASIN and tracking ID")
     rows.append((n, cat, name, url))
 if sorted(r[0] for r in rows) != list(range(1, 181)):
     sys.exit("expected entries 1 to 180, once each")
