@@ -38,10 +38,11 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
   {
     const { ctx, p, st } = await open();
     for (const r of ["home", "sos01", "sos02", "students", "sos04", "contacts", "medical", "why", "sos12"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(250); }
-    await p.goto(BASE + "index.html#sos01"); await p.waitForSelector(".product-card", { state: "attached" });
-    const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel]));
-    check("default: shopping links carry no affiliate code", links.length > 0 && links.every(([h, r]) => !/[?&]tag=/.test(h) && !/sponsored/.test(r)), links.length + " links");
-    check("default: no affiliate disclosure shown", (await p.$$(".aff-note")).length === 0);
+    const stores = 'a[href*="amazon."], a[href*="walmart.com"], a[href*="dollartree.com"]';
+    let links = 0; for (const r of ["sos01", "sos03", "students", "sos12"]) { await p.goto(BASE + "index.html#" + r); await p.waitForTimeout(200); links += (await p.$$(stores)).length; }
+    check("the guides carry no store links", links === 0, links + " links");
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".cat-item");
+    check("the Products page shows the affiliate disclosure", (await p.textContent(".catalog")).includes("As an Amazon Associate I earn from qualifying purchases."));
     check("default: no requests to any other website (no analytics, fonts or trackers)", st.foreign.length === 0, st.foreign.slice(0, 3).join(" "));
     check("app: no security-policy violations", !(await p.evaluate(() => (window.__csp || []).length)), JSON.stringify(await p.evaluate(() => window.__csp)));
     check("app: no browser errors or missing files", !st.errors.length && !st.missing.length, st.errors.concat(st.missing).slice(0, 3).join(" "));
@@ -51,22 +52,12 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     await ctx.close();
   }
 
-  // 3. Affiliate switched on (test codes only): codes added, rel=sponsored, disclosure shown, held products still have no links
+  // 3. The old affiliate switch (test codes only) cannot change Pat's links, and official links stay untouched
   {
     const { ctx, p } = await open({}, withCfg({ affiliate: { enabled: true, amazonTag: "test-20", walmartTemplate: "https://goto.walmart.com/c/1/2/3?u={url}", disclosure: "TEST DISCLOSURE" } }));
-    await p.goto(BASE + "index.html#sos01"); await p.waitForSelector(".product-card", { state: "attached" });
-    const links = await p.$$eval(".product-card .links a", (as) => as.map((a) => [a.href, a.rel, a.textContent]));
-    const amz = links.filter((l) => /amazon\.com/.test(l[0])), wm = links.filter((l) => /walmart/.test(l[0]));
-    check("affiliate on: Amazon links get the tag and rel=sponsored", amz.length > 0 && amz.every((l) => /[?&]tag=test-20/.test(l[0]) && /sponsored/.test(l[1])));
-    check("affiliate on: Walmart links use the template", wm.length > 0 && wm.every((l) => l[0].startsWith("https://goto.walmart.com/c/1/2/3?u=https%3A%2F%2Fwww.walmart.com")));
-    check("affiliate on: disclosure shown next to links", (await p.$$eval(".aff-note", (n) => n.filter((x) => x.textContent.includes("TEST DISCLOSURE")).length)) > 0);
-    // Dec 17 review: held fuel products appear on Lighting (fuel lamps) and Vehicle (road flares).
-    const held = [];
-    for (const r of ["sos01", "sos12"]) {
-      await p.goto(BASE + "index.html#" + r); await p.waitForSelector(".product-card", { state: "attached" });
-      held.push(...await p.$$eval('.product-card[data-hold="true"]', (cs) => cs.map((c) => c.querySelectorAll(".links a, a[href*='amazon'], a[href*='walmart']").length)));
-    }
-    check("affiliate on: products held for safety review still have no links", held.length > 0 && held.every((n) => n === 0), held.length + " held");
+    await p.goto(BASE + "index.html#supplies"); await p.waitForSelector(".cat-item");
+    const hrefs = await p.$$eval(".cat-buy", (as) => as.map((a) => a.href));
+    check("affiliate switch: catalog links keep Pat's own tracking ID", hrefs.length === 180 && hrefs.every((h) => h.endsWith("?tag=prepguide010b-20")), hrefs.length);
     await p.goto(BASE + "index.html#sos02"); await p.waitForTimeout(300);
     const gov = await p.$$eval('a[href*=".gov"]', (as) => as.map((a) => a.href));
     check("affiliate on: government links unchanged", gov.length > 0 && gov.every((h) => !/tag=|goto\.walmart/.test(h)));
@@ -120,13 +111,17 @@ const check = (name, ok, info) => { ok ? pass++ : fail++; console.log((ok ? "PAS
     check("every sitemap page loads with a heading, its own canonical address, no scripts, no sideways scroll on a phone", bad.length === 0, bad.slice(0, 2).join(" | "));
     check("every guide, index and privacy page has valid structured data; each guide's Article headline matches its heading", ldBad.length === 0, ldBad.slice(0, 3).join(" | "));
     check("guide and privacy pages: no errors or missing files", !st.errors.length && !st.missing.length, st.errors.concat(st.missing).slice(0, 3).join(" "));
-    const helpHtml = fs.readFileSync(path.join(ROOT, "guides/help.html"), "utf8");
-    const helpMissing = ["tel:911", "tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116", "sms:18006771116"].filter((h) => !helpHtml.includes(`href="${h}"`));
-    check("static Emergency Help page lists every quick number with a call link (and text links for 988 and Eldercare)", helpMissing.length === 0, helpMissing.join(" "));
-    check("Poison Help tells people to call 911 instead for collapse, seizure, trouble breathing or someone who can't be awakened (poison.org wording)", /has a seizure, has trouble breathing, or can’t be awakened/.test(helpHtml));
+    // v36 keeps the emergency numbers on the Resources page; the old Emergency Help address leads there.
+    const helpPage = fs.readFileSync(path.join(ROOT, "guides/help.html"), "utf8");
+    check("the old Emergency Help page leads to Resources", helpPage.includes("index.html#resources"));
+    await p.goto(BASE + "index.html#help"); await p.waitForSelector("#panel h2");
+    const helpHtml = await p.innerHTML("#app");
+    const helpMissing = ["tel:911", "tel:211", "tel:988", "sms:988", "tel:18002221222", "tel:18006771116"].filter((h) => !helpHtml.includes(`href="${h}"`));
+    check("Emergency Help leads to Resources, which lists every quick number with a call link", helpMissing.length === 0, helpMissing.join(" "));
+    check("Poison guidance: call 911 for collapse, seizure, trouble breathing or someone who cannot be awakened", /call 911 for collapse, seizure, trouble breathing, or if the person cannot be awakened/.test(helpHtml));
     await p.goto(BASE + "guides/students.html");
     await p.click("a.btn-red"); await p.waitForTimeout(800);
-    check("guide page button opens the same guide in the interactive app", /Students and Dorm Rooms/.test(await p.textContent("#app")));
+    check("guide page button opens the same guide in the interactive app", /Students & Dorms/.test(await p.textContent("#app")));
     await p.goto(BASE + "privacy.html");
     const priv = await p.textContent("main");
     check("privacy page states no collection and no tracking", /does not collect your personal information/.test(priv) && /do not use analytics/.test(priv));

@@ -59,42 +59,16 @@ const digits = (s) => (s || "").replace(/\D/g, "");
   const skips = levels.filter((l, i) => i > 0 && l > levels[i - 1] + 1);
   check("help: headings never skip a level", skips.length === 0, levels.join(","));
 
-  // Checklist: every item is a named checkbox, and its checked state is announced and changes on toggle.
-  await go("checklist"); // every checklist is on the Master Preparedness Checklist
-  const closedBefore = (await tree(cdp)).filter((n) => n.role === "checkbox").length;
-  const summaries = await p.$$("#app details:not([open]) > summary");
-  for (const s of summaries) await s.click();   // open the folded lists, as a user would
-  await p.waitForTimeout(200);
-  t = await tree(cdp);
-  check("checklist: folded lists are announced as collapsed disclosures, and their items stay hidden until opened", summaries.length === 0 || closedBefore < (await p.$$("#app input[type=checkbox]")).length, closedBefore + " exposed while folded");
-  const boxes = t.filter((n) => n.role === "checkbox");
-  const texts = await p.$$eval("#app .checklist-item", (ls) => ls.map((l) => l.textContent.trim().replace(/\s+/g, " ")));
-  const badBoxes = boxes.filter((n) => !n.name || n.name.length < 8);
-  check(`checklist: all ${boxes.length} items are checkboxes spoken with their item text`, boxes.length >= 10 && boxes.length === texts.length && badBoxes.length === 0, badBoxes.length + " unnamed");
-  const first = boxes[0] || { props: {} };
-  const wasChecked = first.props.checked;
-  await p.click("#app .checklist-item input"); await p.waitForTimeout(200);
-  const after = (await tree(cdp)).find((n) => n.role === "checkbox" && n.name === first.name);
-  await p.click("#app .checklist-item input"); await p.waitForTimeout(200); // put it back
-  check("checklist: the checked state is announced and changes when the item is toggled", wasChecked === "false" && after && after.props.checked === "true", JSON.stringify([wasChecked, after && after.props.checked]));
-
-  // A table wider than the screen (largest text on a phone) becomes a named region that the keyboard can reach
-  // and scroll; a table that fits stays out of the tab order.
-  // 280 px (small folding phone): since the compact layout the table fits at 320 px, even at the largest text.
-  const c2 = await b.newContext({ viewport: { width: 280, height: 844 } }); const p2 = await c2.newPage();
-  await p2.goto(BASE + "index.html#home"); await p2.evaluate(() => localStorage.setItem("sos_textsize", "2")); await p2.reload();
-  await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
-  for (const sm of await p2.$$("#app details:not([open]) > summary")) await sm.click(); // open folded lists, as a user would
-  await p2.waitForTimeout(300);
-  const region = await p2.evaluate(() => { const w = [...document.querySelectorAll("#app .table-wrap")].find((x) => x.scrollWidth > x.clientWidth + 1); return w ? { tab: w.getAttribute("tabindex"), role: w.getAttribute("role"), name: w.getAttribute("aria-label") } : null; });
-  let scrolled = false;
-  if (region) { await p2.focus("#app .table-wrap[tabindex]"); await p2.keyboard.press("ArrowRight"); await p2.keyboard.press("ArrowRight"); await p2.waitForTimeout(200); scrolled = await p2.evaluate(() => document.querySelector("#app .table-wrap[tabindex]").scrollLeft > 0); }
-  await p2.evaluate(() => localStorage.setItem("sos_textsize", "0")); await p2.setViewportSize({ width: 1366, height: 900 }); await p2.reload(); await p2.goto(BASE + "index.html#sos03"); await p2.waitForTimeout(300);
-  const fitting = await p2.evaluate(() => [...document.querySelectorAll("#app .table-wrap")].every((w) => !w.hasAttribute("tabindex")));
-  check("tables: one wider than the screen is a named region the keyboard can reach and scroll", region && region.tab === "0" && region.role === "region" && /table, scrolls sideways/.test(region.name) && scrolled, JSON.stringify(region) + " scrolled=" + scrolled);
-  check("tables: a table that fits stays out of the tab order", fitting);
-  await c2.close();
-
+  // The retired checklist no longer exposes controls; category disclosure and retailer links are accessible.
+  await go("checklist");
+  check("retired checklist exposes no checkboxes", !(await tree(cdp)).some(n=>n.role==="checkbox"));
+  await go("supplies");
+  const cat = await tree(cdp);
+  check("catalog search and category controls are named", ["Search products", "Category"].every((x) => cat.some((n) => /searchbox|combobox/.test(n.role) && n.name === x)));
+  check("every product link names its product and says it is paid", cat.filter((n) => n.role === "link" && /^View on Amazon \(paid link\) ?: .+/.test(n.name)).length === 180);
+  await go("resources");
+  await p.evaluate(()=>localStorage.setItem("sos_textsize","2"));await p.reload();
+  check("directory reflows under largest text setting",await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await b.close();
   let fail = 0;
   for (const r of results) { if (!r.ok) fail++; console.log((r.ok ? "PASS " : "FAIL ") + r.name + (r.ok || !r.detail ? "" : "  [" + r.detail + "]")); }

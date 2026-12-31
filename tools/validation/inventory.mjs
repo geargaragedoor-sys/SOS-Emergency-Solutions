@@ -9,7 +9,7 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const sb = { window: {} }; vm.createContext(sb);
-for (const f of ["js/products.js", "js/sections.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sb);
+for (const f of ["js/products.js", "js/catalog.js", "js/sections.js"]) vm.runInContext(fs.readFileSync(path.join(ROOT, f), "utf8"), sb);
 const { SOS_SECTIONS: S, SOS_PRODUCTS: P, SOS_FIRST_FIVE: F5 } = sb.window;
 
 const TOPICS = [
@@ -52,9 +52,10 @@ for (const s of S) {
     if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!SKIP.has(k)) walk(loc, `${field}.${k}`, x);
   };
   (s.blocks || []).forEach((b, i) => walk(`section:${s.id}`, `block[${i}]`, b));
-  for (const k of Object.keys(s)) if (!["id", "kind", "nav", "menu", "title", "lede", "purpose", "buying", "checklist", "blocks", "routeAliases", "hidden", "printable", "placement"].includes(k)) walk(`section:${s.id}`, k, s[k]);
+  for (const k of Object.keys(s)) if (!["id", "kind", "nav", "menu", "title", "lede", "purpose", "buying", "checklist", "blocks", "routeAliases", "hidden", "printable", "placement", "catalog"].includes(k)) walk(`section:${s.id}`, k, s[k]);
 }
 for (const p of P) for (const k of ["name", "what", "cost", "costNote", "why", "safety", "prep"]) add(`product:${p.id}${p.hold ? " (held)" : ""}`, k, p[k]);
+for (const c of sb.window.SOS_CATALOG) if (c.caution) add(`products:${c.id}`, "caution", c.caution);
 (F5 || []).forEach((f, i) => add("first-five", `item[${i}]`, f.text));
 // Interface text with instructions (calculator, forms)
 const app = fs.readFileSync(path.join(ROOT, "js/app.js"), "utf8");

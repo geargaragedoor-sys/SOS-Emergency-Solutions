@@ -19,7 +19,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b2a5b">
 <title>SOS Emergency Solutions · Realistic Emergency Preparedness</title>
-<meta name="description" content="Realistic emergency preparedness for apartments, condos, dorms and adults 55+, on any budget: checklists, a pantry list, budget kits and a help directory.">
+<meta name="description" content="Realistic emergency preparedness for apartments, condos, dorms and adults 55+, on any budget: practical guides, budget kits, product recommendations and emergency contacts.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SOS Emergency Solutions · Be prepared, not scared">
 <meta property="og:description" content="Simple plans, practical supplies and guidance for apartments, condos, dorms and adults 55+ — on any budget.">
@@ -52,10 +52,6 @@
       <button type="button" class="icon-btn" id="searchBtn" aria-expanded="false" aria-controls="searchPanel" aria-label="Search the guide">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
-      <a class="plan-btn" href="#checklist" aria-label="My Preparedness Plan">
-        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-        <span class="plan-text">My Preparedness Plan</span>
-      </a>
       <button type="button" class="icon-btn menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
@@ -63,7 +59,7 @@
   </div>
   <div class="search-panel" id="searchPanel" role="search">
     <div class="search-inner">
-      <label for="searchInput" class="muted">Search checklists, guides and supplies</label>
+      <label for="searchInput" class="muted">Search guides and product recommendations</label>
       <input id="searchInput" type="search" autocomplete="off" placeholder="Try: water, dorm, radio, medications">
       <ul class="search-results" id="searchResults" aria-live="polite"></ul>
     </div>
@@ -91,9 +87,9 @@
   </div>
 </header>
 <div id="storageNotice" class="storage no-print" hidden>
-  This browser is not saving data on the device. Checklists and forms stay available until you close the page. Nothing is uploaded.
+  This browser is not saving data on the device. Forms stay available until you close the page. Nothing is uploaded.
 </div>
-<main id="app"><!-- First paint of the home hero, before the scripts run. js/app.js keeps it and adds the rest of the home page after it. --><div id="panel" class="section active home-wrap"><section class="hero2 prerender" aria-labelledby="heroTitle"><img class="hero-photo" src="assets/pat-home.webp" alt="SOS Emergency Solutions banner: emergency supplies on a table, including water, lantern, radio, first aid kit, blankets and flashlight." width="2032" height="774" fetchpriority="high" decoding="async"><div class="hero2-inner"><div class="hero2-text"><h2 id="heroTitle" tabindex="-1">Realistic Emergency Preparedness</h2><p class="brand-lines"><strong>Simple Prepping. Own Pace. Safer Home.</strong> Be Prepared. Not Scared.</p><p class="lead">Emergency planning can start with what you already have and the space you live in. <strong>SOS Emergency Solutions</strong> is a step-by-step guide for apartments, condos, dorm rooms, and smaller homes, with practical options for adults 55+, families with babies and littles, and pets.</p><div class="cta-row"><a class="btn-red" href="#firstbin">Start My Emergency Plan <span aria-hidden="true">›</span></a></div></div></div></section></div></main>
+<main id="app"><!-- First paint of the home hero, before the scripts run. js/app.js keeps it and adds the rest of the home page after it. --><div id="panel" class="section active home-wrap"><section class="hero2 prerender" aria-labelledby="heroTitle"><img class="hero-photo" src="assets/pat-home.webp" alt="SOS Emergency Solutions banner: emergency supplies on a table, including water, lantern, radio, first aid kit, blankets and flashlight." width="2032" height="774" fetchpriority="high" decoding="async"><div class="hero2-inner"><div class="hero2-text"><h2 id="heroTitle" tabindex="-1">Realistic Emergency Preparedness</h2><p class="brand-lines">Be Prepared. Not Scared.</p><p class="lead">Practical emergency preparedness for your household. Start with what you already own.</p><div class="cta-row"><a class="btn-red" href="#firstbin">First Response Bin <span aria-hidden="true">›</span></a></div></div></div></section></div></main>
 <footer class="site">
   <div class="foot">
     <div>
@@ -102,18 +98,17 @@
       <p>Maintaining dignity. Preserving independence. Building confidence.</p>
     </div>
     <div>
-      <p>Prices are planning estimates. Fuel-burning retailer links are held pending safety verification. Data stays on this device.</p>
-      <p>Shopping links open search pages. They are not endorsements. Verify products, prices, and suitability before buying.</p>
       <p>SOS Emergency Solutions is an independent guide and is not affiliated with any government agency. For an immediate emergency in the United States, call 911.</p>
       <p class="foot-links"><a href="guides/">All guides</a> · <a href="privacy.html">Privacy</a> · <a href="#review-standards">Content Review &amp; Safety Standards</a> · <a href="#contact">Contact Us</a></p>
     </div>
   </div>
 </footer>
 <noscript>
-  <p style="padding:1rem;">Turn on JavaScript to use checklists. Your entries stay on this device.</p>
+  <p style="padding:1rem;">Turn on JavaScript for the interactive guide and optional forms.</p>
 </noscript>
 <script src="js/config.js" defer></script>
 <script src="js/products.js" defer></script>
+<script src="js/catalog.js" defer></script>
 <script src="js/sections.js" defer></script>
 <script src="js/master-checklist.js" defer></script>
 <script src="js/app.js" defer></script>
